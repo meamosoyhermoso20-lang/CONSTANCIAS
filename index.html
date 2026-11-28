@@ -223,10 +223,10 @@
         </header>
 
         <!-- VISTA A: GENERADOR DE CONSTANCIAS -->
-        <main id="workspaceTabGenerador" class="flex-1 max-w-[1600px] w-full mx-auto p-4 grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <main id="workspaceTabGenerador" class="flex-1 max-w-[1600px] w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-            <!-- COLUMNA IZQUIERDA: CONTROLES Y DATOS -->
-            <section class="xl:col-span-5 space-y-4">
+            <!-- COLUMNA IZQUIERDA: PANEL DE SELECCIÓN Y CAPTURA -->
+            <section class="lg:col-span-5 space-y-4">
 
                 <!-- 1. TIPO DE CONSTANCIA -->
                 <div id="panelSectionDocType" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
@@ -548,14 +548,28 @@
             </section>
 
             <!-- COLUMNA DERECHA: HOJA OFICIAL EN VIVO -->
-            <section class="xl:col-span-7 flex flex-col items-center">
-                <div class="w-full max-w-[215.9mm] mb-3 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-sm">
+            <section class="lg:col-span-7 lg:sticky lg:top-20 flex flex-col items-center">
+                <div class="w-full mb-3 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-sm">
                     <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                        Vista Previa Tamaño Carta (215.9mm × 279.4mm) · Enter para bajar renglón y Guardar Esqueleto
+                        <span>Vista Previa Tamaño Carta (215.9mm × 279.4mm)</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <label class="text-[11px] font-semibold text-slate-500">Interlineado:</label>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                            <button type="button" id="btnZoomFullPage" onclick="setPreviewZoomMode('fullpage')" title="Visualizar hoja completa en pantalla" class="px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition">
+                                Hoja Completa
+                            </button>
+                            <button type="button" id="btnZoomFitWidth" onclick="setPreviewZoomMode('fitwidth')" title="Ajustar al ancho del panel derecho" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition">
+                                Ajustar Ancho
+                            </button>
+                            <button type="button" id="btnZoom100" onclick="setPreviewZoomMode('100')" title="Tamaño real 100%" class="px-2 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition">
+                                100%
+                            </button>
+                            <button type="button" onclick="stepPreviewZoom(-0.08)" title="Alejar zoom" class="px-2 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-extrabold">−</button>
+                            <span id="previewZoomPercentLabel" class="px-1.5 text-[11px] font-mono font-extrabold text-blue-950">75%</span>
+                            <button type="button" onclick="stepPreviewZoom(0.08)" title="Acercar zoom" class="px-2 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-extrabold">+</button>
+                        </div>
+                        <label class="text-[11px] font-semibold text-slate-500 ml-1">Interlineado:</label>
                         <select id="inpDocLineHeight" onchange="updateDocument()" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-slate-50">
                             <option value="0.1">0.10</option>
                             <option value="0.2">0.20</option>
@@ -582,24 +596,26 @@
                     </div>
                 </div>
 
-                <div class="w-full overflow-x-auto pb-8 flex justify-center">
-                    <div id="constanciaPaper" contenteditable="true" onkeydown="handlePaperSheetKeydown(event)" oninput="syncFullPaperSkeletonEdits(event)" onmouseup="handlePreviewTextSelection()" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none;">
-                        <div id="constanciaPaperInner">
-                            <div id="docPreviewTopAndBodyWrapper">
-                                <div id="docPreviewHeaderBlock" style="text-align:right; font-size:9.5pt; line-height:1.35; margin-bottom:16px;"><div style="font-weight:800;" id="docPreviewFolio">DIR.C.E. 552/2025</div><div id="docPreviewHeaderAsunto"><b>Asunto:</b> Constancia de Estudios</div><div id="docPreviewHeaderDate">Teziutlán, Puebla, 26 de Noviembre de 2026</div></div>
+                <div id="constanciaPreviewViewport" class="w-full overflow-auto pb-6 pt-2 flex justify-center bg-slate-200/70 rounded-3xl border border-slate-300/80 min-h-[620px]">
+                    <div id="constanciaPaperScaleWrapper" style="transform-origin: top center; transition: transform 0.15s ease;">
+                        <div id="constanciaPaper" contenteditable="true" onkeydown="handlePaperSheetKeydown(event)" oninput="syncFullPaperSkeletonEdits(event)" onmouseup="handlePreviewTextSelection()" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none;">
+                            <div id="constanciaPaperInner">
+                                <div id="docPreviewTopAndBodyWrapper">
+                                    <div id="docPreviewHeaderBlock" style="text-align:right; font-size:9.5pt; line-height:1.35; margin-bottom:16px;"><div style="font-weight:800;" id="docPreviewFolio">DIR.C.E. 552/2025</div><div id="docPreviewHeaderAsunto"><b>Asunto:</b> Constancia de Estudios</div><div id="docPreviewHeaderDate">Teziutlán, Puebla, 26 de Noviembre de 2026</div></div>
 
-                                <div id="docPreviewSalutationBlock" style="font-weight:800; margin-bottom:14px; font-size:10.5pt; letter-spacing:0.2px;">A QUIEN CORRESPONDA:<br>P R E S E N T E</div>
+                                    <div id="docPreviewSalutationBlock" style="font-weight:800; margin-bottom:14px; font-size:10.5pt; letter-spacing:0.2px;">A QUIEN CORRESPONDA:<br>P R E S E N T E</div>
 
-                                <div id="docDynamicBody" style="outline:none;"><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que, según los archivos que obran en esta institución educativa, el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE010412HPLRND09</b>, se encuentra legalmente inscrito cursando el <b>7° semestre</b> de la <b>LICENCIATURA EN DERECHO</b>, plan Semestral, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, correspondiente al periodo escolar comprendido <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>.</p><p>A petición de la parte interesada y para los fines legales y administrativos que al interesado convengan., se extiende la presente constancia en la ciudad de <b>Teziutlán, Puebla</b>, a los <b>26 de Noviembre de 2026</b>.</p></div>
-                            </div>
-
-                            <div id="docPreviewSignatureBlock" style="margin-top:22px; padding-bottom:8px;">
-                                <div id="docPreviewAtentamente" style="text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;">
-                                    A T E N T A M E N T E
+                                    <div id="docDynamicBody" style="outline:none;"><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que, según los archivos que obran en esta institución educativa, el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE010412HPLRND09</b>, se encuentra legalmente inscrito cursando el <b>7° semestre</b> de la <b>LICENCIATURA EN DERECHO</b>, plan Semestral, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, correspondiente al periodo escolar comprendido <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>.</p><p>A petición de la parte interesada y para los fines legales y administrativos que al interesado convengan., se extiende la presente constancia en la ciudad de <b>Teziutlán, Puebla</b>, a los <b>26 de Noviembre de 2026</b>.</p></div>
                                 </div>
-                                <div style="min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;">
-                                    <div id="docPreviewFirmanteNombre" style="font-weight:800; font-size:12pt; white-space:nowrap; letter-spacing:0.2px;">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>
-                                    <div id="docPreviewFirmanteCargo" style="font-weight:700; font-size:12pt; white-space:nowrap;">CONTROL ESCOLAR</div>
+
+                                <div id="docPreviewSignatureBlock" style="margin-top:22px; padding-bottom:8px;">
+                                    <div id="docPreviewAtentamente" style="text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;">
+                                        A T E N T A M E N T E
+                                    </div>
+                                    <div style="min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;">
+                                        <div id="docPreviewFirmanteNombre" style="font-weight:800; font-size:12pt; white-space:nowrap; letter-spacing:0.2px;">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>
+                                        <div id="docPreviewFirmanteCargo" style="font-weight:700; font-size:12pt; white-space:nowrap;">CONTROL ESCOLAR</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -3311,6 +3327,74 @@
             }
         }
 
+        let currentPreviewZoomMode = 'fullpage';
+        let currentPreviewZoomScale = 0.72;
+
+        function applyPreviewZoomScale(scale) {
+            const clamped = Math.max(0.4, Math.min(1.5, scale));
+            currentPreviewZoomScale = clamped;
+            const wrapper = document.getElementById('constanciaPaperScaleWrapper');
+            const viewport = document.getElementById('constanciaPreviewViewport');
+            const label = document.getElementById('previewZoomPercentLabel');
+
+            // 215.9mm x 279.4mm en px aprox (96dpi: 816px x 1056px)
+            const sheetWidthPx = 816;
+            const sheetHeightPx = 1056;
+
+            if (wrapper) {
+                wrapper.style.transform = `scale(${clamped.toFixed(3)})`;
+                wrapper.style.width = `${sheetWidthPx}px`;
+                wrapper.style.height = `${Math.round(sheetHeightPx * clamped)}px`;
+            }
+            if (viewport && currentPreviewZoomMode === 'fullpage') {
+                viewport.style.maxHeight = `${Math.max(540, window.innerHeight - 155)}px`;
+            } else if (viewport) {
+                viewport.style.maxHeight = `${Math.max(620, window.innerHeight - 145)}px`;
+            }
+            if (label) {
+                label.textContent = `${Math.round(clamped * 100)}%`;
+            }
+        }
+
+        function setPreviewZoomMode(mode) {
+            currentPreviewZoomMode = mode;
+            const viewport = document.getElementById('constanciaPreviewViewport');
+            const sheetWidthPx = 816;
+            const sheetHeightPx = 1056;
+
+            const btnFull = document.getElementById('btnZoomFullPage');
+            const btnFit = document.getElementById('btnZoomFitWidth');
+            const btn100 = document.getElementById('btnZoom100');
+
+            [btnFull, btnFit, btn100].forEach(b => {
+                if (b) b.className = 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition';
+            });
+
+            if (mode === 'fullpage') {
+                if (btnFull) btnFull.className = 'px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition';
+                const availW = viewport ? Math.max(320, viewport.clientWidth - 36) : 640;
+                const availH = Math.max(480, window.innerHeight - 180);
+                const scaleW = availW / sheetWidthPx;
+                const scaleH = availH / sheetHeightPx;
+                applyPreviewZoomScale(Math.min(1, scaleW, scaleH));
+            } else if (mode === 'fitwidth') {
+                if (btnFit) btnFit.className = 'px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition';
+                const availW = viewport ? Math.max(320, viewport.clientWidth - 36) : 640;
+                applyPreviewZoomScale(Math.min(1.25, availW / sheetWidthPx));
+            } else {
+                if (btn100) btn100.className = 'px-2 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition';
+                applyPreviewZoomScale(1.0);
+            }
+        }
+
+        function stepPreviewZoom(delta) {
+            currentPreviewZoomMode = 'custom';
+            [document.getElementById('btnZoomFullPage'), document.getElementById('btnZoomFitWidth'), document.getElementById('btnZoom100')].forEach(b => {
+                if (b) b.className = 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition';
+            });
+            applyPreviewZoomScale(currentPreviewZoomScale + delta);
+        }
+
         function updateDocument() {
             const folio = document.getElementById('inpFolio')?.value || 'DIR.C.E. 552/2025';
             const asunto = document.getElementById('inpAsuntoConstancia')?.value || 'Constancia de Estudios';
@@ -4087,10 +4171,17 @@
             refreshAllUI();
             selectDocType(appState.currentDocType || 'estudios');
             applyActiveUserPermissions();
+            setPreviewZoomMode('fullpage');
 
             // Sincronización inmediata al abrir y actualización continua en tiempo real cada 8 segundos
             await syncGlobalLiveState(false, true);
             setInterval(() => syncGlobalLiveState(false, true), 8000);
+        });
+
+        window.addEventListener('resize', () => {
+            if (currentPreviewZoomMode === 'fullpage' || currentPreviewZoomMode === 'fitwidth') {
+                setPreviewZoomMode(currentPreviewZoomMode);
+            }
         });
 
         window.addEventListener('focus', () => {
