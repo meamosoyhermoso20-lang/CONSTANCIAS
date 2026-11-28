@@ -37,13 +37,13 @@
         }
         #constanciaPaperInner {
             width: 100%;
-            height: 100%;
+            height: auto;
             max-height: 100%;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
             transform-origin: top left;
-            overflow: hidden;
+            overflow: visible;
         }
         .constancia-sheet p {
             margin-bottom: 10px;
@@ -69,8 +69,8 @@
         }
         @media print {
             @page {
-                size: letter portrait;
-                margin: 0;
+                size: 215.9mm 279.4mm;
+                margin: 0 !important;
             }
             html, body {
                 background: #ffffff !important;
@@ -79,21 +79,37 @@
                 width: 215.9mm !important;
                 height: 279.4mm !important;
                 overflow: hidden !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
             body * {
                 visibility: hidden !important;
             }
-            #constanciaPaper, #constanciaPaper * {
+            #constanciaPaperScaleWrapper,
+            #constanciaPaperScaleWrapper * {
                 visibility: visible !important;
             }
-            #constanciaPaper {
+            #constanciaPaperScaleWrapper {
                 position: fixed !important;
                 left: 0 !important;
                 top: 0 !important;
                 width: 215.9mm !important;
                 height: 279.4mm !important;
+                transform: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #constanciaPaper {
+                position: relative !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 215.9mm !important;
+                height: 279.4mm !important;
+                min-height: 279.4mm !important;
+                max-height: 279.4mm !important;
                 margin: 0 !important;
                 box-shadow: none !important;
+                transform: none !important;
             }
         }
     </style>
@@ -106,8 +122,8 @@
     </div>
 
     <!-- PESTAÑA FLOTANTE DE FORMATO TIPO WORD AL SELECCIONAR TEXTO EN LA CONSTANCIA -->
-    <div id="selectionFormatToolbar" onmousedown="event.preventDefault()" class="fixed z-[95] hidden bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs">
-        <select id="selPreviewFontFamily" onchange="applyFontFamilyToPreviewSelection(this.value)" title="Tipo de letra" class="bg-slate-800 text-white rounded-lg px-2 py-1 text-xs font-semibold border border-slate-700 focus:outline-none">
+    <div id="selectionFormatToolbar" onmousedown="if(event.target.tagName !== 'SELECT') event.preventDefault()" class="fixed z-[95] hidden bg-slate-900/95 backdrop-blur text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs">
+        <select id="selPreviewFontFamily" onfocus="savePreviewSelectionRange()" onchange="applyFontFamilyToPreviewSelection(this.value)" title="Tipo de letra" class="bg-slate-800 text-white rounded-lg px-2 py-1 text-xs font-semibold border border-slate-700 focus:outline-none">
             <option value="Arial, Helvetica, sans-serif">Arial</option>
             <option value="'Times New Roman', Times, serif">Times New Roman</option>
             <option value="Georgia, serif">Georgia</option>
@@ -117,7 +133,7 @@
         </select>
         <div class="flex items-center gap-1">
             <button type="button" onclick="stepFontSizeInPreviewSelection(-1)" title="Reducir tamaño" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold transition">A-</button>
-            <select id="selPreviewFontSize" onchange="applyFontSizeToPreviewSelection(this.value)" title="Tamaño de letra (1 a 14 pt)" class="bg-slate-800 text-white rounded-lg px-2 py-1 text-xs font-bold border border-slate-700 focus:outline-none">
+            <select id="selPreviewFontSize" onfocus="savePreviewSelectionRange()" onchange="applyFontSizeToPreviewSelection(this.value)" title="Tamaño de letra (1 a 14 pt)" class="bg-slate-800 text-white rounded-lg px-2 py-1 text-xs font-bold border border-slate-700 focus:outline-none">
                 <option value="1pt">1</option>
                 <option value="2pt">2</option>
                 <option value="3pt">3</option>
@@ -137,7 +153,7 @@
             </select>
             <button type="button" onclick="stepFontSizeInPreviewSelection(1)" title="Aumentar tamaño" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold transition">A+</button>
         </div>
-        <button type="button" onclick="applyBoldToPreviewSelection()" title="Poner o quitar Negrita" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-700 font-black transition">B</button>
+        <button type="button" id="btnPreviewBoldToggle" onclick="applyBoldToPreviewSelection()" title="Poner o quitar Negrita" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-700 font-black transition">B</button>
         <div class="h-4 w-[1px] bg-slate-700 mx-0.5"></div>
         <div class="flex items-center gap-1" title="Alineación de párrafo">
             <button type="button" onclick="applyAlignmentToPreviewSelection('left')" title="Alinear a la izquierda" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-blue-700 font-bold transition">Izq</button>
@@ -210,7 +226,7 @@
                     <button type="button" id="btnQuickDownloadPdf" onclick="saveAndDownloadConstanciaPDF()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow transition">
                         Descargar PDF Oficial
                     </button>
-                    <button type="button" id="btnQuickPrint" onclick="window.focus(); printConstanciaDocument();" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+                    <button type="button" id="btnQuickPrint" onclick="printConstanciaDocument()" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition cursor-pointer">
                         Imprimir
                     </button>
                 </div>
@@ -223,10 +239,10 @@
         </header>
 
         <!-- VISTA A: GENERADOR DE CONSTANCIAS -->
-        <main id="workspaceTabGenerador" class="flex-1 max-w-[1600px] w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <main id="workspaceTabGenerador" class="flex-1 max-w-[1680px] w-full mx-auto p-4 flex flex-col md:flex-row gap-5 items-start">
 
             <!-- COLUMNA IZQUIERDA: PANEL DE SELECCIÓN Y CAPTURA -->
-            <section class="lg:col-span-5 space-y-4">
+            <section class="w-full md:w-[440px] lg:w-[480px] shrink-0 space-y-4">
 
                 <!-- 1. TIPO DE CONSTANCIA -->
                 <div id="panelSectionDocType" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
@@ -489,66 +505,36 @@
                     </div>
                     <div id="resguardoListContainer" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs"></div>
                 </div>
-            
-                <div class="py-1.5 flex items-center justify-between">
-                    <span><b>DER-102</b> · Derecho Romano I (1° semestre)</span>
-                    <span class="font-mono font-bold">9.2 <button type="button" onclick="appState.kardex.splice(1,1); renderKardexListUI(); updateDocument();" class="ml-2 text-rose-600">✕</button></span>
-                </div>
-            </div>
-                </div>
 
-                <div id="resguardoControls" style="display:none;" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-900">Documentos en Resguardo</h2>
-                        <button type="button" onclick="addResguardoRow()" class="px-2.5 py-1 rounded-lg bg-blue-900 text-white text-[11px] font-bold">+ Documento</button>
-                    </div>
-                    <div id="resguardoListContainer" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs">
-                <div class="py-1.5 flex items-center justify-between">
-                    <span><b>1</b> · Acta de Nacimiento Original (ACT-2022)</span>
-                    <button type="button" onclick="appState.resguardo.splice(0,1); renderResguardoListUI(); updateDocument();" class="text-rose-600 font-bold">✕</button>
-                </div>
-            
-                <div class="py-1.5 flex items-center justify-between">
-                    <span><b>1</b> · Certificado Total de Bachillerato (CERT-8841)</span>
-                    <button type="button" onclick="appState.resguardo.splice(1,1); renderResguardoListUI(); updateDocument();" class="text-rose-600 font-bold">✕</button>
-                </div>
-            </div>
-                </div>
-
-                <!-- 5. EDITOR DE PLANTILLA / ESQUELETO HTML Y FIRMANTE -->
+                <!-- 5. CUERPO / ESQUELETO DE LA CONSTANCIA Y FIRMANTE -->
                 <div id="panelSectionSkeleton" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">5. Esqueleto de la Constancia y Firmante</h2>
-                            <p class="text-[11px] text-slate-400">Presiona <b>Enter</b> en cualquier parte (desde <b>DIR.C.E.</b> hasta la <b>firma</b>) para bajar renglón sin alterar la información y guarda el esqueleto.</p>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button type="button" onclick="toggleBoldInActiveFormatTextarea()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">B</button>
-                            <button type="button" id="btnSaveSkeletonAdmin" onclick="saveAndCommitSkeletonTemplateAdmin()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shadow-sm" style="">Guardar y Actualizar Esqueleto</button>
-                            <button type="button" onclick="resetCurrentFormatTemplate()" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 text-[11px] font-bold">Restablecer</button>
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">5. Cuerpo de la Constancia y Firmante</h2>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="toggleBoldInActiveFormatTextarea()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-black">B</button>
+                            <button type="button" onclick="resetCurrentFormatTemplate()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">Restaurar</button>
+                            <button type="button" id="btnSaveSkeletonAdmin" onclick="saveAndCommitSkeletonTemplateAdmin(this)" class="px-2.5 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[11px] font-extrabold">Guardar Cuerpo</button>
                         </div>
                     </div>
-                    <textarea id="txtCustomFormatBody" rows="8" onkeydown="handleSkeletonTextareaKeydown(event)" oninput="previewCustomFormatLive()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-mono leading-relaxed whitespace-pre-wrap"></textarea>
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2 border-t border-slate-100 items-end">
-                        <div class="sm:col-span-5">
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del Firmante (1 renglón)</label>
-                            <input type="text" id="inpFirmanteNombre" value="LIC. GISELLE SELENE LÓPEZ SÁNCHEZ" oninput="saveResponsibleSignature()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+                    <textarea id="txtCustomFormatBody" rows="6" onkeydown="handleSkeletonTextareaKeydown(event)" oninput="previewCustomFormatLive()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono leading-relaxed"></textarea>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del Responsable / Firmante</label>
+                            <input type="text" id="inpFirmanteNombre" value="LIC. GISELLE SELENE LÓPEZ SÁNCHEZ" oninput="saveResponsibleSignature()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold">
                         </div>
-                        <div class="sm:col-span-4">
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Cargo del Firmante</label>
-                            <input type="text" id="inpFirmanteCargo" value="CONTROL ESCOLAR" oninput="saveResponsibleSignature()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
-                        </div>
-                        <div class="sm:col-span-3">
-                            <button type="button" id="btnSaveSignerDirect" onclick="saveAndPersistSignerData(this)" class="w-full px-2.5 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-[11px] font-extrabold transition">
-                                Guardar Firmante
-                            </button>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Cargo del Responsable</label>
+                            <div class="flex gap-1.5">
+                                <input type="text" id="inpFirmanteCargo" value="CONTROL ESCOLAR" oninput="saveResponsibleSignature()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold">
+                                <button type="button" id="btnSaveSignerDirect" onclick="saveAndPersistSignerData(this)" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shrink-0">Guardar</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- COLUMNA DERECHA: HOJA OFICIAL EN VIVO -->
-            <section class="lg:col-span-7 lg:sticky lg:top-20 flex flex-col items-center">
+            <!-- COLUMNA DERECHA: HOJA OFICIAL EN VIVO AL LADO DERECHO DE 1. TIPO DE DOCUMENTO OFICIAL -->
+            <section class="flex-1 min-w-0 w-full md:sticky md:top-20 flex flex-col items-center self-start">
                 <div class="w-full mb-3 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-sm">
                     <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
@@ -598,7 +584,7 @@
 
                 <div id="constanciaPreviewViewport" class="w-full overflow-auto pb-6 pt-2 flex justify-center bg-slate-200/70 rounded-3xl border border-slate-300/80 min-h-[620px]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: top center; transition: transform 0.15s ease;">
-                        <div id="constanciaPaper" contenteditable="true" onkeydown="handlePaperSheetKeydown(event)" oninput="syncFullPaperSkeletonEdits(event)" onmouseup="handlePreviewTextSelection()" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none;">
+                        <div id="constanciaPaper" contenteditable="true" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="syncFullPaperSkeletonEdits(event)" onmouseup="handlePreviewTextSelection()" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none; cursor: text;">
                             <div id="constanciaPaperInner">
                                 <div id="docPreviewTopAndBodyWrapper">
                                     <div id="docPreviewHeaderBlock" style="text-align:right; font-size:9.5pt; line-height:1.35; margin-bottom:16px;"><div style="font-weight:800;" id="docPreviewFolio">DIR.C.E. 552/2025</div><div id="docPreviewHeaderAsunto"><b>Asunto:</b> Constancia de Estudios</div><div id="docPreviewHeaderDate">Teziutlán, Puebla, 26 de Noviembre de 2026</div></div>
@@ -608,7 +594,7 @@
                                     <div id="docDynamicBody" style="outline:none;"><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que, según los archivos que obran en esta institución educativa, el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE010412HPLRND09</b>, se encuentra legalmente inscrito cursando el <b>7° semestre</b> de la <b>LICENCIATURA EN DERECHO</b>, plan Semestral, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, correspondiente al periodo escolar comprendido <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>.</p><p>A petición de la parte interesada y para los fines legales y administrativos que al interesado convengan., se extiende la presente constancia en la ciudad de <b>Teziutlán, Puebla</b>, a los <b>26 de Noviembre de 2026</b>.</p></div>
                                 </div>
 
-                                <div id="docPreviewSignatureBlock" style="margin-top:22px; padding-bottom:8px;">
+                                <div id="docPreviewSignatureBlock" style="margin-top:4em; padding-bottom:0;">
                                     <div id="docPreviewAtentamente" style="text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;">
                                         A T E N T A M E N T E
                                     </div>
@@ -1644,8 +1630,8 @@
 
             setCtrlEnabled('btnQuickVault', isUnlocked && (session.isAdmin || !!perms.fields?.canImportExcel));
             setCtrlEnabled('btnQuickPeriods', isUnlocked && (session.isAdmin || !!perms.fields?.canManagePeriods));
-            setCtrlEnabled('btnQuickDownloadPdf', isUnlocked && (session.isAdmin || !!perms.fields?.canDownloadPrint));
-            setCtrlEnabled('btnQuickPrint', isUnlocked && (session.isAdmin || !!perms.fields?.canDownloadPrint));
+            setCtrlEnabled('btnQuickDownloadPdf', !isUnlocked || session.isAdmin || !!perms.fields?.canDownloadPrint);
+            setCtrlEnabled('btnQuickPrint', !isUnlocked || session.isAdmin || !!perms.fields?.canDownloadPrint);
         }
 
         let isPreSyncingLogin = false;
@@ -2031,55 +2017,108 @@
             if (!ta) return;
             const start = ta.selectionStart || 0;
             const end = ta.selectionEnd || 0;
-            const selected = ta.value.substring(start, end) || 'texto';
-            ta.value = ta.value.substring(0, start) + `<b>${selected}</b>` + ta.value.substring(end);
+            const selected = ta.value.substring(start, end);
+            if (!selected) {
+                showToast('Selecciona el texto dentro del cuerpo para poner o quitar negrita.');
+                return;
+            }
+            const wrapped = /^<b>[\s\S]*<\/b>$/i.test(selected)
+                ? selected.replace(/^<b>([\s\S]*)<\/b>$/i, '$1')
+                : `<b>${selected}</b>`;
+            ta.setRangeText(wrapped, start, end, 'select');
             previewCustomFormatLive();
         }
 
         function resetCurrentFormatTemplate() {
             const docType = appState.currentDocType || 'estudios';
-            const def = DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios;
-            appState.templates[docType] = JSON.parse(JSON.stringify(def));
-            selectDocType(docType);
-            showToast('Esqueleto restablecido al formato base.');
+            const defTpl = DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios;
+            appState.templates[docType] = JSON.parse(JSON.stringify(defTpl));
+            const ta = document.getElementById('txtCustomFormatBody');
+            if (ta) ta.value = defTpl.body || '';
+            updateDocument();
+            showToast('Cuerpo de la constancia restaurado al formato predeterminado.');
         }
 
         function previewCustomFormatLive() {
             const docType = appState.currentDocType || 'estudios';
-            const ta = document.getElementById('txtCustomFormatBody');
-            if (ta && appState.templates?.[docType]) {
-                appState.templates[docType].body = ta.value;
+            const body = document.getElementById('txtCustomFormatBody')?.value ?? '';
+            if (appState.templates?.[docType]) {
+                appState.templates[docType].body = body;
             }
             updateDocument();
         }
 
         function saveResponsibleSignature() {
             appState.signer = {
-                name: document.getElementById('inpFirmanteNombre')?.value || 'LIC. GISELLE SELENE LÓPEZ SÁNCHEZ',
-                title: document.getElementById('inpFirmanteCargo')?.value || 'CONTROL ESCOLAR'
+                name: document.getElementById('inpFirmanteNombre')?.value ?? '',
+                title: document.getElementById('inpFirmanteCargo')?.value ?? ''
             };
             updateDocument();
-        }
-
-        function copyDocumentTextCommand() {
-            const paper = document.getElementById('constanciaPaper');
-            if (!paper) return;
-            const range = document.createRange();
-            range.selectNodeContents(paper);
-            const sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-            try {
-                document.execCommand('copy');
-                showToast('Texto de la constancia copiado al portapapeles.');
-            } catch (e) {}
-            sel.removeAllRanges();
         }
 
         function syncFullPaperSkeletonEdits() {
             const docType = appState.currentDocType || 'estudios';
             captureFullPaperLayoutToTemplate(docType);
-            autoFitConstanciaToSingleLetterPage();
+            persistBaseState(false);
+        }
+
+        function copyDocumentTextCommand() {
+            const paper = document.getElementById('constanciaPaper');
+            if (!paper) return;
+            const text = paper.innerText || paper.textContent || '';
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Texto completo de la constancia copiado al portapapeles.');
+            } catch (e) {
+                showToast('No se pudo copiar el texto automáticamente.');
+            }
+            document.body.removeChild(temp);
+        }
+
+        let savedPreviewRange = null;
+
+        function savePreviewSelectionRange() {
+            const sel = window.getSelection();
+            const paper = document.getElementById('constanciaPaper');
+            if (sel && sel.rangeCount > 0 && paper && paper.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+                savedPreviewRange = sel.getRangeAt(0).cloneRange();
+            }
+        }
+
+        function restorePreviewSelectionRange() {
+            if (!savedPreviewRange) return null;
+            const sel = window.getSelection();
+            if (sel) {
+                sel.removeAllRanges();
+                sel.addRange(savedPreviewRange);
+            }
+            return savedPreviewRange;
+        }
+
+        function repositionSelectionToolbarCleanly(range) {
+            const toolbar = document.getElementById('selectionFormatToolbar');
+            if (!toolbar || !range) return;
+            const rect = range.getBoundingClientRect();
+            toolbar.classList.remove('hidden');
+
+            const tbRect = toolbar.getBoundingClientRect();
+            const tbHeight = tbRect.height || 44;
+            const tbWidth = tbRect.width || 360;
+
+            // Colocar siempre con espacio amplio arriba del texto; si no cabe arriba, colocar debajo sin cubrir el renglón
+            let topPos = rect.top - tbHeight - 18;
+            if (topPos < 64) {
+                topPos = Math.min(window.innerHeight - tbHeight - 16, rect.bottom + 18);
+            }
+            const leftPos = Math.max(12, Math.min(window.innerWidth - tbWidth - 16, rect.left));
+            toolbar.style.top = `${Math.round(topPos)}px`;
+            toolbar.style.left = `${Math.round(leftPos)}px`;
         }
 
         function handlePreviewTextSelection() {
@@ -2095,10 +2134,8 @@
                 hideSelectionToolbar();
                 return;
             }
-            const rect = range.getBoundingClientRect();
-            toolbar.style.top = `${Math.max(12, rect.top - 48)}px`;
-            toolbar.style.left = `${Math.max(12, Math.min(window.innerWidth - 280, rect.left))}px`;
-            toolbar.classList.remove('hidden');
+            savedPreviewRange = range.cloneRange();
+            repositionSelectionToolbarCleanly(range);
         }
 
         function hideSelectionToolbar() {
@@ -2106,43 +2143,54 @@
         }
 
         function applyBoldToPreviewSelection() {
+            const range = restorePreviewSelectionRange() || (window.getSelection()?.rangeCount ? window.getSelection().getRangeAt(0) : null);
+            if (!range || range.collapsed) return;
             try {
                 document.execCommand('styleWithCSS', false, true);
                 document.execCommand('bold', false, null);
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0) {
+                    savedPreviewRange = sel.getRangeAt(0).cloneRange();
+                    repositionSelectionToolbarCleanly(savedPreviewRange);
+                }
                 syncFullPaperSkeletonEdits();
             } catch (e) {}
         }
 
         function applyFontFamilyToPreviewSelection(fontFamily) {
+            const range = restorePreviewSelectionRange();
             const sel = window.getSelection();
-            if (!sel || sel.isCollapsed) return;
+            if (!sel || sel.isCollapsed || !range) return;
             try {
-                document.execCommand('styleWithCSS', false, true);
-                document.execCommand('fontName', false, fontFamily);
+                const fragment = range.extractContents();
+                fragment.querySelectorAll('[style*="font-family"]').forEach(el => {
+                    el.style.fontFamily = fontFamily;
+                });
+                const span = document.createElement('span');
+                span.style.fontFamily = fontFamily;
+                span.appendChild(fragment);
+                range.insertNode(span);
+                sel.removeAllRanges();
+                const newRange = document.createRange();
+                newRange.selectNodeContents(span);
+                sel.addRange(newRange);
+                savedPreviewRange = newRange.cloneRange();
+                repositionSelectionToolbarCleanly(savedPreviewRange);
                 syncFullPaperSkeletonEdits();
-            } catch (e) {
-                try {
-                    const range = sel.getRangeAt(0);
-                    const span = document.createElement('span');
-                    span.style.fontFamily = fontFamily;
-                    span.appendChild(range.extractContents());
-                    range.insertNode(span);
-                    syncFullPaperSkeletonEdits();
-                } catch (err) {}
-            }
+            } catch (e) {}
         }
 
         function applyAlignmentToPreviewSelection(align) {
-            const sel = window.getSelection();
+            const range = restorePreviewSelectionRange() || (window.getSelection()?.rangeCount ? window.getSelection().getRangeAt(0) : null);
             const paper = document.getElementById('constanciaPaper');
-            if (!sel || !sel.rangeCount || !paper) return;
-            const range = sel.getRangeAt(0);
+            if (!range || !paper) return;
             let node = range.commonAncestorContainer;
             if (node.nodeType === 3) node = node.parentElement;
 
             const blockEl = node.closest('p, div, h1, h2, h3, h4, li, td, th');
             if (blockEl && paper.contains(blockEl) && blockEl.id !== 'constanciaPaper' && blockEl.id !== 'constanciaPaperInner' && blockEl.id !== 'docPreviewTopAndBodyWrapper') {
                 blockEl.style.textAlign = align;
+                repositionSelectionToolbarCleanly(range);
                 syncFullPaperSkeletonEdits();
                 return;
             }
@@ -2150,16 +2198,17 @@
             if (cmdMap[align]) {
                 try {
                     document.execCommand(cmdMap[align], false, null);
+                    repositionSelectionToolbarCleanly(range);
                     syncFullPaperSkeletonEdits();
                 } catch (e) {}
             }
         }
 
         function applyFontSizeToPreviewSelection(ptSize) {
+            const range = restorePreviewSelectionRange();
             const sel = window.getSelection();
-            if (!sel || sel.isCollapsed) return;
+            if (!sel || sel.isCollapsed || !range) return;
             try {
-                const range = sel.getRangeAt(0);
                 const fragment = range.extractContents();
                 fragment.querySelectorAll('[style*="font-size"]').forEach(el => {
                     el.style.fontSize = ptSize;
@@ -2172,6 +2221,8 @@
                 const newRange = document.createRange();
                 newRange.selectNodeContents(span);
                 sel.addRange(newRange);
+                savedPreviewRange = newRange.cloneRange();
+                repositionSelectionToolbarCleanly(savedPreviewRange);
                 syncFullPaperSkeletonEdits();
             } catch (e) {}
         }
@@ -3034,7 +3085,7 @@
                 signatureHtml: sigBlockEl ? sigBlockEl.innerHTML : '',
                 headerMarginBottom: headerEl ? headerEl.style.marginBottom : '16px',
                 salutationMarginBottom: salutationEl ? salutationEl.style.marginBottom : '14px',
-                signatureMarginTop: sigBlockEl ? sigBlockEl.style.marginTop : '22px',
+                signatureMarginTop: sigBlockEl ? sigBlockEl.style.marginTop : '4em',
                 atentamenteMarginBottom: atentamenteEl ? atentamenteEl.style.marginBottom : '42px'
             };
 
@@ -3059,55 +3110,122 @@
             }
         }
 
+        function handlePaperSheetClick(event) {
+            const paper = document.getElementById('constanciaPaper');
+            if (!paper || paper.contentEditable !== 'true') return;
+            const target = event.target;
+            // Si el usuario hace clic en un área en blanco o margen interno de la hoja donde no hay texto directo
+            if (target === paper || target.id === 'constanciaPaperInner' || target.id === 'docPreviewTopAndBodyWrapper') {
+                const dynBody = document.getElementById('docDynamicBody');
+                const sigBlock = document.getElementById('docPreviewSignatureBlock');
+                const clickY = event.clientY;
+
+                // Determinar si hizo clic en el espacio en blanco antes de la firma o dentro del cuerpo
+                const sigRect = sigBlock ? sigBlock.getBoundingClientRect() : null;
+                const sel = window.getSelection();
+                const range = document.createRange();
+
+                if (sigRect && clickY >= sigRect.top - 10) {
+                    const atentamente = document.getElementById('docPreviewAtentamente') || sigBlock;
+                    range.selectNodeContents(atentamente);
+                    range.collapse(false);
+                } else if (dynBody) {
+                    // Buscar el bloque más cercano verticalmente al clic o colocar el cursor al final del cuerpo
+                    const blocks = Array.from(dynBody.children);
+                    let placed = false;
+                    for (const blk of blocks) {
+                        const r = blk.getBoundingClientRect();
+                        if (clickY >= r.top - 8 && clickY <= r.bottom + 8) {
+                            range.selectNodeContents(blk);
+                            range.collapse(false);
+                            placed = true;
+                            break;
+                        }
+                    }
+                    if (!placed) {
+                        range.selectNodeContents(dynBody);
+                        range.collapse(false);
+                    }
+                }
+                if (sel) {
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                }
+            }
+        }
+
         function handlePaperSheetKeydown(event) {
             const sel = window.getSelection();
             const hasSelection = sel && !sel.isCollapsed;
-            const range = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
-            const anchorNode = range ? range.startContainer : null;
-            const parentEl = anchorNode ? (anchorNode.nodeType === 1 ? anchorNode : anchorNode.parentElement) : null;
+            let range = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+            const paper = document.getElementById('constanciaPaper');
+            const dynBody = document.getElementById('docDynamicBody');
             const sigBlock = document.getElementById('docPreviewSignatureBlock');
             const atentamenteEl = document.getElementById('docPreviewAtentamente');
-            const headerBlock = document.getElementById('docPreviewHeaderBlock');
-            const salutationBlock = document.getElementById('docPreviewSalutationBlock');
-            const dynBody = document.getElementById('docDynamicBody');
 
             if (event.key === 'Enter') {
                 event.stopPropagation();
+                event.preventDefault();
+
+                // Si no hay cursor activo aún, colocarlo al final del cuerpo antes de la firma
+                if (!range && dynBody && sel) {
+                    range = document.createRange();
+                    range.selectNodeContents(dynBody);
+                    range.collapse(false);
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                }
                 if (!range) return;
+
+                const anchorNode = range.startContainer;
+                const parentEl = anchorNode ? (anchorNode.nodeType === 1 ? anchorNode : anchorNode.parentElement) : null;
 
                 // Si presiona Enter en la zona de firma o ATENTAMENTE, desplaza la firma hacia abajo sin alterar el resto
                 if (sigBlock && (sigBlock === parentEl || sigBlock.contains(parentEl))) {
-                    event.preventDefault();
                     if (atentamenteEl && (atentamenteEl === parentEl || atentamenteEl.contains(parentEl))) {
                         const currBottom = parseInt(atentamenteEl.style.marginBottom || '42', 10);
-                        atentamenteEl.style.marginBottom = `${Math.min(200, currBottom + 14)}px`;
+                        atentamenteEl.style.marginBottom = `${Math.min(240, currBottom + 14)}px`;
                     } else {
-                        const currTop = parseInt(sigBlock.style.marginTop || '22', 10);
-                        sigBlock.style.marginTop = `${Math.min(240, currTop + 14)}px`;
+                        const currTop = parseFloat(sigBlock.style.marginTop || '56');
+                        const basePx = String(sigBlock.style.marginTop).includes('em') ? parseFloat(sigBlock.style.marginTop) * 14 : currTop;
+                        sigBlock.style.marginTop = `${Math.min(280, Math.round(basePx + 14))}px`;
                     }
                     syncFullPaperSkeletonEdits();
                     return;
                 }
 
-                // En cualquier otra parte (encabezado, saludo, cuerpo o espacios en blanco entre párrafos/tablas), inserta un renglón limpio sin modificar la información
-                event.preventDefault();
+                // Insertar un renglón en blanco limpio en cualquier parte (incluyendo renglones vacíos, encabezado, saludo, cuerpo o alrededor de tablas)
                 const spacerLine = document.createElement('div');
                 spacerLine.className = 'bubu-spacer-line';
                 spacerLine.style.minHeight = '14px';
                 spacerLine.innerHTML = '<br>';
 
                 const nearestBlock = parentEl ? parentEl.closest('p, div, table') : null;
-                if (nearestBlock && nearestBlock.tagName === 'TABLE') {
+                if (nearestBlock && (nearestBlock.tagName === 'TABLE' || nearestBlock.classList.contains('bubu-spacer-line'))) {
                     nearestBlock.parentNode.insertBefore(spacerLine, nearestBlock.nextSibling);
                     const nextRange = document.createRange();
                     nextRange.setStart(spacerLine, 0);
                     nextRange.collapse(true);
                     sel.removeAllRanges();
                     sel.addRange(nextRange);
+                } else if (parentEl && (parentEl === paper || parentEl.id === 'constanciaPaperInner' || parentEl.id === 'docPreviewTopAndBodyWrapper' || parentEl === dynBody)) {
+                    if (dynBody) {
+                        dynBody.appendChild(spacerLine);
+                        const nextRange = document.createRange();
+                        nextRange.setStart(spacerLine, 0);
+                        nextRange.collapse(true);
+                        sel.removeAllRanges();
+                        sel.addRange(nextRange);
+                    }
                 } else {
                     const br = document.createElement('br');
                     range.deleteContents();
                     range.insertNode(br);
+                    // Si el <br> quedó al final del bloque, añadir otro <br> para que el renglón vacío sea inmediatamente visible y seleccionable
+                    if (!br.nextSibling) {
+                        const trailingBr = document.createElement('br');
+                        br.parentNode.insertBefore(trailingBr, br.nextSibling);
+                    }
                     range.setStartAfter(br);
                     range.collapse(true);
                     sel.removeAllRanges();
@@ -3120,6 +3238,9 @@
             if (event.key === 'Backspace' || event.key === 'Delete') {
                 event.stopPropagation();
                 if (!range) return;
+
+                const anchorNode = range.startContainer;
+                const parentEl = anchorNode ? (anchorNode.nodeType === 1 ? anchorNode : anchorNode.parentElement) : null;
 
                 // Si el usuario seleccionó un espacio en blanco o renglones vacíos, eliminarlos sube la información de abajo sin tocar su formato
                 if (hasSelection) {
@@ -3141,15 +3262,16 @@
                         const currBottom = parseInt(atentamenteEl.style.marginBottom || '42', 10);
                         atentamenteEl.style.marginBottom = `${Math.max(12, currBottom - 14)}px`;
                     } else {
-                        const currTop = parseInt(sigBlock.style.marginTop || '22', 10);
-                        sigBlock.style.marginTop = `${Math.max(6, currTop - 14)}px`;
+                        const currTop = parseFloat(sigBlock.style.marginTop || '56');
+                        const basePx = String(sigBlock.style.marginTop).includes('em') ? parseFloat(sigBlock.style.marginTop) * 14 : currTop;
+                        sigBlock.style.marginTop = `${Math.max(14, Math.round(basePx - 14))}px`;
                     }
                     syncFullPaperSkeletonEdits();
                     return;
                 }
 
                 const emptyLine = parentEl ? parentEl.closest('.bubu-spacer-line, div, p') : null;
-                if (emptyLine && dynBody && dynBody.contains(emptyLine) && emptyLine !== dynBody) {
+                if (emptyLine && paper && paper.contains(emptyLine) && emptyLine.id !== 'constanciaPaper' && emptyLine.id !== 'constanciaPaperInner' && emptyLine.id !== 'docPreviewTopAndBodyWrapper' && emptyLine.id !== 'docDynamicBody') {
                     const cleanText = (emptyLine.textContent || '').replace(/\u00A0/g, '').trim();
                     if (cleanText === '' && !emptyLine.querySelector('table')) {
                         event.preventDefault();
@@ -3315,15 +3437,19 @@
             if (!paper || !inner) return;
             inner.style.transform = 'scale(1)';
             inner.style.width = '100%';
-            inner.style.height = '100%';
+            inner.style.height = 'auto';
 
-            const availableHeight = paper.clientHeight - 130;
+            // Respeta estrictamente padding superior (34mm) e inferior de 2.5 cm (25mm) de la hoja Carta (279.4mm)
+            const computedStyle = window.getComputedStyle(paper);
+            const padTop = parseFloat(computedStyle.paddingTop) || 128;
+            const padBottom = parseFloat(computedStyle.paddingBottom) || 95;
+            const availableHeight = paper.clientHeight - padTop - padBottom;
             const actualHeight = inner.scrollHeight;
+
             if (actualHeight > availableHeight && availableHeight > 100) {
-                const ratio = Math.max(0.68, Math.min(1, availableHeight / actualHeight));
+                const ratio = Math.max(0.58, Math.min(1, availableHeight / actualHeight));
                 inner.style.transform = `scale(${ratio.toFixed(4)})`;
                 inner.style.width = `${(100 / ratio).toFixed(2)}%`;
-                inner.style.height = `${(100 / ratio).toFixed(2)}%`;
             }
         }
 
@@ -3396,37 +3522,41 @@
         }
 
         function updateDocument() {
-            const folio = document.getElementById('inpFolio')?.value || 'DIR.C.E. 552/2025';
-            const asunto = document.getElementById('inpAsuntoConstancia')?.value || 'Constancia de Estudios';
-            const lugar = document.getElementById('inpLugarExpedicion')?.value || 'Teziutlán, Puebla';
-            const fecha = document.getElementById('inpFechaExpedicionTexto')?.value || '26 de Noviembre de 2026';
-            const nombre = document.getElementById('inpNombre')?.value || 'GOMEZ AMORES ENRIQUE';
+            const folio = document.getElementById('inpFolio')?.value ?? '';
+            const asunto = document.getElementById('inpAsuntoConstancia')?.value ?? '';
+            const lugar = document.getElementById('inpLugarExpedicion')?.value ?? '';
+            const fecha = document.getElementById('inpFechaExpedicionTexto')?.value ?? '';
+            const nombre = document.getElementById('inpNombre')?.value ?? '';
             const genero = document.getElementById('selGeneroAlumno')?.value || 'M';
-            const matricula = document.getElementById('inpMatricula')?.value || '2211899';
-            const curp = document.getElementById('inpCurp')?.value || 'GOAE010412HPLRND09';
-            const lic = document.getElementById('inpNombreLicenciaturaEditable')?.value || 'LICENCIATURA EN DERECHO';
-            const rvoe = document.getElementById('inpRvoeEditable')?.value || '20180945';
-            const rvoeFecha = document.getElementById('inpFechaRvoeEditable')?.value || '';
-            const grado = document.getElementById('inpPeriodoGrado')?.value || '7° semestre';
-            const plan = document.getElementById('inpPlanEstudios')?.value || 'Semestral';
-            const fechasPeriodo = document.getElementById('inpPeriodoEscolarEditable')?.value || 'del 18 de agosto de 2025 al 16 de enero de 2026';
-            const periodoVacacional = document.getElementById('inpPeriodoVacacional')?.value || '';
-            const nota = document.getElementById('inpDestinoNota')?.value || 'para los fines legales y administrativos que al interesado convengan.';
+            const matricula = document.getElementById('inpMatricula')?.value ?? '';
+            const curp = document.getElementById('inpCurp')?.value ?? '';
+            const lic = document.getElementById('inpNombreLicenciaturaEditable')?.value ?? '';
+            const rvoe = document.getElementById('inpRvoeEditable')?.value ?? '';
+            const rvoeFecha = document.getElementById('inpFechaRvoeEditable')?.value ?? '';
+            const grado = document.getElementById('inpPeriodoGrado')?.value ?? '';
+            const plan = document.getElementById('inpPlanEstudios')?.value ?? '';
+            const fechasPeriodo = document.getElementById('inpPeriodoEscolarEditable')?.value ?? '';
+            const periodoVacacional = document.getElementById('inpPeriodoVacacional')?.value ?? '';
+            const nota = document.getElementById('inpDestinoNota')?.value ?? '';
             const lineHeight = document.getElementById('inpDocLineHeight')?.value || '1.3';
 
             const paper = document.getElementById('constanciaPaper');
             if (paper) paper.style.lineHeight = lineHeight;
 
             if (document.getElementById('docPreviewFolio')) document.getElementById('docPreviewFolio').textContent = folio;
-            if (document.getElementById('docPreviewHeaderAsunto')) document.getElementById('docPreviewHeaderAsunto').innerHTML = `<b>Asunto:</b> ${escapeHtml(asunto)}`;
-            if (document.getElementById('docPreviewHeaderDate')) document.getElementById('docPreviewHeaderDate').textContent = `${lugar}, ${fecha}`;
+            if (document.getElementById('docPreviewHeaderAsunto')) {
+                document.getElementById('docPreviewHeaderAsunto').innerHTML = asunto.trim() ? `<b>Asunto:</b> ${escapeHtml(asunto)}` : '';
+            }
+            if (document.getElementById('docPreviewHeaderDate')) {
+                const lugarFechaParts = [lugar.trim(), fecha.trim()].filter(Boolean);
+                document.getElementById('docPreviewHeaderDate').textContent = lugarFechaParts.join(', ');
+            }
 
             const articulo = genero === 'F' ? 'la alumna' : 'el alumno';
             const inscrito = genero === 'F' ? 'inscrita' : 'inscrito';
-            const interesadoGenero = genero === 'F' ? 'la interesada' : 'el interesado';
-            const fechaRvoeTexto = rvoeFecha ? ` de fecha ${escapeHtml(rvoeFecha)}` : '';
+            const fechaRvoeTexto = rvoeFecha.trim() ? ` de fecha ${escapeHtml(rvoeFecha)}` : '';
 
-            let rawBody = document.getElementById('txtCustomFormatBody')?.value || '';
+            let rawBody = document.getElementById('txtCustomFormatBody')?.value ?? '';
             // Si el documento incluye tabla y el usuario no escribió el marcador explícito, insertarlo automáticamente entre el cuerpo y "A petición..."
             const docRequiresTable = {
                 calificaciones: '{TABLA_CALIFICACIONES}',
@@ -3486,11 +3616,11 @@
             }
 
             if (document.getElementById('docPreviewFirmanteNombre')) {
-                document.getElementById('docPreviewFirmanteNombre').textContent = appState.signer?.name || 'LIC. GISELLE SELENE LÓPEZ SÁNCHEZ';
+                document.getElementById('docPreviewFirmanteNombre').textContent = appState.signer?.name ?? '';
                 document.getElementById('docPreviewFirmanteNombre').style.fontSize = '12pt';
             }
             if (document.getElementById('docPreviewFirmanteCargo')) {
-                document.getElementById('docPreviewFirmanteCargo').textContent = appState.signer?.title || 'CONTROL ESCOLAR';
+                document.getElementById('docPreviewFirmanteCargo').textContent = appState.signer?.title ?? '';
                 document.getElementById('docPreviewFirmanteCargo').style.fontSize = '12pt';
             }
             if (document.getElementById('docPreviewAtentamente')) {
@@ -3517,28 +3647,194 @@
             const paper = document.getElementById('constanciaPaper');
             if (!paper) return;
             recordDocumentIssuance();
-            showToast('Generando PDF oficial tamaño Carta (1 página)...');
+            hideSelectionToolbar();
+            autoFitConstanciaToSingleLetterPage();
+            showToast('Generando PDF oficial tamaño Carta (215.9mm × 279.4mm)...');
+
+            // Crear un clon 1:1 exacto sin escala de vista previa ni desplazamiento de scroll
+            const stagingHost = document.createElement('div');
+            stagingHost.style.position = 'fixed';
+            stagingHost.style.left = '-10000px';
+            stagingHost.style.top = '0';
+            stagingHost.style.width = '215.9mm';
+            stagingHost.style.height = '279.4mm';
+            stagingHost.style.margin = '0';
+            stagingHost.style.padding = '0';
+            stagingHost.style.background = '#ffffff';
+            stagingHost.style.zIndex = '-1';
+            stagingHost.style.overflow = 'hidden';
+
+            const paperClone = paper.cloneNode(true);
+            paperClone.removeAttribute('contenteditable');
+            paperClone.style.transform = 'none';
+            paperClone.style.margin = '0';
+            paperClone.style.boxShadow = 'none';
+            paperClone.style.width = '215.9mm';
+            paperClone.style.height = '279.4mm';
+            paperClone.style.minHeight = '279.4mm';
+            paperClone.style.maxHeight = '279.4mm';
+            stagingHost.appendChild(paperClone);
+            document.body.appendChild(stagingHost);
+
             try {
-                autoFitConstanciaToSingleLetterPage();
-                const canvas = await html2canvas(paper, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-                const imgData = canvas.toDataURL('image/png');
+                await new Promise(r => requestAnimationFrame(() => setTimeout(r, 80)));
+
+                const canvas = await html2canvas(paperClone, {
+                    scale: 2.5,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    width: paperClone.offsetWidth,
+                    height: paperClone.offsetHeight,
+                    windowWidth: paperClone.offsetWidth,
+                    windowHeight: paperClone.offsetHeight,
+                    scrollX: 0,
+                    scrollY: 0
+                });
+
+                const imgData = canvas.toDataURL('image/png', 1.0);
                 const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
-                pdf.addImage(imgData, 'PNG', 0, 0, 215.9, 279.4);
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: [215.9, 279.4],
+                    compress: true
+                });
+                pdf.addImage(imgData, 'PNG', 0, 0, 215.9, 279.4, undefined, 'FAST');
                 const folioClean = (document.getElementById('inpFolio')?.value || 'Constancia').replace(/[^a-zA-Z0-9_-]/g, '_');
                 const alumnoClean = (document.getElementById('inpNombre')?.value || 'Alumno').replace(/[^a-zA-Z0-9_-]/g, '_');
                 pdf.save(`${folioClean}_${alumnoClean}.pdf`);
-                showToast('PDF descargado en 1 hoja tamaño Carta.');
+                showToast('PDF descargado con el formato exacto de la constancia.');
             } catch (e) {
-                showToast('No se pudo exportar el PDF directo; abriendo vista de impresión.');
+                showToast('Abriendo panel de impresión en tamaño Carta.');
                 printConstanciaDocument();
+            } finally {
+                if (stagingHost.parentNode) {
+                    stagingHost.parentNode.removeChild(stagingHost);
+                }
             }
         }
 
+        function openFallbackPrintWindow(paperHtml, lineHeight) {
+            const printWin = window.open('', '_blank', 'width=900,height=1100');
+            if (!printWin) {
+                showToast('Permite las ventanas emergentes o usa Ctrl+P / Cmd+P para abrir el panel de impresión.');
+                return;
+            }
+            printWin.document.open();
+            printWin.document.write(`<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Imprimir Constancia UAMP</title>
+<style>
+@page { size: 215.9mm 279.4mm; margin: 0; }
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    width: 215.9mm;
+    height: 279.4mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.constancia-sheet {
+    width: 215.9mm;
+    height: 279.4mm;
+    min-height: 279.4mm;
+    max-height: 279.4mm;
+    background: #ffffff;
+    color: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: ${lineHeight || '1.3'};
+    padding: 34mm 20mm 25mm 20mm;
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+#constanciaPaperInner {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transform-origin: top left;
+}
+.constancia-sheet p { margin-bottom: 10px; text-align: justify; }
+.constancia-sheet table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+.constancia-sheet th, .constancia-sheet td {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    line-height: 1.25 !important;
+}
+</style>
+</head>
+<body onload="setTimeout(function(){ window.focus(); window.print(); }, 150);">
+<div class="constancia-sheet">${paperHtml}</div>
+</body>
+</html>`);
+            printWin.document.close();
+        }
+
         function printConstanciaDocument() {
-            recordDocumentIssuance();
+            const paper = document.getElementById('constanciaPaper');
+            const scaleWrapper = document.getElementById('constanciaPaperScaleWrapper');
+            if (!paper) return;
+
+            hideSelectionToolbar();
             autoFitConstanciaToSingleLetterPage();
-            setTimeout(() => window.print(), 120);
+            recordDocumentIssuance();
+
+            const prevTransform = scaleWrapper ? scaleWrapper.style.transform : '';
+            const prevW = scaleWrapper ? scaleWrapper.style.width : '';
+            const prevH = scaleWrapper ? scaleWrapper.style.height : '';
+
+            if (scaleWrapper) {
+                scaleWrapper.style.transform = 'scale(1)';
+                scaleWrapper.style.width = '215.9mm';
+                scaleWrapper.style.height = '279.4mm';
+            }
+
+            let printDialogTriggered = false;
+            const onBeforePrint = () => { printDialogTriggered = true; };
+            const restoreZoom = () => {
+                if (scaleWrapper) {
+                    scaleWrapper.style.transform = prevTransform;
+                    scaleWrapper.style.width = prevW;
+                    scaleWrapper.style.height = prevH;
+                }
+                window.removeEventListener('beforeprint', onBeforePrint);
+                window.removeEventListener('afterprint', restoreZoom);
+            };
+
+            window.addEventListener('beforeprint', onBeforePrint);
+            window.addEventListener('afterprint', restoreZoom);
+
+            try {
+                window.focus();
+                window.print();
+            } catch (e) {
+                printDialogTriggered = false;
+            }
+
+            setTimeout(() => {
+                restoreZoom();
+                // Si el entorno bloqueó window.print() directamente, abrir ventana limpia de impresión
+                if (!printDialogTriggered && window.self !== window.top) {
+                    openFallbackPrintWindow(paper.innerHTML, paper.style.lineHeight || '1.3');
+                }
+            }, 350);
         }
 
         // MODALES: BASE ALUMNOS, PERIODOS E HISTORIAL
