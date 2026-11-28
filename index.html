@@ -32,8 +32,19 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.25);
+            border: 2px solid #94a3b8;
+            box-shadow: 0 22px 50px -12px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(148, 163, 184, 0.5);
             overflow: hidden;
+        }
+        .constancia-sheet th.bubu-col-selected,
+        .constancia-sheet td.bubu-col-selected {
+            background-color: #dbeafe !important;
+            outline: 1.5px solid #2563eb !important;
+            outline-offset: -1px;
+        }
+        .constancia-sheet th {
+            cursor: pointer;
+            user-select: none;
         }
         #constanciaPaperInner {
             width: 100%;
@@ -108,8 +119,14 @@
                 min-height: 279.4mm !important;
                 max-height: 279.4mm !important;
                 margin: 0 !important;
+                border: none !important;
                 box-shadow: none !important;
                 transform: none !important;
+            }
+            .constancia-sheet th.bubu-col-selected,
+            .constancia-sheet td.bubu-col-selected {
+                background-color: transparent !important;
+                outline: none !important;
             }
         }
     </style>
@@ -582,9 +599,9 @@
                     </div>
                 </div>
 
-                <div id="constanciaPreviewViewport" class="w-full overflow-auto pb-6 pt-2 flex justify-center bg-slate-200/70 rounded-3xl border border-slate-300/80 min-h-[620px]">
+                <div id="constanciaPreviewViewport" class="w-full overflow-auto p-6 flex justify-center items-start bg-slate-300/80 rounded-3xl border border-slate-300 min-h-[620px]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: top center; transition: transform 0.15s ease;">
-                        <div id="constanciaPaper" contenteditable="true" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="syncFullPaperSkeletonEdits(event)" onmouseup="handlePreviewTextSelection()" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none; cursor: text;">
+                        <div id="constanciaPaper" contenteditable="true" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="syncFullPaperSkeletonEdits(event)" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onmouseup="handleTableColumnMouseUp(event); handlePreviewTextSelection();" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none; cursor: text;">
                             <div id="constanciaPaperInner">
                                 <div id="docPreviewTopAndBodyWrapper">
                                     <div id="docPreviewHeaderBlock" style="text-align:right; font-size:9.5pt; line-height:1.35; margin-bottom:16px;"><div style="font-weight:800;" id="docPreviewFolio">DIR.C.E. 552/2025</div><div id="docPreviewHeaderAsunto"><b>Asunto:</b> Constancia de Estudios</div><div id="docPreviewHeaderDate">Teziutlán, Puebla, 26 de Noviembre de 2026</div></div>
@@ -2082,6 +2099,108 @@
         }
 
         let savedPreviewRange = null;
+        let selectedTableColumnCells = [];
+        let isDraggingTableColumn = false;
+        let dragTableRef = null;
+        let dragColIndex = -1;
+
+        function clearSelectedTableColumn() {
+            selectedTableColumnCells.forEach(cell => cell.classList.remove('bubu-col-selected'));
+            selectedTableColumnCells = [];
+        }
+
+        function selectTableColumnCells(tableEl, colIndex) {
+            clearSelectedTableColumn();
+            if (!tableEl || colIndex < 0) return;
+            const rows = Array.from(tableEl.querySelectorAll('tr'));
+            rows.forEach(tr => {
+                let currentCol = 0;
+                const cells = Array.from(tr.children);
+                for (const cell of cells) {
+                    const span = parseInt(cell.getAttribute('colspan') || '1', 10);
+                    if (colIndex >= currentCol && colIndex < currentCol + span && span === 1) {
+                        cell.classList.add('bubu-col-selected');
+                        selectedTableColumnCells.push(cell);
+                    }
+                    currentCol += span;
+                }
+            });
+            if (selectedTableColumnCells.length > 0) {
+                const toolbar = document.getElementById('selectionFormatToolbar');
+                if (toolbar) {
+                    const firstRect = selectedTableColumnCells[0].getBoundingClientRect();
+                    toolbar.classList.remove('hidden');
+                    const tbRect = toolbar.getBoundingClientRect();
+                    const tbHeight = tbRect.height || 44;
+                    const tbWidth = tbRect.width || 360;
+                    let topPos = firstRect.top - tbHeight - 16;
+                    if (topPos < 64) {
+                        const lastRect = selectedTableColumnCells[selectedTableColumnCells.length - 1].getBoundingClientRect();
+                        topPos = Math.min(window.innerHeight - tbHeight - 16, lastRect.bottom + 14);
+                    }
+                    const leftPos = Math.max(12, Math.min(window.innerWidth - tbWidth - 16, firstRect.left));
+                    toolbar.style.top = `${Math.round(topPos)}px`;
+                    toolbar.style.left = `${Math.round(leftPos)}px`;
+                }
+            }
+        }
+
+        function getCellLogicalColIndex(cell) {
+            const tr = cell?.parentElement;
+            if (!tr) return -1;
+            let idx = 0;
+            for (const sibling of Array.from(tr.children)) {
+                if (sibling === cell) return idx;
+                idx += parseInt(sibling.getAttribute('colspan') || '1', 10);
+            }
+            return -1;
+        }
+
+        function handleTableColumnMouseDown(event) {
+            const cell = event.target.closest('th, td');
+            const table = cell?.closest('table');
+            if (!cell || !table) {
+                clearSelectedTableColumn();
+                return;
+            }
+            const colIdx = getCellLogicalColIndex(cell);
+            if (colIdx < 0) return;
+
+            // Si hace clic en el encabezado (TH), selecciona toda la columna de inmediato
+            if (cell.tagName === 'TH') {
+                event.preventDefault();
+                window.getSelection()?.removeAllRanges();
+                savedPreviewRange = null;
+                selectTableColumnCells(table, colIdx);
+                return;
+            }
+
+            // Si empieza a arrastrar desde una celda (TD), prepara selección vertical solo de esa columna
+            isDraggingTableColumn = true;
+            dragTableRef = table;
+            dragColIndex = colIdx;
+        }
+
+        function handleTableColumnMouseOver(event) {
+            if (!isDraggingTableColumn || !dragTableRef) return;
+            const cell = event.target.closest('th, td');
+            const table = cell?.closest('table');
+            if (cell && table === dragTableRef) {
+                const colIdx = getCellLogicalColIndex(cell);
+                if (colIdx === dragColIndex) {
+                    event.preventDefault();
+                    window.getSelection()?.removeAllRanges();
+                    savedPreviewRange = null;
+                    selectTableColumnCells(dragTableRef, dragColIndex);
+                }
+            }
+        }
+
+        function handleTableColumnMouseUp() {
+            isDraggingTableColumn = false;
+            dragTableRef = null;
+            dragColIndex = -1;
+        }
 
         function savePreviewSelectionRange() {
             const sel = window.getSelection();
@@ -2122,6 +2241,7 @@
         }
 
         function handlePreviewTextSelection() {
+            if (selectedTableColumnCells.length > 0) return;
             const sel = window.getSelection();
             const toolbar = document.getElementById('selectionFormatToolbar');
             const paper = document.getElementById('constanciaPaper');
@@ -2139,10 +2259,19 @@
         }
 
         function hideSelectionToolbar() {
+            clearSelectedTableColumn();
             document.getElementById('selectionFormatToolbar')?.classList.add('hidden');
         }
 
         function applyBoldToPreviewSelection() {
+            if (selectedTableColumnCells.length > 0) {
+                const anyNormal = selectedTableColumnCells.some(c => c.style.fontWeight !== '700' && c.style.fontWeight !== 'bold');
+                selectedTableColumnCells.forEach(c => {
+                    c.style.fontWeight = anyNormal ? '700' : '400';
+                });
+                syncFullPaperSkeletonEdits();
+                return;
+            }
             const range = restorePreviewSelectionRange() || (window.getSelection()?.rangeCount ? window.getSelection().getRangeAt(0) : null);
             if (!range || range.collapsed) return;
             try {
@@ -2158,6 +2287,13 @@
         }
 
         function applyFontFamilyToPreviewSelection(fontFamily) {
+            if (selectedTableColumnCells.length > 0) {
+                selectedTableColumnCells.forEach(c => {
+                    c.style.fontFamily = fontFamily;
+                });
+                syncFullPaperSkeletonEdits();
+                return;
+            }
             const range = restorePreviewSelectionRange();
             const sel = window.getSelection();
             if (!sel || sel.isCollapsed || !range) return;
@@ -2181,6 +2317,13 @@
         }
 
         function applyAlignmentToPreviewSelection(align) {
+            if (selectedTableColumnCells.length > 0) {
+                selectedTableColumnCells.forEach(c => {
+                    c.style.setProperty('text-align', align, 'important');
+                });
+                syncFullPaperSkeletonEdits();
+                return;
+            }
             const range = restorePreviewSelectionRange() || (window.getSelection()?.rangeCount ? window.getSelection().getRangeAt(0) : null);
             const paper = document.getElementById('constanciaPaper');
             if (!range || !paper) return;
@@ -2189,7 +2332,7 @@
 
             const blockEl = node.closest('p, div, h1, h2, h3, h4, li, td, th');
             if (blockEl && paper.contains(blockEl) && blockEl.id !== 'constanciaPaper' && blockEl.id !== 'constanciaPaperInner' && blockEl.id !== 'docPreviewTopAndBodyWrapper') {
-                blockEl.style.textAlign = align;
+                blockEl.style.setProperty('text-align', align, 'important');
                 repositionSelectionToolbarCleanly(range);
                 syncFullPaperSkeletonEdits();
                 return;
@@ -2205,6 +2348,13 @@
         }
 
         function applyFontSizeToPreviewSelection(ptSize) {
+            if (selectedTableColumnCells.length > 0) {
+                selectedTableColumnCells.forEach(c => {
+                    c.style.fontSize = ptSize;
+                });
+                syncFullPaperSkeletonEdits();
+                return;
+            }
             const range = restorePreviewSelectionRange();
             const sel = window.getSelection();
             if (!sel || sel.isCollapsed || !range) return;
@@ -3498,17 +3648,17 @@
 
             if (mode === 'fullpage') {
                 if (btnFull) btnFull.className = 'px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition';
-                const availW = viewport ? Math.max(320, viewport.clientWidth - 36) : 640;
-                const availH = Math.max(480, window.innerHeight - 180);
+                const availW = viewport ? Math.max(300, viewport.clientWidth - 56) : 620;
+                const availH = Math.max(440, window.innerHeight - 210);
                 const scaleW = availW / sheetWidthPx;
                 const scaleH = availH / sheetHeightPx;
                 applyPreviewZoomScale(Math.min(1, scaleW, scaleH));
             } else if (mode === 'fitwidth') {
                 if (btnFit) btnFit.className = 'px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition';
-                const availW = viewport ? Math.max(320, viewport.clientWidth - 36) : 640;
+                const availW = viewport ? Math.max(300, viewport.clientWidth - 56) : 620;
                 applyPreviewZoomScale(Math.min(1.25, availW / sheetWidthPx));
             } else {
-                if (btn100) btn100.className = 'px-2 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition';
+                if (btn100) btn100.className = 'px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition';
                 applyPreviewZoomScale(1.0);
             }
         }
