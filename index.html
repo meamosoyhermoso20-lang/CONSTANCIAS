@@ -1293,12 +1293,12 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100">
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del Responsable / Firmante</label>
-                            <input type="text" id="inpFirmanteNombre" value="LIC. GISELLE SELENE LÓPEZ SÁNCHEZ" oninput="saveResponsibleSignature()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold">
+                            <input type="text" id="inpFirmanteNombre" value="LIC. GISELLE SELENE LÓPEZ SÁNCHEZ" oninput="previewSignerDraftLive()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Cargo del Responsable</label>
                             <div class="flex gap-1.5">
-                                <input type="text" id="inpFirmanteCargo" value="CONTROL ESCOLAR" oninput="saveResponsibleSignature()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold">
+                                <input type="text" id="inpFirmanteCargo" value="CONTROL ESCOLAR" oninput="previewSignerDraftLive()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold">
                                 <button type="button" id="btnSaveSignerDirect" onclick="saveAndPersistSignerData(this)" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shrink-0">Guardar</button>
                             </div>
                         </div>
@@ -1356,7 +1356,7 @@
 
                 <div id="constanciaPreviewViewport" class="w-full overflow-auto p-6 flex justify-center items-start bg-slate-300/80 rounded-3xl border border-slate-300 min-h-[620px]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transition: transform 0.15s;">
-                        <div id="constanciaPaper" contenteditable="false" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="syncFullPaperSkeletonEdits(event)" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onmouseup="handleTableColumnMouseUp(event); handlePreviewTextSelection();" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none; cursor: text;">
+                        <div id="constanciaPaper" contenteditable="false" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="markSkeletonDraftDirty(event)" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onmouseup="handleTableColumnMouseUp(event); handlePreviewTextSelection();" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none; cursor: text;">
                             <div id="constanciaPaperInner" style="transform: scale(1); width: 100%; height: auto;">
                                 <div id="docPreviewTopAndBodyWrapper">
                                     <div id="docPreviewHeaderBlock" style="text-align: right; font-size: 9.5pt; line-height: 1.35; margin-bottom: 10px;">
@@ -2386,15 +2386,25 @@
         }
 
         function previewCustomFormatLive() {
-            const docType = appState.currentDocType || 'estudios';
-            const body = document.getElementById('txtCustomFormatBody')?.value ?? '';
-            if (!appState.templates) appState.templates = JSON.parse(JSON.stringify(DEFAULT_DOC_TEMPLATES));
-            if (!appState.templates[docType]) {
-                appState.templates[docType] = JSON.parse(JSON.stringify(DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios));
-            }
-            appState.templates[docType].body = body;
+            hasUnsavedSkeletonDraft = true;
             updateDocument();
-            persistBaseState(false);
+        }
+
+        function previewSignerDraftLive() {
+            hasUnsavedSkeletonDraft = true;
+            updateDocument();
+        }
+
+        function markSkeletonDraftDirty() {
+            hasUnsavedSkeletonDraft = true;
+            const firmanteNombreEl = document.getElementById('docPreviewFirmanteNombre');
+            const firmanteCargoEl = document.getElementById('docPreviewFirmanteCargo');
+            if (firmanteNombreEl && document.getElementById('inpFirmanteNombre') && document.activeElement?.id !== 'inpFirmanteNombre') {
+                document.getElementById('inpFirmanteNombre').value = (firmanteNombreEl.textContent || '').trim();
+            }
+            if (firmanteCargoEl && document.getElementById('inpFirmanteCargo') && document.activeElement?.id !== 'inpFirmanteCargo') {
+                document.getElementById('inpFirmanteCargo').value = (firmanteCargoEl.textContent || '').trim();
+            }
         }
 
         function insertSkeletonVariable(token) {
@@ -2424,13 +2434,10 @@
                 title: titleVal
             };
             updateDocument();
-            persistBaseState(false);
         }
 
         function syncFullPaperSkeletonEdits() {
-            const docType = appState.currentDocType || 'estudios';
-            captureFullPaperLayoutToTemplate(docType, true);
-            persistBaseState(false);
+            hasUnsavedSkeletonDraft = true;
         }
 
         function copyDocumentTextCommand() {
@@ -2927,6 +2934,7 @@
             history: []
         };
 
+        let hasUnsavedSkeletonDraft = false;
         let toastTimer = null;
         function showToast(msg) {
             const banner = document.getElementById('toastBanner');
@@ -3423,6 +3431,7 @@
             appState.templates[docType].asunto = document.getElementById('inpAsuntoConstancia')?.value ?? appState.templates[docType].asunto;
             appState.templates[docType].signer = { ...appState.signer };
             captureFullPaperLayoutToTemplate(docType, false);
+            hasUnsavedSkeletonDraft = false;
             updateDocument();
             if (appState.activeSession?.isAdmin) {
                 await commitSourceCodeAndAutoDeploy('Esqueleto de Constancia y Firmante', btnEl);
@@ -3474,6 +3483,7 @@
             const docType = appState.currentDocType || 'estudios';
             saveResponsibleSignature();
             captureFullPaperLayoutToTemplate(docType, false);
+            hasUnsavedSkeletonDraft = false;
             if (appState.activeSession?.isAdmin) {
                 await commitSourceCodeAndAutoDeploy('Datos del Firmante y Esqueleto', btnEl);
             } else {
@@ -3594,6 +3604,7 @@
         }
 
         function selectDocType(docType) {
+            hasUnsavedSkeletonDraft = false;
             appState.currentDocType = docType || 'estudios';
             document.querySelectorAll('.doc-type-btn').forEach(btn => {
                 const isSelected = btn.getAttribute('data-doc-btn') === appState.currentDocType;
@@ -3952,6 +3963,7 @@
             if (ta && appState.templates?.[docType]) {
                 ta.value = appState.templates[docType].body || ta.value;
             }
+            hasUnsavedSkeletonDraft = false;
             if (appState.activeSession?.isAdmin) {
                 await commitSourceCodeAndAutoDeploy('Esqueleto, Firmante y Espaciado de Constancia');
             } else {
@@ -4261,11 +4273,13 @@
             }
 
             if (document.getElementById('docPreviewFirmanteNombre')) {
-                document.getElementById('docPreviewFirmanteNombre').textContent = appState.signer?.name ?? '';
+                const draftSignerName = document.getElementById('inpFirmanteNombre')?.value ?? appState.signer?.name ?? '';
+                document.getElementById('docPreviewFirmanteNombre').textContent = draftSignerName;
                 document.getElementById('docPreviewFirmanteNombre').style.fontSize = '12pt';
             }
             if (document.getElementById('docPreviewFirmanteCargo')) {
-                document.getElementById('docPreviewFirmanteCargo').textContent = appState.signer?.title ?? '';
+                const draftSignerTitle = document.getElementById('inpFirmanteCargo')?.value ?? appState.signer?.title ?? '';
+                document.getElementById('docPreviewFirmanteCargo').textContent = draftSignerTitle;
                 document.getElementById('docPreviewFirmanteCargo').style.fontSize = '12pt';
             }
             if (document.getElementById('docPreviewAtentamente')) {
@@ -5202,17 +5216,19 @@ window.onload = function() {
             });
             await syncGlobalLiveState(false, true);
             setInterval(() => {
-                if (document.visibilityState === 'visible') {
+                if (document.visibilityState === 'visible' && !hasUnsavedSkeletonDraft) {
                     syncGlobalLiveState(false, false);
                 }
             }, 8000);
             document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'visible') {
+                if (document.visibilityState === 'visible' && !hasUnsavedSkeletonDraft) {
                     syncGlobalLiveState(false, true);
                 }
             });
             window.addEventListener('focus', () => {
-                syncGlobalLiveState(false, false);
+                if (!hasUnsavedSkeletonDraft) {
+                    syncGlobalLiveState(false, false);
+                }
             });
         });
     </script>
