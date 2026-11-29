@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SISTEMA BUBU 1.0 · Generador Oficial de Constancias UAMP</title>
@@ -10,7 +9,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -133,16 +132,16 @@
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">
 {
-  "version": 47,
-  "lastRemoteSha": "1a75d8edd0b141aee4b87abec0ecf8bbce115438",
+  "version": 48,
+  "lastRemoteSha": "4f87cc744b45a7ea5e73a4b5880f6188b54e3b34",
   "currentDocType": "estudios",
   "deletedIds": [],
   "githubConfig": {
     "owner": "meamosoyhermoso20-lang",
     "repo": "CONSTANCIAS",
+    "token": "",
     "branch": "main",
-    "filePath": "index.html",
-    "token": ""
+    "filePath": "index.html"
   },
   "majors": [
     {
@@ -207,13 +206,15 @@
       "asunto": "Constancia de Estudios",
       "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que, según los archivos que obran en esta institución educativa, el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE010412HPLRND09</b>, se encuentra legalmente inscrito cursando el <b>7° semestre</b> de la <b>LICENCIATURA EN DERECHO</b>, plan Semestral, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, correspondiente al periodo escolar comprendido <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>.</p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\">A petición de<span style=\"font-size: 10.5pt;\"><span style=\"font-size: 11pt;\"> la parte interesada</span></span> y para los fines legales y administrativos que al interesado convengan., se extiende la presente constancia en la ciudad de .</span></span><b>Teziutlán, Puebla</b>, a los <b>26 de Noviembre de 2026<br><br><br></b></p>",
       "spacing": {
-        "headerHtml": "<div style=\"\" id=\"docPreviewFolio\">DIR.C.E. 552/2025</div><div id=\"docPreviewHeaderAsunto\"><b>Asunto:</b> Constancia de Estudios</div><div id=\"docPreviewHeaderDate\">Teziutlán, Puebla, 26 de Noviembre de 2026</div>",
+        "headerHtml": "<div style=\"font-weight: 400;\" id=\"docPreviewFolio\">DIR.C.E. 552/2025</div><div id=\"docPreviewHeaderAsunto\"><b>Asunto:</b> Constancia de Estudios</div><div id=\"docPreviewHeaderDate\">Teziutlán, Puebla, 26 de Noviembre de 2026</div>",
         "salutationHtml": "<div style=\"\"><br><br><br><span style=\"font-weight: bold;\">A QUIEN CORRESPONDA:</span></div><div style=\"\"><span style=\"font-weight: bold;\">P R E S E N T E<br></span><br><br></div>",
         "headerMarginBottom": "10px",
         "salutationMarginBottom": "8px",
         "signatureMarginTop": "4em",
         "atentamenteMarginBottom": "42px"
-      }
+      },
+      "lineHeight": "1.3",
+      "folioBold": false
     },
     "periodo_vacacional": {
       "asunto": "Constancia de Estudios y Periodo Vacacional",
@@ -876,7 +877,9 @@
       "elaboratedBy": "KIKE (12)",
       "version": 15
     }
-  ]
+  ],
+  "docLineHeight": "1.3",
+  "folioBold": false
 }
 </script>
 </head>
@@ -888,7 +891,7 @@
     </div>
 
     <!-- PESTAÑA FLOTANTE DE FORMATO TIPO WORD AL SELECCIONAR TEXTO EN LA CONSTANCIA -->
-    <div id="selectionFormatToolbar" onmousedown="if(event.target.tagName !== 'SELECT') event.preventDefault()" class="fixed z-[95] bg-slate-900/95 backdrop-blur text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs hidden" style="top: 303px; left: 929px;">
+    <div id="selectionFormatToolbar" onmousedown="if(event.target.tagName !== 'SELECT') event.preventDefault()" class="fixed z-[95] bg-slate-900/95 backdrop-blur text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs hidden" style="top: 244px; left: 929px;">
         <select id="selPreviewFontFamily" onfocus="savePreviewSelectionRange()" onchange="applyFontFamilyToPreviewSelection(this.value)" title="Tipo de letra" class="bg-slate-800 text-white rounded-lg px-2 py-1 text-xs font-semibold border border-slate-700 focus:outline-none">
             <option value="Arial, Helvetica, sans-serif">Arial</option>
             <option value="'Times New Roman', Times, serif">Times New Roman</option>
@@ -963,19 +966,19 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-extrabold text-sm tracking-tight">SISTEMA BUBU 1.0</span>
-                            <span id="headerActiveRoleBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">Bloqueado · Vinculado a v47.0</span>
+                            <span id="headerActiveRoleBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">Bloqueado · Vinculado a v48.0</span>
                         </div>
                         <p class="text-[11px] text-blue-200">
                             Universidad América Puebla · Control Escolar ·
-                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v47.0</span>
-                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.2 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #1a75d8e</span>
+                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v48.0</span>
+                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.2 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">En vivo con token · #4f87cc7</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- ACCESO EN LA MISMA PÁGINA CON CÓDIGO EN ASTERISCOS -->
                 <form id="inlineLoginBarForm" onsubmit="return unlockProfileInline(event)" class="flex flex-wrap items-center gap-1.5 bg-blue-900/70 px-2.5 py-1.5 rounded-xl border border-blue-800">
-                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Código de Acceso (v47.0):</span>
+                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Código de Acceso (v48.0):</span>
                     <input type="password" id="inpFrontLoginCode" onfocus="preSyncLatestGlobalVersionBeforeLogin()" placeholder="••••••" autocomplete="new-password" class="w-32 px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-mono font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400">
                     <button type="submit" id="btnInlineUnlock" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer">Iniciar Sesión</button>
                     <button type="button" id="btnInlineLock" onclick="lockWorkspaceSession()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer hidden">
@@ -1018,7 +1021,7 @@
 
             <!-- AVISO DE MODO BLOQUEADO VINCULADO A LA VERSIÓN ACTIVA -->
             <div id="lockedSessionNoticeBar" class="bg-amber-500 text-slate-950 text-xs font-bold px-4 py-1.5 text-center">
-                Inicio de sesión vinculado en tiempo real a la <span id="noticeVersionLabel">Versión v47.0 · #1a75d8e</span>: ingresa tu código de acceso en la barra superior (ej. <b>12</b> para Administrador o <b>1</b> / <b>UAMP02</b> para Operador) para habilitar la edición y emisión de constancias.
+                Inicio de sesión vinculado en tiempo real a la <span id="noticeVersionLabel">Versión v48.0 · #4f87cc7</span>: ingresa tu código de acceso en la barra superior (ej. <b>12</b> para Administrador o <b>1</b> / <b>UAMP02</b> para Operador) para habilitar la edición y emisión de constancias.
             </div>
         </header>
 
@@ -1136,7 +1139,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Catálogo de Licenciaturas / RVOE</label>
-                            <select id="selLicenciatura" onchange="syncPlanInputFromSelectedMajor(); updateDocument();" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white"></select>
+                            <select id="selLicenciatura" onchange="syncPlanInputFromSelectedMajor(); updateDocument();" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white"><option value="maj_derecho">LICENCIATURA EN DERECHO</option><option value="maj_contaduria">LICENCIATURA EN CONTADURÍA Y FINANZAS</option><option value="maj_administracion">LICENCIATURA EN ADMINISTRACIÓN DE EMPRESAS</option><option value="maj_psicologia">LICENCIATURA EN PSICOLOGÍA</option><option value="maj_pedagogia">LICENCIATURA EN PEDAGOGÍA</option><option value="maj_enfermeria">LICENCIATURA EN ENFERMERÍA</option></select>
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre Oficial de la Licenciatura</label>
@@ -1187,7 +1190,7 @@
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Periodo Escolar</label>
-                            <select id="selPeriodoEscolar" onchange="syncAcademicPeriodInputFromSelect(); updateDocument();" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white mb-2"></select>
+                            <select id="selPeriodoEscolar" onchange="syncAcademicPeriodInputFromSelect(); updateDocument();" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white mb-2"><option value="per_2025_2026_a">Ciclo Escolar 2025-2026 (Otoño)</option><option value="per_2026_b">Ciclo Escolar 2026 (Primavera)</option></select>
                             <input type="text" id="inpPeriodoEscolarEditable" oninput="updateActiveAcademicPeriodFromInput(); updateDocument();" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
                         </div>
                         <div id="periodoVacacionalControls" class="sm:col-span-2">
@@ -1224,7 +1227,135 @@
                         </button>
                     </div>
 
-                    <div id="gradesListContainer" class="divide-y divide-slate-100 max-h-56 overflow-y-auto text-xs space-y-1"></div>
+                    <div id="gradesListContainer" class="divide-y divide-slate-100 max-h-56 overflow-y-auto text-xs space-y-1">
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[0].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-06" oninput="appState.grades[0].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[0].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[0].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(0,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[1].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[1].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[1].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[1].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(1,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[2].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[2].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[2].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[2].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(2,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[3].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[3].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[3].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[3].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(3,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[4].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[4].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[4].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[4].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(4,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[5].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[5].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[5].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[5].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(5,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[6].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[6].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[6].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[6].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(6,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[7].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[7].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[7].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[7].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(7,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[8].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[8].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[8].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[8].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(8,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[9].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[9].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[9].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[9].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(9,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[10].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[10].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[10].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[10].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(10,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[11].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[11].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[11].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[11].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(11,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[12].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[12].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[12].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[12].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(12,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[13].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[13].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[13].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[13].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(13,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[14].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[14].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[14].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[14].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(14,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            
+                <div class="py-1.5 grid grid-cols-12 gap-1 items-center">
+                    <input type="text" value="7A" oninput="appState.grades[15].group=this.value; updateDocument();" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-200 text-center text-xs" placeholder="Grupo">
+                    <input type="text" value="MAT-001" oninput="appState.grades[15].code=this.value; updateDocument();" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-200 font-mono text-xs" placeholder="Código">
+                    <input type="text" value="NUEVA ASIGNATURA" oninput="appState.grades[15].subject=this.value; updateDocument();" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold" placeholder="Materia">
+                    <input type="text" value="9.0" oninput="appState.grades[15].score=this.value; updateDocument();" class="col-span-1 px-1 py-1 rounded-lg border border-slate-200 text-center font-mono font-bold text-blue-900 text-xs" placeholder="Cal.">
+                    <button type="button" onclick="appState.grades.splice(15,1); renderGradesListUI(); updateDocument();" class="col-span-1 text-center text-rose-600 font-bold hover:bg-rose-50 rounded-lg py-1">✕</button>
+                </div>
+            </div>
                 </div>
 
                 <div id="montosControls" style="display:none;" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
@@ -1237,7 +1368,17 @@
                         <input type="text" id="inpNewMontoPeriodo" placeholder="Periodo" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
                         <input type="number" id="inpNewMontoImporte" placeholder="Importe ($)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
                     </div>
-                    <div id="montosListContainer" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs"></div>
+                    <div id="montosListContainer" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs">
+                <div class="py-1.5 flex items-center justify-between">
+                    <span>Inscripción Semestral (2025/2026)</span>
+                    <span class="font-mono font-bold">$2800.00 <button type="button" onclick="appState.montos.splice(0,1); renderMontosListUI(); updateDocument();" class="ml-2 text-rose-600">✕</button></span>
+                </div>
+            
+                <div class="py-1.5 flex items-center justify-between">
+                    <span>Colegiatura Mensual (Sep-Dic) (2025/2026)</span>
+                    <span class="font-mono font-bold">$9600.00 <button type="button" onclick="appState.montos.splice(1,1); renderMontosListUI(); updateDocument();" class="ml-2 text-rose-600">✕</button></span>
+                </div>
+            </div>
                 </div>
 
                 <div id="kardexControls" style="display:none;" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
@@ -1251,7 +1392,17 @@
                         <input type="text" id="inpNewKardexCiclo" placeholder="Periodo" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs">
                         <input type="text" id="inpNewKardexCalif" placeholder="Calif." class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
                     </div>
-                    <div id="kardexListContainer" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs"></div>
+                    <div id="kardexListContainer" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs">
+                <div class="py-1.5 flex items-center justify-between">
+                    <span><b>DER-101</b> · Introducción al Estudio del Derecho (1er. Semestre)</span>
+                    <span class="font-mono font-bold">9.4 <button type="button" onclick="appState.kardex.splice(0,1); renderKardexListUI(); updateDocument();" class="ml-2 text-rose-600">✕</button></span>
+                </div>
+            
+                <div class="py-1.5 flex items-center justify-between">
+                    <span><b>DER-102</b> · Derecho Romano I (1er. Semestre)</span>
+                    <span class="font-mono font-bold">9.2 <button type="button" onclick="appState.kardex.splice(1,1); renderKardexListUI(); updateDocument();" class="ml-2 text-rose-600">✕</button></span>
+                </div>
+            </div>
                 </div>
 
                 <div id="resguardoControls" style="display:none;" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
@@ -1264,7 +1415,17 @@
                         <input type="text" id="inpNewResguardoDesc" placeholder="Documento Original" class="sm:col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-xs">
                         <input type="text" id="inpNewResguardoSerie" placeholder="Folio / Serie" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-mono">
                     </div>
-                    <div id="resguardoListContainer" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs"></div>
+                    <div id="resguardoListContainer" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs">
+                <div class="py-1.5 flex items-center justify-between">
+                    <span><b>1</b> · Acta de Nacimiento Original (ACT-2022)</span>
+                    <button type="button" onclick="appState.resguardo.splice(0,1); renderResguardoListUI(); updateDocument();" class="text-rose-600 font-bold">✕</button>
+                </div>
+            
+                <div class="py-1.5 flex items-center justify-between">
+                    <span><b>1</b> · Certificado Total de Bachillerato (CERT-8841)</span>
+                    <button type="button" onclick="appState.resguardo.splice(1,1); renderResguardoListUI(); updateDocument();" class="text-rose-600 font-bold">✕</button>
+                </div>
+            </div>
                 </div>
 
                 <!-- 5. CUERPO / ESQUELETO DE LA CONSTANCIA Y FIRMANTE -->
@@ -1274,7 +1435,7 @@
                         <div class="flex gap-1.5">
                             <button type="button" onclick="toggleBoldInActiveFormatTextarea()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-black">B</button>
                             <button type="button" onclick="resetCurrentFormatTemplate()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">Restaurar</button>
-                            <button type="button" id="btnSaveSkeletonAdmin" onclick="saveAndCommitSkeletonTemplateAdmin(this)" class="px-2.5 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[11px] font-extrabold">Guardar Cuerpo</button>
+                            <button type="button" id="btnSaveSkeletonAdmin" onclick="saveAndCommitSkeletonTemplateAdmin(this)" class="px-2.5 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[11px] font-extrabold" style="">Guardar Cuerpo</button>
                         </div>
                     </div>
                     <textarea id="txtCustomFormatBody" rows="6" onkeydown="handleSkeletonTextareaKeydown(event)" oninput="previewCustomFormatLive()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono leading-relaxed"></textarea>
@@ -1303,17 +1464,17 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5">
                         <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                            <button type="button" id="btnZoomFullPage" onclick="setPreviewZoomMode('fullpage')" title="Visualizar hoja completa en pantalla" class="px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition">
+                            <button type="button" id="btnZoomFullPage" onclick="setPreviewZoomMode('fullpage')" title="Visualizar hoja completa en pantalla" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition">
                                 Hoja Completa
                             </button>
-                            <button type="button" id="btnZoomFitWidth" onclick="setPreviewZoomMode('fitwidth')" title="Ajustar al ancho del panel derecho" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition">
+                            <button type="button" id="btnZoomFitWidth" onclick="setPreviewZoomMode('fitwidth')" title="Ajustar al ancho del panel derecho" class="px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition">
                                 Ajustar Ancho
                             </button>
                             <button type="button" id="btnZoom100" onclick="setPreviewZoomMode('100')" title="Tamaño real 100%" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition">
                                 100%
                             </button>
                             <button type="button" onclick="stepPreviewZoom(-0.08)" title="Alejar zoom" class="px-2 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-extrabold">−</button>
-                            <span id="previewZoomPercentLabel" class="px-1.5 text-[11px] font-mono font-extrabold text-blue-950">72%</span>
+                            <span id="previewZoomPercentLabel" class="px-1.5 text-[11px] font-mono font-extrabold text-blue-950">112%</span>
                             <button type="button" onclick="stepPreviewZoom(0.08)" title="Acercar zoom" class="px-2 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-extrabold">+</button>
                         </div>
                         <label class="text-[11px] font-semibold text-slate-500 ml-1">Interlineado:</label>
@@ -1342,34 +1503,27 @@
                     </div>
                 </div>
 
-                <div id="constanciaPreviewViewport" class="w-full overflow-auto p-6 flex justify-center items-start bg-slate-300/80 rounded-3xl border border-slate-300 min-h-[620px]">
-                    <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transition: transform 0.15s;">
-                        <div id="constanciaPaper" contenteditable="false" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="syncFullPaperSkeletonEdits(event)" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onmouseup="handleTableColumnMouseUp(event); handlePreviewTextSelection();" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none; cursor: text;">
+                <div id="constanciaPreviewViewport" class="w-full overflow-auto p-6 flex justify-center items-start bg-slate-300/80 rounded-3xl border border-slate-300 min-h-[620px]" style="max-height: 620px;">
+                    <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transition: transform 0.15s; transform: scale(1.116); width: 816px; height: 1179px;">
+                        <div id="constanciaPaper" contenteditable="true" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="syncFullPaperSkeletonEdits(event)" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onmouseup="handleTableColumnMouseUp(event); handlePreviewTextSelection();" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none; cursor: text;">
                             <div id="constanciaPaperInner" style="transform: scale(1); width: 100%; height: auto;">
                                 <div id="docPreviewTopAndBodyWrapper">
-                                    <div id="docPreviewHeaderBlock" style="text-align: right; font-size: 9.5pt; line-height: 1.35; margin-bottom: 10px;">
-                                        <div id="docPreviewFolio">DIR.C.E. 552/2025</div>
-                                        <div id="docPreviewHeaderAsunto"><b>Asunto:</b> Constancia de Estudios</div>
-                                        <div id="docPreviewHeaderDate">Teziutlán, Puebla, 26 de Noviembre de 2026</div>
-                                    </div>
+                                    <div id="docPreviewHeaderBlock" style="text-align: right; font-size: 9.5pt; line-height: 1.35; margin-bottom: 10px;"><div style="font-weight: 400;" id="docPreviewFolio">DIR.C.E. 552/2025</div><div id="docPreviewHeaderAsunto"><b>Asunto:</b> Constancia de Estudios</div><div id="docPreviewHeaderDate">Teziutlán, Puebla, 26 de Noviembre de 2026</div></div>
 
-                                    <div id="docPreviewSalutationBlock" style="margin-bottom: 8px; font-size: 10.5pt; letter-spacing: 0.2px; line-height: 1.35; text-align: left !important;">
-                                        <div><br><br><br><span style="font-weight: bold;">A QUIEN CORRESPONDA:</span></div>
-                                        <div><span style="font-weight: bold;">P R E S E N T E<br></span><br><br></div>
-                                    </div>
+                                    <div id="docPreviewSalutationBlock" style="margin-bottom: 8px; font-size: 10.5pt; letter-spacing: 0.2px; line-height: 1.35; text-align: left !important;"><div style=""><br><br><br><span style="font-weight: bold;">A QUIEN CORRESPONDA:</span></div><div style=""><span style="font-weight: bold;">P R E S E N T E<br></span><br><br></div></div>
 
-                                    <div id="docDynamicBody" style="outline:none;"></div>
+                                    <div id="docDynamicBody" style="outline:none;"><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que, según los archivos que obran en esta institución educativa, el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE010412HPLRND09</b>, se encuentra legalmente inscrito cursando el <b>7° semestre</b> de la <b>LICENCIATURA EN DERECHO</b>, plan Semestral, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, correspondiente al periodo escolar comprendido <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>.</p><p><span style="font-size: 4pt;"><span style="font-size: 11pt;">A petición de<span style="font-size: 10.5pt;"><span style="font-size: 11pt;"> la parte interesada</span></span> y para los fines legales y administrativos que al interesado convengan., se extiende la presente constancia en la ciudad de .</span></span><b>Teziutlán, Puebla</b>, a los <b>26 de Noviembre de 2026<br><br><br></b></p></div>
                                 </div>
 
                                 <div id="docPreviewSignatureBlock" style="margin-top: 4em; padding-bottom: 0px;">
-                                    <div id="docPreviewAtentamente" style="text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;">
-                                        A T E N T A M E N T E
-                                    </div>
-                                    <div style="min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;">
-                                        <div id="docPreviewFirmanteNombre" style="font-weight:800; font-size:12pt; white-space:nowrap; letter-spacing:0.2px;">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>
-                                        <div id="docPreviewFirmanteCargo" style="font-weight:700; font-size:12pt; white-space:nowrap;">CONTROL ESCOLAR</div>
-                                    </div>
-                                </div>
+                    <div id="docPreviewAtentamente" style="text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;">
+                        A T E N T A M E N T E
+                    </div>
+                    <div style="min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;">
+                        <div id="docPreviewFirmanteNombre" style="font-weight:800; font-size:12pt; white-space:nowrap; letter-spacing:0.2px;">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>
+                        <div id="docPreviewFirmanteCargo" style="font-weight:700; font-size:12pt; white-space:nowrap;">CONTROL ESCOLAR</div>
+                    </div>
+                </div>
                             </div>
                         </div>
                     </div>
@@ -1386,7 +1540,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Inicio de Sesión Vinculado en Tiempo Real</span>
-                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v47.0 · #1a75d8e</span>
+                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v48.0 · #4f87cc7</span>
                         </div>
                         <h2 class="text-lg font-extrabold mt-1">Control Maestro del Administrador por Pestañas y Versionado</h2>
                         <p class="text-xs text-slate-300">Cada cambio guardado actualiza el código fuente e inicia la sincronización en tiempo real con GitHub para que toda la plataforma refleje al instante la nueva versión.</p>
@@ -1503,7 +1657,73 @@
                         </button>
                     </div>
                 </div>
-                <div id="majorsCatalogList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-96 overflow-y-auto"></div>
+                <div id="majorsCatalogList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-96 overflow-y-auto">
+                    <div class="p-3.5 flex flex-wrap items-center justify-between gap-2 bg-white text-xs">
+                        <div>
+                            <div class="font-extrabold text-blue-950">LICENCIATURA EN DERECHO</div>
+                            <div class="text-slate-500 text-[11px]">RVOE: <span class="font-mono font-bold">20180945</span> · Fecha: 24 de agosto de 2018 · Plan: Semestral</div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="editMajorCatalogItem(0)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                            <button type="button" onclick="permanentlyDeleteMajor(0)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                        </div>
+                    </div>
+                
+                    <div class="p-3.5 flex flex-wrap items-center justify-between gap-2 bg-white text-xs">
+                        <div>
+                            <div class="font-extrabold text-blue-950">LICENCIATURA EN CONTADURÍA Y FINANZAS</div>
+                            <div class="text-slate-500 text-[11px]">RVOE: <span class="font-mono font-bold">20180946</span> · Fecha: 24 de agosto de 2018 · Plan: Semestral</div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="editMajorCatalogItem(1)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                            <button type="button" onclick="permanentlyDeleteMajor(1)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                        </div>
+                    </div>
+                
+                    <div class="p-3.5 flex flex-wrap items-center justify-between gap-2 bg-white text-xs">
+                        <div>
+                            <div class="font-extrabold text-blue-950">LICENCIATURA EN ADMINISTRACIÓN DE EMPRESAS</div>
+                            <div class="text-slate-500 text-[11px]">RVOE: <span class="font-mono font-bold">20180947</span> · Fecha: 24 de agosto de 2018 · Plan: Semestral</div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="editMajorCatalogItem(2)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                            <button type="button" onclick="permanentlyDeleteMajor(2)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                        </div>
+                    </div>
+                
+                    <div class="p-3.5 flex flex-wrap items-center justify-between gap-2 bg-white text-xs">
+                        <div>
+                            <div class="font-extrabold text-blue-950">LICENCIATURA EN PSICOLOGÍA</div>
+                            <div class="text-slate-500 text-[11px]">RVOE: <span class="font-mono font-bold">20191120</span> · Fecha: 12 de julio de 2019 · Plan: Semestral</div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="editMajorCatalogItem(3)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                            <button type="button" onclick="permanentlyDeleteMajor(3)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                        </div>
+                    </div>
+                
+                    <div class="p-3.5 flex flex-wrap items-center justify-between gap-2 bg-white text-xs">
+                        <div>
+                            <div class="font-extrabold text-blue-950">LICENCIATURA EN PEDAGOGÍA</div>
+                            <div class="text-slate-500 text-[11px]">RVOE: <span class="font-mono font-bold">20191121</span> · Fecha: 12 de julio de 2019 · Plan: Semestral</div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="editMajorCatalogItem(4)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                            <button type="button" onclick="permanentlyDeleteMajor(4)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                        </div>
+                    </div>
+                
+                    <div class="p-3.5 flex flex-wrap items-center justify-between gap-2 bg-white text-xs">
+                        <div>
+                            <div class="font-extrabold text-blue-950">LICENCIATURA EN ENFERMERÍA</div>
+                            <div class="text-slate-500 text-[11px]">RVOE: <span class="font-mono font-bold">20200418</span> · Fecha: 15 de mayo de 2020 · Plan: Semestral</div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="editMajorCatalogItem(5)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                            <button type="button" onclick="permanentlyDeleteMajor(5)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- PESTAÑA ADMIN 3: PERIODOS -->
@@ -1563,7 +1783,128 @@
                             </button>
                         </div>
                     </div>
-                    <div id="profilesManagerList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-72 overflow-y-auto"></div>
+                    <div id="profilesManagerList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-72 overflow-y-auto">
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">KIKE</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Administrador</b> · Clave: <span class="font-mono font-bold text-blue-950">12</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(0)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">TITO DOUBLE P</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Operador</b> · Clave: <span class="font-mono font-bold text-blue-950">1</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(1)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        <button type="button" onclick="permanentlyDeleteUserProfile(1)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">Operador Control Escolar 02</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Operador</b> · Clave: <span class="font-mono font-bold text-blue-950">UAMP02</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(2)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        <button type="button" onclick="permanentlyDeleteUserProfile(2)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">Operador Control Escolar 03</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Operador</b> · Clave: <span class="font-mono font-bold text-blue-950">UAMP03</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(3)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        <button type="button" onclick="permanentlyDeleteUserProfile(3)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">Operador Control Escolar 04</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Operador</b> · Clave: <span class="font-mono font-bold text-blue-950">UAMP04</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(4)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        <button type="button" onclick="permanentlyDeleteUserProfile(4)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">Operador Control Escolar 05</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Operador</b> · Clave: <span class="font-mono font-bold text-blue-950">UAMP05</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(5)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        <button type="button" onclick="permanentlyDeleteUserProfile(5)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">Operador Control Escolar 06</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Operador</b> · Clave: <span class="font-mono font-bold text-blue-950">UAMP06</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(6)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        <button type="button" onclick="permanentlyDeleteUserProfile(6)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">Operador Control Escolar 07</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Operador</b> · Clave: <span class="font-mono font-bold text-blue-950">UAMP07</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(7)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        <button type="button" onclick="permanentlyDeleteUserProfile(7)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">Operador Control Escolar 08</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Operador</b> · Clave: <span class="font-mono font-bold text-blue-950">UAMP08</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(8)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        <button type="button" onclick="permanentlyDeleteUserProfile(8)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">Operador Control Escolar 09</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Operador</b> · Clave: <span class="font-mono font-bold text-blue-950">UAMP09</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(9)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        <button type="button" onclick="permanentlyDeleteUserProfile(9)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white">
+                    <div class="flex-1 min-w-[160px]">
+                        <div class="font-bold text-slate-900">Operador Control Escolar 10</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Rol: <b>Operador</b> · Clave: <span class="font-mono font-bold text-blue-950">UAMP10</span></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editUserProfileItem(10)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Editar</button>
+                        <button type="button" onclick="permanentlyDeleteUserProfile(10)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            </div>
                 </div>
 
                 <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
@@ -1574,13 +1915,254 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <label class="text-xs font-bold text-slate-700">Usuario:</label>
-                            <select id="selPermissionTargetUser" onchange="renderPermissionsMatrixUI()" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold text-blue-950"></select>
+                            <select id="selPermissionTargetUser" onchange="renderPermissionsMatrixUI()" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold text-blue-950"><option value="UAMP01">TITO DOUBLE P (1)</option><option value="UAMP02">Operador Control Escolar 02 (UAMP02)</option><option value="UAMP03">Operador Control Escolar 03 (UAMP03)</option><option value="UAMP04">Operador Control Escolar 04 (UAMP04)</option><option value="UAMP05">Operador Control Escolar 05 (UAMP05)</option><option value="UAMP06">Operador Control Escolar 06 (UAMP06)</option><option value="UAMP07">Operador Control Escolar 07 (UAMP07)</option><option value="UAMP08">Operador Control Escolar 08 (UAMP08)</option><option value="UAMP09">Operador Control Escolar 09 (UAMP09)</option><option value="UAMP10">Operador Control Escolar 10 (UAMP10)</option></select>
                             <button type="button" onclick="saveUsersAndPermissionsChanges(this)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition">
                                 Guardar Permisos y Desplegar
                             </button>
                         </div>
                     </div>
-                    <div id="permissionsMatrixContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+                    <div id="permissionsMatrixContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+                    <div class="px-4 py-2.5 bg-blue-950 text-white text-xs font-extrabold uppercase tracking-wider">
+                        Lista de Cotejo · Constancias Permitidas (TITO DOUBLE P)
+                    </div>
+                    <table class="w-full text-xs">
+                        <thead class="bg-slate-100 text-slate-600 font-extrabold">
+                            <tr>
+                                <th class="py-2 px-3 text-left">Tipo de Constancia</th>
+                                <th class="py-2 px-2 text-center w-14 text-emerald-700">SÍ</th>
+                                <th class="py-2 px-2 text-center w-14 text-rose-700">NO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Constancia de Estudios</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_estudios" checked="" onchange="toggleUserDocPermission('UAMP01', 'estudios', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_estudios" onchange="toggleUserDocPermission('UAMP01', 'estudios', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Constancia con Periodo Vacacional</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_periodo_vacacional" checked="" onchange="toggleUserDocPermission('UAMP01', 'periodo_vacacional', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_periodo_vacacional" onchange="toggleUserDocPermission('UAMP01', 'periodo_vacacional', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Constancia con Calificaciones</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_calificaciones" checked="" onchange="toggleUserDocPermission('UAMP01', 'calificaciones', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_calificaciones" onchange="toggleUserDocPermission('UAMP01', 'calificaciones', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Constancia de Bachillerato</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_bachillerato" checked="" onchange="toggleUserDocPermission('UAMP01', 'bachillerato', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_bachillerato" onchange="toggleUserDocPermission('UAMP01', 'bachillerato', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Kárdex / Historial Académico</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_kardex" checked="" onchange="toggleUserDocPermission('UAMP01', 'kardex', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_kardex" onchange="toggleUserDocPermission('UAMP01', 'kardex', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Constancia de Pagos / Montos</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_montos" checked="" onchange="toggleUserDocPermission('UAMP01', 'montos', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_montos" onchange="toggleUserDocPermission('UAMP01', 'montos', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Constancia de Resguardo</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_resguardo" checked="" onchange="toggleUserDocPermission('UAMP01', 'resguardo', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="doc_perm_UAMP01_resguardo" onchange="toggleUserDocPermission('UAMP01', 'resguardo', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                </tbody>
+                    </table>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+                    <div class="px-4 py-2.5 bg-emerald-900 text-white text-xs font-extrabold uppercase tracking-wider">
+                        Lista de Cotejo · Campos y Acciones Permitidas (TITO DOUBLE P)
+                    </div>
+                    <table class="w-full text-xs">
+                        <thead class="bg-slate-100 text-slate-600 font-extrabold">
+                            <tr>
+                                <th class="py-2 px-3 text-left">Acción / Campo</th>
+                                <th class="py-2 px-2 text-center w-14 text-emerald-700">SÍ</th>
+                                <th class="py-2 px-2 text-center w-14 text-rose-700">NO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Modificar Número de Folio y Asunto</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditFolio" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditFolio', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditFolio" onchange="toggleUserFieldPermission('UAMP01', 'canEditFolio', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Modificar Lugar y Fecha de Expedición</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditLugarFecha" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditLugarFecha', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditLugarFecha" onchange="toggleUserFieldPermission('UAMP01', 'canEditLugarFecha', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Modificar Nombre y Género del Alumno</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditStudentName" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditStudentName', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditStudentName" onchange="toggleUserFieldPermission('UAMP01', 'canEditStudentName', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Modificar Matrícula y CURP del Alumno</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditStudentIds" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditStudentIds', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditStudentIds" onchange="toggleUserFieldPermission('UAMP01', 'canEditStudentIds', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Modificar Licenciatura, Acuerdo RVOE y Plan</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditMajorRvoe" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditMajorRvoe', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditMajorRvoe" onchange="toggleUserFieldPermission('UAMP01', 'canEditMajorRvoe', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Modificar Grado / Semestre y Periodo Escolar</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditGradoPeriodo" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditGradoPeriodo', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditGradoPeriodo" onchange="toggleUserFieldPermission('UAMP01', 'canEditGradoPeriodo', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Modificar Periodo Vacacional y Fines / Destino</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditVacacionesDestino" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditVacacionesDestino', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditVacacionesDestino" onchange="toggleUserFieldPermission('UAMP01', 'canEditVacacionesDestino', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Modificar Tablas (Calificaciones, Pagos, Kárdex, Resguardo)</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditTables" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditTables', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditTables" onchange="toggleUserFieldPermission('UAMP01', 'canEditTables', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Modificar Redacción del Esqueleto / Cuerpo</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditSkeleton" onchange="toggleUserFieldPermission('UAMP01', 'canEditSkeleton', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditSkeleton" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditSkeleton', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Editar Texto Directamente en la Hoja Vista Previa</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditDirectPreview" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditDirectPreview', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditDirectPreview" onchange="toggleUserFieldPermission('UAMP01', 'canEditDirectPreview', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Modificar Nombre y Cargo del Firmante</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditSigner" onchange="toggleUserFieldPermission('UAMP01', 'canEditSigner', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canEditSigner" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canEditSigner', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Importar y Cargar Alumnos desde Excel</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canImportExcel" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canImportExcel', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canImportExcel" onchange="toggleUserFieldPermission('UAMP01', 'canImportExcel', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Gestionar Periodos Escolares</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canManagePeriods" onchange="toggleUserFieldPermission('UAMP01', 'canManagePeriods', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canManagePeriods" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canManagePeriods', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-2 px-3 font-semibold text-slate-800">Descargar PDF Oficial e Imprimir</td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canDownloadPrint" checked="" onchange="toggleUserFieldPermission('UAMP01', 'canDownloadPrint', true)" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-2 px-2 text-center">
+                            <input type="radio" name="fld_perm_UAMP01_canDownloadPrint" onchange="toggleUserFieldPermission('UAMP01', 'canDownloadPrint', false)" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                        </td>
+                    </tr>
+                </tbody>
+                    </table>
+                </div>
+            </div>
                 </div>
             </div>
 
@@ -1591,7 +2173,7 @@
                         <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold uppercase">Despliegue Global Automático</span>
                         <h3 class="text-base font-extrabold text-slate-900 mt-1">Vinculación Paso a Paso con GitHub (Actualización Global en Tiempo Real)</h3>
                     </div>
-                    <span id="githubLinkStatusBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Vinculado en Tiempo Real · meamosoyhermoso20-lang/CONSTANCIAS (main) · v47.0</span>
+                    <span id="githubLinkStatusBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Vinculado en Tiempo Real · meamosoyhermoso20-lang/CONSTANCIAS (main) · v48.0 · #4f87cc7</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
@@ -5153,5 +5735,5 @@ window.onload = function() {
             });
         });
     </script>
-</body>
-</html>
+
+</body></html>
