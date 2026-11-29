@@ -1,0 +1,750 @@
+{
+  "version": 48,
+  "lastRemoteSha": "270854d920fcb3e297a6b9d95835bf69fe197f95",
+  "currentDocType": "estudios",
+  "deletedIds": [],
+  "githubConfig": {
+    "owner": "meamosoyhermoso20-lang",
+    "repo": "CONSTANCIAS",
+    "branch": "main",
+    "filePath": "index.html",
+    "token": ""
+  },
+  "majors": [
+    {
+      "id": "maj_derecho",
+      "name": "LICENCIATURA EN DERECHO",
+      "rvoe": "20180945",
+      "rvoeDate": "24 de agosto de 2018",
+      "plan": "Semestral"
+    },
+    {
+      "id": "maj_contaduria",
+      "name": "LICENCIATURA EN CONTADURÍA Y FINANZAS",
+      "rvoe": "20180946",
+      "rvoeDate": "24 de agosto de 2018",
+      "plan": "Semestral"
+    },
+    {
+      "id": "maj_administracion",
+      "name": "LICENCIATURA EN ADMINISTRACIÓN DE EMPRESAS",
+      "rvoe": "20180947",
+      "rvoeDate": "24 de agosto de 2018",
+      "plan": "Semestral"
+    },
+    {
+      "id": "maj_psicologia",
+      "name": "LICENCIATURA EN PSICOLOGÍA",
+      "rvoe": "20191120",
+      "rvoeDate": "12 de julio de 2019",
+      "plan": "Semestral"
+    },
+    {
+      "id": "maj_pedagogia",
+      "name": "LICENCIATURA EN PEDAGOGÍA",
+      "rvoe": "20191121",
+      "rvoeDate": "12 de julio de 2019",
+      "plan": "Semestral"
+    },
+    {
+      "id": "maj_enfermeria",
+      "name": "LICENCIATURA EN ENFERMERÍA",
+      "rvoe": "20200418",
+      "rvoeDate": "15 de mayo de 2020",
+      "plan": "Semestral"
+    }
+  ],
+  "periods": [
+    {
+      "id": "per_2025_2026_a",
+      "name": "Ciclo Escolar 2025-2026 (Otoño)",
+      "dates": "del 18 de agosto de 2025 al 16 de enero de 2026",
+      "vacation": "contando con periodo vacacional decembrino del 19 de diciembre de 2025 al 05 de enero de 2026"
+    },
+    {
+      "id": "per_2026_b",
+      "name": "Ciclo Escolar 2026 (Primavera)",
+      "dates": "del 03 de febrero de 2026 al 10 de julio de 2026",
+      "vacation": "contando con periodo vacacional de Semana Santa del 30 de marzo al 10 de abril de 2026"
+    }
+  ],
+  "templates": {
+    "estudios": {
+      "asunto": "Constancia de Estudios",
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que, según los archivos que obran en esta institución educativa, el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE010412HPLRND09</b>, se encuentra legalmente inscrito cursando el <b>7° semestre</b> de la <b>LICENCIATURA EN DERECHO</b>, plan Semestral, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, correspondiente al periodo escolar comprendido <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>.</p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\">A petición de<span style=\"font-size: 10.5pt;\"><span style=\"font-size: 11pt;\"> la parte interesada</span></span> y para los fines legales y administrativos que al interesado convengan., se extiende la presente constancia en la ciudad de .</span></span><b>Teziutlán, Puebla</b>, a los <b>26 de Noviembre de 2026<br><br><br></b></p>",
+      "spacing": {
+        "headerHtml": "<div style=\"font-weight: 400;\" id=\"docPreviewFolio\">DIR.C.E. 552/2025</div><div id=\"docPreviewHeaderAsunto\"><b>Asunto:</b> Constancia de Estudios</div><div id=\"docPreviewHeaderDate\">Teziutlán, Puebla, 26 de Noviembre de 2026</div>",
+        "salutationHtml": "<div style=\"\"><br><br><br><span style=\"font-weight: bold;\">A QUIEN CORRESPONDA:</span></div><div style=\"\"><span style=\"font-weight: bold;\">P R E S E N T E<br></span><br><br></div>",
+        "headerMarginBottom": "10px",
+        "salutationMarginBottom": "8px",
+        "signatureMarginTop": "4em",
+        "atentamenteMarginBottom": "42px"
+      },
+      "lineHeight": "1.3",
+      "folioBold": false
+    },
+    "periodo_vacacional": {
+      "asunto": "Constancia de Estudios y Periodo Vacacional",
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), dentro del ciclo escolar <b>{FECHAS_PERIODO}</b>, {PERIODO_VACACIONAL}.</p>\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
+    },
+    "calificaciones": {
+      "asunto": "Constancia de Estudios con Calificaciones",
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>\n{TABLA_CALIFICACIONES}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>",
+      "spacing": {
+        "headerHtml": "<div style=\"font-weight:800;\" id=\"docPreviewFolio\">DIR.C.E. 552/2025</div><div id=\"docPreviewHeaderAsunto\"><b>Asunto:</b> Constancia de Estudios con Calificaciones</div><div id=\"docPreviewHeaderDate\">Teziutlán, Puebla, 26 de Noviembre de 2026</div>",
+        "salutationHtml": "<br>",
+        "signatureHtml": "\n                                <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-weight: 800; font-size: 10pt; margin-bottom: 28px;\">\n                                    A T E N T A M E N T E\n                                </div><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-weight: 800; font-size: 10pt; margin-bottom: 28px;\"><br></div>\n                                <div style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                    <div id=\"docPreviewFirmanteNombre\" style=\"font-weight:800; font-size:9.5pt; white-space:nowrap; letter-spacing:0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                    <div id=\"docPreviewFirmanteCargo\" style=\"font-weight:700; font-size:8.5pt; white-space:nowrap;\">CONTROL ESCOLAR</div>\n                                </div>\n                            ",
+        "headerMarginBottom": "10px",
+        "salutationMarginBottom": "8px",
+        "signatureMarginTop": "14px",
+        "atentamenteMarginBottom": "28px"
+      }
+    },
+    "kardex": {
+      "asunto": "Historial Académico / Kárdex Oficial",
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, certifica el historial académico acumulado de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, matrícula <b>{MATRICULA}</b>, CURP <b>{CURP}</b>, correspondiente a la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>):</p>\n{TABLA_KARDEX}\n<p>A petición de la parte interesada y {NOTA}, se expide el presente historial en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
+    },
+    "montos": {
+      "asunto": "Constancia de Pagos y Colegiaturas",
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>\n{TABLA_MONTOS}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
+    },
+    "resguardo": {
+      "asunto": "Constancia de Resguardo de Documentos",
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que en el expediente escolar de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, matrícula <b>{MATRICULA}</b>, de la <b>{LICENCIATURA}</b>, obran en resguardo los siguientes documentos originales:</p>\n{TABLA_RESGUARDO}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
+    }
+  },
+  "profiles": [
+    {
+      "id": "admin",
+      "name": "KIKE",
+      "roleLabel": "Administrador",
+      "code": "12",
+      "isAdmin": true,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": true,
+          "canEditDirectPreview": true,
+          "canEditSigner": true,
+          "canImportExcel": true,
+          "canManagePeriods": true,
+          "canDownloadPrint": true
+        }
+      }
+    },
+    {
+      "id": "UAMP01",
+      "name": "TITO DOUBLE P",
+      "roleLabel": "Operador",
+      "code": "1",
+      "isAdmin": false,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": true,
+          "canEditSigner": false,
+          "canImportExcel": true,
+          "canManagePeriods": false,
+          "canDownloadPrint": true
+        }
+      }
+    },
+    {
+      "id": "UAMP02",
+      "name": "Operador Control Escolar 02",
+      "roleLabel": "Operador",
+      "code": "UAMP02",
+      "isAdmin": false,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": true,
+          "canEditSigner": false,
+          "canImportExcel": true,
+          "canManagePeriods": false,
+          "canDownloadPrint": true
+        }
+      }
+    },
+    {
+      "id": "UAMP03",
+      "name": "Operador Control Escolar 03",
+      "roleLabel": "Operador",
+      "code": "UAMP03",
+      "isAdmin": false,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": true,
+          "canEditSigner": false,
+          "canImportExcel": true,
+          "canManagePeriods": false,
+          "canDownloadPrint": true
+        }
+      }
+    },
+    {
+      "id": "UAMP04",
+      "name": "Operador Control Escolar 04",
+      "roleLabel": "Operador",
+      "code": "UAMP04",
+      "isAdmin": false,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": true,
+          "canEditSigner": false,
+          "canImportExcel": true,
+          "canManagePeriods": false,
+          "canDownloadPrint": true
+        }
+      }
+    },
+    {
+      "id": "UAMP05",
+      "name": "Operador Control Escolar 05",
+      "roleLabel": "Operador",
+      "code": "UAMP05",
+      "isAdmin": false,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": true,
+          "canEditSigner": false,
+          "canImportExcel": true,
+          "canManagePeriods": false,
+          "canDownloadPrint": true
+        }
+      }
+    },
+    {
+      "id": "UAMP06",
+      "name": "Operador Control Escolar 06",
+      "roleLabel": "Operador",
+      "code": "UAMP06",
+      "isAdmin": false,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": true,
+          "canEditSigner": false,
+          "canImportExcel": true,
+          "canManagePeriods": false,
+          "canDownloadPrint": true
+        }
+      }
+    },
+    {
+      "id": "UAMP07",
+      "name": "Operador Control Escolar 07",
+      "roleLabel": "Operador",
+      "code": "UAMP07",
+      "isAdmin": false,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": true,
+          "canEditSigner": false,
+          "canImportExcel": true,
+          "canManagePeriods": false,
+          "canDownloadPrint": true
+        }
+      }
+    },
+    {
+      "id": "UAMP08",
+      "name": "Operador Control Escolar 08",
+      "roleLabel": "Operador",
+      "code": "UAMP08",
+      "isAdmin": false,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": true,
+          "canEditSigner": false,
+          "canImportExcel": true,
+          "canManagePeriods": false,
+          "canDownloadPrint": true
+        }
+      }
+    },
+    {
+      "id": "UAMP09",
+      "name": "Operador Control Escolar 09",
+      "roleLabel": "Operador",
+      "code": "UAMP09",
+      "isAdmin": false,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": true,
+          "canEditSigner": false,
+          "canImportExcel": true,
+          "canManagePeriods": false,
+          "canDownloadPrint": true
+        }
+      }
+    },
+    {
+      "id": "UAMP10",
+      "name": "Operador Control Escolar 10",
+      "roleLabel": "Operador",
+      "code": "UAMP10",
+      "isAdmin": false,
+      "permissions": {
+        "allowedDocs": {
+          "estudios": true,
+          "periodo_vacacional": true,
+          "calificaciones": true,
+          "kardex": true,
+          "montos": true,
+          "resguardo": true
+        },
+        "fields": {
+          "canEditFolio": true,
+          "canEditLugarFecha": true,
+          "canEditStudentName": true,
+          "canEditStudentIds": true,
+          "canEditMajorRvoe": true,
+          "canEditGradoPeriodo": true,
+          "canEditVacacionesDestino": true,
+          "canEditTables": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": true,
+          "canEditSigner": false,
+          "canImportExcel": true,
+          "canManagePeriods": false,
+          "canDownloadPrint": true
+        }
+      }
+    }
+  ],
+  "signer": {
+    "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
+    "title": "CONTROL ESCOLAR"
+  },
+  "grades": [
+    {
+      "group": "7A",
+      "code": "MAT-06",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    }
+  ],
+  "montos": [
+    {
+      "concepto": "Inscripción Semestral",
+      "periodo": "2025/2026",
+      "importe": 2800
+    },
+    {
+      "concepto": "Colegiatura Mensual (Sep-Dic)",
+      "periodo": "2025/2026",
+      "importe": 9600
+    }
+  ],
+  "kardex": [
+    {
+      "clave": "DER-101",
+      "asignatura": "Introducción al Estudio del Derecho",
+      "ciclo": "1er. Semestre",
+      "creditos": "8",
+      "calif": "9.4"
+    },
+    {
+      "clave": "DER-102",
+      "asignatura": "Derecho Romano I",
+      "ciclo": "1er. Semestre",
+      "creditos": "8",
+      "calif": "9.2"
+    }
+  ],
+  "resguardo": [
+    {
+      "cantidad": "1",
+      "descripcion": "Acta de Nacimiento Original",
+      "serie": "ACT-2022",
+      "estado": "En Resguardo"
+    },
+    {
+      "cantidad": "1",
+      "descripcion": "Certificado Total de Bachillerato",
+      "serie": "CERT-8841",
+      "estado": "En Resguardo"
+    }
+  ],
+  "studentsVault": [],
+  "history": [
+    {
+      "id": "hist_1795878713868",
+      "date": "28/11/2026, 9:11:53 a.m.",
+      "folio": "DIR.C.E. 552/2025",
+      "type": "Constancia con Calificaciones",
+      "student": "GOMEZ AMORES ENRIQUE",
+      "matricula": "2211899",
+      "licenciatura": "LICENCIATURA EN DERECHO",
+      "grado": "7° semestre",
+      "elaboratedBy": "KIKE (12)",
+      "version": 33
+    },
+    {
+      "id": "hist_1795825572561",
+      "date": "27/11/2026, 6:26:12 p.m.",
+      "folio": "DIR.C.E. 552/2025",
+      "type": "Constancia con Calificaciones",
+      "student": "GOMEZ AMORES ENRIQUE",
+      "matricula": "2211899",
+      "licenciatura": "LICENCIATURA EN DERECHO",
+      "grado": "7° semestre",
+      "elaboratedBy": "KIKE (12)",
+      "version": 33
+    },
+    {
+      "id": "hist_1795825227465",
+      "date": "27/11/2026, 6:20:27 p.m.",
+      "folio": "DIR.C.E. 552/2025",
+      "type": "Constancia con Calificaciones",
+      "student": "AASS",
+      "matricula": "2211899",
+      "licenciatura": "LICENCIATURA EN DERECHO",
+      "grado": "7° semestre",
+      "elaboratedBy": "KIKE (12)",
+      "version": 33
+    },
+    {
+      "id": "hist_1795825205888",
+      "date": "27/11/2026, 6:20:05 p.m.",
+      "folio": "DIR.C.E. 552/2025",
+      "type": "Constancia con Calificaciones",
+      "student": "AASS",
+      "matricula": "2211899",
+      "licenciatura": "LICENCIATURA EN DERECHO",
+      "grado": "7° semestre",
+      "elaboratedBy": "KIKE (12)",
+      "version": 33
+    },
+    {
+      "id": "hist_1795825184114",
+      "date": "27/11/2026, 6:19:44 p.m.",
+      "folio": "DIR.C.E. 552/2025",
+      "type": "Constancia con Calificaciones",
+      "student": "AASS",
+      "matricula": "2211899",
+      "licenciatura": "LICENCIATURA EN DERECHO",
+      "grado": "7° semestre",
+      "elaboratedBy": "KIKE (12)",
+      "version": 33
+    },
+    {
+      "id": "hist_1795824712243",
+      "date": "27/11/2026, 6:11:52 p.m.",
+      "folio": "DIR.C.E. 552/2025",
+      "type": "Constancia con Calificaciones",
+      "student": "GOMEZ AMORES ENRIQUE",
+      "matricula": "2211899",
+      "licenciatura": "LICENCIATURA EN DERECHO",
+      "grado": "7° semestre",
+      "elaboratedBy": "KIKE (12)",
+      "version": 33
+    },
+    {
+      "id": "hist_1795824555592",
+      "date": "27/11/2026, 6:09:15 p.m.",
+      "folio": "DIR.C.E. 552/2025",
+      "type": "Constancia con Calificaciones",
+      "student": "GOMEZ AMORES ENRIQUE",
+      "matricula": "2211899",
+      "licenciatura": "LICENCIATURA EN DERECHO",
+      "grado": "7° semestre",
+      "elaboratedBy": "KIKE (12)",
+      "version": 33
+    },
+    {
+      "id": "hist_1795821719730",
+      "date": "27/11/2026, 5:21:59 p.m.",
+      "folio": "DIR.C.E. 552/2025",
+      "type": "Constancia con Calificaciones",
+      "student": "GOMEZ AMORES ENRIQUE",
+      "matricula": "2211899",
+      "licenciatura": "LICENCIATURA EN DERECHO",
+      "grado": "7° semestre",
+      "elaboratedBy": "KIKE (12)",
+      "version": 15
+    },
+    {
+      "id": "hist_1795821072398",
+      "date": "27/11/2026, 5:11:12 p.m.",
+      "folio": "DIR.C.E. 552/2025",
+      "type": "Constancia con Calificaciones",
+      "student": "GOMEZ AMORES ENRIQUE",
+      "matricula": "2211899",
+      "licenciatura": "LICENCIATURA EN DERECHO",
+      "grado": "7° semestre",
+      "elaboratedBy": "KIKE (12)",
+      "version": 15
+    },
+    {
+      "id": "hist_1795820579001",
+      "date": "27/11/2026, 5:02:59 p.m.",
+      "folio": "DIR.C.E. 552/2025",
+      "type": "Constancia con Calificaciones",
+      "student": "GOMEZ AMORES ENRIQUE",
+      "matricula": "2211899",
+      "licenciatura": "LICENCIATURA EN DERECHO",
+      "grado": "7° semestre",
+      "elaboratedBy": "KIKE (12)",
+      "version": 15
+    }
+  ],
+  "docLineHeight": "1.3",
+  "folioBold": false
+}
