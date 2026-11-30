@@ -132,8 +132,8 @@
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">
 {
-  "version": 57,
-  "lastRemoteSha": "d19d569746c7c8023f90059ed6097aa1b3ee833d",
+  "version": 58,
+  "lastRemoteSha": "49669f8ad52cd3d9381f8117a8a6f8ce369b0729",
   "currentDocType": "estudios",
   "deletedIds": [],
   "githubConfig": {
@@ -208,8 +208,8 @@
       "spacing": {
         "headerHtml": "<div style=\"font-weight: 400;\" id=\"docPreviewFolio\"></div>",
         "salutationHtml": "<div style=\"\"></div>",
-        "signatureHtml": "\n                                    <div id=\"docPreviewAtentamente\" style=\"text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;\">\n                                        A T E N T A M E N T E</div><div id=\"docPreviewAtentamente\" style=\"text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;\"><br></div>\n                                    <div style=\"min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                        <div id=\"docPreviewFirmanteNombre\" style=\"font-weight:800; font-size:12pt; white-space:nowrap; letter-spacing:0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                        <div id=\"docPreviewFirmanteCargo\" style=\"font-weight:700; font-size:12pt; white-space:nowrap;\">CONTROL ESCOLAR</div>\n                                    </div>\n                                ",
-        "lineHeight": "1.4"
+        "signatureHtml": "\n                                    <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\">\n                                        A T E N T A M E N T E</div><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\"><br></div>\n                                    <div style=\"min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                        <div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                        <div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\">CONTROL ESCOLAR</div>\n                                    </div>\n                                ",
+        "lineHeight": "1.3"
       },
       "signer": {
         "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
@@ -888,11 +888,11 @@
     <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
     <div id="toastBanner" class="fixed bottom-5 right-5 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2.5 max-w-md hidden">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-        <span id="toastMessage">Bienvenido(a) KIKE (Administrador).</span>
+        <span id="toastMessage">Versión v57.0 publicada en tiempo real en GitHub.</span>
     </div>
 
     <!-- PESTAÑA FLOTANTE DE FORMATO TIPO WORD AL SELECCIONAR TEXTO EN LA CONSTANCIA -->
-    <div id="selectionFormatToolbar" onmousedown="if(event.target.tagName !== 'SELECT') event.preventDefault()" class="fixed z-[95] bg-slate-900/95 backdrop-blur text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs" style="top: 277.462px; left: 661.734px;">
+    <div id="selectionFormatToolbar" onmousedown="if(event.target.tagName !== 'SELECT') event.preventDefault()" class="fixed z-[95] bg-slate-900/95 backdrop-blur text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs hidden" style="top: 368.471px; left: 661.734px;">
         <select id="selPreviewFontFamily" onfocus="savePreviewSelectionRange()" onchange="applyFontFamilyToPreviewSelection(this.value)" title="Tipo de letra" class="bg-slate-800 text-white rounded-lg px-2 py-1 text-xs font-semibold border border-slate-700 focus:outline-none">
             <option value="Arial, Helvetica, sans-serif">Arial</option>
             <option value="'Times New Roman', Times, serif">Times New Roman</option>
@@ -971,15 +971,15 @@
                         </div>
                         <p class="text-[11px] text-blue-200">
                             Universidad América Puebla · Control Escolar ·
-                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v57.0</span>
-                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.2 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #d19d569</span>
+                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v58.0</span>
+                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.2 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #49669f8</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- ACCESO EN LA MISMA PÁGINA CON CÓDIGO EN ASTERISCOS -->
                 <form id="inlineLoginBarForm" onsubmit="return unlockProfileInline(event)" class="flex flex-wrap items-center gap-1.5 bg-blue-900/70 px-2.5 py-1.5 rounded-xl border border-blue-800">
-                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Código de Acceso (v57.0):</span>
+                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Código de Acceso (v58.0):</span>
                     <input type="password" id="inpFrontLoginCode" onfocus="preSyncLatestGlobalVersionBeforeLogin()" placeholder="••••••" autocomplete="new-password" class="w-32 px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-mono font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400 hidden">
                     <button type="submit" id="btnInlineUnlock" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer hidden">Iniciar Sesión</button>
                     <button type="button" id="btnInlineLock" onclick="lockWorkspaceSession()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
@@ -1022,7 +1022,7 @@
 
             <!-- AVISO DE MODO BLOQUEADO VINCULADO A LA VERSIÓN ACTIVA -->
             <div id="lockedSessionNoticeBar" class="bg-amber-500 text-slate-950 text-xs font-bold px-4 py-1.5 text-center hidden">
-                Inicio de sesión vinculado en tiempo real a la <span id="noticeVersionLabel">Versión v57.0 · #d19d569</span>: ingresa tu código de acceso en la barra superior (ej. <b>12</b> para Administrador o <b>1</b> / <b>UAMP02</b> para Operador) para habilitar la edición y emisión de constancias.
+                Inicio de sesión vinculado en tiempo real a la <span id="noticeVersionLabel">Versión v58.0 · #49669f8</span>: ingresa tu código de acceso en la barra superior (ej. <b>12</b> para Administrador o <b>1</b> / <b>UAMP02</b> para Operador) para habilitar la edición y emisión de constancias.
             </div>
         </header>
 
@@ -1484,10 +1484,10 @@
 
                 <div id="constanciaPreviewViewport" class="w-full overflow-auto p-6 flex justify-center items-start bg-slate-300/80 rounded-3xl border border-slate-300 min-h-[620px]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transition: transform 0.15s; transform: scale(1.126);">
-                        <div id="constanciaPaper" contenteditable="true" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="markPaperSheetDraftOnly()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onmouseup="handleTableColumnMouseUp(event); handlePreviewTextSelection();" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.4; outline: none; cursor: text;">
+                        <div id="constanciaPaper" contenteditable="true" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="markPaperSheetDraftOnly()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onmouseup="handleTableColumnMouseUp(event); handlePreviewTextSelection();" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none; cursor: text;">
                             <div id="constanciaPaperInner" style="transform: scale(1); width: 100%; height: auto;">
                                 <div id="docPreviewTopAndBodyWrapper">
-                                    <div id="docPreviewHeaderBlock" style="text-align: right; font-size: 9.5pt; line-height: 1.35; margin-bottom: 10px;"><div style="font-weight: 400;" id="docPreviewFolio"></div></div><span style="font-size: 11pt;"><span style="font-size: 12pt;"><span style="font-size: 11pt;"><span style="font-size: 10.5pt;"><span style="font-size: 12pt;"><div id="docPreviewHeaderBlock" style="text-align: right; font-size: 9.5pt; line-height: 1.35; margin-bottom: 10px;"><div style="font-weight: 400;" id="docPreviewFolio"></div></div></span></span></span></span></span><span style="font-size: 13pt;"><span style="font-size: 11pt;"><span style="font-size: 12pt;"><span style="font-size: 11pt;"><span style="font-size: 10.5pt;"><span style="font-size: 12pt;"><div id="docPreviewHeaderBlock" style="text-align: right; font-size: 9.5pt; line-height: 1.35; margin-bottom: 10px;"><div style="font-weight: 400;" id="docPreviewFolio">DIR.C.E. 552/2025</div><div id="docPreviewHeaderAsunto"><b>Asunto:</b> Constancia de Estudios</div><div id="docPreviewHeaderDate">Teziutlán, Puebla, 26 de Noviembre de 2026</div></div>
+                                    <div id="docPreviewHeaderBlock" style="text-align: right; font-size: 9.5pt; line-height: 1.35; margin-bottom: 10px;"><div style="font-weight: 400;" id="docPreviewFolio"></div></div><span style="font-size: 11pt;"><span style="font-size: 12pt;"><span style="font-size: 11pt;"><span style="font-size: 10.5pt;"><span style="font-size: 12pt;"><div id="docPreviewHeaderBlock" style="text-align: right; font-size: 9.5pt; line-height: 1.35; margin-bottom: 10px;"><div style="font-weight: 400;" id="docPreviewFolio"></div></div></span></span></span></span></span><span style="font-size: 13pt;"><span style="font-size: 11pt;"><span style="font-size: 12pt;"><span style="font-size: 11pt;"><span style="font-size: 10.5pt;"><span style="font-size: 12pt;"><div id="docPreviewHeaderBlock" style="text-align: right; font-size: 9.5pt; line-height: 1.35; margin-bottom: 10px;"><div style="font-weight: 400;" id="docPreviewFolio"></div><span style="font-size: 12pt;"><div style="font-weight: 400;" id="docPreviewFolio">DIR.C.E. 552/2025</div><div id="docPreviewHeaderAsunto"><b>Asunto:</b> Constancia de Estudios</div><div id="docPreviewHeaderDate">Teziutlán, Puebla, 26 de Noviembre de 2026</div></span><div id="docPreviewHeaderDate"></div></div>
 
                                     <div id="docPreviewSalutationBlock" style="margin-bottom: 8px; font-size: 10.5pt; letter-spacing: 0.2px; line-height: 1.35; text-align: left !important;"><div style=""></div></div></span></span></span></span></span><div id="docPreviewSalutationBlock" style="margin-bottom: 8px; font-size: 10.5pt; letter-spacing: 0.2px; line-height: 1.35; text-align: left !important;"><div style=""></div></div></span><div id="docPreviewSalutationBlock" style="margin-bottom: 8px; font-size: 10.5pt; letter-spacing: 0.2px; line-height: 1.35; text-align: left !important;"><div style=""><br><br><br><span style="font-weight: bold;">A QUIEN CORRESPONDA:</span></div><div style=""><span style="font-weight: bold;">P R E S E N T E<br></span><br><br></div></div>
 
@@ -1495,11 +1495,11 @@
                                 </div>
 
                                 <div id="docPreviewSignatureBlock" style="margin-top: 4em; padding-bottom: 0px;">
-                                    <div id="docPreviewAtentamente" style="text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;">
-                                        A T E N T A M E N T E</div><div id="docPreviewAtentamente" style="text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;"><br></div>
+                                    <div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;">
+                                        A T E N T A M E N T E</div><div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><br></div>
                                     <div style="min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;">
-                                        <div id="docPreviewFirmanteNombre" style="font-weight:800; font-size:12pt; white-space:nowrap; letter-spacing:0.2px;">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>
-                                        <div id="docPreviewFirmanteCargo" style="font-weight:700; font-size:12pt; white-space:nowrap;">CONTROL ESCOLAR</div>
+                                        <div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>
+                                        <div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;">CONTROL ESCOLAR</div>
                                     </div>
                                 </div>
                             </div>
@@ -1518,7 +1518,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Inicio de Sesión Vinculado en Tiempo Real</span>
-                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v57.0 · #d19d569</span>
+                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v58.0 · #49669f8</span>
                         </div>
                         <h2 class="text-lg font-extrabold mt-1">Control Maestro del Administrador por Pestañas y Versionado</h2>
                         <p class="text-xs text-slate-300">Cada cambio guardado actualiza el código fuente e inicia la sincronización en tiempo real con GitHub para que toda la plataforma refleje al instante la nueva versión.</p>
@@ -1793,7 +1793,7 @@
                             Guardar y Publicar Versión Actual en Tiempo Real
                         </button>
                     </div>
-                    <div id="githubPipelineLog" class="md:col-span-12 text-[11px] font-mono bg-slate-900 text-emerald-300 px-3.5 py-2.5 rounded-xl border border-slate-800">Publicado con éxito en meamosoyhermoso20-lang/CONSTANCIAS (main) · Versión v56.0 (#d19d569).</div>
+                    <div id="githubPipelineLog" class="md:col-span-12 text-[11px] font-mono bg-slate-900 text-emerald-300 px-3.5 py-2.5 rounded-xl border border-slate-800">Publicado con éxito en meamosoyhermoso20-lang/CONSTANCIAS (main) · Versión v57.0 (#49669f8).</div>
                     <div id="githubRepoTokenQuickBox" class="md:col-span-12 hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div class="space-y-0.5">
                             <div class="font-extrabold text-amber-950">Permiso <code>repo</code> requerido para publicar <code>index.html</code></div>
