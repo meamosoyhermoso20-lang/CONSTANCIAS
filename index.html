@@ -1266,37 +1266,62 @@
         }
 
         function loadInitialSystemState() {
-            let embedded = null;
-            try {
-                const rawScript = document.getElementById('bubuEmbeddedSystemState')?.textContent;
-                if (rawScript) embedded = JSON.parse(rawScript);
-            } catch (e) {}
+      let embedded = null;
+      try {
+        const rawScript = document.getElementById('bubuEmbeddedSystemState')?.textContent;
+        if (rawScript) embedded = JSON.parse(rawScript);
+      } catch (e) {}
 
-            let stored = null;
-            try {
-                const rawLocal = localStorage.getItem(STORAGE_KEY);
-                if (rawLocal) stored = JSON.parse(rawLocal);
-            } catch (e) {}
+      let stored = null;
+      try {
+        const rawLocal = localStorage.getItem(STORAGE_KEY);
+        if (rawLocal) stored = JSON.parse(rawLocal);
+      } catch (e) {}
 
-            const base = (stored && (stored.version || 0) >= (embedded?.version || 0)) ? stored : (embedded || appState);
-            appState = {
-                ...appState,
-                ...base,
-                templates: { ...DEFAULT_DOC_TEMPLATES, ...(base.templates || {}) },
-                githubConfig: { ...appState.githubConfig, ...(base.githubConfig || {}) }
-            };
+      const base = (stored && (stored.version || 0) >= (embedded?.version || 0)) ? stored : (embedded || appState);
+      appState = {
+        ...appState,
+        ...base,
+        templates: { ...DEFAULT_DOC_TEMPLATES, ...(base.templates || {}) },
+        githubConfig: { ...appState.githubConfig, ...(base.githubConfig || {}) }
+      };
 
-            const savedToken = localStorage.getItem(ADMIN_GITHUB_TOKEN_KEY);
-            if (savedToken) appState.githubConfig.token = savedToken;
-
-            (appState.profiles || []).forEach(p => {
-                if (!p.permissions) p.permissions = buildDefaultUserPermissions(Boolean(p.isAdmin));
-            });
-
-            if (!appState.activeSession && appState.profiles?.length) {
-                appState.activeSession = appState.profiles[0];
-            }
+      // Sanear plantillas si quedaron con HTML corrupto de tabla o sin la leyenda introductoria
+      Object.keys(DEFAULT_DOC_TEMPLATES).forEach(docKey => {
+        const currentTpl = appState.templates[docKey];
+        const currentBody = String(currentTpl?.body || '');
+        const hasCorruptTableAttr = currentBody.includes('data-table-token=') || currentBody.includes('style="width:100%; border-collapse:collapse;');
+        const missingIntroInCalif = docKey === 'calificaciones' && !currentBody.includes('hace constar que');
+        if (!currentTpl || hasCorruptTableAttr || missingIntroInCalif) {
+          appState.templates[docKey] = {
+            ...(currentTpl || {}),
+            asunto: currentTpl?.asunto || DEFAULT_DOC_TEMPLATES[docKey].asunto,
+            body: DEFAULT_DOC_TEMPLATES[docKey].body
+          };
         }
+      });
+
+      const savedToken = localStorage.getItem(ADMIN_GITHUB_TOKEN_KEY);
+      if (savedToken) appState.githubConfig.token = savedToken;
+
+      (appState.profiles || []).forEach(p => {
+        if (!p.permissions) p.permissions = buildDefaultUserPermissions(Boolean(p.isAdmin));
+      });
+
+      if (!appState.activeSession && appState.profiles?.length) {
+        appState.activeSession = appState.profiles[0];
+      }
+    }
+
+    function normalizeEditedBodyHtmlToTokens(rawHtml) {
+      const temp = document.createElement('div');
+      temp.innerHTML = String(rawHtml || '');
+      temp.querySelectorAll('table[data-table-token]').forEach(tbl => {
+        const token = tbl.getAttribute('data-table-token') || '{TABLA_CALIFICACIONES}';
+        tbl.replaceWith(document.createTextNode(token));
+      });
+      return temp.innerHTML;
+    }
 
         function interpolateTemplateVariables(htmlBody, vars) {
             let out = String(htmlBody || '');
@@ -1876,16 +1901,17 @@
         }
 
         function captureFullPaperLayoutToTemplate(docType, captureBodyDom = false) {
-            if (!appState.templates[docType]) appState.templates[docType] = {};
-            if (captureBodyDom) {
-                const bodyEl = document.getElementById('docDynamicBody');
-                if (bodyEl) {
-                    appState.templates[docType].body = bodyEl.innerHTML;
-                    const ta = document.getElementById('txtCustomFormatBody');
-                    if (ta) ta.value = bodyEl.innerHTML;
-                }
-            }
+      if (!appState.templates[docType]) appState.templates[docType] = {};
+      if (captureBodyDom) {
+        const bodyEl = document.getElementById('docDynamicBody');
+        if (bodyEl) {
+          const cleanBodyHtml = normalizeEditedBodyHtmlToTokens(bodyEl.innerHTML);
+          appState.templates[docType].body = cleanBodyHtml;
+          const ta = document.getElementById('txtCustomFormatBody');
+          if (ta) ta.value = cleanBodyHtml;
         }
+      }
+    }
 
         async function saveLeftPanelSkeletonBody(btnEl = null) {
             const docType = appState.currentDocType || 'estudios';
