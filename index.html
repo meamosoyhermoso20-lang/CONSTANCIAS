@@ -1004,13 +1004,13 @@
                     <button type="button" id="btnQuickPeriods" onclick="openPeriodsModal()" class="px-3 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 border border-blue-700 text-xs font-bold transition">
                         Periodos
                     </button>
-                    <button type="button" id="btnQuickHistory" onclick="openHistoryModal()" class="px-3 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 border border-blue-700 text-xs font-bold transition">
+                    <button type="button" onclick="openHistoryModal()" class="px-3 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 border border-blue-700 text-xs font-bold transition">
                         Historial
                     </button>
-                    <button type="button" id="btnQuickDownloadPdf" onclick="saveAndDownloadConstanciaPDF()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow transition">
-                        Descargar PDF Oficial
+                    <button type="button" id="btnQuickDownloadPdf" onclick="saveAndDownloadConstanciaPDF()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+                        Descargar PDF
                     </button>
-                    <button type="button" id="btnQuickPrint" onclick="printConstanciaDocument()" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition cursor-pointer">
+                    <button type="button" id="btnQuickPrint" onclick="printConstanciaDocument()" class="px-3 py-1.5 rounded-xl bg-white text-blue-950 hover:bg-blue-50 text-xs font-extrabold transition">
                         Imprimir
                     </button>
                 </div>
@@ -1039,6 +1039,8 @@
                         <button type="button" data-doc-btn="periodo_vacacional" onclick="selectDocType('periodo_vacacional')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Con Vacaciones</button>
                         <button type="button" data-doc-btn="calificaciones" onclick="selectDocType('calificaciones')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Con Calificaciones</button>
                         <button type="button" data-doc-btn="bachillerato" onclick="selectDocType('bachillerato')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Constancia Bachillerato</button>
+                        <button type="button" data-doc-btn="periodos_anteriores" onclick="selectDocType('periodos_anteriores')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Periodos Anteriores</button>
+                        <button type="button" data-doc-btn="conclusion_estudios" onclick="selectDocType('conclusion_estudios')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Conclusión Estudios</button>
                         <button type="button" data-doc-btn="kardex" onclick="selectDocType('kardex')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Kárdex / Historial</button>
                         <button type="button" data-doc-btn="montos" onclick="selectDocType('montos')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Constancia Pagos</button>
                         <button type="button" data-doc-btn="resguardo" onclick="selectDocType('resguardo')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Resguardo Docs</button>
@@ -1189,6 +1191,15 @@
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Periodo Escolar</label>
                             <select id="selPeriodoEscolar" onchange="markPanelFormDataDirty(); syncAcademicPeriodInputFromSelect(); updateDocument();" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white mb-2"></select>
                             <input type="text" id="inpPeriodoEscolarEditable" oninput="markPanelFormDataDirty(); updateActiveAcademicPeriodFromInput(); updateDocument();" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        </div>
+                        <div id="grupoVerboPeriodoAnterior" class="hidden sm:col-span-2 p-2.5 bg-amber-50 border border-amber-200 rounded-xl transition-all">
+                            <label for="selectVerboPeriodo" class="block text-[11px] font-bold text-amber-900 uppercase mb-1">
+                                Estatus de trayectoria (Periodo Anterior)
+                            </label>
+                            <select id="selectVerboPeriodo" onchange="markPanelFormDataDirty(); updateDocument();" class="w-full text-xs border border-amber-300 rounded-xl px-3 py-2 bg-white text-slate-800 font-semibold focus:outline-none">
+                                <option value="cursó">cursó (periodo específico concluido)</option>
+                                <option value="cursó hasta">cursó hasta (último grado/semestre alcanzado)</option>
+                            </select>
                         </div>
                         <div id="periodoVacacionalControls" class="sm:col-span-2">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Periodo Vacacional</label>
@@ -1463,6 +1474,8 @@
                             <option value="periodo_vacacional">Constancia con Periodo Vacacional</option>
                             <option value="calificaciones">Constancia con Calificaciones</option>
                             <option value="bachillerato">Constancia de Bachillerato</option>
+                            <option value="periodos_anteriores">Constancia de Periodos Anteriores</option>
+                            <option value="conclusion_estudios">Constancia de Conclusión de Estudios</option>
                             <option value="kardex">Kárdex / Historial Académico</option>
                             <option value="montos">Constancia de Pagos / Montos</option>
                             <option value="resguardo">Constancia de Resguardo</option>
@@ -1758,33 +1771,6 @@
         const CACHE_STORAGE_NAME = 'bubu-uamp-vault-v1';
         const CACHE_VAULT_URL = 'https://bubu-uamp-vault.local/bubu-uamp-state.json';
 
-        const ALL_DOC_TYPES_META = [
-            { id: 'estudios', label: 'Constancia de Estudios' },
-            { id: 'periodo_vacacional', label: 'Constancia con Periodo Vacacional' },
-            { id: 'calificaciones', label: 'Constancia con Calificaciones' },
-            { id: 'bachillerato', label: 'Constancia de Bachillerato' },
-            { id: 'kardex', label: 'Kárdex / Historial Académico' },
-            { id: 'montos', label: 'Constancia de Pagos / Montos' },
-            { id: 'resguardo', label: 'Constancia de Resguardo' }
-        ];
-
-        const USER_FIELD_PERMISSIONS_META = [
-            { id: 'canEditFolio', label: 'Editar Folio y Asunto' },
-            { id: 'canEditLugarFecha', label: 'Editar Lugar y Fecha de Expedición' },
-            { id: 'canEditStudentName', label: 'Editar Nombre y Género del Alumno' },
-            { id: 'canEditStudentIds', label: 'Editar Matrícula y CURP' },
-            { id: 'canEditMajorRvoe', label: 'Editar Licenciatura, RVOE y Plan' },
-            { id: 'canEditGradoPeriodo', label: 'Editar Grado y Periodo Escolar' },
-            { id: 'canEditVacacionesDestino', label: 'Editar Vacaciones y Destino' },
-            { id: 'canEditTables', label: 'Editar Tablas (Calificaciones, Pagos, Kárdex, Resguardo)' },
-            { id: 'canEditSkeleton', label: 'Editar Cuerpo / Esqueleto de Plantillas' },
-            { id: 'canEditDirectPreview', label: 'Editar Directamente en Vista Previa' },
-            { id: 'canEditSigner', label: 'Editar Firmante Oficial' },
-            { id: 'canImportExcel', label: 'Importar Base de Alumnos (Excel)' },
-            { id: 'canManagePeriods', label: 'Administrar Periodos Escolares' },
-            { id: 'canDownloadPrint', label: 'Descargar PDF Oficial e Imprimir' }
-        ];
-
         function escapeHtml(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;')
@@ -1794,43 +1780,112 @@
                 .replace(/'/g, '&#39;');
         }
 
+        const ALL_DOC_TYPES_META = [
+            { id: 'estudios', label: 'Constancia de Estudios', badge: 'Vigente' },
+            { id: 'periodo_vacacional', label: 'Constancia con Periodo Vacacional', badge: 'Vacaciones' },
+            { id: 'calificaciones', label: 'Constancia con Calificaciones', badge: 'Boleta' },
+            { id: 'bachillerato', label: 'Constancia de Bachillerato', badge: 'Bachillerato' },
+            { id: 'periodos_anteriores', label: 'Constancia de Periodos Anteriores', badge: 'Historial' },
+            { id: 'conclusion_estudios', label: 'Constancia de Conclusión de Estudios', badge: 'Egreso' },
+            { id: 'kardex', label: 'Kárdex / Historial Académico', badge: 'Kárdex' },
+            { id: 'montos', label: 'Constancia de Pagos y Colegiaturas', badge: 'Pagos' },
+            { id: 'resguardo', label: 'Constancia de Resguardo de Documentos', badge: 'Expediente' }
+        ];
+
+        const USER_FIELD_PERMISSIONS_META = [
+            { id: 'canEditFolio', label: 'Editar Folio y Asunto' },
+            { id: 'canEditLugarFecha', label: 'Editar Lugar y Fecha' },
+            { id: 'canEditStudentName', label: 'Editar Nombre y Género del Alumno' },
+            { id: 'canEditStudentIds', label: 'Editar Matrícula y CURP' },
+            { id: 'canEditMajorRvoe', label: 'Editar Licenciatura y RVOE' },
+            { id: 'canEditGradoPeriodo', label: 'Editar Grado y Periodo Escolar' },
+            { id: 'canEditVacacionesDestino', label: 'Editar Vacaciones y Destino' },
+            { id: 'canEditTables', label: 'Editar Tablas de Calificaciones/Pagos' },
+            { id: 'canEditSkeleton', label: 'Editar Cuerpo / Esqueleto de Plantillas' },
+            { id: 'canEditDirectPreview', label: 'Edición Directa sobre la Hoja' },
+            { id: 'canEditSigner', label: 'Editar Nombre y Cargo del Firmante' },
+            { id: 'canImportExcel', label: 'Importar Base de Alumnos (Excel)' },
+            { id: 'canManagePeriods', label: 'Administrar Periodos Escolares' },
+            { id: 'canDownloadPrint', label: 'Descargar PDF e Imprimir' }
+        ];
+
         const DEFAULT_DOC_TEMPLATES = {
             estudios: {
                 asunto: 'Constancia de Estudios',
-                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que, según los archivos que obran en esta institución educativa, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} cursando el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b>, plan {PLAN}, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, correspondiente al periodo escolar comprendido <b>{FECHAS_PERIODO}</b>.</p>\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente constancia en la ciudad de <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
+                folioBold: true,
+                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que, según los archivos que obran en esta institución educativa, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} cursando el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b>, plan {PLAN}, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, correspondiente al periodo escolar comprendido <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente constancia en la ciudad de <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
             },
             periodo_vacacional: {
                 asunto: 'Constancia de Estudios y Periodo Vacacional',
-                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), dentro del ciclo escolar <b>{FECHAS_PERIODO}</b>, {PERIODO_VACACIONAL}.</p>\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
+                folioBold: true,
+                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), dentro del ciclo escolar <b>{FECHAS_PERIODO}</b>, {PERIODO_VACACIONAL}.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
             },
             calificaciones: {
                 asunto: 'Constancia de Estudios con Calificaciones',
-                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>\n{TABLA_CALIFICACIONES}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
+                folioBold: true,
+                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
             },
             bachillerato: {
                 asunto: 'Constancia de Estudios de Bachillerato',
-                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} cursando el <b>{GRADO}</b> de <b>BACHILLERATO GENERAL</b>, durante el periodo <b>{FECHAS_PERIODO}</b>:</p>\n{TABLA_CALIFICACIONES}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
+                folioBold: true,
+                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} cursando el <b>{GRADO}</b> de <b>BACHILLERATO GENERAL</b>, correspondiente al periodo escolar <b>{FECHAS_PERIODO}</b>, habiendo obtenido las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
+            },
+            periodos_anteriores: {
+                asunto: 'Constancia de Periodos Anteriores',
+                folioBold: true,
+                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que según los archivos que obran en esta institución educativa, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, <b>{VERBO_PERIODO}</b> el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b>, plan {PLAN}, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, durante el periodo comprendido <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente constancia en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
+            },
+            conclusion_estudios: {
+                asunto: 'Constancia de Conclusión de Estudios',
+                folioBold: true,
+                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que según constancias que obran en el archivo escolar, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, concluyó satisfactoriamente el 100% de las asignaturas y créditos correspondientes al plan de estudios de la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, durante el periodo <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
             },
             kardex: {
                 asunto: 'Historial Académico / Kárdex Oficial',
-                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, certifica el historial académico acumulado de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, matrícula <b>{MATRICULA}</b>, CURP <b>{CURP}</b>, correspondiente a la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>):</p>\n{TABLA_KARDEX}\n<p>A petición de la parte interesada y {NOTA}, se expide el presente historial en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
+                folioBold: true,
+                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, certifica el historial académico acumulado de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, matrícula <b>{MATRICULA}</b>, CURP <b>{CURP}</b>, correspondiente a la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>):</p>{TABLA_KARDEX}<p>A petición de la parte interesada y {NOTA}, se expide el presente historial en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
             },
             montos: {
                 asunto: 'Constancia de Pagos y Colegiaturas',
-                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>\n{TABLA_MONTOS}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
+                folioBold: true,
+                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>{TABLA_MONTOS}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
             },
             resguardo: {
                 asunto: 'Constancia de Resguardo de Documentos',
-                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que en el expediente escolar de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, matrícula <b>{MATRICULA}</b>, de la <b>{LICENCIATURA}</b>, obran en resguardo los siguientes documentos originales:</p>\n{TABLA_RESGUARDO}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
+                folioBold: true,
+                body: '<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que en el expediente escolar de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, matrícula <b>{MATRICULA}</b>, de la <b>{LICENCIATURA}</b>, obran en resguardo los siguientes documentos originales:</p>{TABLA_RESGUARDO}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>'
             }
         };
 
         function buildDefaultProfilesList() {
             return [
-                { id: 'admin', name: 'KIKE', roleLabel: 'Administrador', code: '12', isAdmin: true, permissions: buildDefaultUserPermissions(true) },
-                { id: 'UAMP01', name: 'Operador Control Escolar 01', roleLabel: 'Operador', code: '1', isAdmin: false, permissions: buildDefaultUserPermissions(false) },
-                { id: 'UAMP02', name: 'Operador Control Escolar 02', roleLabel: 'Operador', code: 'UAMP02', isAdmin: false, permissions: buildDefaultUserPermissions(false) }
+                {
+                    id: 'admin',
+                    name: 'KIKE',
+                    roleLabel: 'Administrador',
+                    code: '12',
+                    isAdmin: true,
+                    permissions: buildDefaultUserPermissions(true)
+                },
+                {
+                    id: 'UAMP01',
+                    name: 'TITO DOUBLE P',
+                    roleLabel: 'Operador',
+                    code: '1',
+                    isAdmin: false,
+                    permissions: buildDefaultUserPermissions(false)
+                }
             ];
+        }
+
+        function toggleCamposPeriodoAnterior(docType) {
+            const grupoVerbo = document.getElementById('grupoVerboPeriodoAnterior');
+            if (!grupoVerbo) return;
+            if (docType === 'periodos_anteriores') {
+                grupoVerbo.classList.remove('hidden');
+            } else {
+                grupoVerbo.classList.add('hidden');
+            }
         }
 
         let appState = {
@@ -1908,6 +1963,7 @@
                 plan: document.getElementById('inpPlanEstudios')?.value ?? '',
                 fechasPeriodo: document.getElementById('inpPeriodoEscolarEditable')?.value ?? '',
                 periodoVacacional: document.getElementById('inpPeriodoVacacional')?.value ?? '',
+                verboPeriodo: document.getElementById('selectVerboPeriodo')?.value ?? 'cursó',
                 nota: document.getElementById('inpDestinoNota')?.value ?? '',
                 lugar: document.getElementById('inpLugarExpedicion')?.value ?? '',
                 fecha: document.getElementById('inpFechaExpedicionTexto')?.value ?? ''
@@ -2374,6 +2430,7 @@
 
         function selectDocType(docType) {
             appState.currentDocType = docType || 'estudios';
+            toggleCamposPeriodoAnterior(appState.currentDocType);
             const tpl = appState.templates?.[appState.currentDocType] || DEFAULT_DOC_TEMPLATES[appState.currentDocType] || DEFAULT_DOC_TEMPLATES.estudios;
 
             document.querySelectorAll('.doc-type-btn').forEach(btn => {
@@ -3547,6 +3604,7 @@
             replaceTextAcrossNodes(prev.plan, curr.plan);
             replaceTextAcrossNodes(prev.fechasPeriodo, curr.fechasPeriodo);
             replaceTextAcrossNodes(prev.periodoVacacional, curr.periodoVacacional);
+            replaceTextAcrossNodes(prev.verboPeriodo, curr.verboPeriodo);
             replaceTextAcrossNodes(prev.nota, curr.nota);
             replaceTextAcrossNodes(prev.lugar, curr.lugar);
             replaceTextAcrossNodes(prev.fecha, curr.fecha);
@@ -3660,6 +3718,7 @@
                     .replace(/\{FECHA_RVOE_TEXTO\}/g, fechaRvoeTexto)
                     .replace(/\{FECHAS_PERIODO\}/g, escapeHtml(curr.fechasPeriodo))
                     .replace(/\{PERIODO_VACACIONAL\}/g, escapeHtml(curr.periodoVacacional))
+                    .replace(/\{VERBO_PERIODO\}/g, escapeHtml(curr.verboPeriodo))
                     .replace(/\{NOTA\}/g, escapeHtml(curr.nota))
                     .replace(/\{LUGAR\}/g, escapeHtml(curr.lugar))
                     .replace(/\{FECHA\}/g, escapeHtml(curr.fecha))
