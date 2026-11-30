@@ -1094,82 +1094,201 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- 3. DATOS DEL ALUMNO Y PROGRAMA ACADÉMICO -->
+                <div id="panelSectionStudentData" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">3. Datos del Alumno y Programa</h2>
+                        <button type="button" onclick="openDatabaseVaultModal()" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-900 text-[11px] font-bold">Buscar Alumno</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre Completo del Alumno(a)</label>
+                            <input type="text" id="inpNombre" value="GOMEZ AMORES ENRIQUE" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Género (el alumno / la alumna)</label>
+                            <select id="selGeneroAlumno" onchange="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
+                                <option value="M" selected>Masculino (el alumno / inscrito)</option>
+                                <option value="F">Femenino (la alumna / inscrita)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Matrícula</label>
+                            <input type="text" id="inpMatricula" value="2211899" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">CURP</label>
+                            <input type="text" id="inpCurp" value="GOAE020514HPLRMR09" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono uppercase">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Seleccionar Licenciatura del Catálogo</label>
+                            <select id="selLicenciaturaCatalogo" onchange="syncMajorFieldsFromSelect(); markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-blue-950"></select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre de Licenciatura en Constancia</label>
+                            <input type="text" id="inpNombreLicenciaturaEditable" value="LICENCIATURA EN DERECHO" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Número de RVOE</label>
+                            <input type="text" id="inpRvoeEditable" value="20180945" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Fecha de RVOE</label>
+                            <input type="text" id="inpFechaRvoeEditable" value="24 de agosto de 2018" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Grado / Semestre / Cuatrimestre</label>
+                            <input type="text" id="inpPeriodoGrado" value="7° semestre" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Plan de Estudios</label>
+                            <input type="text" id="inpPlanEstudios" value="Semestral" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Periodo Escolar (Catálogo)</label>
+                            <select id="selPeriodoCatalogo" onchange="syncAcademicPeriodInputFromSelect(); markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold"></select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Fechas del Periodo Escolar</label>
+                            <input type="text" id="inpPeriodoEscolarEditable" value="del 18 de agosto de 2025 al 16 de enero de 2026" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+                        </div>
+                        <div id="grupoVerboPeriodoAnterior" class="hidden sm:col-span-2 p-2.5 bg-amber-50 border border-amber-200 rounded-xl">
+                            <label for="selectVerboPeriodo" class="block text-[11px] font-extrabold text-amber-900 uppercase mb-1">Estatus de Trayectoria (Periodo Anterior)</label>
+                            <select id="selectVerboPeriodo" onchange="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-800">
+                                <option value="cursó">cursó (periodo específico concluido)</option>
+                                <option value="cursó hasta">cursó hasta (último grado/semestre alcanzado)</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Texto de Periodo Vacacional</label>
+                            <input type="text" id="inpPeriodoVacacional" value="contando con periodo vacacional decembrino del 19 de diciembre de 2025 al 05 de enero de 2026" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Destino / Fines de Expedición ({NOTA})</label>
+                            <input type="text" id="inpDestinoNota" value="para los fines legales y administrativos que a él(ella) convengan" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. TABLAS DINÁMICAS (CALIFICACIONES / KÁRDEX / PAGOS / RESGUARDO) -->
+                <div id="panelSectionDynamicTables" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">4. Tablas del Documento</h2>
+                        <div class="flex gap-1">
+                            <button type="button" data-table-tab="calificaciones" onclick="switchDynamicTableEditorTab('calificaciones')" class="dyn-tbl-tab px-2 py-1 rounded-lg bg-blue-950 text-white text-[10px] font-extrabold">Calif.</button>
+                            <button type="button" data-table-tab="kardex" onclick="switchDynamicTableEditorTab('kardex')" class="dyn-tbl-tab px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold">Kárdex</button>
+                            <button type="button" data-table-tab="montos" onclick="switchDynamicTableEditorTab('montos')" class="dyn-tbl-tab px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold">Pagos</button>
+                            <button type="button" data-table-tab="resguardo" onclick="switchDynamicTableEditorTab('resguardo')" class="dyn-tbl-tab px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold">Resguardo</button>
+                        </div>
+                    </div>
+                    <div id="dynamicTableEditorBody" class="space-y-2"></div>
+                </div>
+
+                <!-- 5. CUERPO DE LA CONSTANCIA Y FIRMANTE -->
+                <div id="panelSectionSkeleton" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">5. Cuerpo de la Constancia y Firmante</h2>
+                            <span id="skeletonDraftStatusBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold">Borrador sin guardar</span>
+                        </div>
+                        <button type="button" onclick="saveLeftPanelSkeletonBody(this)" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shadow-sm transition">
+                            Guardar Cuerpo
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-1">
+                        <button type="button" onclick="insertSkeletonVariable('{NOMBRE}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{NOMBRE}</button>
+                        <button type="button" onclick="insertSkeletonVariable('{MATRICULA}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{MATRICULA}</button>
+                        <button type="button" onclick="insertSkeletonVariable('{CURP}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{CURP}</button>
+                        <button type="button" onclick="insertSkeletonVariable('{LICENCIATURA}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{LICENCIATURA}</button>
+                        <button type="button" onclick="insertSkeletonVariable('{RVOE}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{RVOE}</button>
+                        <button type="button" onclick="insertSkeletonVariable('{GRADO}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{GRADO}</button>
+                        <button type="button" onclick="insertSkeletonVariable('{FECHAS_PERIODO}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{FECHAS_PERIODO}</button>
+                        <button type="button" onclick="insertSkeletonVariable('{VERBO_PERIODO}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{VERBO_PERIODO}</button>
+                        <button type="button" onclick="insertSkeletonVariable('{LUGAR}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{LUGAR}</button>
+                        <button type="button" onclick="insertSkeletonVariable('{FECHA}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{FECHA}</button>
+                    </div>
+                    <textarea id="txtCustomFormatBody" rows="6" oninput="setSkeletonDraftDirtyState(true)" placeholder="Redacción del cuerpo de la constancia..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono leading-relaxed"></textarea>
+                    <div class="pt-2 border-t border-slate-100 space-y-2">
+                        <label class="block text-[11px] font-bold text-slate-600">Datos del Firmante Autorizado</label>
+                        <input type="text" id="inpFirmanteNombre" value="LIC. GISELLE SELENE LÓPEZ SÁNCHEZ" oninput="setSkeletonDraftDirtyState(true)" placeholder="Nombre completo del firmante" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+                        <div class="flex gap-1.5">
+                            <input type="text" id="inpFirmanteCargo" value="CONTROL ESCOLAR" oninput="setSkeletonDraftDirtyState(true)" placeholder="Cargo del firmante" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+                            <button type="button" onclick="saveAndPersistSignerData(this)" class="px-3.5 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold transition">
+                                Guardar
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
-            <!-- COLUMNA DERECHA: HOJA OFICIAL EN VIVO -->
-            <section class="flex-1 min-w-0 w-full md:sticky md:top-20 flex flex-col items-center self-start">
-                <div class="w-full mb-3 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                        <span>Vista Previa Tamaño Carta (215.9mm × 279.4mm)</span>
-                    </div>
+            <!-- COLUMNA DERECHA: HOJA DE VISTA PREVIA OFICIAL -->
+            <section class="flex-1 min-w-0 flex flex-col items-center gap-3">
+                <div class="w-full bg-white rounded-2xl border border-slate-200 px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                            <button type="button" id="btnZoomFullPage" onclick="setPreviewZoomMode('fullpage')" title="Visualizar hoja completa en pantalla" class="px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition">
-                                Hoja Completa
-                            </button>
-                            <button type="button" id="btnZoomFitWidth" onclick="setPreviewZoomMode('fitwidth')" title="Ajustar al ancho del panel derecho" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition">
-                                Ajustar Ancho
-                            </button>
-                            <button type="button" id="btnZoom100" onclick="setPreviewZoomMode('100')" title="Tamaño real 100%" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition">
-                                100%
-                            </button>
-                            <button type="button" onclick="stepPreviewZoom(-0.08)" title="Alejar zoom" class="px-2 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-extrabold">−</button>
-                            <span id="previewZoomPercentLabel" class="px-1.5 text-[11px] font-mono font-extrabold text-blue-950">48%</span>
-                            <button type="button" onclick="stepPreviewZoom(0.08)" title="Acercar zoom" class="px-2 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-extrabold">+</button>
+                        <button type="button" id="btnZoomFullPage" onclick="setPreviewZoomMode('fullpage')" class="px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold transition">Hoja Completa</button>
+                        <button type="button" id="btnZoomFitWidth" onclick="setPreviewZoomMode('fitwidth')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition">Ancho</button>
+                        <button type="button" id="btnZoom100" onclick="setPreviewZoomMode('100')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white text-[11px] font-bold transition">100%</button>
+                        <button type="button" onclick="stepPreviewZoom(-0.08)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">-</button>
+                        <span id="previewZoomPercentLabel" class="text-[11px] font-mono font-bold text-slate-600 px-1">72%</span>
+                        <button type="button" onclick="stepPreviewZoom(0.08)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">+</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-xl border border-slate-200">
+                            <span class="text-[10px] font-bold text-slate-600">Interlineado:</span>
+                            <select id="inpDocLineHeight" onchange="applyLineHeightToSelectedContent(this.value)" class="bg-white border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-bold">
+                                <option value="0.1">0.1</option>
+                                <option value="0.2">0.2</option>
+                                <option value="0.3">0.3</option>
+                                <option value="0.4">0.4</option>
+                                <option value="0.5">0.5</option>
+                                <option value="0.6">0.6</option>
+                                <option value="0.7">0.7</option>
+                                <option value="0.8">0.8</option>
+                                <option value="0.9">0.9</option>
+                                <option value="1.0">1.0</option>
+                                <option value="1.1">1.1</option>
+                                <option value="1.2">1.2</option>
+                                <option value="1.3" selected>1.3</option>
+                                <option value="1.4">1.4</option>
+                                <option value="1.5">1.5</option>
+                                <option value="1.6">1.6</option>
+                                <option value="1.7">1.7</option>
+                                <option value="1.8">1.8</option>
+                                <option value="1.9">1.9</option>
+                            </select>
                         </div>
-                        <label class="text-[11px] font-semibold text-slate-500 ml-1">Interlineado:</label>
-                        <select id="inpDocLineHeight" onfocus="savePreviewSelectionRange()" onchange="applyLineHeightToSelectedContent(this.value)" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-slate-50">
-                            <option value="0.1">0.1</option>
-                            <option value="0.2">0.2</option>
-                            <option value="0.3">0.3</option>
-                            <option value="0.4">0.4</option>
-                            <option value="0.5">0.5</option>
-                            <option value="0.6">0.6</option>
-                            <option value="0.7">0.7</option>
-                            <option value="0.8">0.8</option>
-                            <option value="0.9">0.9</option>
-                            <option value="1.0">1.0</option>
-                            <option value="1.1">1.1</option>
-                            <option value="1.2">1.2</option>
-                            <option value="1.3" selected="">1.3</option>
-                            <option value="1.4">1.4</option>
-                            <option value="1.5">1.5</option>
-                            <option value="1.6">1.6</option>
-                            <option value="1.7">1.7</option>
-                            <option value="1.8">1.8</option>
-                            <option value="1.9">1.9</option>
-                        </select>
-                        <div class="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-lg border border-slate-200" title="Espacio libre entre ATENTAMENTE y la línea del firmante (px)">
-                            <label for="inpAtentamenteGap" class="text-[11px] font-semibold text-slate-600">Espacio Firma:</label>
-                            <input type="range" id="inpAtentamenteGapRange" min="0" max="240" value="42" oninput="updateAtentamenteSpacing(this.value)" class="w-16 accent-blue-950 cursor-pointer">
-                            <input type="number" id="inpAtentamenteGap" min="0" value="42" oninput="updateAtentamenteSpacing(this.value)" class="w-14 px-1 py-0.5 rounded border border-slate-300 bg-white text-[11px] font-mono font-bold text-center">
-                            <span class="text-[10px] text-slate-500">px</span>
+                        <div class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-xl border border-slate-200">
+                            <span class="text-[10px] font-bold text-slate-600">Espacio Firma:</span>
+                            <input type="range" id="inpAtentamenteGapRange" min="0" max="240" value="42" oninput="updateAtentamenteSpacing(this.value)" class="w-16 accent-blue-950">
+                            <input type="number" id="inpAtentamenteGap" min="0" value="42" oninput="updateAtentamenteSpacing(this.value)" class="w-14 px-1 py-0.5 rounded border border-slate-300 text-[11px] font-mono font-bold text-center">
                         </div>
-                        <button type="button" onclick="saveDirectPreviewSkeletonChanges()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                        <button type="button" onclick="copyDocumentTextCommand()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">Copiar Texto</button>
+                        <button type="button" onclick="saveDirectPreviewSkeletonChanges()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition">
                             Guardar Esqueleto y Firmante
-                        </button>
-                        <button type="button" onclick="copyDocumentTextCommand()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-                            Copiar Texto
                         </button>
                     </div>
                 </div>
 
-                <div id="constanciaPreviewViewport" class="w-full overflow-auto p-6 flex justify-center items-start bg-slate-300/80 rounded-3xl border border-slate-300 min-h-[620px]">
-                    <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transition: transform 0.15s; transform: scale(0.479);">
-                        <div id="constanciaPaper" contenteditable="true" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="markPaperSheetDraftOnly()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onmouseup="handleTableColumnMouseUp(event); handlePreviewTextSelection();" onkeyup="handlePreviewTextSelection()" class="constancia-sheet" style="line-height: 1.3; outline: none; cursor: text;">
-                            <div id="constanciaPaperInner" style="transform: scale(1); width: 100%; height: auto;">
+                <div id="constanciaPreviewViewport" class="w-full overflow-auto bg-slate-300/80 rounded-3xl p-5 flex justify-center items-start min-h-[620px]">
+                    <div id="constanciaPaperScaleWrapper" style="transform-origin: top center;">
+                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" onmouseup="handlePreviewTextSelection(); handleTableColumnMouseUp();" onkeyup="handlePreviewTextSelection()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="markPaperSheetDraftOnly()">
+                            <div id="constanciaPaperInner">
                                 <div id="docPreviewTopAndBodyWrapper">
-                                    <div id="docPreviewHeaderBlock" style="text-align: right; font-size: 9.5pt; line-height: 1.35; margin-bottom: 10px;"><div style="margin: 0px; padding: 0px; line-height: 1.35;" id="docPreviewFolio"><b>DIR.C.E. 552/2025</b></div><div id="docPreviewHeaderAsunto" style="margin: 0px; padding: 0px; line-height: 1.35;"><b>Asunto: Constancia de Estudios</b></div><div id="docPreviewHeaderDate" style="margin: 0px; padding: 0px; line-height: 1.35;"><b>Teziutlán, Puebla, 26 de Noviembre de 2026</b></div></div>
-
-                                    <div id="docPreviewSalutationBlock" style="margin-bottom: 14px; font-size: 10.5pt; font-weight: 700; letter-spacing: 0.3px; line-height: 1.35; text-align: left;"><div id="docPreviewSaludoL1">A QUIEN CORRESPONDA</div><div id="docPreviewSaludoL2">P R E S E N T E</div></div>
-
-                                    <div id="docDynamicBody" style="outline:none;"><p>                          La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo:21MSU1276W, hace constar que el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b>,inscrito en esta Institución, en la <b>LICENCIATURA EN DERECHO</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, cursa el 7° semestre a partir <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>, correspondiente al ciclo escolar 2026/2027.<br></p><p><span style="font-size: 4pt;"><span style="font-size: 11pt;"><br></span></span></p><p><span style="font-size: 4pt;"><span style="font-size: 11pt;"><br></span></span></p><p><span style="font-size: 4pt;"><span style="font-size: 11pt;">Sin más por el momento y para los fines del interesado se extiende la presente.<br><br><br></span></span></p></div>
+                                    <div id="docPreviewHeaderBlock" style="text-align: right; margin-bottom: 14px; font-size: 10.5pt; line-height: 1.35;">
+                                        <div id="docPreviewFolio" style="font-weight: 700; margin: 0; padding: 0; line-height: 1.35;"><b>DIR.C.E. 552/2025</b></div>
+                                        <div id="docPreviewHeaderAsunto" style="margin: 0; padding: 0; line-height: 1.35;"><b>Asunto:</b> Constancia de Estudios</div>
+                                        <div id="docPreviewHeaderDate" style="margin: 0; padding: 0; line-height: 1.35;">Teziutlán, Puebla, 26 de Noviembre de 2026</div>
+                                    </div>
+                                    <div id="docPreviewSalutationBlock" style="margin-bottom: 14px; font-size: 10.5pt; font-weight: 700; letter-spacing: 0.3px; line-height: 1.35; text-align: left;">
+                                        <div id="docPreviewSaludoL1">A QUIEN CORRESPONDA</div>
+                                        <div id="docPreviewSaludoL2">P R E S E N T E</div>
+                                    </div>
+                                    <div id="docDynamicBody"></div>
                                 </div>
-
-                                <div id="docPreviewSignatureBlock" style="margin-top: 4em; padding-bottom: 0px;">
-                                    <div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 0px;">A T E N T A M E N T E</div>
-                                    <div id="docPreviewSignatureSpacer" style="text-align: center; font-size: 12pt; line-height: 1.3; min-height: 12px;"><div style="line-height: 1.3;"><br></div><div style="line-height: 1.3;"><br></div></div>
+                                <div id="docPreviewSignatureBlock" style="margin-top: 22px; text-align: center;">
+                                    <div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;">A T E N T A M E N T E</div>
+                                    <div id="docPreviewSignatureSpacer" style="text-align: center; font-size: 12pt; line-height: 1.3;"></div>
                                     <div id="docPreviewSignerLineBox" style="min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;">
                                         <div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>
                                         <div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;">CONTROL ESCOLAR</div>
@@ -1587,6 +1706,64 @@
             { id: 'canManagePeriods', label: 'Administrar Periodos Escolares' },
             { id: 'canDownloadPrint', label: 'Descargar PDF e Imprimir' }
         ];
+
+        function buildDefaultUserPermissions(isAdmin = false) {
+            const allowedDocs = {};
+            ALL_DOC_TYPES_META.forEach(d => { allowedDocs[d.id] = true; });
+            const fields = {};
+            USER_FIELD_PERMISSIONS_META.forEach(f => {
+                if (isAdmin) {
+                    fields[f.id] = true;
+                } else {
+                    fields[f.id] = !['canEditSkeleton', 'canEditSigner', 'canManagePeriods'].includes(f.id);
+                }
+            });
+            return { allowedDocs, fields };
+        }
+
+        function setSkeletonDraftDirtyState(isDirty) {
+            hasUnsavedSkeletonDraft = Boolean(isDirty);
+            const badge = document.getElementById('skeletonDraftStatusBadge');
+            if (badge) {
+                badge.classList.toggle('hidden', !hasUnsavedSkeletonDraft);
+            }
+        }
+
+        function appendGithubLog(msg) {
+            const logEl = document.getElementById('githubPipelineLog');
+            if (logEl) logEl.textContent = msg;
+        }
+
+        function toggleGithubTokenVisibility() {
+            const inp = document.getElementById('inpGithubToken');
+            if (!inp) return;
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        }
+
+        function onGithubTokenAutoConnect() {
+            saveGithubInputsToState();
+        }
+
+        async function saveAndVerifyGithubToken(btnEl = null) {
+            saveGithubInputsToState();
+            persistBaseState(false);
+            await runAutomatedGithubPipeline(btnEl, false, false);
+        }
+
+        function openGithubTokenGeneratorAndAutoLink() {
+            window.open('https://github.com/settings/tokens/new?scopes=repo&description=SISTEMA_BUBU_UAMP', '_blank');
+        }
+
+        async function pasteTokenFromClipboardAndPublish(btnEl = null) {
+            try {
+                const txt = await navigator.clipboard.readText();
+                if (txt && document.getElementById('inpGithubToken')) {
+                    document.getElementById('inpGithubToken').value = txt.trim();
+                    saveGithubInputsToState();
+                }
+            } catch (e) {}
+            await runAutomatedGithubPipeline(btnEl, true, false);
+        }
 
         const DEFAULT_DOC_TEMPLATES = {
             estudios: {
@@ -2562,6 +2739,15 @@
 
             lastAppliedPreviewValues = { ...curr };
 
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (bodyContainer && !hasUnsavedSkeletonDraft) {
+                const docType = appState.currentDocType || 'estudios';
+                const tpl = appState.templates?.[docType] || DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios;
+                if (tpl && tpl.body) {
+                    bodyContainer.innerHTML = interpolateTemplateVariables(tpl.body, curr);
+                }
+            }
+
             if (document.getElementById('docPreviewFirmanteNombre')) {
                 const draftSignerName = document.getElementById('inpFirmanteNombre')?.value ?? appState.signer?.name ?? '';
                 document.getElementById('docPreviewFirmanteNombre').textContent = draftSignerName;
@@ -2936,6 +3122,7 @@ window.onload = function() {
 
         function selectDocType(docType) {
             appState.currentDocType = docType;
+            toggleCamposPeriodoAnterior(docType);
             if (!appState.templates) appState.templates = JSON.parse(JSON.stringify(DEFAULT_DOC_TEMPLATES));
             if (!appState.templates[docType]) {
                 appState.templates[docType] = JSON.parse(JSON.stringify(DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios));
@@ -2956,15 +3143,19 @@ window.onload = function() {
             if (document.getElementById('inpAsuntoConstancia')) {
                 document.getElementById('inpAsuntoConstancia').value = tpl.asunto || '';
             }
+            if (document.getElementById('txtCustomFormatBody')) {
+                document.getElementById('txtCustomFormatBody').value = tpl.body || '';
+            }
 
             const bodyContainer = document.getElementById('docDynamicBody');
             if (bodyContainer && tpl.body) {
-                bodyContainer.innerHTML = tpl.body
-                    .replace(/\{TABLA_CALIFICACIONES\}/g, buildGradesTableHtml())
-                    .replace(/\{TABLA_MONTOS\}/g, buildMontosTableHtml())
-                    .replace(/\{TABLA_KARDEX\}/g, buildKardexTableHtml())
-                    .replace(/\{TABLA_RESGUARDO\}/g, buildResguardoTableHtml());
+                bodyContainer.innerHTML = interpolateTemplateVariables(tpl.body, getCurrentPanelValuesSnapshot());
             }
+
+            if (docType === 'kardex') switchDynamicTableEditorTab('kardex');
+            else if (docType === 'montos') switchDynamicTableEditorTab('montos');
+            else if (docType === 'resguardo') switchDynamicTableEditorTab('resguardo');
+            else switchDynamicTableEditorTab('calificaciones');
 
             if (tpl.spacing) {
                 if (tpl.spacing.headerHtml && document.getElementById('docPreviewHeaderBlock')) {
@@ -3402,125 +3593,171 @@ window.onload = function() {
 
         function renderPeriodsUI() {
             renderAdminPeriodsList();
+            const selPer = document.getElementById('selPeriodoCatalogo');
+            if (selPer) {
+                const prev = selPer.value;
+                selPer.innerHTML = (appState.periods || []).map((p, idx) =>
+                    `<option value="${idx}">${escapeHtml(p.name)} (${escapeHtml(p.dates)})</option>`
+                ).join('');
+                if (prev && selPer.options[Number(prev)]) selPer.value = prev;
+            }
+            const selMaj = document.getElementById('selLicenciaturaCatalogo');
+            if (selMaj) {
+                const prevM = selMaj.value;
+                selMaj.innerHTML = (appState.majors || []).map((m, idx) =>
+                    `<option value="${idx}">${escapeHtml(m.name)} (RVOE ${escapeHtml(m.rvoe)})</option>`
+                ).join('');
+                if (prevM && selMaj.options[Number(prevM)]) selMaj.value = prevM;
+            }
         }
 
-        function syncAcademicPeriodInputFromSelect() {}
+        function syncMajorFieldsFromSelect() {
+            const idx = parseInt(document.getElementById('selLicenciaturaCatalogo')?.value || '0', 10);
+            const m = appState.majors?.[idx];
+            if (!m) return;
+            if (document.getElementById('inpNombreLicenciaturaEditable')) document.getElementById('inpNombreLicenciaturaEditable').value = m.name || '';
+            if (document.getElementById('inpRvoeEditable')) document.getElementById('inpRvoeEditable').value = m.rvoe || '';
+            if (document.getElementById('inpFechaRvoeEditable')) document.getElementById('inpFechaRvoeEditable').value = m.rvoeDate || '';
+            if (document.getElementById('inpPlanEstudios')) document.getElementById('inpPlanEstudios').value = m.plan || 'Semestral';
+        }
 
-        function captureFullPaperLayoutToTemplate(docType, alsoSaveBody = true) {
+        function syncAcademicPeriodInputFromSelect() {
+            const idx = parseInt(document.getElementById('selPeriodoCatalogo')?.value || '0', 10);
+            const p = appState.periods?.[idx];
+            if (!p) return;
+            if (document.getElementById('inpPeriodoEscolarEditable')) document.getElementById('inpPeriodoEscolarEditable').value = p.dates || '';
+            if (document.getElementById('inpPeriodoVacacional') && p.vacation) document.getElementById('inpPeriodoVacacional').value = p.vacation;
+        }
+
+        function interpolateTemplateVariables(rawBody, curr) {
+            const isFem = curr.genero === 'F';
+            const articulo = isFem ? 'la alumna' : 'el alumno';
+            const inscrito = isFem ? 'inscrita' : 'inscrito';
+            const fechaRvoeTexto = curr.rvoeFecha ? ` de fecha ${escapeHtml(curr.rvoeFecha)}` : '';
+            return String(rawBody || '')
+                .replace(/\{ARTICULO_ALUMNO\}/g, articulo)
+                .replace(/\{INSCRITO_GENERO\}/g, inscrito)
+                .replace(/\{NOMBRE\}/g, escapeHtml(curr.nombre))
+                .replace(/\{MATRICULA\}/g, escapeHtml(curr.matricula))
+                .replace(/\{CURP\}/g, escapeHtml(curr.curp))
+                .replace(/\{LICENCIATURA\}/g, escapeHtml(curr.lic))
+                .replace(/\{RVOE\}/g, escapeHtml(curr.rvoe))
+                .replace(/\{FECHA_RVOE_TEXTO\}/g, fechaRvoeTexto)
+                .replace(/\{GRADO\}/g, escapeHtml(curr.grado))
+                .replace(/\{PLAN\}/g, escapeHtml(curr.plan))
+                .replace(/\{FECHAS_PERIODO\}/g, escapeHtml(curr.fechasPeriodo))
+                .replace(/\{PERIODO_VACACIONAL\}/g, escapeHtml(curr.periodoVacacional))
+                .replace(/\{VERBO_PERIODO\}/g, escapeHtml(curr.verboPeriodo || 'cursó'))
+                .replace(/\{NOTA\}/g, escapeHtml(curr.nota))
+                .replace(/\{LUGAR\}/g, escapeHtml(curr.lugar))
+                .replace(/\{FECHA\}/g, escapeHtml(curr.fecha))
+                .replace(/\{TABLA_CALIFICACIONES\}/g, buildGradesTableHtml())
+                .replace(/\{TABLA_MONTOS\}/g, buildMontosTableHtml())
+                .replace(/\{TABLA_KARDEX\}/g, buildKardexTableHtml())
+                .replace(/\{TABLA_RESGUARDO\}/g, buildResguardoTableHtml());
+        }
+
+        function insertSkeletonVariable(token) {
+            const ta = document.getElementById('txtCustomFormatBody');
+            if (!ta) return;
+            const start = ta.selectionStart || 0;
+            const end = ta.selectionEnd || 0;
+            ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+            ta.focus();
+            ta.selectionStart = ta.selectionEnd = start + token.length;
+            setSkeletonDraftDirtyState(true);
+        }
+
+        async function saveLeftPanelSkeletonBody(btnEl = null) {
+            const docType = appState.currentDocType || 'estudios';
+            const bodyTxt = document.getElementById('txtCustomFormatBody')?.value ?? '';
             if (!appState.templates) appState.templates = JSON.parse(JSON.stringify(DEFAULT_DOC_TEMPLATES));
-            if (!appState.templates[docType]) {
-                appState.templates[docType] = JSON.parse(JSON.stringify(DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios));
-            }
-            sanitizeHeaderBlockStructure();
-            sanitizeSignatureBlockStructure();
-            const tpl = appState.templates[docType];
-            if (!tpl.spacing) tpl.spacing = {};
-            const headerEl = document.getElementById('docPreviewHeaderBlock');
-            const salEl = document.getElementById('docPreviewSalutationBlock');
-            const sigEl = document.getElementById('docPreviewSignatureBlock');
-            const bodyEl = document.getElementById('docDynamicBody');
-            if (headerEl) tpl.spacing.headerHtml = headerEl.innerHTML;
-            if (salEl) tpl.spacing.salutationHtml = salEl.innerHTML;
-            if (sigEl) tpl.spacing.signatureHtml = sigEl.innerHTML;
-            tpl.spacing.lineHeight = document.getElementById('inpDocLineHeight')?.value || '1.3';
-            if (alsoSaveBody && bodyEl) {
-                tpl.body = bodyEl.innerHTML;
-            }
-            tpl.signer = { ...(appState.signer || {}) };
+            if (!appState.templates[docType]) appState.templates[docType] = {};
+            appState.templates[docType].body = bodyTxt;
+            saveResponsibleSignature();
+            setSkeletonDraftDirtyState(false);
+            updateDocument(true);
+            captureFullPaperLayoutToTemplate(docType, false);
+            await commitSourceCodeAndAutoDeploy('Cuerpo de la Constancia', btnEl);
         }
 
-        function toggleGithubTokenVisibility() {
-            const inp = document.getElementById('inpGithubToken');
-            if (!inp) return;
-            inp.type = inp.type === 'password' ? 'text' : 'password';
-        }
-
-        function appendGithubLog(msg) {
-            const logEl = document.getElementById('githubPipelineLog');
-            if (logEl) logEl.textContent = msg;
-        }
-
-        let tokenAutoConnectTimer = null;
-        function onGithubTokenAutoConnect() {
-            saveGithubInputsToState();
-            persistBaseState(false);
-            clearTimeout(tokenAutoConnectTimer);
-            const cfg = getGithubPipelineConfig();
-            if (!cfg.token || cfg.token.length < 15) return;
-            appendGithubLog(`Detectado token para ${cfg.owner}/${cfg.repo}. Verificando y sincronizando en tiempo real...`);
-            tokenAutoConnectTimer = setTimeout(() => {
-                runAutomatedGithubPipeline(null, false, true);
-            }, 600);
-        }
-
-        async function saveAndVerifyGithubToken(btnEl = null) {
-            const cfg = saveGithubInputsToState();
-            if (!cfg.token) {
-                showToast('Pega primero tu token de GitHub en el campo 3.');
-                document.getElementById('inpGithubToken')?.focus();
-                return;
-            }
-            persistBaseState(true);
-            await runAutomatedGithubPipeline(btnEl, false, false);
-        }
-
-        function openGithubTokenGeneratorAndAutoLink() {
-            const cfg = saveGithubInputsToState();
-            const desc = encodeURIComponent(`SISTEMA_BUBU_${cfg.repo || 'CONSTANCIAS'}`);
-            const url = `https://github.com/settings/tokens/new?scopes=repo&description=${desc}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-            const quickBox = document.getElementById('githubRepoTokenQuickBox');
-            if (quickBox) quickBox.classList.remove('hidden');
-            appendGithubLog('1. En la pestaña de GitHub haz clic en "Generate token" y cópialo. 2. Regresa aquí y presiona "Pegar Token y Publicar index.html".');
-            showToast('Se abrió GitHub con el permiso "repo" ya marcado. Genera el token, cópialo y regresa.');
-        }
-
-        async function pasteTokenFromClipboardAndPublish(btnEl = null) {
-            let tokenText = '';
-            try {
-                if (navigator.clipboard && navigator.clipboard.readText) {
-                    tokenText = (await navigator.clipboard.readText()).trim();
-                }
-            } catch (e) {}
-
-            const inp = document.getElementById('inpGithubToken');
-            if (tokenText && (tokenText.startsWith('ghp_') || tokenText.startsWith('github_pat_') || tokenText.length >= 20)) {
-                if (inp) inp.value = tokenText;
-            } else if (inp && inp.value.trim()) {
-                tokenText = inp.value.trim();
-            } else {
-                if (inp) {
-                    inp.focus();
-                    inp.placeholder = 'Presiona Ctrl+V aquí para pegar tu token...';
-                }
-                showToast('Pega tu token en el campo 3 (Ctrl+V) y luego presiona Publicar.');
-                return;
-            }
-
-            saveGithubInputsToState();
-            persistBaseState(false);
-            await runAutomatedGithubPipeline(btnEl, true, false);
-        }
-
-        function buildDefaultUserPermissions(isAdmin = false) {
-            const allowedDocs = {};
-            ALL_DOC_TYPES_META.forEach(d => { allowedDocs[d.id] = true; });
-            const fields = {};
-            USER_FIELD_PERMISSIONS_META.forEach(f => {
-                if (isAdmin) {
-                    fields[f.id] = true;
-                } else {
-                    fields[f.id] = !['canEditSkeleton', 'canEditSigner', 'canManagePeriods'].includes(f.id);
-                }
+        let currentDynamicTableTab = 'calificaciones';
+        function switchDynamicTableEditorTab(tabName) {
+            currentDynamicTableTab = tabName;
+            document.querySelectorAll('.dyn-tbl-tab').forEach(btn => {
+                const active = btn.getAttribute('data-table-tab') === tabName;
+                btn.className = active
+                    ? 'dyn-tbl-tab px-2 py-1 rounded-lg bg-blue-950 text-white text-[10px] font-extrabold'
+                    : 'dyn-tbl-tab px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold';
             });
-            return { allowedDocs, fields };
+            renderDynamicTableEditorBody();
         }
 
-        function setSkeletonDraftDirtyState(isDirty) {
-            hasUnsavedSkeletonDraft = Boolean(isDirty);
-            const badge = document.getElementById('skeletonDraftStatusBadge');
-            if (badge) {
-                badge.classList.toggle('hidden', !hasUnsavedSkeletonDraft);
+        function renderDynamicTableEditorBody() {
+            const box = document.getElementById('dynamicTableEditorBody');
+            if (!box) return;
+            if (currentDynamicTableTab === 'calificaciones') {
+                const rows = appState.grades || [];
+                box.innerHTML = `
+                    <div class="max-h-48 overflow-y-auto space-y-1.5">
+                        ${rows.map((r, i) => `
+                            <div class="grid grid-cols-12 gap-1 items-center text-[11px]">
+                                <input type="text" value="${escapeHtml(r.group || '')}" oninput="appState.grades[${i}].group=this.value; updateDocument(true)" placeholder="Gpo" class="col-span-2 px-1.5 py-1 rounded border border-slate-300 text-center">
+                                <input type="text" value="${escapeHtml(r.code || '')}" oninput="appState.grades[${i}].code=this.value; updateDocument(true)" placeholder="Clave" class="col-span-3 px-1.5 py-1 rounded border border-slate-300 font-mono">
+                                <input type="text" value="${escapeHtml(r.subject || '')}" oninput="appState.grades[${i}].subject=this.value; updateDocument(true)" placeholder="Asignatura" class="col-span-5 px-1.5 py-1 rounded border border-slate-300">
+                                <input type="text" value="${escapeHtml(r.score || '')}" oninput="appState.grades[${i}].score=this.value; updateDocument(true)" placeholder="Cal" class="col-span-1 px-1 py-1 rounded border border-slate-300 text-center font-bold">
+                                <button type="button" onclick="appState.grades.splice(${i},1); renderDynamicTableEditorBody(); updateDocument(true)" class="col-span-1 text-rose-600 font-bold">✕</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button type="button" onclick="appState.grades.push({group:'7A',code:'MAT-01',subject:'NUEVA ASIGNATURA',score:'9.0'}); renderDynamicTableEditorBody(); updateDocument(true)" class="w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold">+ Agregar Asignatura</button>
+                `;
+            } else if (currentDynamicTableTab === 'kardex') {
+                const rows = appState.kardex || [];
+                box.innerHTML = `
+                    <div class="max-h-48 overflow-y-auto space-y-1.5">
+                        ${rows.map((r, i) => `
+                            <div class="grid grid-cols-12 gap-1 items-center text-[11px]">
+                                <input type="text" value="${escapeHtml(r.clave || '')}" oninput="appState.kardex[${i}].clave=this.value; updateDocument(true)" placeholder="Clave" class="col-span-2 px-1.5 py-1 rounded border border-slate-300 font-mono">
+                                <input type="text" value="${escapeHtml(r.asignatura || '')}" oninput="appState.kardex[${i}].asignatura=this.value; updateDocument(true)" placeholder="Asignatura" class="col-span-5 px-1.5 py-1 rounded border border-slate-300">
+                                <input type="text" value="${escapeHtml(r.ciclo || '')}" oninput="appState.kardex[${i}].ciclo=this.value; updateDocument(true)" placeholder="Ciclo" class="col-span-3 px-1.5 py-1 rounded border border-slate-300">
+                                <input type="text" value="${escapeHtml(r.calif || '')}" oninput="appState.kardex[${i}].calif=this.value; updateDocument(true)" placeholder="Cal" class="col-span-1 px-1 py-1 rounded border border-slate-300 text-center font-bold">
+                                <button type="button" onclick="appState.kardex.splice(${i},1); renderDynamicTableEditorBody(); updateDocument(true)" class="col-span-1 text-rose-600 font-bold">✕</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button type="button" onclick="appState.kardex.push({clave:'MAT-101',asignatura:'Asignatura',ciclo:'1er. Semestre',calif:'9.5'}); renderDynamicTableEditorBody(); updateDocument(true)" class="w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold">+ Agregar Materia al Kárdex</button>
+                `;
+            } else if (currentDynamicTableTab === 'montos') {
+                const rows = appState.montos || [];
+                box.innerHTML = `
+                    <div class="max-h-48 overflow-y-auto space-y-1.5">
+                        ${rows.map((r, i) => `
+                            <div class="grid grid-cols-12 gap-1 items-center text-[11px]">
+                                <input type="text" value="${escapeHtml(r.concepto || '')}" oninput="appState.montos[${i}].concepto=this.value; updateDocument(true)" placeholder="Concepto" class="col-span-6 px-1.5 py-1 rounded border border-slate-300">
+                                <input type="text" value="${escapeHtml(r.periodo || '')}" oninput="appState.montos[${i}].periodo=this.value; updateDocument(true)" placeholder="Periodo" class="col-span-3 px-1.5 py-1 rounded border border-slate-300">
+                                <input type="number" value="${escapeHtml(r.importe || 0)}" oninput="appState.montos[${i}].importe=Number(this.value||0); updateDocument(true)" placeholder="$" class="col-span-2 px-1.5 py-1 rounded border border-slate-300 font-bold">
+                                <button type="button" onclick="appState.montos.splice(${i},1); renderDynamicTableEditorBody(); updateDocument(true)" class="col-span-1 text-rose-600 font-bold">✕</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button type="button" onclick="appState.montos.push({concepto:'Colegiatura',periodo:'2026',importe:2500}); renderDynamicTableEditorBody(); updateDocument(true)" class="w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold">+ Agregar Concepto de Pago</button>
+                `;
+            } else {
+                const rows = appState.resguardo || [];
+                box.innerHTML = `
+                    <div class="max-h-48 overflow-y-auto space-y-1.5">
+                        ${rows.map((r, i) => `
+                            <div class="grid grid-cols-12 gap-1 items-center text-[11px]">
+                                <input type="text" value="${escapeHtml(r.cantidad || '1')}" oninput="appState.resguardo[${i}].cantidad=this.value; updateDocument(true)" placeholder="Cant" class="col-span-2 px-1.5 py-1 rounded border border-slate-300 text-center">
+                                <input type="text" value="${escapeHtml(r.descripcion || '')}" oninput="appState.resguardo[${i}].descripcion=this.value; updateDocument(true)" placeholder="Documento" class="col-span-6 px-1.5 py-1 rounded border border-slate-300">
+                                <input type="text" value="${escapeHtml(r.serie || '')}" oninput="appState.resguardo[${i}].serie=this.value; updateDocument(true)" placeholder="Folio" class="col-span-3 px-1.5 py-1 rounded border border-slate-300 font-mono">
+                                <button type="button" onclick="appState.resguardo.splice(${i},1); renderDynamicTableEditorBody(); updateDocument(true)" class="col-span-1 text-rose-600 font-bold">✕</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button type="button" onclick="appState.resguardo.push({cantidad:'1',descripcion:'Documento Original',serie:'DOC-001',estado:'En Resguardo'}); renderDynamicTableEditorBody(); updateDocument(true)" class="w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold">+ Agregar Documento en Resguardo</button>
+                `;
             }
         }
 
@@ -3699,6 +3936,169 @@ window.onload = function() {
             }
         }
 
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(String(str));
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin);
+        }
+
+        function base64ToUtf8(b64) {
+            const clean = String(b64 || '').replace(/\s+/g, '');
+            const bin = atob(clean);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) {
+                bytes[i] = bin.charCodeAt(i);
+            }
+            return new TextDecoder().decode(bytes);
+        }
+
+        function buildSelfContainedHtmlPayload() {
+            injectEmbeddedStateIntoCurrentDomScript();
+            return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        }
+
+        function refreshAllUI() {
+            syncLoginUIWithActiveVersion();
+            renderPeriodsUI();
+            renderDynamicTableEditorBody();
+            loadGithubConfigToInputs();
+            loadAdminTemplateEditor();
+            renderAdminMajorsList();
+            renderProfilesManagerList();
+            renderPermissionsMatrixUI();
+            if (document.getElementById('inpFirmanteNombre') && appState.signer?.name) {
+                document.getElementById('inpFirmanteNombre').value = appState.signer.name;
+            }
+            if (document.getElementById('inpFirmanteCargo') && appState.signer?.title) {
+                document.getElementById('inpFirmanteCargo').value = appState.signer.title;
+            }
+        }
+
+        async function runAutomatedGithubPipeline(btnEl = null, shouldPublish = false, silent = false) {
+            const cfg = saveGithubInputsToState();
+            const owner = cfg.owner || 'meamosoyhermoso20-lang';
+            const repo = cfg.repo || 'CONSTANCIAS';
+            const branch = cfg.branch || 'main';
+            const filePath = (cfg.filePath || 'index.html').replace(/^\/+/, '');
+            const { headers, cleanToken } = buildGithubAuthHeaders(cfg.token);
+
+            const statusBadge = document.getElementById('githubLinkStatusBadge');
+            const quickBox = document.getElementById('githubRepoTokenQuickBox');
+
+            if (!cleanToken) {
+                if (quickBox) quickBox.classList.remove('hidden');
+                appendGithubLog(`Repositorio ${owner}/${repo} listo en modo lectura. Ingresa un token con permiso repo para publicar.`);
+                if (!silent) showToast('Ingresa tu token de GitHub con permiso repo para publicar.');
+                return false;
+            }
+
+            if (quickBox) quickBox.classList.add('hidden');
+            if (btnEl) btnEl.disabled = true;
+
+            try {
+                appendGithubLog(`Verificando repositorio ${owner}/${repo} y ramas...`);
+                const repoRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, { headers, cache: 'no-store' });
+                if (!repoRes.ok) {
+                    throw new Error(`No se pudo acceder a ${owner}/${repo} (HTTP ${repoRes.status}). Verifica el token.`);
+                }
+
+                const branchesRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/branches`, { headers, cache: 'no-store' });
+                if (branchesRes.ok) {
+                    const branches = await branchesRes.json();
+                    const selBranch = document.getElementById('selGithubBranch');
+                    if (selBranch && Array.isArray(branches) && branches.length) {
+                        selBranch.innerHTML = branches.map(b => `<option value="${escapeHtml(b.name)}">${escapeHtml(b.name)}</option>`).join('');
+                        if (branches.some(b => b.name === branch)) selBranch.value = branch;
+                    }
+                }
+
+                if (statusBadge) {
+                    statusBadge.textContent = `Vinculado en Tiempo Real · ${owner}/${repo} (${branch}) · v${appState.version || 1}.0`;
+                }
+
+                if (!shouldPublish) {
+                    appendGithubLog(`Conexión verificada correctamente con ${owner}/${repo} en rama ${branch}.`);
+                    if (!silent) showToast(`Repositorio ${owner}/${repo} verificado.`);
+                    return true;
+                }
+
+                appendGithubLog(`Publicando versión v${appState.version || 1}.0 en ${owner}/${repo} (${branch})...`);
+                const putHeaders = { ...headers, 'Content-Type': 'application/json' };
+
+                // 1. Publicar bubu-uamp-state.json
+                let stateSha = '';
+                const stateUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/bubu-uamp-state.json`;
+                const getStateRes = await fetch(`${stateUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
+                if (getStateRes.ok) {
+                    const existingState = await getStateRes.json();
+                    stateSha = existingState.sha || '';
+                }
+
+                const stateJsonStr = JSON.stringify(buildCleanSerializableStateForSourceCode(), null, 2);
+                const statePayload = {
+                    message: `SISTEMA BUBU v${appState.version || 1}.0 - Sincronización de estado`,
+                    content: utf8ToBase64(stateJsonStr),
+                    branch
+                };
+                if (stateSha) statePayload.sha = stateSha;
+
+                const putStateRes = await fetch(stateUrl, {
+                    method: 'PUT',
+                    headers: putHeaders,
+                    body: JSON.stringify(statePayload)
+                });
+                if (!putStateRes.ok) {
+                    throw new Error(`Error al publicar bubu-uamp-state.json (HTTP ${putStateRes.status}).`);
+                }
+
+                // 2. Publicar index.html autocontenido
+                let htmlSha = '';
+                const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
+                const htmlUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+                const getHtmlRes = await fetch(`${htmlUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
+                if (getHtmlRes.ok) {
+                    const existingHtml = await getHtmlRes.json();
+                    htmlSha = existingHtml.sha || '';
+                }
+
+                const htmlPayload = {
+                    message: `SISTEMA BUBU v${appState.version || 1}.0 - Actualización global`,
+                    content: utf8ToBase64(buildSelfContainedHtmlPayload()),
+                    branch
+                };
+                if (htmlSha) htmlPayload.sha = htmlSha;
+
+                const putHtmlRes = await fetch(htmlUrl, {
+                    method: 'PUT',
+                    headers: putHeaders,
+                    body: JSON.stringify(htmlPayload)
+                });
+                if (!putHtmlRes.ok) {
+                    throw new Error(`Error al publicar ${filePath} (HTTP ${putHtmlRes.status}).`);
+                }
+
+                const putHtmlData = await putHtmlRes.json();
+                if (putHtmlData?.content?.sha) {
+                    appState.lastRemoteSha = putHtmlData.content.sha;
+                    persistBaseState(false);
+                    syncLoginUIWithActiveVersion();
+                }
+
+                appendGithubLog(`Publicado en tiempo real v${appState.version || 1}.0 (#${String(appState.lastRemoteSha || '').slice(0, 7)}) en ${owner}/${repo}.`);
+                if (!silent) showToast(`Versión v${appState.version || 1}.0 publicada en tiempo real en GitHub.`);
+                return true;
+            } catch (err) {
+                appendGithubLog(`Error de sincronización GitHub: ${err.message}`);
+                if (!silent) showToast(`Error GitHub: ${err.message}`);
+                return false;
+            } finally {
+                if (btnEl) btnEl.disabled = false;
+            }
+        }
+
         function switchAdminSubTab(subName) {
             document.querySelectorAll('.admin-subtab-panel').forEach(p => p.classList.add('hidden'));
             document.getElementById(`adminSubTab_${subName}`)?.classList.remove('hidden');
@@ -3718,166 +4118,22 @@ window.onload = function() {
             sanitizeSignatureBlockStructure();
             const tpl = appState.templates[docType];
 
-            document.querySelectorAll('.doc-type-btn').forEach(btn => {
-                const active = btn.getAttribute('data-doc-btn') === docType;
-                btn.className = active
-                    ? 'doc-type-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-blue-900 bg-blue-900 text-white text-left transition'
-                    : 'doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition';
-            });
+            const headerBlock = document.getElementById('docPreviewHeaderBlock');
+            const salBlock = document.getElementById('docPreviewSalutationBlock');
+            const sigBlock = document.getElementById('docPreviewSignatureBlock');
+            const bodyContainer = document.getElementById('docDynamicBody');
+            const lineHeight = document.getElementById('inpDocLineHeight')?.value || '1.3';
 
-            const meta = ALL_DOC_TYPES_META.find(m => m.id === docType);
-            if (document.getElementById('currentDocTypeBadge')) {
-                document.getElementById('currentDocTypeBadge').textContent = (meta?.badge || docType).toUpperCase();
-            }
-            if (document.getElementById('inpAsuntoConstancia')) {
-                document.getElementById('inpAsuntoConstancia').value = tpl.asunto || '';
-            }
-            if (document.getElementById('txtCustomFormatBody')) {
-                document.getElementById('txtCustomFormatBody').value = tpl.body || '';
-            }
+            if (!tpl.spacing) tpl.spacing = {};
+            if (headerBlock) tpl.spacing.headerHtml = headerBlock.innerHTML;
+            if (salBlock) tpl.spacing.salutationHtml = salBlock.innerHTML;
+            if (sigBlock) tpl.spacing.signatureHtml = sigBlock.innerHTML;
+            tpl.spacing.lineHeight = lineHeight;
 
-            const signerObj = tpl.signer || appState.signer || { name: 'LIC. GISELLE SELENE LÓPEZ SÁNCHEZ', title: 'CONTROL ESCOLAR' };
-            if (document.getElementById('inpFirmanteNombre')) document.getElementById('inpFirmanteNombre').value = signerObj.name || '';
-            if (document.getElementById('inpFirmanteCargo')) document.getElementById('inpFirmanteCargo').value = signerObj.title || '';
-
-            if (tpl.spacing) {
-                if (tpl.spacing.headerHtml && document.getElementById('docPreviewHeaderBlock')) {
-                    document.getElementById('docPreviewHeaderBlock').innerHTML = tpl.spacing.headerHtml;
-                    sanitizeHeaderBlockStructure();
-                }
-                const salBlock = document.getElementById('docPreviewSalutationBlock');
-                if (salBlock) {
-                    const savedSalHtml = (tpl.spacing.salutationHtml || '').trim();
-                    const tmpDiv = document.createElement('div');
-                    tmpDiv.innerHTML = savedSalHtml;
-                    const hasSalText = tmpDiv.textContent.trim().length > 0;
-                    if (hasSalText) {
-                        salBlock.innerHTML = savedSalHtml;
-                        const l1El = salBlock.querySelector('#docPreviewSaludoL1');
-                        const l2El = salBlock.querySelector('#docPreviewSaludoL2');
-                        if (l1El && document.getElementById('inpSaludoLinea1')) {
-                            document.getElementById('inpSaludoLinea1').value = l1El.textContent.trim();
-                        }
-                        if (l2El && document.getElementById('inpSaludoLinea2')) {
-                            document.getElementById('inpSaludoLinea2').value = l2El.textContent.trim();
-                        }
-                    } else {
-                        if (document.getElementById('inpSaludoLinea1')) document.getElementById('inpSaludoLinea1').value = 'A QUIEN CORRESPONDA';
-                        if (document.getElementById('inpSaludoLinea2')) document.getElementById('inpSaludoLinea2').value = 'P R E S E N T E';
-                        salBlock.innerHTML = '<div id="docPreviewSaludoL1">A QUIEN CORRESPONDA</div><div id="docPreviewSaludoL2">P R E S E N T E</div>';
-                    }
-                }
-                if (tpl.spacing.signatureHtml && document.getElementById('docPreviewSignatureBlock')) {
-                    document.getElementById('docPreviewSignatureBlock').innerHTML = tpl.spacing.signatureHtml;
-                    sanitizeSignatureBlockStructure();
-                }
-                if (tpl.spacing.lineHeight) {
-                    syncLineHeightSelectors(tpl.spacing.lineHeight);
-                }
-            }
-            sanitizeSignatureBlockStructure();
-            updateDocument(true);
-        }
-
-        function utf8ToBase64(str) {
-            return btoa(unescape(encodeURIComponent(str)));
-        }
-
-        function base64ToUtf8(b64) {
-            return decodeURIComponent(escape(atob(String(b64 || '').replace(/\s+/g, ''))));
-        }
-
-        function buildSelfContainedHtmlPayload() {
-            injectEmbeddedStateIntoCurrentDomScript();
-            return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        }
-
-        function refreshAllUI() {
-            syncLoginUIWithActiveVersion();
-            loadGithubConfigToInputs();
-            if (typeof renderAdminMajorsList === 'function') renderAdminMajorsList();
-            if (typeof renderAdminPeriodsList === 'function') renderAdminPeriodsList();
-            if (typeof renderProfilesManagerList === 'function') renderProfilesManagerList();
-            if (typeof renderPermissionsMatrixUI === 'function') renderPermissionsMatrixUI();
-        }
-
-        async function runAutomatedGithubPipeline(btnEl = null, deployChanges = false, silent = false) {
-            const origText = btnEl ? btnEl.textContent : '';
-            if (btnEl) {
-                btnEl.disabled = true;
-                btnEl.textContent = deployChanges ? 'Publicando...' : 'Verificando...';
-            }
-            try {
-                const { owner, repo, token, branch, filePath } = getGithubPipelineConfig();
-                const { headers } = buildGithubAuthHeaders(token);
-
-                const repoRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, { headers, cache: 'no-store' });
-                if (!repoRes.ok) {
-                    throw new Error(`No se pudo acceder al repositorio ${owner}/${repo} (HTTP ${repoRes.status})`);
-                }
-
-                if (!deployChanges) {
-                    appendGithubLog(`Repositorio ${owner}/${repo} verificado correctamente en la rama "${branch}" (v${appState.version || 1}.0).`);
-                    syncLoginUIWithActiveVersion();
-                    if (!silent) showToast(`Repositorio ${owner}/${repo} verificado.`);
-                    return true;
-                }
-
-                if (!token) {
-                    document.getElementById('githubRepoTokenQuickBox')?.classList.remove('hidden');
-                    appendGithubLog('Falta el token personal con permiso "repo" para publicar cambios en GitHub.');
-                    if (!silent) showToast('Ingresa tu token de GitHub con permiso repo para publicar.');
-                    return false;
-                }
-
-                const pushFileToRepo = async (targetFile, textContent, commitMessage) => {
-                    const cleanTarget = targetFile.replace(/^\/+/, '');
-                    const encodedTarget = cleanTarget.split('/').map(encodeURIComponent).join('/');
-                    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedTarget}`;
-                    let currentSha = '';
-                    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
-                    if (getRes.ok) {
-                        const existing = await getRes.json();
-                        currentSha = existing.sha || '';
-                    }
-                    const payload = {
-                        message: commitMessage,
-                        content: utf8ToBase64(textContent),
-                        branch
-                    };
-                    if (currentSha) payload.sha = currentSha;
-
-                    const putRes = await fetch(apiUrl, {
-                        method: 'PUT',
-                        headers: { ...headers, 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (!putRes.ok) {
-                        const errJson = await putRes.json().catch(() => ({}));
-                        throw new Error(errJson.message || `HTTP ${putRes.status}`);
-                    }
-                    return await putRes.json();
-                };
-
-                const cleanState = buildCleanSerializableStateForSourceCode();
-                await pushFileToRepo('bubu-uamp-state.json', JSON.stringify(cleanState, null, 2), `Sync estado global v${appState.version}.0`);
-                const htmlRes = await pushFileToRepo(filePath, buildSelfContainedHtmlPayload(), `Despliegue SISTEMA BUBU v${appState.version}.0`);
-
-                const newSha = htmlRes?.content?.sha || '';
-                if (newSha) appState.lastRemoteSha = newSha;
-                persistBaseState(false);
-                syncLoginUIWithActiveVersion();
-                appendGithubLog(`Publicado con éxito en ${owner}/${repo} (${branch}) · Versión v${appState.version}.0 (#${String(newSha).slice(0, 7)}).`);
-                if (!silent) showToast(`Versión v${appState.version}.0 publicada en tiempo real en GitHub.`);
-                return true;
-            } catch (err) {
-                appendGithubLog(`Error en despliegue GitHub: ${err.message}`);
-                if (!silent) showToast(`Error al publicar en GitHub: ${err.message}`);
-                return false;
-            } finally {
-                if (btnEl) {
-                    btnEl.disabled = false;
-                    btnEl.textContent = origText;
+            if (alsoSaveBody && bodyContainer) {
+                tpl.body = bodyContainer.innerHTML;
+                if (document.getElementById('txtCustomFormatBody')) {
+                    document.getElementById('txtCustomFormatBody').value = tpl.body;
                 }
             }
         }
