@@ -132,8 +132,8 @@
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">
 {
-  "version": 48,
-  "lastRemoteSha": "1fa74a5e69bddb73e2ff57b186741b176c8b9876",
+  "version": 49,
+  "lastRemoteSha": "c28b56feaf1d020ea958626c8aa952f0f113e14b",
   "currentDocType": "estudios",
   "deletedIds": [],
   "githubConfig": {
@@ -888,7 +888,7 @@
     <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
     <div id="toastBanner" class="fixed bottom-5 right-5 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2.5 max-w-md hidden">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-        <span id="toastMessage">Bienvenido(a) KIKE · Sesión sincronizada a la versión v47.0.</span>
+        <span id="toastMessage">Versión v48.0 publicada en GitHub · Commit #c28b56f y vinculada al inicio de sesión.</span>
     </div>
 
     <!-- PESTAÑA FLOTANTE DE FORMATO TIPO WORD AL SELECCIONAR TEXTO EN LA CONSTANCIA -->
@@ -967,19 +967,19 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-extrabold text-sm tracking-tight">SISTEMA BUBU 1.0</span>
-                            <span id="headerActiveRoleBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">Bloqueado · Vinculado a v48.0</span>
+                            <span id="headerActiveRoleBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">Bloqueado · Vinculado a v49.0</span>
                         </div>
                         <p class="text-[11px] text-blue-200">
                             Universidad América Puebla · Control Escolar ·
-                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v48.0</span>
-                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.2 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">En vivo con token · #1fa74a5</span>
+                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v49.0</span>
+                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.2 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">En vivo con token · #c28b56f</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- ACCESO EN LA MISMA PÁGINA CON CÓDIGO EN ASTERISCOS -->
                 <form id="inlineLoginBarForm" onsubmit="return unlockProfileInline(event)" class="flex flex-wrap items-center gap-1.5 bg-blue-900/70 px-2.5 py-1.5 rounded-xl border border-blue-800">
-                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Código de Acceso (v48.0):</span>
+                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Código de Acceso (v49.0):</span>
                     <input type="password" id="inpFrontLoginCode" onfocus="preSyncLatestGlobalVersionBeforeLogin()" placeholder="••••••" autocomplete="new-password" class="w-32 px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-mono font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400">
                     <button type="submit" id="btnInlineUnlock" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer">Iniciar Sesión</button>
                     <button type="button" id="btnInlineLock" onclick="lockWorkspaceSession()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer hidden">
@@ -1022,7 +1022,7 @@
 
             <!-- AVISO DE MODO BLOQUEADO VINCULADO A LA VERSIÓN ACTIVA -->
             <div id="lockedSessionNoticeBar" class="bg-amber-500 text-slate-950 text-xs font-bold px-4 py-1.5 text-center">
-                Inicio de sesión vinculado en tiempo real a la <span id="noticeVersionLabel">Versión v48.0 · #1fa74a5</span>: ingresa tu código de acceso en la barra superior (ej. <b>12</b> para Administrador o <b>1</b> / <b>UAMP02</b> para Operador) para habilitar la edición y emisión de constancias.
+                Inicio de sesión vinculado en tiempo real a la <span id="noticeVersionLabel">Versión v49.0 · #c28b56f</span>: ingresa tu código de acceso en la barra superior (ej. <b>12</b> para Administrador o <b>1</b> / <b>UAMP02</b> para Operador) para habilitar la edición y emisión de constancias.
             </div>
         </header>
 
@@ -1427,7 +1427,7 @@
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Cargo del Responsable</label>
                             <div class="flex gap-1.5">
                                 <input type="text" id="inpFirmanteCargo" value="CONTROL ESCOLAR" oninput="previewSignerDraftLive()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold">
-                                <button type="button" id="btnSaveSignerDirect" onclick="saveAndPersistSignerData(this)" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shrink-0">Guardar</button>
+                                <button type="button" id="btnSaveSignerDirect" onclick="saveAndPersistSignerData(this)" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shrink-0" disabled="">Publicando...</button>
                             </div>
                         </div>
                     </div>
@@ -1523,7 +1523,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Inicio de Sesión Vinculado en Tiempo Real</span>
-                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v48.0 · #1fa74a5</span>
+                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v49.0 · #c28b56f</span>
                         </div>
                         <h2 class="text-lg font-extrabold mt-1">Control Maestro del Administrador por Pestañas y Versionado</h2>
                         <p class="text-xs text-slate-300">Cada cambio guardado actualiza el código fuente e inicia la sincronización en tiempo real con GitHub para que toda la plataforma refleje al instante la nueva versión.</p>
@@ -1950,7 +1950,7 @@
                         <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold uppercase">Despliegue Global Automático</span>
                         <h3 class="text-base font-extrabold text-slate-900 mt-1">Vinculación Paso a Paso con GitHub (Actualización Global en Tiempo Real)</h3>
                     </div>
-                    <span id="githubLinkStatusBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Vinculado en Tiempo Real · meamosoyhermoso20-lang/CONSTANCIAS (main) · v48.0 · #1fa74a5</span>
+                    <span id="githubLinkStatusBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Vinculado en Tiempo Real · meamosoyhermoso20-lang/CONSTANCIAS (main) · v49.0 · #c28b56f</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
