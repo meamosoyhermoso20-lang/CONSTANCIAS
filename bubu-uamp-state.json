@@ -1,6 +1,6 @@
 {
-  "version": 50,
-  "lastRemoteSha": "3da596034bd88ec1b44c99ca2c91b3144ccc8d6b",
+  "version": 48,
+  "lastRemoteSha": "c28b56feaf1d020ea958626c8aa952f0f113e14b",
   "currentDocType": "estudios",
   "deletedIds": [],
   "githubConfig": {
@@ -71,16 +71,17 @@
   "templates": {
     "estudios": {
       "asunto": "Constancia de Estudios",
-      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE010412HPLRND09</b>, se encuentra legalmente inscrito cursando el <b>7° semestre</b> de la <b>LICENCIATURA EN DERECHO</b>, plan Semestral, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, correspondiente al periodo escolar comprendido <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>.</p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\">A petición de<span style=\"font-size: 10.5pt;\"><span style=\"font-size: 11pt;\"> la parte interesada</span></span> y para los fines legales y administrativos que al interesado convengan., se extiende la presente constancia en la ciudad de .</span></span><b>Teziutlán, Puebla</b>, a los <b>26 de Noviembre de 2026<br><br><br></b></p>",
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que, según los archivos que obran en esta institución educativa, el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE010412HPLRND09</b>, se encuentra legalmente inscrito cursando el <b>7° semestre</b> de la <b>LICENCIATURA EN ADMINISTRACIÓN DE EMPRESAS</b>, plan Semestral, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180947</b> de fecha 24 de agosto de 2018, correspondiente al periodo escolar comprendido <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>.</p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\">A petición de<span style=\"font-size: 10.5pt;\"><span style=\"font-size: 11pt;\"> la parte interesada</span></span> y para los fines legales y administrativos que al interesado convengan., se extiende la presente constancia en la ciudad de .</span></span><b>Teziutlán, Puebla</b>, a los <b>26 de Noviembre de 2026<br><br><br></b></p>",
       "spacing": {
-        "headerHtml": "<div style=\"font-weight: 400;\" id=\"docPreviewFolio\">DIR.C.E. 552/2025</div><div id=\"docPreviewHeaderAsunto\"><b>Asunto:</b> Constancia de Estudios</div><div id=\"docPreviewHeaderDate\">Teziutlán, Puebla, 26 de Noviembre de 2026</div>",
+        "headerHtml": "\n                                        <div id=\"docPreviewFolio\" style=\"font-weight: 400;\">DIR.C.E. 552/2025</div>\n                                        <div id=\"docPreviewHeaderAsunto\"><b>Asunto:</b> Constancia de Estudios</div>\n                                        <div id=\"docPreviewHeaderDate\">Teziutlán, Puebla, 26 de Noviembre de 2026</div>\n                                    ",
         "salutationHtml": "<div style=\"\"><br><br><br><span style=\"font-weight: bold;\">A QUIEN CORRESPONDA:</span></div><div style=\"\"><span style=\"font-weight: bold;\">P R E S E N T E<br></span><br><br></div>",
-        "headerMarginBottom": "10px",
-        "salutationMarginBottom": "8px",
-        "signatureMarginTop": "4em",
-        "atentamenteMarginBottom": "42px"
+        "signatureHtml": "\n                                    <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\">\n                                        A T E N T A M E N T E\n                                    </div>\n                                    <div style=\"min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                        <div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                        <div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\">CONTROL ESCOLAR</div>\n                                    </div>\n                                ",
+        "lineHeight": "1.3"
       },
-      "lineHeight": "1.3",
+      "signer": {
+        "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
+        "title": "CONTROL ESCOLAR"
+      },
       "folioBold": false
     },
     "periodo_vacacional": {
