@@ -1,6 +1,6 @@
 {
-  "version": 57,
-  "lastRemoteSha": "d19d569746c7c8023f90059ed6097aa1b3ee833d",
+  "version": 58,
+  "lastRemoteSha": "49669f8ad52cd3d9381f8117a8a6f8ce369b0729",
   "currentDocType": "estudios",
   "deletedIds": [],
   "githubConfig": {
@@ -75,8 +75,8 @@
       "spacing": {
         "headerHtml": "<div style=\"font-weight: 400;\" id=\"docPreviewFolio\"></div>",
         "salutationHtml": "<div style=\"\"></div>",
-        "signatureHtml": "\n                                    <div id=\"docPreviewAtentamente\" style=\"text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;\">\n                                        A T E N T A M E N T E</div><div id=\"docPreviewAtentamente\" style=\"text-align:center; font-weight:800; font-size:12pt; margin-bottom:42px;\"><br></div>\n                                    <div style=\"min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                        <div id=\"docPreviewFirmanteNombre\" style=\"font-weight:800; font-size:12pt; white-space:nowrap; letter-spacing:0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                        <div id=\"docPreviewFirmanteCargo\" style=\"font-weight:700; font-size:12pt; white-space:nowrap;\">CONTROL ESCOLAR</div>\n                                    </div>\n                                ",
-        "lineHeight": "1.4"
+        "signatureHtml": "\n                                    <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\">\n                                        A T E N T A M E N T E</div><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\"><br></div>\n                                    <div style=\"min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                        <div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                        <div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\">CONTROL ESCOLAR</div>\n                                    </div>\n                                ",
+        "lineHeight": "1.3"
       },
       "signer": {
         "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
