@@ -1,7 +1,7 @@
 {
-  "version": 71,
-  "lastRemoteSha": "86ed45f153c4e17ff252910f048c013ce5c34bff",
-  "currentDocType": "estudios",
+  "version": 72,
+  "lastRemoteSha": "b2b28df16e48936582f088321b522c6778fa2afe",
+  "currentDocType": "calificaciones",
   "deletedIds": [],
   "githubConfig": {
     "owner": "meamosoyhermoso20-lang",
@@ -86,19 +86,23 @@
     },
     "periodo_vacacional": {
       "asunto": "Constancia de Estudios y Periodo Vacacional",
-      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), dentro del ciclo escolar <b>{FECHAS_PERIODO}</b>, {PERIODO_VACACIONAL}.</p>\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), dentro del ciclo escolar <b>{FECHAS_PERIODO}</b>, {PERIODO_VACACIONAL}.</p>\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>",
+      "spacing": {
+        "atentamenteMarginBottom": "56px"
+      }
     },
     "calificaciones": {
       "asunto": "Constancia de Estudios con Calificaciones",
-      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>\n{TABLA_CALIFICACIONES}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>",
+      "body": "\n<table data-table-token=\"{TABLA_CALIFICACIONES}\" style=\"width:100%; border-collapse:collapse; margin:10px 0; font-size:9pt;\">\n                <thead>\n                    <tr style=\"background:#f1f5f9;\">\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:14%;\">GRUPO</th>\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:18%;\">CLAVE</th>\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:50%;\">ASIGNATURA</th>\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:18%;\">CALIFICACIÓN</th>\n                    </tr>\n                </thead>\n                <tbody>\n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-06</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            </tbody>\n            </table>\n<p>A petición de la parte interesada y para los fines legales y administrativos que a él(ella) convengan, se extiende la presente en <b>Teziutlán, Puebla</b>, a los <b>30 de Noviembre de 2026</b>.</p>",
       "spacing": {
-        "headerHtml": "<div style=\"font-weight:800;\" id=\"docPreviewFolio\">DIR.C.E. 552/2025</div><div id=\"docPreviewHeaderAsunto\"><b>Asunto:</b> Constancia de Estudios con Calificaciones</div><div id=\"docPreviewHeaderDate\">Teziutlán, Puebla, 26 de Noviembre de 2026</div>",
-        "salutationHtml": "<br>",
-        "signatureHtml": "\n                                <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-weight: 800; font-size: 10pt; margin-bottom: 28px;\">\n                                    A T E N T A M E N T E\n                                </div><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-weight: 800; font-size: 10pt; margin-bottom: 28px;\"><br></div>\n                                <div style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                    <div id=\"docPreviewFirmanteNombre\" style=\"font-weight:800; font-size:9.5pt; white-space:nowrap; letter-spacing:0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                    <div id=\"docPreviewFirmanteCargo\" style=\"font-weight:700; font-size:8.5pt; white-space:nowrap;\">CONTROL ESCOLAR</div>\n                                </div>\n                            ",
-        "headerMarginBottom": "10px",
-        "salutationMarginBottom": "8px",
-        "signatureMarginTop": "14px",
-        "atentamenteMarginBottom": "28px"
+        "headerHtml": "<div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\">DIR.C.E. 552/20266</div><div id=\"docPreviewHeaderAsunto\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\"><b>Asunto:</b> Constancia de Estudios con Calificaciones</div><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\">Teziutlán, Puebla, 30 de Noviembre de 2026</div><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35; text-align: left; width: 100%; display: block;\"><b><br></b></div><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35; text-align: left; width: 100%; display: block;\"><b><br></b></div><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35; text-align: left; width: 100%; display: block;\"><b>A QUIEN CORRESPONDA</b></div><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35; text-align: left; width: 100%; display: block;\"><b>PRESENTE</b></div>",
+        "salutationHtml": "<span style=\"text-align: justify; font-size: 10.5pt;\"><br></span>",
+        "signatureHtml": "\n                                <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 28px;\"><b>\n                                    A T E N T A M E N T E\n                                </b></div><div id=\"docPreviewSignatureSpacer\" style=\"text-align: center; font-size: 12pt; line-height: 1.3;\"></div><div style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                    <div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                    <div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\">CONTROL ESCOLAR</div>\n                                </div>\n                            ",
+        "lineHeight": "1.4"
+      },
+      "signer": {
+        "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
+        "title": "CONTROL ESCOLAR"
       }
     },
     "kardex": {
@@ -492,90 +496,6 @@
     {
       "group": "7A",
       "code": "MAT-06",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
       "subject": "NUEVA ASIGNATURA",
       "score": "9.0"
     },
