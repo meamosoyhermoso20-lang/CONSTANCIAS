@@ -60,6 +60,10 @@
             margin-bottom: 10px;
             text-align: justify;
         }
+        .constancia-sheet .bubu-align-block {
+            display: block !important;
+            width: 100% !important;
+        }
         .constancia-sheet table {
             width: 100% !important;
             max-width: 100% !important;
@@ -2436,21 +2440,96 @@
             restorePreviewSelectionRange();
             const sel = window.getSelection();
             const paper = document.getElementById('constanciaPaper');
-            if (sel && sel.rangeCount > 0 && paper && paper.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+            if (!paper) return;
+
+            const structuralIds = new Set([
+                'constanciaPaper',
+                'constanciaPaperInner',
+                'docPreviewTopAndBodyWrapper',
+                'docDynamicBody',
+                'docPreviewSignatureBlock',
+                'docPreviewSignatureSpacer'
+            ]);
+
+            if (sel && sel.rangeCount > 0 && paper.contains(sel.getRangeAt(0).commonAncestorContainer)) {
                 const range = sel.getRangeAt(0);
-                let block = range.commonAncestorContainer.nodeType === 1
+
+                // 1. Buscar todos los bloques de párrafo/línea reales dentro de la selección
+                const candidateBlocks = Array.from(paper.querySelectorAll('p, div, li, td, th')).filter(el => {
+                    if (structuralIds.has(el.id)) return false;
+                    if (el.id === 'docPreviewHeaderBlock' || el.id === 'docPreviewSalutationBlock') {
+                        return range.intersectsNode(el) && !el.querySelector('div');
+                    }
+                    try {
+                        return range.intersectsNode(el);
+                    } catch (e) {
+                        return false;
+                    }
+                });
+
+                const targetBlocks = candidateBlocks.filter(el => !candidateBlocks.some(other => other !== el && el.contains(other)));
+
+                if (targetBlocks.length > 0) {
+                    targetBlocks.forEach(block => {
+                        block.style.textAlign = align;
+                        block.style.width = '100%';
+                        if (block.tagName !== 'TD' && block.tagName !== 'TH') {
+                            block.style.display = 'block';
+                        }
+                        // Limpiar estilos de alineación o inline-block huérfanos en hijos internos que deforman el centrado
+                        block.querySelectorAll('span, b, strong, i, em, u').forEach(child => {
+                            if (child.style.textAlign) child.style.textAlign = '';
+                            if (child.style.display === 'inline-block') child.style.display = 'inline';
+                        });
+                    });
+                    savedPreviewRange = range.cloneRange();
+                    setSkeletonDraftDirtyState(true);
+                    autoFitConstanciaToSingleLetterPage();
+                    return;
+                }
+
+                // 2. Si el texto está suelto directamente dentro de un contenedor estructural, envolver su línea en un bloque limpio
+                let ancestor = range.commonAncestorContainer.nodeType === 1
                     ? range.commonAncestorContainer
                     : range.commonAncestorContainer.parentElement;
-                while (block && block !== paper && !['P', 'DIV', 'LI', 'TD', 'TH'].includes(block.tagName)) {
-                    block = block.parentElement;
+
+                while (ancestor && ancestor !== paper && !['P', 'DIV', 'LI', 'TD', 'TH'].includes(ancestor.tagName)) {
+                    ancestor = ancestor.parentElement;
                 }
-                if (block && block !== paper && block.id !== 'constanciaPaperInner' && block.id !== 'docPreviewTopAndBodyWrapper') {
-                    block.style.textAlign = align;
-                    savedPreviewRange = sel.getRangeAt(0).cloneRange();
+
+                if (ancestor && structuralIds.has(ancestor.id) && !range.collapsed) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'bubu-align-block';
+                    wrapper.style.textAlign = align;
+                    wrapper.style.width = '100%';
+                    wrapper.style.display = 'block';
+                    const frag = range.extractContents();
+                    wrapper.appendChild(frag);
+                    range.insertNode(wrapper);
+
+                    sel.removeAllRanges();
+                    const newRange = document.createRange();
+                    newRange.selectNodeContents(wrapper);
+                    sel.addRange(newRange);
+                    savedPreviewRange = newRange.cloneRange();
                     setSkeletonDraftDirtyState(true);
+                    autoFitConstanciaToSingleLetterPage();
+                    return;
+                }
+
+                if (ancestor && ancestor !== paper && !structuralIds.has(ancestor.id)) {
+                    ancestor.style.textAlign = align;
+                    ancestor.style.width = '100%';
+                    if (ancestor.tagName !== 'TD' && ancestor.tagName !== 'TH') {
+                        ancestor.style.display = 'block';
+                    }
+                    savedPreviewRange = range.cloneRange();
+                    setSkeletonDraftDirtyState(true);
+                    autoFitConstanciaToSingleLetterPage();
                     return;
                 }
             }
+
             const cmdMap = { left: 'justifyLeft', center: 'justifyCenter', right: 'justifyRight', justify: 'justifyFull' };
             document.execCommand(cmdMap[align] || 'justifyFull', false, null);
             if (sel && sel.rangeCount > 0) savedPreviewRange = sel.getRangeAt(0).cloneRange();
