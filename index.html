@@ -334,30 +334,16 @@
     {
       "clave": "DER-101",
       "asignatura": "Introducción al Estudio del Derecho",
-      "ciclo": "1er. Semestre",
+      "ciclo": "1° semestre",
       "creditos": "8",
       "calif": "9.4"
     },
     {
       "clave": "DER-102",
       "asignatura": "Derecho Romano I",
-      "ciclo": "1er. Semestre",
+      "ciclo": "1° semestre",
       "creditos": "8",
       "calif": "9.2"
-    }
-  ],
-  "resguardo": [
-    {
-      "cantidad": "1",
-      "descripcion": "Acta de Nacimiento Original",
-      "serie": "ACT-2022",
-      "estado": "En Resguardo"
-    },
-    {
-      "cantidad": "1",
-      "descripcion": "Certificado Total de Bachillerato",
-      "serie": "CERT-8841",
-      "estado": "En Resguardo"
     }
   ],
   "studentsVault": [
@@ -365,7 +351,7 @@
       "nombre": "GOMEZ AMORES ENRIQUE",
       "matricula": "2211899",
       "curp": "GOAE020514HPLRMR09",
-      "grado": "7° semestre"
+      "grado": "1° semestre"
     }
   ],
   "history": [
@@ -377,7 +363,7 @@
       "student": "GOMEZ AMORES ENRIQUE",
       "matricula": "2211899",
       "licenciatura": "LICENCIATURA EN DERECHO",
-      "grado": "7° semestre",
+      "grado": "1° semestre",
       "elaboratedBy": "KIKE (12)",
       "version": 72
     }
@@ -617,7 +603,34 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Grado / Semestre / Cuatrimestre</label>
-                            <input type="text" id="inpPeriodoGrado" value="7° semestre" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+                            <select id="selPeriodoGradoCatalogo" onchange="syncGradoFromSelect(); markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800">
+                                <optgroup label="Semestral">
+                                    <option value="1° semestre" selected>1° semestre</option>
+                                    <option value="2° semestre">2° semestre</option>
+                                    <option value="3° semestre">3° semestre</option>
+                                    <option value="4° semestre">4° semestre</option>
+                                    <option value="5° semestre">5° semestre</option>
+                                    <option value="6° semestre">6° semestre</option>
+                                    <option value="7° semestre">7° semestre</option>
+                                    <option value="8° semestre">8° semestre</option>
+                                    <option value="9° semestre">9° semestre</option>
+                                    <option value="10° semestre">10° semestre</option>
+                                </optgroup>
+                                <optgroup label="Cuatrimestral">
+                                    <option value="1° cuatrimestre">1° cuatrimestre</option>
+                                    <option value="2° cuatrimestre">2° cuatrimestre</option>
+                                    <option value="3° cuatrimestre">3° cuatrimestre</option>
+                                    <option value="4° cuatrimestre">4° cuatrimestre</option>
+                                    <option value="5° cuatrimestre">5° cuatrimestre</option>
+                                    <option value="6° cuatrimestre">6° cuatrimestre</option>
+                                    <option value="7° cuatrimestre">7° cuatrimestre</option>
+                                    <option value="8° cuatrimestre">8° cuatrimestre</option>
+                                    <option value="9° cuatrimestre">9° cuatrimestre</option>
+                                    <option value="10° cuatrimestre">10° cuatrimestre</option>
+                                </optgroup>
+                                <option value="__CUSTOM__">Otro (escribir manual)...</option>
+                            </select>
+                            <input type="text" id="inpPeriodoGrado" value="1° semestre" oninput="markPanelFormDataDirty(); updateDocument(true)" placeholder="Escribe el grado (ej. 1° semestre o 1° cuatrimestre)..." class="hidden mt-1.5 w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Plan de Estudios</label>
@@ -1677,25 +1690,62 @@
             if (document.getElementById('inpPlanEstudios')) document.getElementById('inpPlanEstudios').value = major.plan || 'Semestral';
         }
 
+        function syncGradoFromSelect() {
+            const sel = document.getElementById('selPeriodoGradoCatalogo');
+            const inp = document.getElementById('inpPeriodoGrado');
+            if (!sel || !inp) return;
+            if (sel.value === '__CUSTOM__') {
+                inp.classList.remove('hidden');
+                inp.focus();
+            } else {
+                inp.classList.add('hidden');
+                inp.value = sel.value;
+                const planInp = document.getElementById('inpPlanEstudios');
+                if (planInp) {
+                    if (sel.value.toLowerCase().includes('cuatrimestre')) planInp.value = 'Cuatrimestral';
+                    else if (sel.value.toLowerCase().includes('semestre')) planInp.value = 'Semestral';
+                }
+            }
+        }
+
+        function setGradoControlValue(gradoVal) {
+            const val = String(gradoVal || '').trim();
+            const sel = document.getElementById('selPeriodoGradoCatalogo');
+            const inp = document.getElementById('inpPeriodoGrado');
+            if (!sel || !inp) return;
+            inp.value = val;
+            const matchingOption = Array.from(sel.options).find(opt => opt.value.toLowerCase() === val.toLowerCase());
+            if (matchingOption) {
+                sel.value = matchingOption.value;
+                inp.classList.add('hidden');
+            } else if (val) {
+                sel.value = '__CUSTOM__';
+                inp.classList.remove('hidden');
+            }
+        }
+
         function populatePeriodsSelect() {
             const sel = document.getElementById('selPeriodoCatalogo');
             if (!sel) return;
-            sel.innerHTML = (appState.periods || []).map((p, i) => `<option value="${i}">${escapeHtml(p.name)} (${escapeHtml(p.dates)})</option>`).join('');
+            const list = appState.periods || [];
+            sel.innerHTML = list.map((p, i) => `<option value="${i}">${escapeHtml(p.name)} (${escapeHtml(p.dates)})</option>`).join('');
         }
 
         function syncAcademicPeriodInputFromSelect() {
             const idx = Number(document.getElementById('selPeriodoCatalogo')?.value || 0);
             const per = appState.periods?.[idx];
             if (!per) return;
-            if (document.getElementById('inpPeriodoEscolarEditable')) document.getElementById('inpPeriodoEscolarEditable').value = per.dates || '';
-            if (per.vacation && document.getElementById('inpPeriodoVacacional')) document.getElementById('inpPeriodoVacacional').value = per.vacation;
+            const inpDates = document.getElementById('inpPeriodoEscolarEditable');
+            const inpVac = document.getElementById('inpPeriodoVacacional');
+            if (inpDates) inpDates.value = per.dates || '';
+            if (inpVac && per.vacation) inpVac.value = per.vacation;
         }
 
         function switchDynamicTableEditorTab(tab) {
             currentDynamicTblTab = tab;
             document.querySelectorAll('.dyn-tbl-tab').forEach(btn => {
-                const active = btn.getAttribute('data-table-tab') === tab;
-                btn.className = active
+                const isActive = btn.getAttribute('data-table-tab') === tab;
+                btn.className = isActive
                     ? 'dyn-tbl-tab px-2 py-1 rounded-lg bg-blue-950 text-white text-[10px] font-extrabold'
                     : 'dyn-tbl-tab px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold';
             });
@@ -1709,194 +1759,81 @@
             if (currentDynamicTblTab === 'calificaciones') {
                 const rows = appState.grades || [];
                 box.innerHTML = `
-                    <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-extrabold text-blue-950">Pegado Rápido desde Excel / Texto</span>
-                            <span class="text-[10px] font-semibold text-blue-700">Grupo · Código · Materia · Calif.</span>
-                        </div>
-                        <textarea id="txtBulkGradesPaste" rows="3" placeholder="Pega aquí las filas desde Excel o separadas por tabulador, coma o |&#10;Ejemplo:&#10;7A	DER-701	DERECHO PROCESAL CIVIL II	9.5" class="w-full px-2.5 py-1.5 rounded-lg border border-blue-300 bg-white text-[11px] font-mono leading-snug focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                        <div class="flex gap-1.5">
-                            <button type="button" onclick="applyBulkGradesPaste(true)" class="flex-1 py-1.5 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[11px] font-extrabold transition">
-                                Sustituir Tabla
-                            </button>
-                            <button type="button" onclick="applyBulkGradesPaste(false)" class="px-3 py-1.5 rounded-lg bg-white hover:bg-blue-100 text-blue-950 border border-blue-300 text-[11px] font-bold transition">
-                                + Anexar
-                            </button>
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2">
+                        <label class="block text-[10px] font-extrabold uppercase text-slate-600">Pegado Rápido (Grupo | Código | Materia | Calificación)</label>
+                        <textarea id="txtBulkGradesPaste" rows="3" placeholder="Ej. 7A&#9;DER-701&#9;DERECHO PROCESAL CIVIL&#9;9.5" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] font-mono"></textarea>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="applyBulkGradesPaste(true)" class="px-2.5 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[11px] font-extrabold">Sustituir Tabla</button>
+                            <button type="button" onclick="applyBulkGradesPaste(false)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold">+ Anexar</button>
+                            <button type="button" onclick="addEmptyGradeRow()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold">+ Fila Vacía</button>
                         </div>
                     </div>
-                    <div class="max-h-48 overflow-y-auto space-y-1.5">
-                        ${rows.length ? rows.map((r, i) => `
-                            <div class="grid grid-cols-12 gap-1 items-center text-[11px]">
-                                <input type="text" value="${escapeHtml(r.group)}" oninput="appState.grades[${i}].group=this.value; persistBaseState(false); updateDocument(true)" placeholder="Gpo" class="col-span-2 px-1.5 py-1 rounded border border-slate-300 text-center">
-                                <input type="text" value="${escapeHtml(r.code)}" oninput="appState.grades[${i}].code=this.value; persistBaseState(false); updateDocument(true)" placeholder="Clave" class="col-span-3 px-1.5 py-1 rounded border border-slate-300 font-mono">
-                                <input type="text" value="${escapeHtml(r.subject)}" oninput="appState.grades[${i}].subject=this.value; persistBaseState(false); updateDocument(true)" placeholder="Asignatura" class="col-span-5 px-1.5 py-1 rounded border border-slate-300">
-                                <input type="text" value="${escapeHtml(r.score)}" oninput="appState.grades[${i}].score=this.value; persistBaseState(false); updateDocument(true)" placeholder="Cal" class="col-span-1 px-1 py-1 rounded border border-slate-300 text-center font-bold">
-                                <button type="button" onclick="removeGradeRow(${i})" title="Eliminar fila" class="col-span-1 text-rose-600 hover:bg-rose-50 rounded font-bold">✕</button>
+                    <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                        ${rows.map((r, i) => `
+                            <div class="grid grid-cols-12 gap-1 items-center bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                                <input type="text" value="${escapeHtml(r.group || '')}" placeholder="Grupo" oninput="appState.grades[${i}].group=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
+                                <input type="text" value="${escapeHtml(r.code || '')}" placeholder="Código" oninput="appState.grades[${i}].code=this.value; persistBaseState(false); updateDocument(true);" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-mono">
+                                <input type="text" value="${escapeHtml(r.subject || '')}" placeholder="Asignatura" oninput="appState.grades[${i}].subject=this.value; persistBaseState(false); updateDocument(true);" class="col-span-4 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
+                                <input type="text" value="${escapeHtml(r.score || '')}" placeholder="Calif." oninput="appState.grades[${i}].score=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
+                                <button type="button" onclick="removeGradeRow(${i})" title="Eliminar fila" class="col-span-1 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">✕</button>
                             </div>
-                        `).join('') : '<div class="text-center text-[11px] text-slate-400 py-2">Sin filas de calificaciones.</div>'}
+                        `).join('')}
                     </div>
-                    <button type="button" onclick="addEmptyGradeRow()" class="w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold">+ Agregar Asignatura</button>
                 `;
             } else if (currentDynamicTblTab === 'kardex') {
                 const rows = appState.kardex || [];
                 box.innerHTML = `
-                    <div class="max-h-48 overflow-y-auto space-y-1.5">
+                    <div class="flex justify-end">
+                        <button type="button" onclick="appState.kardex.push({clave:'',asignatura:'',ciclo:'',calif:''}); persistBaseState(false); renderDynamicTableEditorBody(); updateDocument(true);" class="px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold">+ Agregar Materia Kárdex</button>
+                    </div>
+                    <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
                         ${rows.map((r, i) => `
-                            <div class="grid grid-cols-12 gap-1 items-center text-[11px]">
-                                <input type="text" value="${escapeHtml(r.clave)}" oninput="appState.kardex[${i}].clave=this.value; updateDocument(true)" placeholder="Clave" class="col-span-3 px-1.5 py-1 rounded border border-slate-300 font-mono">
-                                <input type="text" value="${escapeHtml(r.asignatura)}" oninput="appState.kardex[${i}].asignatura=this.value; updateDocument(true)" placeholder="Asignatura" class="col-span-5 px-1.5 py-1 rounded border border-slate-300">
-                                <input type="text" value="${escapeHtml(r.ciclo)}" oninput="appState.kardex[${i}].ciclo=this.value; updateDocument(true)" placeholder="Ciclo" class="col-span-2 px-1.5 py-1 rounded border border-slate-300">
-                                <input type="text" value="${escapeHtml(r.calif)}" oninput="appState.kardex[${i}].calif=this.value; updateDocument(true)" placeholder="Cal" class="col-span-1 px-1 py-1 rounded border border-slate-300 text-center font-bold">
-                                <button type="button" onclick="appState.kardex.splice(${i},1); renderDynamicTableEditorBody(); updateDocument(true)" class="col-span-1 text-rose-600 font-bold">✕</button>
+                            <div class="grid grid-cols-12 gap-1 items-center bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                                <input type="text" value="${escapeHtml(r.clave || '')}" placeholder="Clave" oninput="appState.kardex[${i}].clave=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-mono">
+                                <input type="text" value="${escapeHtml(r.asignatura || '')}" placeholder="Asignatura" oninput="appState.kardex[${i}].asignatura=this.value; persistBaseState(false); updateDocument(true);" class="col-span-4 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
+                                <input type="text" value="${escapeHtml(r.ciclo || '')}" placeholder="Ciclo" oninput="appState.kardex[${i}].ciclo=this.value; persistBaseState(false); updateDocument(true);" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
+                                <input type="text" value="${escapeHtml(r.calif || '')}" placeholder="Calif." oninput="appState.kardex[${i}].calif=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
+                                <button type="button" onclick="appState.kardex.splice(${i},1); persistBaseState(false); renderDynamicTableEditorBody(); updateDocument(true);" class="col-span-1 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-extrabold">✕</button>
                             </div>
                         `).join('')}
                     </div>
-                    <button type="button" onclick="appState.kardex.push({clave:'MAT-101',asignatura:'MATERIA HISTORIAL',ciclo:'1er. Semestre',calif:'9.5'}); renderDynamicTableEditorBody(); updateDocument(true)" class="w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold">+ Agregar Materia a Kárdex</button>
                 `;
             } else if (currentDynamicTblTab === 'montos') {
                 const rows = appState.montos || [];
                 box.innerHTML = `
-                    <div class="max-h-48 overflow-y-auto space-y-1.5">
+                    <div class="flex justify-end">
+                        <button type="button" onclick="appState.montos.push({concepto:'',periodo:'',importe:0}); persistBaseState(false); renderDynamicTableEditorBody(); updateDocument(true);" class="px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold">+ Agregar Concepto</button>
+                    </div>
+                    <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
                         ${rows.map((r, i) => `
-                            <div class="grid grid-cols-12 gap-1 items-center text-[11px]">
-                                <input type="text" value="${escapeHtml(r.concepto)}" oninput="appState.montos[${i}].concepto=this.value; updateDocument(true)" placeholder="Concepto" class="col-span-6 px-1.5 py-1 rounded border border-slate-300">
-                                <input type="text" value="${escapeHtml(r.periodo)}" oninput="appState.montos[${i}].periodo=this.value; updateDocument(true)" placeholder="Periodo" class="col-span-3 px-1.5 py-1 rounded border border-slate-300">
-                                <input type="number" value="${Number(r.importe || 0)}" oninput="appState.montos[${i}].importe=Number(this.value); updateDocument(true)" placeholder="$" class="col-span-2 px-1.5 py-1 rounded border border-slate-300 font-mono">
-                                <button type="button" onclick="appState.montos.splice(${i},1); renderDynamicTableEditorBody(); updateDocument(true)" class="col-span-1 text-rose-600 font-bold">✕</button>
+                            <div class="grid grid-cols-12 gap-1 items-center bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                                <input type="text" value="${escapeHtml(r.concepto || '')}" placeholder="Concepto" oninput="appState.montos[${i}].concepto=this.value; persistBaseState(false); updateDocument(true);" class="col-span-5 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
+                                <input type="text" value="${escapeHtml(r.periodo || '')}" placeholder="Periodo" oninput="appState.montos[${i}].periodo=this.value; persistBaseState(false); updateDocument(true);" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
+                                <input type="number" value="${Number(r.importe || 0)}" placeholder="Importe" oninput="appState.montos[${i}].importe=Number(this.value||0); persistBaseState(false); updateDocument(true);" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-mono">
+                                <button type="button" onclick="appState.montos.splice(${i},1); persistBaseState(false); renderDynamicTableEditorBody(); updateDocument(true);" class="col-span-1 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-extrabold">✕</button>
                             </div>
                         `).join('')}
                     </div>
-                    <button type="button" onclick="appState.montos.push({concepto:'Colegiatura Mensual',periodo:'2026',importe:2400}); renderDynamicTableEditorBody(); updateDocument(true)" class="w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold">+ Agregar Pago</button>
                 `;
             } else if (currentDynamicTblTab === 'resguardo') {
-                const rows = appState.resguardo || [];
+                if (!Array.isArray(appState.resguardo)) appState.resguardo = [];
+                const rows = appState.resguardo;
                 box.innerHTML = `
-                    <div class="max-h-48 overflow-y-auto space-y-1.5">
+                    <div class="flex justify-end">
+                        <button type="button" onclick="appState.resguardo.push({cantidad:'1',descripcion:'',serie:'',estado:'En Resguardo'}); persistBaseState(false); renderDynamicTableEditorBody(); updateDocument(true);" class="px-2.5 py-1 rounded-lg bg-blue-950 text-white text-[11px] font-extrabold">+ Agregar Documento</button>
+                    </div>
+                    <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
                         ${rows.map((r, i) => `
-                            <div class="grid grid-cols-12 gap-1 items-center text-[11px]">
-                                <input type="text" value="${escapeHtml(r.cantidad)}" oninput="appState.resguardo[${i}].cantidad=this.value; updateDocument(true)" placeholder="Cant" class="col-span-2 px-1.5 py-1 rounded border border-slate-300 text-center">
-                                <input type="text" value="${escapeHtml(r.descripcion)}" oninput="appState.resguardo[${i}].descripcion=this.value; updateDocument(true)" placeholder="Documento" class="col-span-6 px-1.5 py-1 rounded border border-slate-300">
-                                <input type="text" value="${escapeHtml(r.serie)}" oninput="appState.resguardo[${i}].serie=this.value; updateDocument(true)" placeholder="Serie" class="col-span-3 px-1.5 py-1 rounded border border-slate-300 font-mono">
-                                <button type="button" onclick="appState.resguardo.splice(${i},1); renderDynamicTableEditorBody(); updateDocument(true)" class="col-span-1 text-rose-600 font-bold">✕</button>
+                            <div class="grid grid-cols-12 gap-1 items-center bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                                <input type="text" value="${escapeHtml(r.cantidad || '1')}" placeholder="Cant." oninput="appState.resguardo[${i}].cantidad=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] text-center">
+                                <input type="text" value="${escapeHtml(r.descripcion || '')}" placeholder="Documento" oninput="appState.resguardo[${i}].descripcion=this.value; persistBaseState(false); updateDocument(true);" class="col-span-4 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
+                                <input type="text" value="${escapeHtml(r.serie || '')}" placeholder="Folio/Serie" oninput="appState.resguardo[${i}].serie=this.value; persistBaseState(false); updateDocument(true);" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-mono">
+                                <input type="text" value="${escapeHtml(r.estado || '')}" placeholder="Estado" oninput="appState.resguardo[${i}].estado=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
+                                <button type="button" onclick="appState.resguardo.splice(${i},1); persistBaseState(false); renderDynamicTableEditorBody(); updateDocument(true);" class="col-span-1 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-extrabold">✕</button>
                             </div>
                         `).join('')}
                     </div>
-                    <button type="button" onclick="appState.resguardo.push({cantidad:'1',descripcion:'CURP Certificada',serie:'CURP-2026',estado:'En Resguardo'}); renderDynamicTableEditorBody(); updateDocument(true)" class="w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-extrabold">+ Agregar Documento</button>
                 `;
-            }
-        }
-
-        function parseBulkGradesLines(rawText) {
-            const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            const parsed = [];
-            for (const line of lines) {
-                let parts = [];
-                if (line.includes('\t')) parts = line.split('\t');
-                else if (line.includes('|')) parts = line.split('|');
-                else if (line.includes(';')) parts = line.split(';');
-                else if (line.includes(',')) parts = line.split(',');
-                else parts = line.split(/\s{2,}/);
-
-                parts = parts.map(p => p.trim());
-                if (parts.length >= 4) {
-                    parsed.push({
-                        group: parts[0],
-                        code: parts[1],
-                        subject: parts.slice(2, parts.length - 1).join(' '),
-                        score: parts[parts.length - 1]
-                    });
-                } else if (parts.length === 3) {
-                    parsed.push({
-                        group: parts[0],
-                        code: '',
-                        subject: parts[1],
-                        score: parts[2]
-                    });
-                } else if (parts.length === 2) {
-                    parsed.push({
-                        group: '',
-                        code: '',
-                        subject: parts[0],
-                        score: parts[1]
-                    });
-                } else if (parts.length === 1) {
-                    const tokens = parts[0].split(/\s+/);
-                    if (tokens.length >= 4) {
-                        parsed.push({
-                            group: tokens[0],
-                            code: tokens[1],
-                            subject: tokens.slice(2, -1).join(' '),
-                            score: tokens[tokens.length - 1]
-                        });
-                    } else if (tokens.length >= 2) {
-                        parsed.push({
-                            group: '',
-                            code: '',
-                            subject: tokens.slice(0, -1).join(' '),
-                            score: tokens[tokens.length - 1]
-                        });
-                    }
-                }
-            }
-            return parsed;
-        }
-
-        function applyBulkGradesPaste(replaceAll = true) {
-            const ta = document.getElementById('txtBulkGradesPaste');
-            if (!ta) return;
-            const parsedRows = parseBulkGradesLines(ta.value);
-            if (!parsedRows.length) {
-                showToast('Pega al menos una fila con Grupo, Código, Materia y Calificación.');
-                return;
-            }
-            if (replaceAll) {
-                appState.grades = parsedRows;
-            } else {
-                appState.grades = [...(appState.grades || []), ...parsedRows];
-            }
-            ta.value = '';
-            persistBaseState(false);
-            renderDynamicTableEditorBody();
-            updateDocument(true);
-            showToast(replaceAll
-                ? `Tabla sustituida con ${parsedRows.length} materia(s).`
-                : `Se anexaron ${parsedRows.length} materia(s) a la tabla.`);
-        }
-
-        function removeGradeRow(index) {
-            if (!Array.isArray(appState.grades)) appState.grades = [];
-            appState.grades.splice(index, 1);
-            persistBaseState(false);
-            renderDynamicTableEditorBody();
-            updateDocument(true);
-        }
-
-        function addEmptyGradeRow() {
-            if (!Array.isArray(appState.grades)) appState.grades = [];
-            appState.grades.push({ group: '', code: '', subject: '', score: '' });
-            persistBaseState(false);
-            renderDynamicTableEditorBody();
-            updateDocument(true);
-        }
-
-        function insertSkeletonVariable(token) {
-            const ta = document.getElementById('txtCustomFormatBody');
-            if (!ta) return;
-            const start = ta.selectionStart || 0;
-            const end = ta.selectionEnd || 0;
-            ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
-            ta.focus();
-            ta.selectionStart = ta.selectionEnd = start + token.length;
-            setSkeletonDraftDirtyState(true);
-        }
-
-        function saveResponsibleSignature() {
-            const docType = appState.currentDocType || 'estudios';
-            const name = document.getElementById('inpFirmanteNombre')?.value ?? '';
-            const title = document.getElementById('inpFirmanteCargo')?.value ?? '';
-            appState.signer = { name, title };
-            if (appState.templates?.[docType]) {
-                appState.templates[docType].signer = { name, title };
             }
         }
 
@@ -2239,7 +2176,7 @@
             if (document.getElementById('inpNombre')) document.getElementById('inpNombre').value = s.nombre || '';
             if (document.getElementById('inpMatricula')) document.getElementById('inpMatricula').value = s.matricula || '';
             if (document.getElementById('inpCurp')) document.getElementById('inpCurp').value = s.curp || '';
-            if (s.grado && document.getElementById('inpPeriodoGrado')) document.getElementById('inpPeriodoGrado').value = s.grado;
+            if (s.grado) setGradoControlValue(s.grado);
             updateDocument(true);
             closeDatabaseVaultModal();
             showToast(`Alumno ${s.nombre} cargado en la constancia.`);
