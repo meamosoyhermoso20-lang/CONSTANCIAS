@@ -1,6 +1,6 @@
 {
-  "version": 58,
-  "lastRemoteSha": "49669f8ad52cd3d9381f8117a8a6f8ce369b0729",
+  "version": 59,
+  "lastRemoteSha": "586adcb59e4737e3583b4ba7bd626b1113da074f",
   "currentDocType": "estudios",
   "deletedIds": [],
   "githubConfig": {
@@ -73,7 +73,7 @@
       "asunto": "Constancia de Estudios",
       "body": "<p>                          La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo:21MSU1276W, hace constar que el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b>,inscrito en esta Institución, en la <b>LICENCIATURA EN DERECHO</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, cursa el 7° semestre a partir <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>, correspondiente al ciclo escolar 2026/2027.<br></p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\"><br></span></span></p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\"><br></span></span></p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\">Sin más por el momento y para los fines del interesado se extiende la presente.<br><br><br></span></span></p>",
       "spacing": {
-        "headerHtml": "<div style=\"font-weight: 400;\" id=\"docPreviewFolio\"></div>",
+        "headerHtml": "<div style=\"font-weight: 400;\" id=\"docPreviewFolio\">DIR.C.E. 552/2025</div>",
         "salutationHtml": "<div style=\"\"></div>",
         "signatureHtml": "\n                                    <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\">\n                                        A T E N T A M E N T E</div><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\"><br></div>\n                                    <div style=\"min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                        <div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                        <div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\">CONTROL ESCOLAR</div>\n                                    </div>\n                                ",
         "lineHeight": "1.3"
