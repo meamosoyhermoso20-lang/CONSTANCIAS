@@ -136,8 +136,8 @@
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">
 {
-  "version": 62,
-  "lastRemoteSha": "dd997f69b39dce0566c6befc7a0a5977530ec80f",
+  "version": 63,
+  "lastRemoteSha": "3b2b5a46207b3e91ce799cc917a513882b56995c",
   "currentDocType": "estudios",
   "deletedIds": [],
   "githubConfig": {
@@ -897,11 +897,11 @@
     <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
     <div id="toastBanner" class="fixed bottom-5 right-5 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2.5 max-w-md hidden">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-        <span id="toastMessage">Versión v61.0 publicada en tiempo real en GitHub.</span>
+        <span id="toastMessage">Versión v62.0 publicada en tiempo real en GitHub.</span>
     </div>
 
     <!-- PESTAÑA FLOTANTE DE FORMATO TIPO WORD AL SELECCIONAR TEXTO EN LA CONSTANCIA -->
-    <div id="selectionFormatToolbar" onmousedown="if(event.target.tagName !== 'SELECT') event.preventDefault()" class="fixed z-[95] bg-slate-900/95 backdrop-blur text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs hidden" style="top: 301.015px; left: 660.854px;">
+    <div id="selectionFormatToolbar" onmousedown="if(event.target.tagName !== 'SELECT') event.preventDefault()" class="fixed z-[95] bg-slate-900/95 backdrop-blur text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs hidden" style="top: 412.126px; left: 660.854px;">
         <select id="selPreviewFontFamily" onfocus="savePreviewSelectionRange()" onchange="applyFontFamilyToPreviewSelection(this.value)" title="Tipo de letra" class="bg-slate-800 text-white rounded-lg px-2 py-1 text-xs font-semibold border border-slate-700 focus:outline-none">
             <option value="Arial, Helvetica, sans-serif">Arial</option>
             <option value="'Times New Roman', Times, serif">Times New Roman</option>
@@ -985,15 +985,15 @@
                         </div>
                         <p class="text-[11px] text-blue-200">
                             Universidad América Puebla · Control Escolar ·
-                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v62.0</span>
-                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.2 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #dd997f6</span>
+                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v63.0</span>
+                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.2 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #3b2b5a4</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- ACCESO DIRECTO EN LA MISMA PÁGINA -->
                 <div class="flex flex-wrap items-center gap-1.5 bg-blue-900/70 px-2.5 py-1.5 rounded-xl border border-blue-800">
-                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Acceso v62.0:</span>
+                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Acceso v63.0:</span>
                     <input type="password" id="inpInlineLoginCode" onfocus="preSyncLatestGlobalVersionBeforeLogin()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockProfileFromInlineBar(); }" placeholder="Código de acceso" autocomplete="new-password" class="w-32 px-2.5 py-1 rounded-lg bg-blue-950 text-white placeholder-blue-200/70 border border-blue-700 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400 hidden">
                     <button type="button" id="btnInlineUnlock" onclick="unlockProfileFromInlineBar()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer hidden">
                         Entrar
@@ -1439,7 +1439,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Inicio de Sesión Vinculado en Tiempo Real</span>
-                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v62.0 · #dd997f6</span>
+                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v63.0 · #3b2b5a4</span>
                         </div>
                         <h2 class="text-lg font-extrabold mt-1">Control Maestro del Administrador por Pestañas y Versionado</h2>
                         <p class="text-xs text-slate-300">Cada cambio guardado actualiza el código fuente e inicia la sincronización en tiempo real con GitHub para que toda la plataforma refleje al instante la nueva versión.</p>
@@ -1981,7 +1981,7 @@
                         <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold uppercase">Despliegue Global Automático</span>
                         <h3 class="text-base font-extrabold text-slate-900 mt-1">Vinculación Paso a Paso con GitHub (Actualización Global en Tiempo Real)</h3>
                     </div>
-                    <span id="githubLinkStatusBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Vinculado en Tiempo Real · meamosoyhermoso20-lang/CONSTANCIAS (main) · v62.0</span>
+                    <span id="githubLinkStatusBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Vinculado en Tiempo Real · meamosoyhermoso20-lang/CONSTANCIAS (main) · v63.0</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
@@ -2049,7 +2049,7 @@
                             Guardar y Publicar Versión Actual en Tiempo Real
                         </button>
                     </div>
-                    <div id="githubPipelineLog" class="md:col-span-12 text-[11px] font-mono bg-slate-900 text-emerald-300 px-3.5 py-2.5 rounded-xl border border-slate-800">Publicando versión v62.0 en meamosoyhermoso20-lang/CONSTANCIAS (main)...</div>
+                    <div id="githubPipelineLog" class="md:col-span-12 text-[11px] font-mono bg-slate-900 text-emerald-300 px-3.5 py-2.5 rounded-xl border border-slate-800">Publicando versión v63.0 en meamosoyhermoso20-lang/CONSTANCIAS (main)...</div>
                     <div id="githubRepoTokenQuickBox" class="md:col-span-12 hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div class="space-y-0.5">
                             <div class="font-extrabold text-amber-950">Permiso <code>repo</code> requerido para publicar <code>index.html</code></div>
