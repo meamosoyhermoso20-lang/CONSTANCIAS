@@ -1,7 +1,7 @@
 {
-  "version": 62,
-  "lastRemoteSha": "3f3fc5d283af1d947daea3956dfcabd10d43bdec",
-  "currentDocType": "calificaciones",
+  "version": 60,
+  "lastRemoteSha": "8e7bd3ebb48b3c1218899366812ab48e3f341b15",
+  "currentDocType": "estudios",
   "deletedIds": [],
   "githubConfig": {
     "owner": "meamosoyhermoso20-lang",
@@ -71,13 +71,12 @@
   "templates": {
     "estudios": {
       "asunto": "Constancia de Estudios",
-      "body": "<p><br></p><p style=\"line-height: 1.4;\">                          La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo:21MSU1276W, hace constar que el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b>,inscrito en esta Institución, en la <b>LICENCIATURA EN DERECHO</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, cursa el 7° semestre a partir <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>, correspondiente al ciclo escolar 2026/2027.<br></p><p style=\"line-height: 1.4;\"><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\"><br></span></span></p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\"><br></span></span></p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\">Sin más por el momento y para los fines del interesado se extiende la presente.<br><br><b><br></b></span></span></p>",
+      "body": "<p><br></p><p>                          La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo:21MSU1276W, hace constar que el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b>,inscrito en esta Institución, en la <b>LICENCIATURA EN DERECHO</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>20180945</b> de fecha 24 de agosto de 2018, cursa el 7° semestre a partir <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>, correspondiente al ciclo escolar 2026/2027.<br></p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\"><br></span></span></p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\"><br></span></span></p><p><span style=\"font-size: 4pt;\"><span style=\"font-size: 11pt;\">Sin más por el momento y para los fines del interesado se extiende la presente.<br><br><br></span></span></p>",
       "spacing": {
-        "headerHtml": "<div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\"></div><span style=\"font-size: 12pt;\"><div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\">DIR.C.E. 552/2025</div><div id=\"docPreviewHeaderAsunto\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\"><b>Asunto:</b> Constancia de Estudios</div><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\"><b>Teziutlán, Puebla, 30 de Noviembre de 2026</b></div></span><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\"><b></b></div>",
-        "salutationHtml": "<div id=\"docPreviewSaludoL1\" style=\"font-weight: 700;\"><br></div><div id=\"docPreviewSaludoL1\" style=\"font-weight: 700;\"><br></div><div id=\"docPreviewSaludoL1\" style=\"\"><b>A QUIEN CORRESPONDA</b></div><div id=\"docPreviewSaludoL2\" style=\"\"><b>P R E S E N T E</b></div>",
-        "signatureHtml": "\n                                    <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 66px;\"><b>\n                                        A T E N T A M E N T E</b></div><div id=\"docPreviewSignatureSpacer\" style=\"text-align: center; font-size: 12pt; line-height: 1.3;\"></div><div style=\"min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                        <div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\"><b>LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</b></div>\n                                        <div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\"><b>CONTROL ESCOLAR</b></div>\n                                    </div>\n                                ",
-        "lineHeight": "1.4",
-        "atentamenteMarginBottom": "66px"
+        "headerHtml": "<div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\"><br></div><div id=\"docPreviewHeaderAsunto\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\"><b>Asunto:</b> Constancia de Estudios</div><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\">Teziutlán, Puebla, 30 de Noviembre de 2026</div>",
+        "salutationHtml": "<div id=\"docPreviewSaludoL1\" style=\"font-weight: 700;\">A QUIEN CORRESPONDA</div><div id=\"docPreviewSaludoL2\" style=\"\"><b>P R E S E N T E</b></div>",
+        "signatureHtml": "\n                                    <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 45px;\"><b>\n                                        A T E N T A M E N T E</b></div><div id=\"docPreviewSignatureSpacer\" style=\"text-align: center; font-size: 12pt; line-height: 1.3;\"><div style=\"line-height: 1.3; min-height: 1em;\"><b><br></b></div></div><div style=\"min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                        <div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\"><b>LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</b></div>\n                                        <div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\"><b>CONTROL ESCOLAR</b></div>\n                                    </div>\n                                ",
+        "lineHeight": "1.3"
       },
       "signer": {
         "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
@@ -87,35 +86,19 @@
     },
     "periodo_vacacional": {
       "asunto": "Constancia de Estudios y Periodo Vacacional",
-      "body": "<p><br></p><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE020514HPLRMR09</b>, se encuentra legalmente inscrito en el <b>7° semestre</b> de la <b>LICENCIATURA EN DERECHO</b> (RVOE <b>20180945</b> de fecha 24 de agosto de 2018), dentro del ciclo escolar <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>, contando con periodo vacacional decembrino del 19 de diciembre de 2025 al 05 de enero de 2026.</p>\n<p>A petición de la parte interesada y para los fines legales y administrativos que a él(ella) convengan, se extiende la presente en <b>Teziutlán, Puebla</b>, a los <b>30 de Noviembre de 2026</b></p><p><b><br></b></p>",
-      "spacing": {
-        "atentamenteMarginBottom": "65px",
-        "headerHtml": "<div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\"><br></div><div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\"><br></div><div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\"><br></div><div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\"><span style=\"font-size: 10.5pt;\">DIR.C.E. 552/2026</span></div><span style=\"font-size: 12pt;\"><div id=\"docPreviewHeaderAsunto\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\"><b>Asunto:</b> Constancia de Estudios y Periodo Vacacional</div><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\"><b>Teziutlán, Puebla, 30 de Noviembre de 2026</b></div></span><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\"><b></b></div>",
-        "salutationHtml": "<div id=\"docPreviewSaludoL1\" style=\"font-weight: 700;\"><br></div><div id=\"docPreviewSaludoL1\" style=\"font-weight: 700;\"><br></div><div id=\"docPreviewSaludoL1\" style=\"font-weight: 700;\">A QUIEN CORRESPONDA</div><div id=\"docPreviewSaludoL2\" style=\"\"><b>P R E S E N T E</b></div>",
-        "signatureHtml": "\n                                    <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 65px;\"><b>\n                                        A T E N T A M E N T E</b></div><div id=\"docPreviewSignatureSpacer\" style=\"text-align: center; font-size: 12pt; line-height: 1.3;\"><div style=\"line-height: 1.4; min-height: 1em;\"><br></div></div><div style=\"min-width:360px; max-width:95%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                        <div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                        <div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\">CONTROL ESCOLAR</div>\n                                    </div>\n                                ",
-        "lineHeight": "1.4"
-      },
-      "signer": {
-        "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
-        "title": "CONTROL ESCOLAR"
-      }
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), dentro del ciclo escolar <b>{FECHAS_PERIODO}</b>, {PERIODO_VACACIONAL}.</p>\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
     },
     "calificaciones": {
       "asunto": "Constancia de Estudios con Calificaciones",
-      "body": "<p><br></p><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE020514HPLRMR09</b>, obtuvo en el <b>7° semestre</b> de la <b>LICENCIATURA EN DERECHO</b> (RVOE <b>20180945</b>), durante el periodo <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>, las siguientes calificaciones:</p>\n<table data-table-token=\"{TABLA_CALIFICACIONES}\" style=\"width:100%; border-collapse:collapse; margin:10px 0; font-size:9pt;\">\n                <thead>\n                    <tr style=\"background:#f1f5f9;\">\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:14%;\">GRUPO</th>\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:18%;\">CLAVE</th>\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:50%;\">ASIGNATURA</th>\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:18%;\">CALIFICACIÓN</th>\n                    </tr>\n                </thead>\n                <tbody>\n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-06</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            </tbody>\n            </table>\n<p>A petición de la parte interesada y para los fines legales y administrativos que a él(ella) convengan, se extiende la presente en <b>Teziutlán, Puebla</b>, a los <b>30 de Noviembre de 2026</b>.</p><p><br></p><p><br></p>",
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>\n{TABLA_CALIFICACIONES}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>",
       "spacing": {
-        "headerHtml": "<div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\"><br></div><div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\">DIR.C.E. 552/2026</div><div id=\"docPreviewHeaderAsunto\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\"><b>Asunto:</b> Constancia de Estudios con Calificaciones</div><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\">Teziutlán, Puebla, 30 de Noviembre de 2026</div>",
-        "salutationHtml": "<div id=\"docPreviewSaludoL1\"><br></div><div id=\"docPreviewSaludoL1\"><br></div><div id=\"docPreviewSaludoL1\">A QUIEN CORRESPONDA44</div><div id=\"docPreviewSaludoL2\">P R E S E N T E</div>",
-        "signatureHtml": "\n                                <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-weight: 800; font-size: 12pt; margin-bottom: 66px;\">\n                                    A T E N T A M E N T E\n                                </div><div id=\"docPreviewSignatureSpacer\" style=\"text-align: center; font-size: 12pt; line-height: 1.3;\"><div style=\"line-height: 1.4; min-height: 1em;\"><br></div></div><div style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                    <div id=\"docPreviewFirmanteNombre\" style=\"font-weight: 800; font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                    <div id=\"docPreviewFirmanteCargo\" style=\"font-weight: 700; font-size: 12pt; white-space: nowrap;\">CONTROL ESCOLAR</div>\n                                </div>\n                            ",
+        "headerHtml": "<div style=\"font-weight:800;\" id=\"docPreviewFolio\">DIR.C.E. 552/2025</div><div id=\"docPreviewHeaderAsunto\"><b>Asunto:</b> Constancia de Estudios con Calificaciones</div><div id=\"docPreviewHeaderDate\">Teziutlán, Puebla, 26 de Noviembre de 2026</div>",
+        "salutationHtml": "<br>",
+        "signatureHtml": "\n                                <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-weight: 800; font-size: 10pt; margin-bottom: 28px;\">\n                                    A T E N T A M E N T E\n                                </div><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-weight: 800; font-size: 10pt; margin-bottom: 28px;\"><br></div>\n                                <div style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                    <div id=\"docPreviewFirmanteNombre\" style=\"font-weight:800; font-size:9.5pt; white-space:nowrap; letter-spacing:0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                    <div id=\"docPreviewFirmanteCargo\" style=\"font-weight:700; font-size:8.5pt; white-space:nowrap;\">CONTROL ESCOLAR</div>\n                                </div>\n                            ",
         "headerMarginBottom": "10px",
         "salutationMarginBottom": "8px",
         "signatureMarginTop": "14px",
-        "atentamenteMarginBottom": "66px",
-        "lineHeight": "1.4"
-      },
-      "signer": {
-        "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
-        "title": "CONTROL ESCOLAR"
+        "atentamenteMarginBottom": "28px"
       }
     },
     "kardex": {
@@ -129,6 +112,11 @@
     "resguardo": {
       "asunto": "Constancia de Resguardo de Documentos",
       "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que en el expediente escolar de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, matrícula <b>{MATRICULA}</b>, de la <b>{LICENCIATURA}</b>, obran en resguardo los siguientes documentos originales:</p>\n{TABLA_RESGUARDO}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
+    },
+    "bachillerato": {
+      "asunto": "Constancia de Estudios de Bachillerato",
+      "folioBold": true,
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} cursando el <b>{GRADO}</b> de <b>BACHILLERATO GENERAL</b>, correspondiente al periodo escolar <b>{FECHAS_PERIODO}</b>, habiendo obtenido las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
     }
   },
   "profiles": [
@@ -536,6 +524,66 @@
       "code": "MAT-001",
       "subject": "NUEVA ASIGNATURA",
       "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
+    },
+    {
+      "group": "7A",
+      "code": "MAT-001",
+      "subject": "NUEVA ASIGNATURA",
+      "score": "9.0"
     }
   ],
   "montos": [
@@ -582,14 +630,6 @@
   ],
   "studentsVault": [],
   "history": [
-    {
-      "fecha": "30/11/2026, 4:32:19 p.m.",
-      "folio": "DIR.C.E. 552/2025",
-      "tipo": "estudios",
-      "alumno": "GOMEZ AMORES ENRIQUE",
-      "matricula": "2211899",
-      "licenciatura": "LICENCIATURA EN DERECHO"
-    },
     {
       "id": "hist_1795878713868",
       "date": "28/11/2026, 9:11:53 a.m.",
