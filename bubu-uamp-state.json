@@ -1,7 +1,7 @@
 {
-  "version": 61,
-  "lastRemoteSha": "6295fb622048650c77371fff60001acc0d3637aa",
-  "currentDocType": "periodo_vacacional",
+  "version": 62,
+  "lastRemoteSha": "3f3fc5d283af1d947daea3956dfcabd10d43bdec",
+  "currentDocType": "calificaciones",
   "deletedIds": [],
   "githubConfig": {
     "owner": "meamosoyhermoso20-lang",
@@ -102,15 +102,20 @@
     },
     "calificaciones": {
       "asunto": "Constancia de Estudios con Calificaciones",
-      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>\n{TABLA_CALIFICACIONES}\n<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>",
+      "body": "<p><br></p><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE020514HPLRMR09</b>, obtuvo en el <b>7° semestre</b> de la <b>LICENCIATURA EN DERECHO</b> (RVOE <b>20180945</b>), durante el periodo <b>del 18 de agosto de 2025 al 16 de enero de 2026</b>, las siguientes calificaciones:</p>\n<table data-table-token=\"{TABLA_CALIFICACIONES}\" style=\"width:100%; border-collapse:collapse; margin:10px 0; font-size:9pt;\">\n                <thead>\n                    <tr style=\"background:#f1f5f9;\">\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:14%;\">GRUPO</th>\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:18%;\">CLAVE</th>\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:50%;\">ASIGNATURA</th>\n                        <th style=\"border:1px solid #000; padding:5px 6px; width:18%;\">CALIFICACIÓN</th>\n                    </tr>\n                </thead>\n                <tbody>\n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-06</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            \n                <tr>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">7A</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px;\">MAT-001</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; text-align:left !important;\">NUEVA ASIGNATURA</td>\n                    <td style=\"border:1px solid #000; padding:4px 6px; font-weight:700;\">9.0</td>\n                </tr>\n            </tbody>\n            </table>\n<p>A petición de la parte interesada y para los fines legales y administrativos que a él(ella) convengan, se extiende la presente en <b>Teziutlán, Puebla</b>, a los <b>30 de Noviembre de 2026</b>.</p><p><br></p><p><br></p>",
       "spacing": {
-        "headerHtml": "<div style=\"font-weight:800;\" id=\"docPreviewFolio\">DIR.C.E. 552/2025</div><div id=\"docPreviewHeaderAsunto\"><b>Asunto:</b> Constancia de Estudios con Calificaciones</div><div id=\"docPreviewHeaderDate\">Teziutlán, Puebla, 26 de Noviembre de 2026</div>",
-        "salutationHtml": "<br>",
-        "signatureHtml": "\n                                <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-weight: 800; font-size: 10pt; margin-bottom: 28px;\">\n                                    A T E N T A M E N T E\n                                </div><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-weight: 800; font-size: 10pt; margin-bottom: 28px;\"><br></div>\n                                <div style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                    <div id=\"docPreviewFirmanteNombre\" style=\"font-weight:800; font-size:9.5pt; white-space:nowrap; letter-spacing:0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                    <div id=\"docPreviewFirmanteCargo\" style=\"font-weight:700; font-size:8.5pt; white-space:nowrap;\">CONTROL ESCOLAR</div>\n                                </div>\n                            ",
+        "headerHtml": "<div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\"><br></div><div style=\"font-weight: 400; margin: 0px; padding: 0px; line-height: 1.35;\" id=\"docPreviewFolio\">DIR.C.E. 552/2026</div><div id=\"docPreviewHeaderAsunto\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\"><b>Asunto:</b> Constancia de Estudios con Calificaciones</div><div id=\"docPreviewHeaderDate\" style=\"margin: 0px; padding: 0px; line-height: 1.35;\">Teziutlán, Puebla, 30 de Noviembre de 2026</div>",
+        "salutationHtml": "<div id=\"docPreviewSaludoL1\"><br></div><div id=\"docPreviewSaludoL1\"><br></div><div id=\"docPreviewSaludoL1\">A QUIEN CORRESPONDA44</div><div id=\"docPreviewSaludoL2\">P R E S E N T E</div>",
+        "signatureHtml": "\n                                <div id=\"docPreviewAtentamente\" style=\"text-align: center; font-weight: 800; font-size: 12pt; margin-bottom: 66px;\">\n                                    A T E N T A M E N T E\n                                </div><div id=\"docPreviewSignatureSpacer\" style=\"text-align: center; font-size: 12pt; line-height: 1.3;\"><div style=\"line-height: 1.4; min-height: 1em;\"><br></div></div><div style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\">\n                                    <div id=\"docPreviewFirmanteNombre\" style=\"font-weight: 800; font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>\n                                    <div id=\"docPreviewFirmanteCargo\" style=\"font-weight: 700; font-size: 12pt; white-space: nowrap;\">CONTROL ESCOLAR</div>\n                                </div>\n                            ",
         "headerMarginBottom": "10px",
         "salutationMarginBottom": "8px",
         "signatureMarginTop": "14px",
-        "atentamenteMarginBottom": "28px"
+        "atentamenteMarginBottom": "66px",
+        "lineHeight": "1.4"
+      },
+      "signer": {
+        "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
+        "title": "CONTROL ESCOLAR"
       }
     },
     "kardex": {
@@ -499,66 +504,6 @@
     {
       "group": "7A",
       "code": "MAT-06",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
-      "subject": "NUEVA ASIGNATURA",
-      "score": "9.0"
-    },
-    {
-      "group": "7A",
-      "code": "MAT-001",
       "subject": "NUEVA ASIGNATURA",
       "score": "9.0"
     },
