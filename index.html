@@ -986,18 +986,20 @@
                     </div>
                 </div>
 
-                <!-- ACCESO EN LA MISMA PÁGINA CON CÓDIGO EN ASTERISCOS -->
-                <form id="inlineLoginBarForm" onsubmit="return unlockProfileInline(event)" class="flex flex-wrap items-center gap-1.5 bg-blue-900/70 px-2.5 py-1.5 rounded-xl border border-blue-800">
-                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Código de Acceso (v59.0):</span>
-                    <input type="password" id="inpFrontLoginCode" onfocus="preSyncLatestGlobalVersionBeforeLogin()" placeholder="••••••" autocomplete="new-password" class="w-32 px-2.5 py-1 rounded-lg bg-white text-slate-900 text-xs font-mono font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400 hidden">
-                    <button type="submit" id="btnInlineUnlock" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer hidden">Iniciar Sesión</button>
-                    <button type="button" id="btnInlineLock" onclick="lockWorkspaceSession()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
-                        Cerrar Sesión
+                <!-- ACCESO DIRECTO EN LA MISMA PÁGINA -->
+                <div class="flex flex-wrap items-center gap-1.5 bg-blue-900/70 px-2.5 py-1.5 rounded-xl border border-blue-800">
+                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Acceso v59.0:</span>
+                    <input type="password" id="inpInlineLoginCode" onfocus="preSyncLatestGlobalVersionBeforeLogin()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockProfileFromInlineBar(); }" placeholder="Código de acceso" autocomplete="new-password" class="w-32 px-2.5 py-1 rounded-lg bg-blue-950 text-white placeholder-blue-200/70 border border-blue-700 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <button type="button" id="btnInlineUnlock" onclick="unlockProfileFromInlineBar()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer">
+                        Entrar
+                    </button>
+                    <button type="button" id="btnInlineLock" onclick="lockWorkspaceSession()" class="hidden px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
+                        Salir
                     </button>
                     <button type="button" onclick="syncGlobalLiveState(true, true)" title="Sincronizar última actualización global" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 text-[11px] font-semibold transition cursor-pointer">
-                        Sincronizar Global
+                        Sincronizar
                     </button>
-                </form>
+                </div>
 
                 <!-- PESTAÑAS PRINCIPALES -->
                 <div class="flex items-center gap-1.5 bg-blue-900/60 p-1 rounded-xl border border-blue-800">
@@ -1028,40 +1030,33 @@
                     </button>
                 </div>
             </div>
-
-            <!-- AVISO DE MODO BLOQUEADO VINCULADO A LA VERSIÓN ACTIVA -->
-            <div id="lockedSessionNoticeBar" class="bg-amber-500 text-slate-950 text-xs font-bold px-4 py-1.5 text-center hidden">
-                Inicio de sesión vinculado en tiempo real a la <span id="noticeVersionLabel">Versión v59.0 · #379307e</span>: ingresa tu código de acceso en la barra superior (ej. <b>12</b> para Administrador o <b>1</b> / <b>UAMP02</b> para Operador) para habilitar la edición y emisión de constancias.
-            </div>
         </header>
 
-        <!-- VISTA A: GENERADOR DE CONSTANCIAS -->
+        <!-- VISTA A: GENERADOR DE CONSTANCIAS (SIEMPRE EN LA PÁGINA PRINCIPAL) -->
         <main id="workspaceTabGenerador" class="flex-1 max-w-[1680px] w-full mx-auto p-4 flex flex-col md:flex-row gap-5 items-start">
-
-            <!-- COLUMNA IZQUIERDA: PANEL DE SELECCIÓN Y CAPTURA -->
+            <!-- COLUMNA IZQUIERDA: FORMULARIO DE CAPTURA -->
             <section class="w-full md:w-[440px] lg:w-[480px] shrink-0 space-y-4">
-
                 <!-- 1. TIPO DE CONSTANCIA -->
-                <div id="panelSectionDocType" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Tipo de Documento Oficial</h2>
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Tipo de Constancia</h2>
                         <span id="currentDocTypeBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold">VIGENTE</span>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                        <button type="button" data-doc-btn="estudios" onclick="selectDocType('estudios')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-blue-900 bg-blue-900 text-white text-left transition">Constancia Estudios</button>
-                        <button type="button" data-doc-btn="periodo_vacacional" onclick="selectDocType('periodo_vacacional')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Con Vacaciones</button>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button type="button" data-doc-btn="estudios" onclick="selectDocType('estudios')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-blue-900 bg-blue-900 text-white text-left transition">Constancia de Estudios</button>
+                        <button type="button" data-doc-btn="periodo_vacacional" onclick="selectDocType('periodo_vacacional')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Periodo Vacacional</button>
                         <button type="button" data-doc-btn="calificaciones" onclick="selectDocType('calificaciones')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Con Calificaciones</button>
-                        <button type="button" data-doc-btn="bachillerato" onclick="selectDocType('bachillerato')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Constancia Bachillerato</button>
+                        <button type="button" data-doc-btn="bachillerato" onclick="selectDocType('bachillerato')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Bachillerato</button>
                         <button type="button" data-doc-btn="periodos_anteriores" onclick="selectDocType('periodos_anteriores')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Periodos Anteriores</button>
                         <button type="button" data-doc-btn="conclusion_estudios" onclick="selectDocType('conclusion_estudios')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Conclusión Estudios</button>
                         <button type="button" data-doc-btn="kardex" onclick="selectDocType('kardex')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Kárdex / Historial</button>
-                        <button type="button" data-doc-btn="montos" onclick="selectDocType('montos')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Constancia Pagos</button>
-                        <button type="button" data-doc-btn="resguardo" onclick="selectDocType('resguardo')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Resguardo Docs</button>
+                        <button type="button" data-doc-btn="montos" onclick="selectDocType('montos')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Pagos y Colegiaturas</button>
+                        <button type="button" data-doc-btn="resguardo" onclick="selectDocType('resguardo')" class="doc-type-btn col-span-2 px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Resguardo de Documentos</button>
                     </div>
                 </div>
 
-                <!-- 2. ENCABEZADO Y FOLIO -->
-                <div id="panelSectionFolio" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <!-- 2. FOLIO, LUGAR Y FECHA -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
                     <div class="flex items-center justify-between">
                         <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Folio, Lugar y Fecha</h2>
                         <div class="flex gap-1.5">
@@ -3966,8 +3961,7 @@ window.onload = function() {
             const shortSha = appState.lastRemoteSha ? ` · #${String(appState.lastRemoteSha).slice(0, 7)}` : '';
             if (document.getElementById('loginVersionBadge')) document.getElementById('loginVersionBadge').textContent = `v${ver}.0`;
             if (document.getElementById('loginVersionSyncTag')) document.getElementById('loginVersionSyncTag').textContent = `Global en vivo${shortSha}`;
-            if (document.getElementById('loginBarVersionLabel')) document.getElementById('loginBarVersionLabel').textContent = `Código de Acceso (v${ver}.0):`;
-            if (document.getElementById('noticeVersionLabel')) document.getElementById('noticeVersionLabel').textContent = `Versión v${ver}.0${shortSha}`;
+            if (document.getElementById('loginBarVersionLabel')) document.getElementById('loginBarVersionLabel').textContent = `Acceso v${ver}.0:`;
             if (document.getElementById('adminCacheStatusBadge')) document.getElementById('adminCacheStatusBadge').textContent = `Versión Publicada v${ver}.0${shortSha}`;
             if (document.getElementById('inpTargetVersionNumber')) document.getElementById('inpTargetVersionNumber').value = String(ver);
         }
@@ -3976,10 +3970,8 @@ window.onload = function() {
             syncLoginUIWithActiveVersion();
         }
 
-        function unlockProfileInline(event) {
-            if (event) event.preventDefault();
-            const codeInp = document.getElementById('inpFrontLoginCode');
-            const code = (codeInp?.value || '').trim();
+        function unlockProfileWithCode(rawCode, clearInputs = true) {
+            const code = String(rawCode || '').trim();
             if (!code) {
                 showToast('Ingresa tu código de acceso.');
                 return false;
@@ -3994,14 +3986,24 @@ window.onload = function() {
                 isAdmin: profile.isAdmin === true || String(profile.id) === 'admin',
                 boundVersion: appState.version || 1
             };
-            if (codeInp) codeInp.value = '';
+            if (clearInputs) {
+                const inlInp = document.getElementById('inpInlineLoginCode');
+                if (inlInp) inlInp.value = '';
+            }
             applyActiveUserPermissions();
+            setTimeout(() => setPreviewZoomMode(currentPreviewZoomMode || 'fullpage'), 50);
             showToast(`Bienvenido(a) ${profile.name} (${profile.roleLabel}).`);
-            return false;
+            return true;
+        }
+
+        function unlockProfileFromInlineBar() {
+            const inlInp = document.getElementById('inpInlineLoginCode');
+            unlockProfileWithCode(inlInp?.value || '', true);
         }
 
         function lockWorkspaceSession() {
             appState.activeSession = null;
+            hideSelectionToolbar();
             switchMainWorkspaceTab('generador');
             applyActiveUserPermissions();
             showToast('Sesión cerrada.');
@@ -4014,38 +4016,71 @@ window.onload = function() {
             const perms = session?.permissions || buildDefaultUserPermissions(isAdmin);
 
             const roleBadge = document.getElementById('headerActiveRoleBadge');
-            const noticeBar = document.getElementById('lockedSessionNoticeBar');
+            const inlInput = document.getElementById('inpInlineLoginCode');
             const btnUnlock = document.getElementById('btnInlineUnlock');
             const btnLock = document.getElementById('btnInlineLock');
-            const inpCode = document.getElementById('inpFrontLoginCode');
             const tabAdmin = document.getElementById('tabBtnAdminPanel');
+            const tabGen = document.getElementById('tabBtnGenerador');
+            const quickBar = document.getElementById('headerQuickActionsBar');
+            const genView = document.getElementById('workspaceTabGenerador');
+            const adminView = document.getElementById('workspaceTabAdmin');
 
             if (isUnlocked) {
                 if (roleBadge) {
                     roleBadge.textContent = `${session.name} · ${session.roleLabel}`;
                     roleBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold';
                 }
-                if (noticeBar) noticeBar.classList.add('hidden');
+                if (inlInput) inlInput.classList.add('hidden');
                 if (btnUnlock) btnUnlock.classList.add('hidden');
-                if (inpCode) inpCode.classList.add('hidden');
                 if (btnLock) btnLock.classList.remove('hidden');
+                if (tabGen) {
+                    tabGen.style.display = 'inline-flex';
+                    tabGen.classList.remove('hidden');
+                }
                 if (tabAdmin) {
                     tabAdmin.style.display = isAdmin ? 'inline-flex' : 'none';
                     tabAdmin.classList.toggle('hidden', !isAdmin);
                 }
+                if (quickBar) {
+                    quickBar.style.display = 'flex';
+                    quickBar.classList.remove('hidden');
+                }
             } else {
                 if (roleBadge) {
-                    roleBadge.textContent = `Bloqueado · Vinculado a v${appState.version || 1}.0`;
+                    roleBadge.textContent = `Ingresa código para generar · v${appState.version || 1}.0`;
                     roleBadge.className = 'px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold';
                 }
-                if (noticeBar) noticeBar.classList.remove('hidden');
+                if (inlInput) inlInput.classList.remove('hidden');
                 if (btnUnlock) btnUnlock.classList.remove('hidden');
-                if (inpCode) inpCode.classList.remove('hidden');
                 if (btnLock) btnLock.classList.add('hidden');
                 if (tabAdmin) {
                     tabAdmin.style.display = 'none';
                     tabAdmin.classList.add('hidden');
                 }
+                if (tabGen) {
+                    tabGen.style.display = 'inline-flex';
+                    tabGen.classList.remove('hidden');
+                }
+                if (quickBar) {
+                    quickBar.style.display = 'none';
+                    quickBar.classList.add('hidden');
+                }
+                if (adminView) {
+                    adminView.style.display = 'none';
+                    adminView.classList.add('hidden');
+                }
+            }
+
+            if (genView && (!adminView || adminView.classList.contains('hidden'))) {
+                genView.style.display = 'flex';
+                genView.classList.remove('hidden');
+            }
+
+            // Bloquear edición e interacción del generador hasta que se ingrese el código en la misma página
+            if (genView) {
+                genView.querySelectorAll('input, select, textarea, button').forEach(el => {
+                    el.disabled = !isUnlocked;
+                });
             }
 
             const paper = document.getElementById('constanciaPaper');
@@ -4066,7 +4101,8 @@ window.onload = function() {
             const adminView = document.getElementById('workspaceTabAdmin');
             const btnGen = document.getElementById('tabBtnGenerador');
             const btnAdmin = document.getElementById('tabBtnAdminPanel');
-            const isAdminTab = tabName === 'admin' && appState.activeSession?.isAdmin;
+
+            const isAdminTab = tabName === 'admin' && Boolean(appState.activeSession?.isAdmin);
 
             if (genView) {
                 genView.style.display = isAdminTab ? 'none' : 'flex';
