@@ -140,8 +140,8 @@
         }
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">{
-  "version": 86,
-  "lastRemoteSha": "2be480be33f83f99972158e3e7033a2d4b9a8a1f",
+  "version": 87,
+  "lastRemoteSha": "6ecefcd5fd489e435bf64cf6abea0833245f1ab6",
   "currentDocType": "resguardo",
   "deletedIds": [],
   "githubConfig": {
@@ -280,7 +280,7 @@
     },
     "resguardo": {
       "asunto": "Constancia de Resguardo de Documentos",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;\"><br></div><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que en el expediente escolar de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, estudiante de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b> de fecha 24 de agosto de 2018), obran en resguardo sus documentos personales originales correspondientes a su expediente académico.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\"><div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;\"><br></div><p>Por medio de la presente se hace contar que el documento original se encuentra en resguardo de la institución UAMP, Plantel Teziutlán.</p><p><br></p><p><br></p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"font-size: 12pt; margin-bottom: 72px; text-align: center;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\"><div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "signer": {
         "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
         "title": "CONTROL ESCOLAR",
@@ -293,7 +293,7 @@
       },
       "lineHeight": "1.35",
       "spacing": {
-        "atentamenteMarginBottom": "42px"
+        "atentamenteMarginBottom": "72px"
       }
     }
   },
@@ -508,11 +508,11 @@
     <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
     <div id="toastBanner" class="fixed bottom-5 right-5 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2.5 max-w-md hidden">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-        <span id="toastMessage">Bienvenido, KIKE (Administrador).</span>
+        <span id="toastMessage">Versión v86.0 desplegada en GitHub.</span>
     </div>
 
     <!-- PESTAÑA FLOTANTE DE FORMATO TIPO WORD AL SELECCIONAR TEXTO EN LA CONSTANCIA -->
-    <div id="selectionFormatToolbar" onmousedown="if(event.target.tagName !== 'SELECT') event.preventDefault()" class="fixed z-[95] bg-slate-900/95 backdrop-blur text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs hidden" style="top: 303.269px; left: 647.029px;">
+    <div id="selectionFormatToolbar" onmousedown="if(event.target.tagName !== 'SELECT') event.preventDefault()" class="fixed z-[95] bg-slate-900/95 backdrop-blur text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs hidden" style="top: 222.275px; left: 692px;">
         <select id="selPreviewFontFamily" onfocus="savePreviewSelectionRange()" onchange="applyFontFamilyToPreviewSelection(this.value)" title="Tipo de letra" class="bg-slate-800 text-white rounded-lg px-2 py-1 text-xs font-semibold border border-slate-700 focus:outline-none">
             <option value="Arial, Helvetica, sans-serif">Arial</option>
             <option value="'Times New Roman', Times, serif">Times New Roman</option>
@@ -576,15 +576,15 @@
                         </div>
                         <p class="text-[11px] text-blue-200">
                             Universidad América Puebla · Control Escolar ·
-                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v86.0</span>
-                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.5 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #846f39a</span>
+                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v87.0</span>
+                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.5 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #6ecefcd</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- ACCESO DIRECTO EN EL MISMO PANEL SUPERIOR -->
                 <div id="inlineAccessControlBox" class="flex flex-wrap items-center gap-1.5 bg-blue-900/70 px-2.5 py-1.5 rounded-xl border border-blue-800">
-                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Sesión v86.0:</span>
+                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Sesión v87.0:</span>
                     <input type="password" id="inpInlineLoginCode" onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockProfileFromInlineBar(); }" placeholder="Ingresa tu código..." autocomplete="new-password" class="w-40 px-2.5 py-1 rounded-lg bg-blue-950 text-white placeholder-blue-200/70 border border-blue-600 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400 hidden">
                     <button type="button" id="btnInlineUnlock" onclick="unlockProfileFromInlineBar()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer hidden">
                         Desbloquear
@@ -894,7 +894,7 @@
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transform: scale(0.926);">
                         <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" onmouseup="handlePreviewTextSelection(); handleTableColumnMouseUp();" onkeyup="handlePreviewTextSelection()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="setSkeletonDraftDirtyState(true)" style="line-height: 1.35;">
                             <div id="constanciaPaperInner" style="transform: scale(1); width: 100%;">
-                                <div id="docDynamicBody"><div style="text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;"><br></div><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que en el expediente escolar de el alumno <b>GOMEZ AMORES ENRIQUE</b>, con matrícula <b>2211899</b> y CURP <b>GOAE020514HPLRMR09</b>, estudiante de la <b>LICENCIATURA EN DERECHO</b> (RVOE <b>20180945</b> de fecha 24 de agosto de 2018), obran en resguardo sus documentos personales originales correspondientes a su expediente académico.</p><p>A petición de la parte interesada y para los fines legales y administrativos que a él(ella) convengan, se extiende la presente en <b>Teziutlán, Puebla</b>, a los <b>30 de Noviembre de 2026</b>.</p><div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;"><div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;"><b>LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</b></div><div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;"><b>CONTROL ESCOLAR</b></div></div></div></div>
+                                <div id="docDynamicBody"><div style="text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;"><br></div><p>Por medio de la presente se hace contar que el documento original se encuentra en resguardo de la institución UAMP, Plantel Teziutlán.</p><p><br></p><p><br></p><div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="font-size: 12pt; margin-bottom: 72px; text-align: center;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;"><div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;"><b>LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</b></div><div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;"><b>CONTROL ESCOLAR</b></div></div></div></div>
                             </div>
                         </div>
                     </div>
@@ -909,7 +909,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Panel Administrativo</span>
-                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v86.0 · #846f39a</span>
+                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v87.0 · #6ecefcd</span>
                         </div>
                         <h2 class="text-lg font-extrabold mt-1">Control Maestro del Administrador por Pestañas y Versionado</h2>
                         <p class="text-xs text-slate-300">Gestiona plantillas, licenciaturas, periodos escolares, permisos por usuario y publicación en GitHub.</p>
