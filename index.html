@@ -83,6 +83,11 @@
             vertical-align: middle !important;
             line-height: 1.25 !important;
         }
+        /* Permitir que el firmante refleje fielmente el estado de negrita editado */
+        #docPreviewFirmanteNombre,
+        #docPreviewFirmanteCargo {
+            font-weight: inherit;
+        }
         @media print {
             @page {
                 size: 215.9mm 279.4mm;
@@ -774,8 +779,8 @@
                                     <div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div>
                                     <div id="docPreviewSignatureSpacer" style="text-align: center; font-size: 12pt; line-height: 1.3;"></div>
                                     <div id="docPreviewSignerLineBox" style="min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;">
-                                        <div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px; font-weight: 700;">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</div>
-                                        <div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap; font-weight: 700;">CONTROL ESCOLAR</div>
+                                        <div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;"><b>LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</b></div>
+                                        <div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;"><b>CONTROL ESCOLAR</b></div>
                                     </div>
                                 </div>
                             </div>
@@ -1521,14 +1526,13 @@
             const l2 = document.getElementById('inpSaludoLinea2')?.value ?? 'P R E S E N T E';
             let el1 = document.getElementById('docPreviewSaludoL1');
             let el2 = document.getElementById('docPreviewSaludoL2');
-            if (!el1) {
+            if (!el1 || !el2) {
+                salBlock.innerHTML = '';
                 el1 = document.createElement('div');
                 el1.id = 'docPreviewSaludoL1';
-                salBlock.prepend(el1);
-            }
-            if (!el2) {
                 el2 = document.createElement('div');
                 el2.id = 'docPreviewSaludoL2';
+                salBlock.appendChild(el1);
                 salBlock.appendChild(el2);
             }
             el1.textContent = l1;
@@ -1554,12 +1558,13 @@
             const folio = (document.getElementById('inpFolio')?.value ?? '').trim();
             const asunto = document.getElementById('inpAsuntoConstancia')?.value ?? '';
             const curr = getCurrentPanelValuesSnapshot();
-            const lineHeight = document.getElementById('inpDocLineHeight')?.value || '1.35';
             const docType = appState.currentDocType || 'estudios';
             const tpl = appState.templates?.[docType] || DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios;
+            const lineHeight = tpl.lineHeight || document.getElementById('inpDocLineHeight')?.value || appState.docLineHeight || '1.35';
 
             const paper = document.getElementById('constanciaPaper');
             if (paper) paper.style.lineHeight = lineHeight;
+            if (document.getElementById('inpDocLineHeight')) document.getElementById('inpDocLineHeight').value = lineHeight;
 
             sanitizeHeaderBlockStructure();
 
@@ -1591,11 +1596,39 @@
             const activeTplSigner = tpl.signer || appState.signer || {};
             const firmanteNombreEl = document.getElementById('docPreviewFirmanteNombre');
             const firmanteCargoEl = document.getElementById('docPreviewFirmanteCargo');
-            if (firmanteNombreEl) {
-                firmanteNombreEl.textContent = document.getElementById('inpFirmanteNombre')?.value ?? activeTplSigner.name ?? '';
+            const inpFirmanteNombreVal = document.getElementById('inpFirmanteNombre')?.value ?? activeTplSigner.name ?? '';
+            const inpFirmanteCargoVal = document.getElementById('inpFirmanteCargo')?.value ?? activeTplSigner.title ?? '';
+
+            if (firmanteNombreEl && (!hasUnsavedSkeletonDraft || forceFullRebuild)) {
+                if (activeTplSigner.nameHtml && activeTplSigner.name === inpFirmanteNombreVal) {
+                    firmanteNombreEl.innerHTML = activeTplSigner.nameHtml;
+                } else {
+                    const nameBold = activeTplSigner.nameBold !== false;
+                    firmanteNombreEl.innerHTML = nameBold ? `<b>${escapeHtml(inpFirmanteNombreVal)}</b>` : escapeHtml(inpFirmanteNombreVal);
+                }
+                if (activeTplSigner.nameStyle) firmanteNombreEl.setAttribute('style', activeTplSigner.nameStyle);
             }
-            if (firmanteCargoEl) {
-                firmanteCargoEl.textContent = document.getElementById('inpFirmanteCargo')?.value ?? activeTplSigner.title ?? '';
+            if (firmanteCargoEl && (!hasUnsavedSkeletonDraft || forceFullRebuild)) {
+                if (activeTplSigner.titleHtml && activeTplSigner.title === inpFirmanteCargoVal) {
+                    firmanteCargoEl.innerHTML = activeTplSigner.titleHtml;
+                } else {
+                    const titleBold = activeTplSigner.titleBold !== false;
+                    firmanteCargoEl.innerHTML = titleBold ? `<b>${escapeHtml(inpFirmanteCargoVal)}</b>` : escapeHtml(inpFirmanteCargoVal);
+                }
+                if (activeTplSigner.titleStyle) firmanteCargoEl.setAttribute('style', activeTplSigner.titleStyle);
+            }
+
+            const atentamenteEl = document.getElementById('docPreviewAtentamente');
+            if (atentamenteEl && (!hasUnsavedSkeletonDraft || forceFullRebuild)) {
+                if (tpl.atentamenteHtml) atentamenteEl.innerHTML = tpl.atentamenteHtml;
+                if (tpl.spacing?.atentamenteMarginBottom) {
+                    atentamenteEl.style.marginBottom = tpl.spacing.atentamenteMarginBottom;
+                    const pxNum = parseInt(tpl.spacing.atentamenteMarginBottom, 10);
+                    if (!isNaN(pxNum)) {
+                        if (document.getElementById('inpAtentamenteGap')) document.getElementById('inpAtentamenteGap').value = String(pxNum);
+                        if (document.getElementById('inpAtentamenteGapRange')) document.getElementById('inpAtentamenteGapRange').value = String(Math.min(240, pxNum));
+                    }
+                }
             }
 
             autoFitConstanciaToSingleLetterPage();
@@ -1620,61 +1653,64 @@
             const inpAsunto = document.getElementById('inpAsuntoConstancia');
             if (inpAsunto) inpAsunto.value = tpl.asunto || '';
 
-            const txtBody = document.getElementById('txtCustomFormatBody');
-            if (txtBody) txtBody.value = tpl.body || '';
+            const taBody = document.getElementById('txtCustomFormatBody');
+            if (taBody) taBody.value = tpl.body || '';
 
-            const signer = tpl.signer || appState.signer || { name: '', title: '' };
-            if (document.getElementById('inpFirmanteNombre')) document.getElementById('inpFirmanteNombre').value = signer.name || '';
-            if (document.getElementById('inpFirmanteCargo')) document.getElementById('inpFirmanteCargo').value = signer.title || '';
+            const activeSigner = tpl.signer || appState.signer || { name: '', title: '' };
+            const inpFirmanteNombre = document.getElementById('inpFirmanteNombre');
+            const inpFirmanteCargo = document.getElementById('inpFirmanteCargo');
+            if (inpFirmanteNombre) inpFirmanteNombre.value = activeSigner.name || '';
+            if (inpFirmanteCargo) inpFirmanteCargo.value = activeSigner.title || '';
 
-            if (['calificaciones', 'bachillerato'].includes(docType)) switchDynamicTableEditorTab('calificaciones');
-            else if (docType === 'kardex') switchDynamicTableEditorTab('kardex');
-            else if (docType === 'montos') switchDynamicTableEditorTab('montos');
-            else if (docType === 'resguardo') switchDynamicTableEditorTab('resguardo');
+            const grpVerbo = document.getElementById('grupoVerboPeriodoAnterior');
+            if (grpVerbo) grpVerbo.classList.toggle('hidden', docType !== 'periodos_anteriores');
 
-            toggleCamposPeriodoAnterior(docType);
+            const tblMap = { calificaciones: 'calificaciones', bachillerato: 'calificaciones', kardex: 'kardex', montos: 'montos', resguardo: 'resguardo' };
+            if (tblMap[docType]) switchDynamicTableEditorTab(tblMap[docType]);
+
             updateDocument(true);
-            persistBaseState(false);
-        }
-
-        function toggleCamposPeriodoAnterior(docType) {
-            const grupoVerbo = document.getElementById('grupoVerboPeriodoAnterior');
-            if (!grupoVerbo) return;
-            grupoVerbo.classList.toggle('hidden', docType !== 'periodos_anteriores');
         }
 
         function syncAsuntoInputToTemplate() {
             const docType = appState.currentDocType || 'estudios';
-            const val = document.getElementById('inpAsuntoConstancia')?.value ?? '';
-            if (appState.templates?.[docType]) {
-                appState.templates[docType].asunto = val;
-            }
+            if (!appState.templates[docType]) appState.templates[docType] = {};
+            appState.templates[docType].asunto = document.getElementById('inpAsuntoConstancia')?.value ?? '';
         }
 
         function incrementFolioByOne() {
             const inp = document.getElementById('inpFolio');
             if (!inp) return;
-            inp.value = inp.value.replace(/(\d+)(?!.*\d)/, m => String(parseInt(m, 10) + 1).padStart(m.length, '0'));
+            inp.value = inp.value.replace(/(\d+)(?!.*\d)/, m => String(Number(m) + 1).padStart(m.length, '0'));
             updateDocument();
-            persistBaseState(false);
+        }
+
+        function formatSpanishDateLong(dateObj) {
+            const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${d} de ${months[dateObj.getMonth()]} de ${dateObj.getFullYear()}`;
         }
 
         function setTodayExpeditionDate() {
-            const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
             const now = new Date();
-            const txt = `${now.getDate()} de ${meses[now.getMonth()]} de ${now.getFullYear()}`;
-            const inpTxt = document.getElementById('inpFechaExpedicionTexto');
-            if (inpTxt) inpTxt.value = txt;
+            const txtInp = document.getElementById('inpFechaExpedicionTexto');
+            const dateInp = document.getElementById('inpFechaExpedicion');
+            if (txtInp) txtInp.value = formatSpanishDateLong(now);
+            if (dateInp) {
+                const yyyy = now.getFullYear();
+                const mm = String(now.getMonth() + 1).padStart(2, '0');
+                const dd = String(now.getDate()).padStart(2, '0');
+                dateInp.value = `${yyyy}-${mm}-${dd}`;
+            }
             updateDocument();
         }
 
         function syncExpeditionDateTextFromPicker() {
-            const picker = document.getElementById('inpFechaExpedicion');
-            const inpTxt = document.getElementById('inpFechaExpedicionTexto');
-            if (!picker || !picker.value || !inpTxt) return;
-            const [y, m, d] = picker.value.split('-').map(Number);
-            const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-            inpTxt.value = `${d} de ${meses[(m || 1) - 1]} de ${y}`;
+            const val = document.getElementById('inpFechaExpedicion')?.value;
+            if (!val) return;
+            const [y, m, d] = val.split('-').map(Number);
+            if (!y || !m || !d) return;
+            const txtInp = document.getElementById('inpFechaExpedicionTexto');
+            if (txtInp) txtInp.value = formatSpanishDateLong(new Date(y, m - 1, d));
         }
 
         function populateMajorsSelect() {
@@ -1685,17 +1721,18 @@
 
         function syncMajorFieldsFromSelect() {
             const idx = Number(document.getElementById('selLicenciaturaCatalogo')?.value || 0);
-            const major = appState.majors?.[idx];
-            if (!major) return;
-            if (document.getElementById('inpNombreLicenciaturaEditable')) document.getElementById('inpNombreLicenciaturaEditable').value = major.name || '';
-            if (document.getElementById('inpRvoeEditable')) document.getElementById('inpRvoeEditable').value = major.rvoe || '';
-            if (document.getElementById('inpFechaRvoeEditable')) document.getElementById('inpFechaRvoeEditable').value = major.rvoeDate || '';
-            if (document.getElementById('inpPlanEstudios')) document.getElementById('inpPlanEstudios').value = major.plan || 'Semestral';
+            const maj = appState.majors?.[idx];
+            if (!maj) return;
+            if (document.getElementById('inpNombreLicenciaturaEditable')) document.getElementById('inpNombreLicenciaturaEditable').value = maj.name || '';
+            if (document.getElementById('inpRvoeEditable')) document.getElementById('inpRvoeEditable').value = maj.rvoe || '';
+            if (document.getElementById('inpFechaRvoeEditable')) document.getElementById('inpFechaRvoeEditable').value = maj.rvoeDate || '';
+            if (document.getElementById('inpPlanEstudios') && maj.plan) document.getElementById('inpPlanEstudios').value = maj.plan;
         }
 
         function syncGradoFromSelect() {
             const sel = document.getElementById('selPeriodoGradoCatalogo');
             const inp = document.getElementById('inpPeriodoGrado');
+            const planInp = document.getElementById('inpPlanEstudios');
             if (!sel || !inp) return;
             if (sel.value === '__CUSTOM__') {
                 inp.classList.remove('hidden');
@@ -1703,10 +1740,112 @@
             } else {
                 inp.classList.add('hidden');
                 inp.value = sel.value;
-                const planInp = document.getElementById('inpPlanEstudios');
                 if (planInp) {
-                    if (sel.value.toLowerCase().includes('cuatrimestre')) planInp.value = 'Cuatrimestral';
-                    else if (sel.value.toLowerCase().includes('semestre')) planInp.value = 'Semestral';
+                    if (/cuatrimestre/i.test(sel.value)) planInp.value = 'Cuatrimestral';
+                    else if (/semestre/i.test(sel.value)) planInp.value = 'Semestral';
+                }
+            }
+        }
+
+        function insertSkeletonVariable(token) {
+            const ta = document.getElementById('txtCustomFormatBody');
+            if (!ta) return;
+            const start = ta.selectionStart ?? ta.value.length;
+            const end = ta.selectionEnd ?? ta.value.length;
+            ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+            ta.focus();
+            ta.selectionStart = ta.selectionEnd = start + token.length;
+            setSkeletonDraftDirtyState(true);
+        }
+
+        function saveResponsibleSignature() {
+            const docType = appState.currentDocType || 'estudios';
+            if (!appState.templates[docType]) appState.templates[docType] = {};
+            const nameText = (document.getElementById('inpFirmanteNombre')?.value ?? '').trim();
+            const titleText = (document.getElementById('inpFirmanteCargo')?.value ?? '').trim();
+            const prevSigner = appState.templates[docType].signer || appState.signer || {};
+
+            const nombreEl = document.getElementById('docPreviewFirmanteNombre');
+            const cargoEl = document.getElementById('docPreviewFirmanteCargo');
+
+            let nameHtml = nombreEl ? nombreEl.innerHTML.trim() : '';
+            let titleHtml = cargoEl ? cargoEl.innerHTML.trim() : '';
+
+            // Si el texto del input difiere del DOM o no existe aún, conservar el estado de negrita
+            if (!nombreEl || nombreEl.innerText.trim() !== nameText) {
+                const keepBold = prevSigner.nameBold !== false;
+                nameHtml = keepBold ? `<b>${escapeHtml(nameText)}</b>` : escapeHtml(nameText);
+            }
+            if (!cargoEl || cargoEl.innerText.trim() !== titleText) {
+                const keepBold = prevSigner.titleBold !== false;
+                titleHtml = keepBold ? `<b>${escapeHtml(titleText)}</b>` : escapeHtml(titleText);
+            }
+
+            const hasBoldTagOrStyle = (el, htmlStr) => {
+                if (!el) return true;
+                if (/<(b|strong)\b/i.test(htmlStr)) return true;
+                const fw = window.getComputedStyle(el).fontWeight;
+                return fw === 'bold' || Number(fw) >= 600;
+            };
+
+            const signerPayload = {
+                name: nameText,
+                title: titleText,
+                nameHtml,
+                titleHtml,
+                nameBold: hasBoldTagOrStyle(nombreEl, nameHtml),
+                titleBold: hasBoldTagOrStyle(cargoEl, titleHtml),
+                nameStyle: nombreEl ? nombreEl.getAttribute('style') || '' : '',
+                titleStyle: cargoEl ? cargoEl.getAttribute('style') || '' : ''
+            };
+
+            appState.templates[docType].signer = signerPayload;
+            appState.signer = { ...signerPayload };
+        }
+
+        function captureFullPaperLayoutToTemplate(docType, captureBodyDom = false) {
+            if (!appState.templates[docType]) appState.templates[docType] = {};
+
+            // Guardar estado de negrita del folio en el encabezado
+            const folioEl = document.getElementById('docPreviewFolio');
+            if (folioEl) {
+                const folioHtml = folioEl.innerHTML || '';
+                const fw = window.getComputedStyle(folioEl).fontWeight;
+                appState.templates[docType].folioBold = /<(b|strong)\b/i.test(folioHtml) || fw === 'bold' || Number(fw) >= 600;
+            }
+
+            // Guardar interlineado y espaciado de firma de la constancia
+            const paper = document.getElementById('constanciaPaper');
+            if (paper && paper.style.lineHeight) {
+                appState.templates[docType].lineHeight = paper.style.lineHeight;
+            }
+            const atentamenteEl = document.getElementById('docPreviewAtentamente');
+            if (atentamenteEl) {
+                appState.templates[docType].atentamenteHtml = atentamenteEl.innerHTML;
+                appState.templates[docType].spacing = {
+                    ...(appState.templates[docType].spacing || {}),
+                    atentamenteMarginBottom: atentamenteEl.style.marginBottom || '42px'
+                };
+            }
+
+            // Sincronizar inputs del firmante con lo editado directamente en la hoja
+            const nombreEl = document.getElementById('docPreviewFirmanteNombre');
+            const cargoEl = document.getElementById('docPreviewFirmanteCargo');
+            if (nombreEl && document.getElementById('inpFirmanteNombre')) {
+                document.getElementById('inpFirmanteNombre').value = nombreEl.innerText.trim();
+            }
+            if (cargoEl && document.getElementById('inpFirmanteCargo')) {
+                document.getElementById('inpFirmanteCargo').value = cargoEl.innerText.trim();
+            }
+            saveResponsibleSignature();
+
+            if (captureBodyDom) {
+                const bodyEl = document.getElementById('docDynamicBody');
+                if (bodyEl) {
+                    const cleanBodyHtml = normalizeEditedBodyHtmlToTokens(bodyEl.innerHTML);
+                    appState.templates[docType].body = cleanBodyHtml;
+                    const ta = document.getElementById('txtCustomFormatBody');
+                    if (ta) ta.value = cleanBodyHtml;
                 }
             }
         }
@@ -1840,18 +1979,61 @@
             }
         }
 
-        function captureFullPaperLayoutToTemplate(docType, captureBodyDom = false) {
-      if (!appState.templates[docType]) appState.templates[docType] = {};
-      if (captureBodyDom) {
-        const bodyEl = document.getElementById('docDynamicBody');
-        if (bodyEl) {
-          const cleanBodyHtml = normalizeEditedBodyHtmlToTokens(bodyEl.innerHTML);
-          appState.templates[docType].body = cleanBodyHtml;
-          const ta = document.getElementById('txtCustomFormatBody');
-          if (ta) ta.value = cleanBodyHtml;
+        function applyBulkGradesPaste(replaceAll = true) {
+            const raw = document.getElementById('txtBulkGradesPaste')?.value || '';
+            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (!lines.length) {
+                showToast('Pega al menos una fila con Grupo, Código, Materia y Calificación.');
+                return;
+            }
+            const parsed = lines.map(line => {
+                let parts = line.split(/\t|\||;/).map(s => s.trim()).filter(Boolean);
+                if (parts.length < 4 && line.includes(',')) {
+                    parts = line.split(',').map(s => s.trim()).filter(Boolean);
+                }
+                if (parts.length < 4) {
+                    const tokens = line.split(/\s+/);
+                    if (tokens.length >= 4) {
+                        const group = tokens[0];
+                        const code = tokens[1];
+                        const score = tokens[tokens.length - 1];
+                        const subject = tokens.slice(2, -1).join(' ');
+                        return { group, code, subject, score };
+                    }
+                }
+                return {
+                    group: parts[0] || '',
+                    code: parts[1] || '',
+                    subject: parts[2] || '',
+                    score: parts[3] || ''
+                };
+            }).filter(r => r.subject || r.code || r.score);
+
+            if (!parsed.length) return showToast('No se pudieron interpretar las filas.');
+            appState.grades = replaceAll ? parsed : [...(appState.grades || []), ...parsed];
+            const ta = document.getElementById('txtBulkGradesPaste');
+            if (ta) ta.value = '';
+            persistBaseState(false);
+            renderDynamicTableEditorBody();
+            updateDocument(true);
+            showToast(replaceAll ? `Tabla sustituida con ${parsed.length} materias.` : `Se anexaron ${parsed.length} materias.`);
         }
-      }
-    }
+
+        function addEmptyGradeRow() {
+            appState.grades = appState.grades || [];
+            appState.grades.push({ group: '', code: '', subject: '', score: '' });
+            persistBaseState(false);
+            renderDynamicTableEditorBody();
+            updateDocument(true);
+        }
+
+        function removeGradeRow(index) {
+            if (!Array.isArray(appState.grades)) return;
+            appState.grades.splice(index, 1);
+            persistBaseState(false);
+            renderDynamicTableEditorBody();
+            updateDocument(true);
+        }
 
         async function saveLeftPanelSkeletonBody(btnEl = null) {
             const docType = appState.currentDocType || 'estudios';
@@ -2045,6 +2227,7 @@
             sel.addRange(newRange);
             savedPreviewRange = newRange.cloneRange();
             setSkeletonDraftDirtyState(true);
+            autoFitConstanciaToSingleLetterPage();
         }
 
         function applyFontFamilyToPreviewSelection(v) { wrapSelectionWithInlineStyle('fontFamily', v); }
@@ -2057,20 +2240,89 @@
         }
         function applyBoldToPreviewSelection() {
             restorePreviewSelectionRange();
+            const sel = window.getSelection();
+            if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+
+            // Determinar si la selección actual ya está en negrita
+            let anchorEl = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+            const currentlyBold = anchorEl && (
+                anchorEl.closest('b, strong') ||
+                window.getComputedStyle(anchorEl).fontWeight === 'bold' ||
+                Number(window.getComputedStyle(anchorEl).fontWeight) >= 600
+            );
+
+            document.execCommand('styleWithCSS', false, false);
             document.execCommand('bold', false, null);
+
+            // Asegurar limpieza o aplicación explícita incluso en bloques con font-weight heredado
+            if (sel.rangeCount > 0) {
+                const updatedRange = sel.getRangeAt(0);
+                const container = updatedRange.commonAncestorContainer?.nodeType === 3
+                    ? updatedRange.commonAncestorContainer.parentElement
+                    : updatedRange.commonAncestorContainer;
+                if (container && (container.id === 'docPreviewFirmanteNombre' || container.id === 'docPreviewFirmanteCargo' || container.closest('#docPreviewFirmanteNombre, #docPreviewFirmanteCargo'))) {
+                    const targetSignerBox = container.closest('#docPreviewFirmanteNombre, #docPreviewFirmanteCargo') || container;
+                    if (currentlyBold) {
+                        targetSignerBox.style.fontWeight = '400';
+                        targetSignerBox.querySelectorAll('b, strong').forEach(b => {
+                            const txt = document.createTextNode(b.textContent);
+                            b.replaceWith(txt);
+                        });
+                    } else {
+                        targetSignerBox.style.fontWeight = '700';
+                    }
+                }
+                savedPreviewRange = sel.getRangeAt(0).cloneRange();
+            }
+
             setSkeletonDraftDirtyState(true);
-        }
-        function applyLineHeightToSelectedContent(val) {
-            const paper = document.getElementById('constanciaPaper');
-            if (paper) paper.style.lineHeight = val;
-            appState.docLineHeight = val;
             autoFitConstanciaToSingleLetterPage();
         }
-        function applyLineHeightFromFloatingToolbar(val) { applyLineHeightToSelectedContent(val); }
+        function applyLineHeightToSelectedContent(val) {
+            const docType = appState.currentDocType || 'estudios';
+            const sel = window.getSelection();
+            const paper = document.getElementById('constanciaPaper');
+
+            // Si hay texto seleccionado dentro de la hoja, aplicar interlineado al bloque seleccionado
+            if (sel && sel.rangeCount > 0 && !sel.isCollapsed && paper && paper.contains(sel.anchorNode)) {
+                const range = sel.getRangeAt(0);
+                let blockEl = range.commonAncestorContainer?.nodeType === 3
+                    ? range.commonAncestorContainer.parentElement
+                    : range.commonAncestorContainer;
+                const nearestBlock = blockEl?.closest('p, div, td, th');
+                if (nearestBlock && nearestBlock.id !== 'constanciaPaper' && nearestBlock.id !== 'constanciaPaperInner') {
+                    nearestBlock.style.lineHeight = val;
+                    setSkeletonDraftDirtyState(true);
+                    autoFitConstanciaToSingleLetterPage();
+                    return;
+                }
+            }
+
+            if (paper) paper.style.lineHeight = val;
+            appState.docLineHeight = val;
+            if (!appState.templates[docType]) appState.templates[docType] = {};
+            appState.templates[docType].lineHeight = val;
+            setSkeletonDraftDirtyState(true);
+            autoFitConstanciaToSingleLetterPage();
+        }
+        function applyLineHeightFromFloatingToolbar(val) {
+            restorePreviewSelectionRange();
+            applyLineHeightToSelectedContent(val);
+        }
         function applyAlignmentToPreviewSelection(align) {
             restorePreviewSelectionRange();
+            const sel = window.getSelection();
             const cmdMap = { left: 'justifyLeft', center: 'justifyCenter', right: 'justifyRight', justify: 'justifyFull' };
             document.execCommand(cmdMap[align] || 'justifyFull', false, null);
+
+            if (sel && sel.rangeCount > 0) {
+                const anchorEl = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+                const block = anchorEl?.closest('p, div');
+                if (block && block.id !== 'constanciaPaper' && block.id !== 'constanciaPaperInner' && block.id !== 'docDynamicBody') {
+                    block.style.textAlign = align;
+                }
+                savedPreviewRange = sel.getRangeAt(0).cloneRange();
+            }
             setSkeletonDraftDirtyState(true);
         }
 
