@@ -682,7 +682,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre Completo del Alumno(a)</label>
-                            <input type="text" id="inpNombre" value="GOMEZ AMORES ENRIQUE" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold uppercase">
+                            <input type="text" id="inpNombre" value="GOMEZ AMORES ENRIQUE" oninput="autoDetectGenderFromStudentName(this.value); markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold uppercase">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Género (el alumno / la alumna)</label>
@@ -925,8 +925,8 @@
                         <button type="button" id="btnSavePagePerDocTop" onclick="saveCurrentDocPageAndSyncPermissions(this)" class="px-3.5 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold shadow-sm transition">
                             Guardar Página: Constancia con Calificaciones
                         </button>
-                        <button type="button" onclick="saveDirectPreviewSkeletonChanges()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition">
-                            Guardar Esqueleto y Firmante
+                        <button type="button" id="btnSaveSkeletonPerDocTop" onclick="saveDirectPreviewSkeletonChanges(this)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition">
+                            Guardar Esqueleto: Constancia con Calificaciones
                         </button>
                     </div>
                 </div>
@@ -1600,6 +1600,8 @@
           let text = tNode.nodeValue;
           text = text.replace(/\b(el alumno|la alumna)\b/gi, '{ARTICULO_ALUMNO}');
           text = text.replace(/\b(inscrito|inscrita)\b/gi, '{INSCRITO_GENERO}');
+          text = text.replace(/\b(del interesado|de la interesada)\b/gi, '{DEL_INTERESADO_GENERO}');
+          text = text.replace(/\b(interesado|interesada)\b/gi, '{INTERESADO_GENERO}');
           dynamicPairs.forEach(({ val, token }) => {
             if (!text.includes(token)) {
               const escapedVal = val.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1612,18 +1614,31 @@
       };
 
       replaceDynamicValuesInTextNodes(temp);
-
-      // Respaldo a nivel HTML para valores que pudieron quedar divididos por etiquetas de formato inline
-      let serialized = temp.innerHTML;
-      dynamicPairs.forEach(({ val, token }) => {
-        if (!serialized.includes(token) && val.length >= 4) {
-          const escapedVal = val.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          serialized = serialized.replace(new RegExp(escapedVal, 'g'), token);
-        }
-      });
-
-      return serialized;
+      return temp.innerHTML;
     }
+
+        function autoDetectGenderFromStudentName(fullName) {
+            const sel = document.getElementById('selGeneroAlumno');
+            if (!sel) return;
+            const clean = String(fullName || '').trim().toUpperCase();
+            if (!clean) return;
+            const tokens = clean.split(/\s+/);
+            // Revisar nombre(s) de pila (últimos 1-2 tokens cuando viene Apellido Paterno Materno Nombre, y también primeros tokens)
+            const candidates = [tokens[tokens.length - 1], tokens[tokens.length - 2], tokens[0], tokens[1]].filter(Boolean);
+            const maleExceptions = new Set(['ENRIQUE', 'JOSE', 'JOSÉ', 'JORGE', 'JAIME', 'FELIPE', 'VICENTE', 'GUILLERMO', 'GUADALUPE', 'ANGEL', 'ÁNGEL', 'ISRAEL', 'MIGUEL', 'DANIEL', 'GABRIEL', 'RAFAEL', 'MANUEL', 'SAMUEL', 'URIEL', 'EZEQUIEL', 'NOE', 'NOÉ', 'RENE', 'RENÉ', 'DANTE', 'ANDRE', 'ANDRÉ', 'PIERRE']);
+            const femaleExceptions = new Set(['CARMEN', 'PILAR', 'LUZ', 'FLOR', 'SOL', 'MAR', 'ROCIO', 'ROCÍO', 'CONSUELO', 'ROSARIO', 'AMPARO', 'SOCORRO', 'DOLORES', 'MERCEDES', 'LOURDES', 'INMACULADA', 'ESTHER', 'RUTH', 'JUDITH', 'EDITH', 'LIZBETH', 'JANETH', 'YANETH', 'YAZMIN', 'JAZMIN', 'JAZMÍN', 'YAZMÍN', 'BEATRIZ', 'IRENE', 'ELIZABETH', 'ABIGAIL', 'RAQUEL', 'ISABEL', 'ANABEL', 'MARIBEL', 'ARISBETH', 'NAYELI', 'CITLALI', 'CITLALLI', 'XOCHITL', 'XÓCHITL', 'ITZEL', 'GUADALUPE']);
+
+            for (const word of candidates) {
+                if (maleExceptions.has(word)) { sel.value = 'M'; return; }
+                if (femaleExceptions.has(word)) { sel.value = 'F'; return; }
+            }
+            const firstNameToken = tokens.length >= 3 ? tokens[tokens.length - 1] : tokens[0];
+            if (firstNameToken && firstNameToken.endsWith('A')) {
+                sel.value = 'F';
+            } else if (firstNameToken && (firstNameToken.endsWith('O') || firstNameToken.endsWith('E'))) {
+                sel.value = 'M';
+            }
+        }
 
         function interpolateTemplateVariables(htmlBody, vars) {
             const docType = appState.currentDocType || 'estudios';
@@ -1633,7 +1648,15 @@
             const isFem = vars.genero === 'F';
             const articulo = isFem ? 'la alumna' : 'el alumno';
             const inscrito = isFem ? 'inscrita' : 'inscrito';
+            const interesado = isFem ? 'interesada' : 'interesado';
+            const delInteresado = isFem ? 'de la interesada' : 'del interesado';
             const fechaRvoeTxt = vars.rvoeFecha ? ` de fecha ${escapeHtml(vars.rvoeFecha)}` : '';
+
+            // Adaptar automáticamente la leyenda "Sin más por el momento y para los fines del interesado/interesada..." según el género
+            out = out.replace(/\b(del interesado|de la interesada)\b/gi, delInteresado);
+            out = out.replace(/\bpara los fines\s+(?:del|de la)\s+interesad[oa]\b/gi, `para los fines ${delInteresado}`);
+            out = out.replace(/\bfines\s+(?:del|de la)\s+interesad[oa]\b/gi, `fines ${delInteresado}`);
+            out = out.replace(/\binteresad[oa]\b/gi, interesado);
 
             const folioVal = (document.getElementById('inpFolio')?.value ?? '').trim();
             const asuntoVal = (document.getElementById('inpAsuntoConstancia')?.value ?? '').trim();
@@ -1652,6 +1675,8 @@
                 '{FIRMANTE_CARGO}': escapeHtml(firmanteCargoVal),
                 '{ARTICULO_ALUMNO}': articulo,
                 '{INSCRITO_GENERO}': inscrito,
+                '{INTERESADO_GENERO}': interesado,
+                '{DEL_INTERESADO_GENERO}': delInteresado,
                 '{NOMBRE}': escapeHtml(vars.nombre),
                 '{MATRICULA}': escapeHtml(vars.matricula),
                 '{CURP}': escapeHtml(vars.curp),
@@ -1918,8 +1943,10 @@
 
             const btnSavePageTop = document.getElementById('btnSavePagePerDocTop');
             const btnSavePageLeft = document.getElementById('btnSavePagePerDocLeft');
+            const btnSaveSkeletonTop = document.getElementById('btnSaveSkeletonPerDocTop');
             if (btnSavePageTop && meta) btnSavePageTop.textContent = `Guardar Página: ${meta.label}`;
             if (btnSavePageLeft && meta) btnSavePageLeft.textContent = `Guardar Página (${meta.badge})`;
+            if (btnSaveSkeletonTop && meta) btnSaveSkeletonTop.textContent = `Guardar Esqueleto: ${meta.label}`;
 
             const tpl = appState.templates?.[docType] || DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios;
             if (document.getElementById('inpAsuntoConstancia')) {
@@ -1964,9 +1991,10 @@
             const bodyContainer = document.getElementById('docDynamicBody');
             const paper = document.getElementById('constanciaPaper');
             if (!bodyContainer) return;
-            const tokenizedBody = normalizeEditedBodyHtmlToTokens(bodyContainer.innerHTML);
+            const rawHtml = bodyContainer.innerHTML;
+            const normalizedBody = normalizeEditedBodyHtmlToTokens(rawHtml);
             if (!appState.templates[docType]) appState.templates[docType] = {};
-            appState.templates[docType].body = tokenizedBody;
+            appState.templates[docType].body = normalizedBody;
             if (paper?.style?.lineHeight) {
                 appState.templates[docType].lineHeight = paper.style.lineHeight;
             }
@@ -1977,25 +2005,61 @@
                     atentamenteMarginBottom: atentamenteEl.style.marginBottom
                 };
             }
-            if (syncLeftTextarea && document.getElementById('txtCustomFormatBody')) {
-                document.getElementById('txtCustomFormatBody').value = tokenizedBody;
+            if (syncLeftTextarea) {
+                const ta = document.getElementById('txtCustomFormatBody');
+                if (ta) ta.value = normalizedBody;
+            }
+        }
+
+        function saveResponsibleSignature(saveGlobally = false) {
+            const docType = appState.currentDocType || 'estudios';
+            const nameVal = (document.getElementById('inpFirmanteNombre')?.value || '').trim();
+            const titleVal = (document.getElementById('inpFirmanteCargo')?.value || '').trim();
+            const nomEl = document.getElementById('docPreviewFirmanteNombre');
+            const cargoEl = document.getElementById('docPreviewFirmanteCargo');
+            const signerObj = {
+                name: nameVal || appState.signer?.name || 'LIC. GISELLE SELENE LÓPEZ SÁNCHEZ',
+                title: titleVal || appState.signer?.title || 'CONTROL ESCOLAR',
+                nameHtml: nomEl ? nomEl.innerHTML : `<b>${escapeHtml(nameVal)}</b>`,
+                titleHtml: cargoEl ? cargoEl.innerHTML : `<b>${escapeHtml(titleVal)}</b>`
+            };
+            if (!appState.templates[docType]) appState.templates[docType] = {};
+            appState.templates[docType].signer = signerObj;
+            if (saveGlobally) {
+                appState.signer = { ...appState.signer, ...signerObj };
             }
         }
 
         async function saveLeftPanelSkeletonBody(btnEl = null) {
             const docType = appState.currentDocType || 'estudios';
-            const rawBody = document.getElementById('txtCustomFormatBody')?.value ?? '';
+            const ta = document.getElementById('txtCustomFormatBody');
             if (!appState.templates[docType]) appState.templates[docType] = {};
-            saveResponsibleSignature();
-            const normalized = normalizeEditedBodyHtmlToTokens(rawBody);
-            appState.templates[docType].body = normalized;
+            saveResponsibleSignature(false);
+            if (ta) {
+                const normalized = normalizeEditedBodyHtmlToTokens(ta.value);
+                appState.templates[docType].body = normalized;
+                ta.value = normalized;
+            }
             appState.templates[docType].asunto = document.getElementById('inpAsuntoConstancia')?.value ?? appState.templates[docType].asunto ?? '';
             appState.templates[docType].isCustomSaved = true;
-            if (document.getElementById('txtCustomFormatBody')) document.getElementById('txtCustomFormatBody').value = normalized;
             setSkeletonDraftDirtyState(false);
             persistBaseState(false);
             updateDocument(true);
             await commitSourceCodeAndAutoDeploy('Cuerpo de Constancia', btnEl);
+        }
+
+        async function saveDirectPreviewSkeletonChanges(btnEl = null) {
+            const docType = appState.currentDocType || 'estudios';
+            const meta = ALL_DOC_TYPES_META.find(m => m.id === docType);
+            if (!appState.templates[docType]) appState.templates[docType] = {};
+            saveResponsibleSignature(false);
+            captureFullPaperLayoutToTemplate(docType, true);
+            appState.templates[docType].asunto = document.getElementById('inpAsuntoConstancia')?.value ?? appState.templates[docType].asunto ?? '';
+            appState.templates[docType].isCustomSaved = true;
+            setSkeletonDraftDirtyState(false);
+            persistBaseState(false);
+            updateDocument(true);
+            await commitSourceCodeAndAutoDeploy(`Esqueleto Individual (${meta ? meta.label : docType})`, btnEl);
         }
 
         async function saveAndPersistSignerData(btnEl = null) {
@@ -2018,19 +2082,6 @@
             selectDocType(docType);
             persistBaseState(true);
             showToast('Plantilla restablecida a su formato original.');
-        }
-
-        async function saveDirectPreviewSkeletonChanges() {
-            const docType = appState.currentDocType || 'estudios';
-            if (!appState.templates[docType]) appState.templates[docType] = {};
-            saveResponsibleSignature();
-            captureFullPaperLayoutToTemplate(docType, true);
-            appState.templates[docType].asunto = document.getElementById('inpAsuntoConstancia')?.value ?? appState.templates[docType].asunto ?? '';
-            appState.templates[docType].isCustomSaved = true;
-            setSkeletonDraftDirtyState(false);
-            persistBaseState(false);
-            updateDocument(true);
-            await commitSourceCodeAndAutoDeploy('Esqueleto y Firmante');
         }
 
         function syncSavedTemplateAcrossUserProfiles(docType) {
