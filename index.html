@@ -238,7 +238,15 @@
     },
     "kardex": {
       "asunto": "Historial Académico / Kárdex Oficial",
-      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, certifica el historial académico acumulado de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, matrícula <b>{MATRICULA}</b>, CURP <b>{CURP}</b>, correspondiente a la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>):</p>{TABLA_KARDEX}<p>A petición de la parte interesada y {NOTA}, se expide el presente historial en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, certifica el historial académico acumulado de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, correspondiente a la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, cursando hasta el <b>{GRADO}</b> durante el periodo escolar <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se expide el presente historial en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
+    },
+    "montos": {
+      "asunto": "Constancia de Pagos y Colegiaturas",
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>{TABLA_MONTOS}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
+    },
+    "resguardo": {
+      "asunto": "Constancia de Resguardo de Documentos",
+      "body": "<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que en el expediente escolar de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, estudiante de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), obran en resguardo sus documentos personales originales correspondientes a su expediente académico.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>"
     },
     "montos": {
       "asunto": "Constancia de Pagos y Colegiaturas",
@@ -1193,7 +1201,7 @@
             kardex: {
                 asunto: 'Historial Académico / Kárdex Oficial',
                 folioBold: true,
-                body: ensureFullDocumentSkeleton('<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, certifica el historial académico acumulado de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, matrícula <b>{MATRICULA}</b>, CURP <b>{CURP}</b>, correspondiente a la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>):</p>{TABLA_KARDEX}<p>A petición de la parte interesada y {NOTA}, se expide el presente historial en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>', true)
+                body: ensureFullDocumentSkeleton('<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, certifica el historial académico acumulado de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, correspondiente a la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, cursando hasta el <b>{GRADO}</b> durante el periodo escolar <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se expide el presente historial en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>', true)
             },
             montos: {
                 asunto: 'Constancia de Pagos y Colegiaturas',
@@ -1203,7 +1211,7 @@
             resguardo: {
                 asunto: 'Constancia de Resguardo de Documentos',
                 folioBold: true,
-                body: ensureFullDocumentSkeleton('<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que en el expediente escolar de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, matrícula <b>{MATRICULA}</b>, de la <b>{LICENCIATURA}</b>, obran en resguardo los siguientes documentos originales:</p>{TABLA_RESGUARDO}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>', true)
+                body: ensureFullDocumentSkeleton('<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que en el expediente escolar de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, estudiante de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), obran en resguardo sus documentos personales originales correspondientes a su expediente académico.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>', true)
             }
         };
 
@@ -1358,7 +1366,8 @@
         const currentBody = String(currentTpl?.body || '');
         const hasCorruptTableAttr = currentBody.includes('data-table-token=') || currentBody.includes('style="width:100%; border-collapse:collapse;');
         const missingIntroInCalif = docKey === 'calificaciones' && !currentBody.includes('hace constar que');
-        if (!currentTpl || hasCorruptTableAttr || missingIntroInCalif) {
+        const hasRemovedTableToken = (docKey === 'kardex' || docKey === 'resguardo') && (currentBody.includes('{TABLA_KARDEX}') || currentBody.includes('{TABLA_RESGUARDO}'));
+        if (!currentTpl || hasCorruptTableAttr || missingIntroInCalif || hasRemovedTableToken) {
           appState.templates[docKey] = {
             ...(currentTpl || {}),
             asunto: currentTpl?.asunto || DEFAULT_DOC_TEMPLATES[docKey].asunto,
@@ -1753,7 +1762,7 @@
             const grpVerbo = document.getElementById('grupoVerboPeriodoAnterior');
             if (grpVerbo) grpVerbo.classList.toggle('hidden', docType !== 'periodos_anteriores');
 
-            const tblMap = { calificaciones: 'calificaciones', bachillerato: 'calificaciones', kardex: 'kardex', montos: 'montos', resguardo: 'resguardo' };
+            const tblMap = { calificaciones: 'calificaciones', bachillerato: 'calificaciones', montos: 'montos' };
             if (tblMap[docType]) switchDynamicTableEditorTab(tblMap[docType]);
 
             updateDocument(true);
