@@ -141,7 +141,7 @@
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">{
   "version": 94,
-  "lastRemoteSha": "995271a180e2fcc2b6e67f5b7f0ef2e1c9b9d113",
+  "lastRemoteSha": "944614e3e741b36f3cc81982efa0ad029d5e4f0c",
   "currentDocType": "resguardo",
   "deletedIds": [],
   "githubConfig": {
@@ -520,7 +520,7 @@
     <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
     <div id="toastBanner" class="fixed bottom-5 right-5 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2.5 max-w-md hidden">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-        <span id="toastMessage">Versión v93.0 desplegada en GitHub.</span>
+        <span id="toastMessage">Versión v94.0 desplegada en GitHub.</span>
     </div>
 
     <!-- PESTAÑA FLOTANTE DE FORMATO TIPO WORD AL SELECCIONAR TEXTO EN LA CONSTANCIA -->
@@ -589,7 +589,7 @@
                         <p class="text-[11px] text-blue-200">
                             Universidad América Puebla · Control Escolar ·
                             <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v94.0</span>
-                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.5 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #995271a</span>
+                            <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.5 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #944614e</span>
                         </p>
                     </div>
                 </div>
@@ -611,10 +611,10 @@
 
                 <!-- PESTAÑAS PRINCIPALES -->
                 <div id="headerMainTabsBox" class="flex items-center gap-1.5 bg-blue-900/60 p-1 rounded-xl border border-blue-800">
-                    <button type="button" id="tabBtnGenerador" onclick="switchMainWorkspaceTab('generador')" class="px-3.5 py-1.5 rounded-lg bg-white text-blue-950 text-xs font-extrabold shadow-sm transition">
+                    <button type="button" id="tabBtnGenerador" onclick="switchMainWorkspaceTab('generador')" class="px-3.5 py-1.5 rounded-lg text-blue-100 hover:bg-blue-800/70 text-xs font-bold transition">
                         Generador de Constancias
                     </button>
-                    <button type="button" id="tabBtnAdminPanel" onclick="switchMainWorkspaceTab('admin')" class="px-3.5 py-1.5 rounded-lg text-blue-100 hover:bg-blue-800/70 text-xs font-bold transition" style="display: inline-flex;">
+                    <button type="button" id="tabBtnAdminPanel" onclick="switchMainWorkspaceTab('admin')" class="px-3.5 py-1.5 rounded-lg bg-white text-blue-950 text-xs font-extrabold shadow-sm transition" style="display: inline-flex;">
                         Panel de Control, Permisos y GitHub
                     </button>
                 </div>
@@ -647,7 +647,7 @@
         </div>
 
         <!-- VISTA A: GENERADOR DE CONSTANCIAS -->
-        <main id="workspaceTabGenerador" class="flex-1 max-w-[1680px] w-full mx-auto p-4 flex flex-col md:flex-row gap-5 items-start transition-opacity duration-200" style="display: flex;">
+        <main id="workspaceTabGenerador" class="flex-1 max-w-[1680px] w-full mx-auto p-4 flex flex-col md:flex-row gap-5 items-start transition-opacity duration-200" style="display: none;">
             <!-- COLUMNA IZQUIERDA: FORMULARIO DE CAPTURA -->
             <section class="w-full md:w-[440px] lg:w-[480px] shrink-0 space-y-4">
                 <!-- 1. TIPO DE CONSTANCIA -->
@@ -915,13 +915,13 @@
         </main>
 
         <!-- VISTA B: PANEL DE CONTROL, PERMISOS POR CONSTANCIA, CATÁLOGOS Y GITHUB -->
-        <main id="workspaceTabAdmin" style="display: none;" class="flex-1 max-w-[1500px] w-full mx-auto p-4 space-y-5 hidden">
+        <main id="workspaceTabAdmin" style="display: block;" class="flex-1 max-w-[1500px] w-full mx-auto p-4 space-y-5">
             <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-xl border border-slate-800 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Panel Administrativo</span>
-                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v94.0 · #995271a</span>
+                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v94.0 · #944614e</span>
                         </div>
                         <h2 class="text-lg font-extrabold mt-1">Control Maestro del Administrador por Pestañas y Versionado</h2>
                         <p class="text-xs text-slate-300">Gestiona plantillas, licenciaturas, periodos escolares, permisos por usuario y publicación en GitHub.</p>
