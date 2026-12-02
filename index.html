@@ -986,7 +986,7 @@
 
                 <div id="constanciaPreviewViewport" class="w-full flex-1 overflow-auto bg-slate-300/80 rounded-2xl p-3 flex justify-center items-start min-h-[540px] md:max-h-[calc(100vh-8rem)]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transform: scale(0.863);">
-                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" onmouseup="handlePreviewTextSelection(); handleTableColumnMouseUp();" onkeyup="handlePreviewTextSelection()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="setSkeletonDraftDirtyState(true)" style="line-height: 1.35;">
+                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" onmouseup="handlePreviewTextSelection(); handleTableColumnMouseUp();" onkeyup="handlePreviewTextSelection()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="handleDirectPaperInput()" style="line-height: 1.35;">
                             <div id="constanciaPaperInner" style="transform: scale(1); width: 100%;">
                                 <div id="docDynamicBody"><div style="text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;"><br></div><div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;"><div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;"><b>LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</b></div><div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;"><b>CONTROL ESCOLAR</b></div></div></div></div>
                             </div>
@@ -1520,7 +1520,32 @@
             hasUnsavedSkeletonDraft = Boolean(isDirty);
             if (isDirty) setConstanciaHistorySavedState(false);
             const badge = document.getElementById('skeletonDraftStatusBadge');
-            if (badge) badge.classList.toggle('hidden', !hasUnsavedSkeletonDraft);
+            if (badge) {
+                if (hasUnsavedSkeletonDraft) {
+                    badge.textContent = 'Guardando cambios...';
+                    badge.className = 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold';
+                } else {
+                    badge.textContent = '✓ Guardado automático';
+                    badge.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-extrabold';
+                }
+                badge.classList.remove('hidden');
+            }
+        }
+
+        let directPaperAutoSaveTimer = null;
+        function handleDirectPaperInput() {
+            setSkeletonDraftDirtyState(true);
+            clearTimeout(directPaperAutoSaveTimer);
+            directPaperAutoSaveTimer = setTimeout(() => {
+                const docType = appState.currentDocType || 'estudios';
+                if (!appState.templates[docType]) appState.templates[docType] = {};
+                saveResponsibleSignature(false);
+                captureFullPaperLayoutToTemplate(docType, true);
+                appState.templates[docType].isCustomSaved = true;
+                syncSavedTemplateAcrossUserProfiles(docType);
+                persistBaseState(false);
+                setSkeletonDraftDirtyState(false);
+            }, 450);
         }
 
         function buildCleanSerializableStateForSourceCode() {
