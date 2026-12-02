@@ -129,8 +129,28 @@
                 max-height: 279.4mm !important;
                 margin: 0 !important;
                 border: none !important;
+                outline: none !important;
                 box-shadow: none !important;
                 transform: none !important;
+            }
+            #constanciaPaper *,
+            #constanciaPaper *:focus,
+            #constanciaPaper [contenteditable],
+            #constanciaPaper [contenteditable]:focus {
+                outline: none !important;
+                box-shadow: none !important;
+            }
+            #constanciaPaper div,
+            #constanciaPaper p,
+            #constanciaPaper span {
+                border-color: transparent !important;
+            }
+            #constanciaPaper #docPreviewSignerLineBox {
+                border-top: 1px solid #000000 !important;
+            }
+            #constanciaPaper table th,
+            #constanciaPaper table td {
+                border: 1px solid #000000 !important;
             }
             .constancia-sheet th.bubu-col-selected,
             .constancia-sheet td.bubu-col-selected {
@@ -228,7 +248,7 @@
     },
     "calificaciones": {
       "asunto": "Constancia de Estudios con Calificaciones",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;\"><div>{FOLIO}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; font-size: 10.5pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\"><div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;\"><div>{FOLIO}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; font-size: 10.5pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\"><div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "signer": {
         "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
         "title": "CONTROL ESCOLAR"
@@ -668,6 +688,31 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <input type="text" id="inpSaludoLinea1" value="A QUIEN CORRESPONDA" placeholder="Línea 1 (ej. A QUIEN CORRESPONDA)" oninput="markPanelFormDataDirty(); updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
                                 <input type="text" id="inpSaludoLinea2" value="P R E S E N T E" placeholder="Línea 2 (ej. P R E S E N T E)" oninput="markPanelFormDataDirty(); updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+                            </div>
+                        </div>
+                        <div class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Mostrar / Ocultar Elementos en la Hoja</div>
+                            <div class="flex flex-wrap gap-3 text-xs font-bold text-slate-700">
+                                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="chkShowFolio" checked onchange="toggleHeaderElementVisibility('showFolio', this.checked)" class="rounded accent-blue-950">
+                                    <span>Folio</span>
+                                </label>
+                                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="chkShowAsunto" checked onchange="toggleHeaderElementVisibility('showAsunto', this.checked)" class="rounded accent-blue-950">
+                                    <span>Asunto</span>
+                                </label>
+                                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="chkShowFecha" checked onchange="toggleHeaderElementVisibility('showFecha', this.checked)" class="rounded accent-blue-950">
+                                    <span>Lugar y Fecha</span>
+                                </label>
+                                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="chkShowSaludoL1" checked onchange="toggleHeaderElementVisibility('showSaludoL1', this.checked)" class="rounded accent-blue-950">
+                                    <span>A QUIEN CORRESPONDA</span>
+                                </label>
+                                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="chkShowSaludoL2" checked onchange="toggleHeaderElementVisibility('showSaludoL2', this.checked)" class="rounded accent-blue-950">
+                                    <span>P R E S E N T E</span>
+                                </label>
                             </div>
                         </div>
                     </div>
@@ -1338,7 +1383,7 @@
             calificaciones: {
                 asunto: 'Constancia de Estudios con Calificaciones',
                 folioBold: false,
-                body: ensureFullDocumentSkeleton('<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>', false)
+                body: ensureFullDocumentSkeleton('<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>', false)
             },
             bachillerato: {
                 asunto: 'Constancia de Estudios de Bachillerato',
@@ -1683,6 +1728,7 @@
                 '{LICENCIATURA}': escapeHtml(vars.lic),
                 '{RVOE}': escapeHtml(vars.rvoe),
                 '{FECHA_RVOE_TEXTO}': fechaRvoeTxt,
+                '{FECHA_RVOE}': escapeHtml(vars.rvoeFecha || ''),
                 '{GRADO}': escapeHtml(vars.grado),
                 '{PLAN}': escapeHtml(vars.plan),
                 '{FECHAS_PERIODO}': escapeHtml(vars.fechasPeriodo),
@@ -1696,6 +1742,11 @@
                 '{TABLA_KARDEX}': buildKardexTableHtml(),
                 '{TABLA_RESGUARDO}': buildResguardoTableHtml()
             };
+
+            // Asegurar que si la plantilla tenía (RVOE <b>{RVOE}</b>) o <b>{RVOE}</b> sin {FECHA_RVOE_TEXTO}, también anexe automáticamente la fecha de RVOE de la licenciatura
+            if (fechaRvoeTxt && !out.includes('{FECHA_RVOE_TEXTO}') && !out.includes('{FECHA_RVOE}')) {
+                out = out.replace(/(\{RVOE\}(?:<\/b>)?)/i, `$1${fechaRvoeTxt}`);
+            }
 
             Object.entries(replacements).forEach(([token, val]) => {
                 out = out.split(token).join(val);
@@ -1910,6 +1961,7 @@
             const bodyContainer = document.getElementById('docDynamicBody');
             if (bodyContainer && (!hasUnsavedSkeletonDraft || forceFullRebuild)) {
                 bodyContainer.innerHTML = interpolateTemplateVariables(tpl.body, curr);
+                applyHeaderElementsVisibilityFilter(bodyContainer, tpl);
             }
 
             const atentamenteEl = document.getElementById('docPreviewAtentamente');
@@ -1949,6 +2001,20 @@
             if (btnSaveSkeletonTop && meta) btnSaveSkeletonTop.textContent = `Guardar Esqueleto: ${meta.label}`;
 
             const tpl = appState.templates?.[docType] || DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios;
+            const vis = {
+                showFolio: true,
+                showAsunto: true,
+                showFecha: true,
+                showSaludoL1: true,
+                showSaludoL2: true,
+                ...(tpl.visibility || {})
+            };
+            if (document.getElementById('chkShowFolio')) document.getElementById('chkShowFolio').checked = vis.showFolio;
+            if (document.getElementById('chkShowAsunto')) document.getElementById('chkShowAsunto').checked = vis.showAsunto;
+            if (document.getElementById('chkShowFecha')) document.getElementById('chkShowFecha').checked = vis.showFecha;
+            if (document.getElementById('chkShowSaludoL1')) document.getElementById('chkShowSaludoL1').checked = vis.showSaludoL1;
+            if (document.getElementById('chkShowSaludoL2')) document.getElementById('chkShowSaludoL2').checked = vis.showSaludoL2;
+
             if (document.getElementById('inpAsuntoConstancia')) {
                 document.getElementById('inpAsuntoConstancia').value = tpl.asunto || (meta ? meta.label : '');
             }
@@ -1968,6 +2034,67 @@
             else if (docType === 'resguardo') switchDynamicTableEditorTab('resguardo');
 
             updateDocument(true);
+        }
+
+        function toggleHeaderElementVisibility(key, isChecked) {
+            const docType = appState.currentDocType || 'estudios';
+            if (!appState.templates[docType]) appState.templates[docType] = {};
+            appState.templates[docType].visibility = {
+                showFolio: true,
+                showAsunto: true,
+                showFecha: true,
+                showSaludoL1: true,
+                showSaludoL2: true,
+                ...(appState.templates[docType].visibility || {}),
+                [key]: Boolean(isChecked)
+            };
+            markPanelFormDataDirty();
+            persistBaseState(false);
+            updateDocument(true);
+        }
+
+        function applyHeaderElementsVisibilityFilter(container, tpl) {
+            if (!container) return;
+            const vis = {
+                showFolio: true,
+                showAsunto: true,
+                showFecha: true,
+                showSaludoL1: true,
+                showSaludoL2: true,
+                ...(tpl?.visibility || {})
+            };
+
+            const folioVal = (document.getElementById('inpFolio')?.value || '').trim();
+            const asuntoVal = (document.getElementById('inpAsuntoConstancia')?.value || '').trim();
+            const lugarVal = (document.getElementById('inpLugarExpedicion')?.value || '').trim();
+            const fechaVal = (document.getElementById('inpFechaExpedicionTexto')?.value || '').trim();
+            const sal1Val = (document.getElementById('inpSaludoLinea1')?.value || '').trim();
+            const sal2Val = (document.getElementById('inpSaludoLinea2')?.value || '').trim();
+
+            const topBlocks = Array.from(container.children).slice(0, 3);
+            topBlocks.forEach(block => {
+                if (!block || block.tagName === 'P' || block.tagName === 'TABLE') return;
+                const lines = Array.from(block.querySelectorAll('div'));
+                if (!lines.length) return;
+                lines.forEach(line => {
+                    const txt = (line.textContent || '').trim();
+                    if (!txt) return;
+                    if (!vis.showFolio && folioVal && txt === folioVal) {
+                        line.remove();
+                    } else if (!vis.showAsunto && (txt.startsWith('Asunto:') || (asuntoVal && txt === `Asunto: ${asuntoVal}`))) {
+                        line.remove();
+                    } else if (!vis.showFecha && fechaVal && (txt === `${lugarVal}, ${fechaVal}` || txt === fechaVal)) {
+                        line.remove();
+                    } else if (!vis.showSaludoL1 && sal1Val && txt === sal1Val) {
+                        line.remove();
+                    } else if (!vis.showSaludoL2 && sal2Val && txt === sal2Val) {
+                        line.remove();
+                    }
+                });
+                if (!(block.textContent || '').trim()) {
+                    block.remove();
+                }
+            });
         }
 
         function saveResponsibleSignature() {
@@ -2622,7 +2749,12 @@
         function populateMajorsSelect() {
             const sel = document.getElementById('selLicenciaturaCatalogo');
             if (!sel) return;
-            sel.innerHTML = (appState.majors || []).map((m, i) => `<option value="${i}">${escapeHtml(m.name)} (RVOE ${escapeHtml(m.rvoe)})</option>`).join('');
+            const prevIdx = sel.value;
+            sel.innerHTML = (appState.majors || []).map((m, i) => `<option value="${i}">${escapeHtml(m.name)} (RVOE ${escapeHtml(m.rvoe)}${m.rvoeDate ? ' · ' + escapeHtml(m.rvoeDate) : ''})</option>`).join('');
+            if (prevIdx !== '' && Number(prevIdx) < (appState.majors || []).length) {
+                sel.value = prevIdx;
+            }
+            syncMajorFieldsFromSelect();
         }
 
         function syncMajorFieldsFromSelect() {
@@ -2634,11 +2766,32 @@
             if (document.getElementById('inpFechaRvoeEditable')) document.getElementById('inpFechaRvoeEditable').value = m.rvoeDate || '';
             if (document.getElementById('inpPlanEstudios')) document.getElementById('inpPlanEstudios').value = m.plan || 'Semestral';
         }
+        function saveMajorItemCrud() {
+            const idx = Number(document.getElementById('editMajorIndex')?.value ?? -1);
+            const name = document.getElementById('newMajorName')?.value.trim();
+            const rvoe = document.getElementById('newMajorRvoe')?.value.trim();
+            const rvoeDate = document.getElementById('newMajorRvoeDate')?.value.trim();
+            const plan = document.getElementById('newMajorPlan')?.value.trim() || 'Semestral';
+            if (!name || !rvoe) return showToast('Ingresa nombre y RVOE de la licenciatura.');
+            const item = { id: idx >= 0 ? appState.majors[idx].id : 'maj_' + Date.now(), name, rvoe, rvoeDate, plan };
+            if (idx >= 0) appState.majors[idx] = item;
+            else appState.majors.push(item);
+            resetMajorCrudForm();
+            populateMajorsSelect();
+            renderAdminMajorsList();
+            updateDocument(true);
+            persistBaseState(true);
+        }
 
         function populatePeriodsSelect() {
             const sel = document.getElementById('selPeriodoCatalogo');
             if (!sel) return;
+            const prevIdx = sel.value;
             sel.innerHTML = (appState.periods || []).map((p, i) => `<option value="${i}">${escapeHtml(p.name)} (${escapeHtml(p.dates)})</option>`).join('');
+            if (prevIdx !== '' && Number(prevIdx) < (appState.periods || []).length) {
+                sel.value = prevIdx;
+            }
+            syncAcademicPeriodInputFromSelect();
         }
 
         function syncAcademicPeriodInputFromSelect() {
@@ -3013,6 +3166,11 @@
         function printConstanciaDocument() {
             if (!isCurrentConstanciaSavedInHistory) {
                 return showToast('Primero debes presionar "Guardar en Historial" antes de imprimir.');
+            }
+            hideSelectionToolbar();
+            clearSelectedTableColumn();
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
             }
             window.print();
         }
