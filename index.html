@@ -86,6 +86,14 @@
         #docPreviewFirmanteNombre,
         #docPreviewFirmanteCargo {
             font-weight: inherit;
+            letter-spacing: -0.25px !important;
+            line-height: 1.12 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        #docPreviewSignerLineBox {
+            min-width: 260px !important;
+            padding: 4px 12px 0 12px !important;
         }
         @media print {
             @page {
@@ -1358,7 +1366,7 @@
 
         const DEFAULT_HEADER_SKELETON_HTML = `<div style="text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;"><div>{FOLIO}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style="margin-bottom: 16px; font-size: 10.5pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div>`;
 
-        const DEFAULT_SIGNATURE_SKELETON_HTML = `<div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;"><div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;"><b>{FIRMANTE_NOMBRE}</b></div><div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;"><b>{FIRMANTE_CARGO}</b></div></div></div>`;
+        const DEFAULT_SIGNATURE_SKELETON_HTML = `<div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:260px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:4px 12px 0 12px; text-align:center;"><div id="docPreviewFirmanteNombre" style="font-size: 11.5pt; white-space: nowrap; letter-spacing: -0.25px; line-height: 1.12;"><b>{FIRMANTE_NOMBRE}</b></div><div id="docPreviewFirmanteCargo" style="font-size: 11.5pt; white-space: nowrap; letter-spacing: -0.2px; line-height: 1.12;"><b>{FIRMANTE_CARGO}</b></div></div></div>`;
 
         function ensureFullDocumentSkeleton(bodyHtml, isFolioBold = false) {
             const raw = String(bodyHtml || '').trim();
@@ -1408,7 +1416,7 @@
             montos: {
                 asunto: 'Constancia de Pagos y Colegiaturas',
                 folioBold: true,
-                body: ensureFullDocumentSkeleton('<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>{TABLA_MONTOS}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>', true)
+                body: ensureFullDocumentSkeleton('<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>{TABLA_MONTOS}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>', true)
             },
             resguardo: {
                 asunto: 'Constancia de Resguardo de Documentos',
@@ -1696,6 +1704,16 @@
             const interesado = isFem ? 'interesada' : 'interesado';
             const delInteresado = isFem ? 'de la interesada' : 'del interesado';
             const fechaRvoeTxt = vars.rvoeFecha ? ` de fecha ${escapeHtml(vars.rvoeFecha)}` : '';
+
+            // Si la plantilla tiene {MATRICULA} pero no incluye {CURP}, anexar automáticamente "y CURP {CURP}"
+            if (out.includes('{MATRICULA}') && !out.includes('{CURP}') && String(vars.curp || '').trim()) {
+                out = out.replace(/(\{MATRICULA\}(?:<\/b>)?)/i, '$1 y CURP <b>{CURP}</b>');
+            }
+
+            // Compactar bloque de firma existente para que nombre y cargo se vean más juntos y menos anchos
+            out = out.replace(/min-width:\s*340px/gi, 'min-width:260px');
+            out = out.replace(/padding:\s*6px\s+18px\s+0\s+18px/gi, 'padding:4px 12px 0 12px');
+            out = out.replace(/letter-spacing:\s*0\.2px/gi, 'letter-spacing:-0.25px');
 
             // Adaptar automáticamente la leyenda "Sin más por el momento y para los fines del interesado/interesada..." según el género
             out = out.replace(/\b(del interesado|de la interesada)\b/gi, delInteresado);
