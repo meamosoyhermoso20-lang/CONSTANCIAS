@@ -577,7 +577,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-extrabold text-sm tracking-tight">SISTEMA BUBU 1.0</span>
-                            <span id="headerActiveRoleBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">KIKE · Administrador</span>
+                            <span id="headerActiveRoleBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">Bloqueado · Ingresa tu código</span>
                         </div>
                         <p class="text-[11px] text-blue-200">
                             Universidad América Puebla · Control Escolar ·
@@ -590,11 +590,11 @@
                 <!-- ACCESO DIRECTO EN EL MISMO PANEL SUPERIOR -->
                 <div id="inlineAccessControlBox" class="flex flex-wrap items-center gap-1.5 bg-blue-900/70 px-2.5 py-1.5 rounded-xl border border-blue-800">
                     <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Sesión v84.0:</span>
-                    <input type="password" id="inpInlineLoginCode" onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockProfileFromInlineBar(); }" placeholder="Ingresa tu código..." autocomplete="new-password" class="w-40 px-2.5 py-1 rounded-lg bg-blue-950 text-white placeholder-blue-200/70 border border-blue-600 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400 hidden">
-                    <button type="button" id="btnInlineUnlock" onclick="unlockProfileFromInlineBar()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer hidden">
+                    <input type="password" id="inpInlineLoginCode" onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockProfileFromInlineBar(); }" placeholder="Ingresa tu código..." autocomplete="new-password" class="w-40 px-2.5 py-1 rounded-lg bg-blue-950 text-white placeholder-blue-200/70 border border-blue-600 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <button type="button" id="btnInlineUnlock" onclick="unlockProfileFromInlineBar()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer">
                         Desbloquear
                     </button>
-                    <button type="button" id="btnInlineLock" onclick="lockWorkspaceSession()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
+                    <button type="button" id="btnInlineLock" onclick="lockWorkspaceSession()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer hidden">
                         Salir / Bloquear
                     </button>
                     <button type="button" id="btnInlineSync" onclick="syncGlobalLiveState(true)" title="Sincronizar última actualización global" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 text-[11px] font-semibold transition cursor-pointer">
@@ -603,7 +603,7 @@
                 </div>
 
                 <!-- PESTAÑAS PRINCIPALES -->
-                <div id="headerMainTabsBox" class="flex items-center gap-1.5 bg-blue-900/60 p-1 rounded-xl border border-blue-800">
+                <div id="headerMainTabsBox" class="hidden flex items-center gap-1.5 bg-blue-900/60 p-1 rounded-xl border border-blue-800">
                     <button type="button" id="tabBtnGenerador" onclick="switchMainWorkspaceTab('generador')" class="px-3.5 py-1.5 rounded-lg bg-white text-blue-950 text-xs font-extrabold shadow-sm transition">
                         Generador de Constancias
                     </button>
@@ -613,7 +613,7 @@
                 </div>
 
                 <!-- ACCIONES RÁPIDAS -->
-                <div id="headerQuickActionsBar" class="flex flex-wrap items-center gap-2">
+                <div id="headerQuickActionsBar" class="hidden flex flex-wrap items-center gap-2">
                     <button type="button" id="btnQuickVault" onclick="openDatabaseVaultModal()" class="px-3 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 border border-blue-700 text-xs font-bold transition">
                         Base Alumnos (Excel)
                     </button>
@@ -635,12 +635,12 @@
         </header>
 
         <!-- AVISO DE BLOQUEO INTEGRADO EN EL PANEL -->
-        <div id="inlineLockedNoticeBar" class="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-xs font-bold text-amber-900 hidden">
+        <div id="inlineLockedNoticeBar" class="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-xs font-bold text-amber-900">
             Sistema bloqueado: ingresa tu código de acceso en la barra superior para habilitar el generador y la edición de constancias.
         </div>
 
         <!-- VISTA A: GENERADOR DE CONSTANCIAS -->
-        <main id="workspaceTabGenerador" class="flex-1 max-w-[1680px] w-full mx-auto p-4 flex flex-col md:flex-row gap-5 items-start transition-opacity duration-200" style="display: flex;">
+        <main id="workspaceTabGenerador" class="flex-1 max-w-[1680px] w-full mx-auto p-4 flex flex-col md:flex-row gap-5 items-start transition-opacity duration-200 pointer-events-none opacity-45 blur-[1px] select-none" style="display: flex;">
             <!-- COLUMNA IZQUIERDA: FORMULARIO DE CAPTURA -->
             <section class="w-full md:w-[440px] lg:w-[480px] shrink-0 space-y-4">
                 <!-- 1. TIPO DE CONSTANCIA -->
@@ -826,120 +826,14 @@
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Destino / Fines de Expedición ({NOTA})</label>
                             <input type="text" id="inpDestinoNota" value="para los fines legales y administrativos que a él(ella) convengan" oninput="markPanelFormDataDirty(); updateDocument(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
                         </div>
-                    </div>
-                </div>
-
-                <!-- 4. TABLAS DINÁMICAS (CALIFICACIONES / KÁRDEX / PAGOS / RESGUARDO) -->
-                <div id="panelSectionDynamicTables" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">4. Tablas del Documento</h2>
-                        <div class="flex gap-1">
-                            <button type="button" data-table-tab="calificaciones" onclick="switchDynamicTableEditorTab('calificaciones')" class="dyn-tbl-tab px-2 py-1 rounded-lg bg-blue-950 text-white text-[10px] font-extrabold">Calif.</button>
-                            <button type="button" data-table-tab="kardex" onclick="switchDynamicTableEditorTab('kardex')" class="dyn-tbl-tab px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold">Kárdex</button>
-                            <button type="button" data-table-tab="montos" onclick="switchDynamicTableEditorTab('montos')" class="dyn-tbl-tab px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold">Pagos</button>
-                            <button type="button" data-table-tab="resguardo" onclick="switchDynamicTableEditorTab('resguardo')" class="dyn-tbl-tab px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold">Resguardo</button>
-                        </div>
-                    </div>
-                    <div id="dynamicTableEditorBody" class="space-y-2">
-                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2">
-                        <label class="block text-[10px] font-extrabold uppercase text-slate-600">Pegado Rápido (Grupo | Código | Materia | Calificación)</label>
-                        <textarea id="txtBulkGradesPaste" rows="3" placeholder="Ej. 7A	DER-701	DERECHO PROCESAL CIVIL	9.5" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] font-mono"></textarea>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button type="button" onclick="applyBulkGradesPaste(true)" class="px-2.5 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[11px] font-extrabold">Sustituir Tabla</button>
-                            <button type="button" onclick="applyBulkGradesPaste(false)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold">+ Anexar</button>
-                            <button type="button" onclick="addEmptyGradeRow()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold">+ Fila Vacía</button>
-                        </div>
-                    </div>
-                    <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
-                        
-                            <div class="grid grid-cols-12 gap-1 items-center bg-slate-50 p-1.5 rounded-xl border border-slate-200">
-                                <input type="text" value="7A" placeholder="Grupo" oninput="appState.grades[0].group=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
-                                <input type="text" value="DER-701" placeholder="Código" oninput="appState.grades[0].code=this.value; persistBaseState(false); updateDocument(true);" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-mono">
-                                <input type="text" value="DERECHO PROCESAL CIVIL II" placeholder="Asignatura" oninput="appState.grades[0].subject=this.value; persistBaseState(false); updateDocument(true);" class="col-span-4 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
-                                <input type="text" value="9.5" placeholder="Calif." oninput="appState.grades[0].score=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
-                                <button type="button" onclick="removeGradeRow(0)" title="Eliminar fila" class="col-span-1 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">✕</button>
+                        <div id="grupoLeyendaResguardo" class="hidden sm:col-span-2 p-3 bg-blue-50/80 border border-blue-200 rounded-xl space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="txtLeyendaResguardo" class="block text-[11px] font-extrabold text-blue-950 uppercase">Leyenda de Constancia de Resguardo ({LEYENDA_RESGUARDO})</label>
+                                <button type="button" onclick="saveResguardoLegendText(this)" class="px-3 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[11px] font-extrabold shadow-sm transition">
+                                    Guardar Leyenda
+                                </button>
                             </div>
-                        
-                            <div class="grid grid-cols-12 gap-1 items-center bg-slate-50 p-1.5 rounded-xl border border-slate-200">
-                                <input type="text" value="7A" placeholder="Grupo" oninput="appState.grades[1].group=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
-                                <input type="text" value="DER-702" placeholder="Código" oninput="appState.grades[1].code=this.value; persistBaseState(false); updateDocument(true);" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-mono">
-                                <input type="text" value="DERECHO MERCANTIL Y TÍTULOS DE CRÉDITO" placeholder="Asignatura" oninput="appState.grades[1].subject=this.value; persistBaseState(false); updateDocument(true);" class="col-span-4 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
-                                <input type="text" value="9.0" placeholder="Calif." oninput="appState.grades[1].score=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
-                                <button type="button" onclick="removeGradeRow(1)" title="Eliminar fila" class="col-span-1 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">✕</button>
-                            </div>
-                        
-                            <div class="grid grid-cols-12 gap-1 items-center bg-slate-50 p-1.5 rounded-xl border border-slate-200">
-                                <input type="text" value="7A" placeholder="Grupo" oninput="appState.grades[2].group=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
-                                <input type="text" value="DER-703" placeholder="Código" oninput="appState.grades[2].code=this.value; persistBaseState(false); updateDocument(true);" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-mono">
-                                <input type="text" value="DERECHO ADMINISTRATIVO II" placeholder="Asignatura" oninput="appState.grades[2].subject=this.value; persistBaseState(false); updateDocument(true);" class="col-span-4 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
-                                <input type="text" value="9.2" placeholder="Calif." oninput="appState.grades[2].score=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
-                                <button type="button" onclick="removeGradeRow(2)" title="Eliminar fila" class="col-span-1 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">✕</button>
-                            </div>
-                        
-                            <div class="grid grid-cols-12 gap-1 items-center bg-slate-50 p-1.5 rounded-xl border border-slate-200">
-                                <input type="text" value="7A" placeholder="Grupo" oninput="appState.grades[3].group=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
-                                <input type="text" value="DER-704" placeholder="Código" oninput="appState.grades[3].code=this.value; persistBaseState(false); updateDocument(true);" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-mono">
-                                <input type="text" value="AMPARO INDIRECTO Y DIRECTO" placeholder="Asignatura" oninput="appState.grades[3].subject=this.value; persistBaseState(false); updateDocument(true);" class="col-span-4 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
-                                <input type="text" value="9.8" placeholder="Calif." oninput="appState.grades[3].score=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
-                                <button type="button" onclick="removeGradeRow(3)" title="Eliminar fila" class="col-span-1 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">✕</button>
-                            </div>
-                        
-                            <div class="grid grid-cols-12 gap-1 items-center bg-slate-50 p-1.5 rounded-xl border border-slate-200">
-                                <input type="text" value="7A" placeholder="Grupo" oninput="appState.grades[4].group=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
-                                <input type="text" value="DER-705" placeholder="Código" oninput="appState.grades[4].code=this.value; persistBaseState(false); updateDocument(true);" class="col-span-3 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-mono">
-                                <input type="text" value="FILOSOFÍA DEL DERECHO" placeholder="Asignatura" oninput="appState.grades[4].subject=this.value; persistBaseState(false); updateDocument(true);" class="col-span-4 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px]">
-                                <input type="text" value="9.4" placeholder="Calif." oninput="appState.grades[4].score=this.value; persistBaseState(false); updateDocument(true);" class="col-span-2 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-center">
-                                <button type="button" onclick="removeGradeRow(4)" title="Eliminar fila" class="col-span-1 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">✕</button>
-                            </div>
-                        
-                    </div>
-                </div>
-                </div>
-
-                <!-- 5. CUERPO DE LA CONSTANCIA Y FIRMANTE -->
-                <div id="panelSectionSkeleton" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">5. Cuerpo de la Constancia y Firmante</h2>
-                            <span id="skeletonDraftStatusBadge" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold">Borrador sin guardar</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" onclick="resetCurrentTemplateToDefault()" title="Restablecer únicamente cuando tú lo decidas" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 text-[11px] font-bold transition">
-                                Restablecer Original
-                            </button>
-                            <button type="button" onclick="saveLeftPanelSkeletonBody(this)" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shadow-sm transition">
-                                Guardar Cuerpo
-                            </button>
-                            <button type="button" id="btnSavePagePerDocLeft" onclick="saveCurrentDocPageAndSyncPermissions(this)" class="px-3 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[11px] font-extrabold shadow-sm transition">
-                                Guardar Página (Constancia)
-                            </button>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-1">
-                        <button type="button" onclick="insertSkeletonVariable('{FOLIO}')" class="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-[10px] font-mono font-bold text-blue-900">{FOLIO}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{ASUNTO}')" class="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-[10px] font-mono font-bold text-blue-900">{ASUNTO}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{SALUDO_L1}')" class="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-[10px] font-mono font-bold text-blue-900">{SALUDO_L1}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{SALUDO_L2}')" class="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-[10px] font-mono font-bold text-blue-900">{SALUDO_L2}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{NOMBRE}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{NOMBRE}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{MATRICULA}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{MATRICULA}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{CURP}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{CURP}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{LICENCIATURA}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{LICENCIATURA}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{RVOE}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{RVOE}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{GRADO}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{GRADO}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{FECHAS_PERIODO}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{FECHAS_PERIODO}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{VERBO_PERIODO}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{VERBO_PERIODO}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{LUGAR}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{LUGAR}</button>
-                        <button type="button" onclick="insertSkeletonVariable('{FECHA}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-[10px] font-mono font-bold text-slate-700">{FECHA}</button>
-                    </div>
-                    <textarea id="txtCustomFormatBody" rows="9" oninput="setSkeletonDraftDirtyState(true)" placeholder="Esqueleto completo desde el folio hasta la firma..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono leading-relaxed"></textarea>
-                    <div class="pt-1 border-t border-slate-100 space-y-2">
-                        <label class="block text-[11px] font-bold text-slate-600">Firmante Oficial de la Constancia</label>
-                        <div class="flex flex-col sm:flex-row gap-2">
-                            <input type="text" id="inpFirmanteNombre" value="LIC. GISELLE SELENE LÓPEZ SÁNCHEZ" oninput="setSkeletonDraftDirtyState(true)" placeholder="Nombre del firmante" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
-                            <input type="text" id="inpFirmanteCargo" value="CONTROL ESCOLAR" oninput="setSkeletonDraftDirtyState(true)" placeholder="Cargo del firmante" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
-                            <button type="button" onclick="saveAndPersistSignerData(this)" class="px-3.5 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold transition">
-                                Guardar
-                            </button>
+                            <textarea id="txtLeyendaResguardo" rows="4" oninput="syncResguardoLegendLive()" placeholder="Escribe aquí la leyenda que aparecerá en la Constancia de Resguardo..." class="w-full px-3 py-2 rounded-xl border border-blue-300 bg-white text-xs leading-relaxed"></textarea>
                         </div>
                     </div>
                 </div>
@@ -952,41 +846,40 @@
                         <button type="button" id="btnZoomFullPage" onclick="setPreviewZoomMode('fullpage')" class="px-2 py-0.5 rounded-md text-slate-700 hover:bg-slate-100 text-[10px] font-bold transition">Hoja</button>
                         <button type="button" id="btnZoomFitWidth" onclick="setPreviewZoomMode('fitwidth')" class="px-2 py-0.5 rounded-md bg-blue-950 text-white text-[10px] font-extrabold transition">Ancho</button>
                         <button type="button" id="btnZoom100" onclick="setPreviewZoomMode('100')" class="px-2 py-0.5 rounded-md text-slate-700 hover:bg-slate-100 text-[10px] font-bold transition">100%</button>
-                        <button type="button" onclick="stepPreviewZoom(-0.08)" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] font-extrabold leading-none">-</button>
-                        <span id="previewZoomPercentLabel" class="text-[10px] font-mono font-bold text-slate-600 px-0.5">86%</span>
-                        <button type="button" onclick="stepPreviewZoom(0.08)" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] font-extrabold leading-none">+</button>
+                        <button type="button" onclick="stepPreviewZoom(-0.08)" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">−</button>
+                        <span id="previewZoomPercentLabel" class="text-[10px] font-mono font-bold text-slate-600 px-1">86%</span>
+                        <button type="button" onclick="stepPreviewZoom(0.08)" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">+</button>
+                        <div class="h-3.5 w-[1px] bg-slate-200 mx-0.5"></div>
+                        <label for="inpDocLineHeight" class="text-[10px] font-bold text-slate-600">Int:</label>
+                        <select id="inpDocLineHeight" onchange="applyLineHeightToSelectedContent(this.value)" class="px-1.5 py-0.5 rounded-md border border-slate-300 bg-slate-50 text-[10px] font-bold text-slate-800">
+                            <option value="1.0">1.0</option>
+                            <option value="1.15">1.15</option>
+                            <option value="1.3">1.3</option>
+                            <option value="1.35" selected="">1.35</option>
+                            <option value="1.5">1.5</option>
+                            <option value="1.75">1.75</option>
+                        </select>
+                        <div class="h-3.5 w-[1px] bg-slate-200 mx-0.5"></div>
+                        <label for="inpAtentamenteGap" class="text-[10px] font-bold text-slate-600">Firma:</label>
+                        <input type="range" id="inpAtentamenteGapRange" min="16" max="110" value="42" oninput="updateAtentamenteSpacing(this.value)" class="w-14 accent-blue-950 cursor-pointer">
+                        <input type="number" id="inpAtentamenteGap" min="16" max="110" value="42" onchange="updateAtentamenteSpacing(this.value)" class="w-11 px-1 py-0.5 rounded-md border border-slate-300 bg-slate-50 text-[10px] font-mono font-bold text-center">
                     </div>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <div class="flex items-center gap-1 bg-slate-50 px-1.5 py-0.5 rounded-lg border border-slate-200">
-                            <span class="text-[10px] font-bold text-slate-600">Int:</span>
-                            <select id="inpDocLineHeight" onchange="applyLineHeightToSelectedContent(this.value)" class="bg-white border border-slate-300 rounded px-1 py-0 text-[10px] font-bold">
-                                <option value="1.0">1.0</option>
-                                <option value="1.15">1.15</option>
-                                <option value="1.3">1.3</option>
-                                <option value="1.35" selected="">1.35</option>
-                                <option value="1.4">1.4</option>
-                                <option value="1.5">1.5</option>
-                                <option value="1.75">1.75</option>
-                            </select>
-                        </div>
-                        <div class="flex items-center gap-1 bg-slate-50 px-1.5 py-0.5 rounded-lg border border-slate-200">
-                            <span class="text-[10px] font-bold text-slate-600">Firma:</span>
-                            <input type="range" id="inpAtentamenteGapRange" min="0" max="240" value="42" oninput="updateAtentamenteSpacing(this.value)" class="w-12 h-3 accent-blue-950">
-                            <input type="number" id="inpAtentamenteGap" min="0" value="42" oninput="updateAtentamenteSpacing(this.value)" class="w-11 px-1 py-0 rounded border border-slate-300 text-[10px] font-mono font-bold text-center">
-                        </div>
-                        <button type="button" onclick="copyDocumentTextCommand()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-bold transition">Copiar</button>
-                        <button type="button" id="btnSavePagePerDocTop" onclick="saveCurrentDocPageAndSyncPermissions(this)" class="px-2.5 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[10px] font-extrabold shadow-sm transition">
-                            Guardar Página: Constancia con Calificaciones
+                    <div class="flex flex-wrap items-center gap-1">
+                        <button type="button" id="btnSaveSkeletonPerDocTop" onclick="saveDirectPreviewSkeletonChanges(this)" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold shadow-sm transition">
+                            Guardar Esqueleto
                         </button>
-                        <button type="button" id="btnSaveSkeletonPerDocTop" onclick="saveDirectPreviewSkeletonChanges(this)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold shadow-sm transition">
-                            Guardar Esqueleto: Constancia con Calificaciones
+                        <button type="button" id="btnSavePagePerDocTop" onclick="saveCurrentDocPageAndSyncPermissions(this)" class="px-2.5 py-1 rounded-md bg-blue-950 hover:bg-blue-900 text-white text-[10px] font-extrabold shadow-sm transition">
+                            Guardar Página
+                        </button>
+                        <button type="button" onclick="copyDocumentTextCommand()" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold">
+                            Copiar
                         </button>
                     </div>
                 </div>
 
                 <div id="constanciaPreviewViewport" class="w-full flex-1 overflow-auto bg-slate-300/80 rounded-2xl p-3 flex justify-center items-start min-h-[540px] md:max-h-[calc(100vh-8rem)]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transform: scale(0.863);">
-                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" onmouseup="handlePreviewTextSelection(); handleTableColumnMouseUp();" onkeyup="handlePreviewTextSelection()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="handleDirectPaperInput()" style="line-height: 1.35;">
+                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="false" onmouseup="handlePreviewTextSelection(); handleTableColumnMouseUp();" onkeyup="handlePreviewTextSelection()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="handleDirectPaperInput()" style="line-height: 1.35;">
                             <div id="constanciaPaperInner" style="transform: scale(1); width: 100%;">
                                 <div id="docDynamicBody"><div style="text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;"><br></div><div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;"><div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;"><b>LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</b></div><div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;"><b>CONTROL ESCOLAR</b></div></div></div></div>
                             </div>
@@ -1375,53 +1268,45 @@
         }
 
         const DEFAULT_HEADER_SKELETON_HTML = `<div style="text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;"><div>{FOLIO}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style="margin-bottom: 16px; font-size: 10.5pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div>`;
-        const DEFAULT_SIGNER_SKELETON_HTML = `<div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:260px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:4px 12px 0 12px; text-align:center;"><div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: -0.25px;"><b>{FIRMANTE_NOMBRE}</b></div><div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap; letter-spacing: -0.25px;"><b>{FIRMANTE_CARGO}</b></div></div></div>`;
+        const DEFAULT_SIGNER_SKELETON_HTML = `<div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:260px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:4px 12px 0 12px; text-align:center;"><div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap;"><b>{FIRMANTE_NOMBRE}</b></div><div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;"><b>{FIRMANTE_CARGO}</b></div></div></div>`;
 
         const DEFAULT_DOC_TEMPLATES = {
             estudios: {
                 asunto: 'Constancia de Estudios',
-                folioBold: false,
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, {INSCRITO_GENERO} en esta Institución, en la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, cursa el <b>{GRADO}</b> a partir <b>{FECHAS_PERIODO}</b>, plan {PLAN}.</p><p>Sin más por el momento y para los fines {DEL_INTERESADO_GENERO} se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
+                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, {INSCRITO_GENERO} en esta Institución, en la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, cursa el <b>{GRADO}</b> a partir <b>{FECHAS_PERIODO}</b>, plan {PLAN}.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
             },
             periodo_vacacional: {
                 asunto: 'Constancia de Estudios y Periodo Vacacional',
-                folioBold: true,
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), dentro del ciclo escolar <b>{FECHAS_PERIODO}</b>, {PERIODO_VACACIONAL}.</p><p>Sin más por el momento y para los fines {DEL_INTERESADO_GENERO} se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
+                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), dentro del ciclo escolar <b>{FECHAS_PERIODO}</b>, {PERIODO_VACACIONAL}.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
             },
             calificaciones: {
                 asunto: 'Constancia de Estudios con Calificaciones',
-                folioBold: false,
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>Sin más por el momento y para los fines {DEL_INTERESADO_GENERO} se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
+                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
             },
             bachillerato: {
                 asunto: 'Constancia de Estudios de Bachillerato',
-                folioBold: true,
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} cursando el <b>{GRADO}</b> de <b>BACHILLERATO GENERAL</b>, correspondiente al periodo escolar <b>{FECHAS_PERIODO}</b>, habiendo obtenido las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>Sin más por el momento y para los fines {DEL_INTERESADO_GENERO} se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
+                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} cursando el <b>{GRADO}</b> de <b>BACHILLERATO GENERAL</b>, correspondiente al periodo escolar <b>{FECHAS_PERIODO}</b>, habiendo obtenido las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
             },
             periodos_anteriores: {
                 asunto: 'Constancia de Periodos Anteriores',
-                folioBold: true,
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que según los archivos que obran en esta institución educativa, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, <b>{VERBO_PERIODO}</b> el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b>, plan {PLAN}, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, durante el periodo comprendido <b>{FECHAS_PERIODO}</b>.</p><p>Sin más por el momento y para los fines {DEL_INTERESADO_GENERO} se extiende la presente constancia en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
+                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que según los archivos que obran en esta institución educativa, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, <b>{VERBO_PERIODO}</b> el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b>, plan {PLAN}, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, durante el periodo comprendido <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente constancia en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
             },
             conclusion_estudios: {
                 asunto: 'Constancia de Conclusión de Estudios',
-                folioBold: true,
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que según constancias que obran en el archivo escolar, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, concluyó satisfactoriamente el 100% de las asignaturas y créditos correspondientes al plan de estudios de la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, durante el periodo <b>{FECHAS_PERIODO}</b>.</p><p>Sin más por el momento y para los fines {DEL_INTERESADO_GENERO} se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
+                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que según constancias que obran en el archivo escolar, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, concluyó satisfactoriamente el 100% de las asignaturas y créditos correspondientes al plan de estudios de la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, durante el periodo <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
             },
             kardex: {
                 asunto: 'Historial Académico / Kárdex Oficial',
-                folioBold: true,
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, certifica el historial académico acumulado de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, correspondiente a la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, cursando hasta el <b>{GRADO}</b> durante el periodo escolar <b>{FECHAS_PERIODO}</b>.</p><p>Sin más por el momento y para los fines {DEL_INTERESADO_GENERO} se expide el presente historial en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
+                body: `${DEFAULT_HEADER_SKELETON_HTML}${DEFAULT_SIGNER_SKELETON_HTML}`
             },
             montos: {
                 asunto: 'Constancia de Pagos y Colegiaturas',
-                folioBold: true,
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>{TABLA_MONTOS}<p>Sin más por el momento y para los fines {DEL_INTERESADO_GENERO} se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
+                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>{TABLA_MONTOS}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
             },
             resguardo: {
                 asunto: 'Constancia de Resguardo de Documentos',
-                folioBold: true,
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que en el expediente académico de {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, estudiante de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), obran en resguardo los documentos oficiales requeridos por la institución durante el periodo escolar <b>{FECHAS_PERIODO}</b>.</p><p>Sin más por el momento y para los fines {DEL_INTERESADO_GENERO} se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
+                resguardoLegend: 'La que suscribe, Directora del Departamento de Control Escolar de la UNIVERSIDAD AMÉRICA PUEBLA, hace constar que los documentos originales pertenecientes al alumno(a), obran en resguardo dentro de su expediente académico institucional.',
+                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>{LEYENDA_RESGUARDO}</p>${DEFAULT_SIGNER_SKELETON_HTML}`
             }
         };
 
@@ -1592,23 +1477,6 @@
                 signer: { ...appState.signer, ...(base.signer || {}) }
             };
 
-            Object.keys(DEFAULT_DOC_TEMPLATES).forEach(docKey => {
-                const currentTpl = appState.templates[docKey];
-                const currentBody = String(currentTpl?.body || '');
-                const hasCorruptTableAttr = currentBody.includes('data-table-token=') || /"\s*style="width:100%; border-collapse:collapse;/.test(currentBody);
-                const hasRemovedTableToken = (docKey === 'kardex' || docKey === 'resguardo') && (currentBody.includes('{TABLA_KARDEX}') || currentBody.includes('{TABLA_RESGUARDO}'));
-                if (!currentTpl || !currentBody.trim() || hasCorruptTableAttr || hasRemovedTableToken) {
-                    appState.templates[docKey] = {
-                        ...(currentTpl || {}),
-                        asunto: currentTpl?.asunto || DEFAULT_DOC_TEMPLATES[docKey].asunto,
-                        body: DEFAULT_DOC_TEMPLATES[docKey].body
-                    };
-                } else if (!currentTpl.isCustomSaved) {
-                    const isBoldFolio = typeof currentTpl.folioBold === 'boolean' ? currentTpl.folioBold : Boolean(DEFAULT_DOC_TEMPLATES[docKey].folioBold);
-                    appState.templates[docKey].body = ensureFullDocumentSkeleton(currentBody, isBoldFolio);
-                }
-            });
-
             const savedToken = localStorage.getItem(ADMIN_GITHUB_TOKEN_KEY);
             if (savedToken) appState.githubConfig.token = savedToken;
 
@@ -1768,6 +1636,7 @@
             const nota = document.getElementById('inpDestinoNota')?.value || '';
             const docType = appState.currentDocType || 'estudios';
             const tpl = appState.templates[docType] || {};
+            const resguardoLegend = (document.getElementById('txtLeyendaResguardo')?.value ?? appState.templates?.resguardo?.resguardoLegend ?? DEFAULT_DOC_TEMPLATES.resguardo.resguardoLegend);
             const firmanteNombre = tpl.signer?.name || document.getElementById('inpFirmanteNombre')?.value || appState.signer?.name || '';
             const firmanteCargo = tpl.signer?.title || document.getElementById('inpFirmanteCargo')?.value || appState.signer?.title || '';
 
@@ -1790,6 +1659,7 @@
                 '{PERIODO_VACACIONAL}': escapeHtml(periodoVacacional),
                 '{VERBO_PERIODO}': escapeHtml(verboPeriodo),
                 '{NOTA}': escapeHtml(nota),
+                '{LEYENDA_RESGUARDO}': escapeHtml(resguardoLegend).replace(/\r?\n/g, '<br>'),
                 '{ARTICULO_ALUMNO}': isFem ? 'la alumna' : 'el alumno',
                 '{INSCRITO_GENERO}': isFem ? 'inscrita' : 'inscrito',
                 '{INTERESADO_GENERO}': isFem ? 'interesada' : 'interesado',
@@ -1889,6 +1759,30 @@
             const grpPrev = document.getElementById('grupoVerboPeriodoAnterior');
             if (grpPrev) grpPrev.classList.toggle('hidden', docType !== 'periodos_anteriores');
 
+            const grpResg = document.getElementById('grupoLeyendaResguardo');
+            if (grpResg) {
+                grpResg.classList.toggle('hidden', docType !== 'resguardo');
+                if (docType === 'resguardo') {
+                    const txtResg = document.getElementById('txtLeyendaResguardo');
+                    if (txtResg) {
+                        txtResg.value = appState.templates.resguardo?.resguardoLegend ?? DEFAULT_DOC_TEMPLATES.resguardo.resguardoLegend;
+                    }
+                    if (!appState.templates.resguardo?.body || !appState.templates.resguardo.body.trim()) {
+                        appState.templates.resguardo = {
+                            ...(appState.templates.resguardo || {}),
+                            body: DEFAULT_DOC_TEMPLATES.resguardo.body
+                        };
+                    }
+                }
+            }
+
+            if (docType === 'kardex' && !appState.templates.kardex?.isCustomSaved) {
+                appState.templates.kardex = {
+                    ...(appState.templates.kardex || {}),
+                    body: DEFAULT_DOC_TEMPLATES.kardex.body
+                };
+            }
+
             const docLabel = DOC_TYPE_LABELS[docType] || docType;
             const btnTopPage = document.getElementById('btnSavePagePerDocTop');
             const btnTopSkel = document.getElementById('btnSaveSkeletonPerDocTop');
@@ -1900,6 +1794,29 @@
             setConstanciaHistorySavedState(false);
             updateDocument(false);
             persistBaseState(false);
+        }
+
+        function syncResguardoLegendLive() {
+            const val = document.getElementById('txtLeyendaResguardo')?.value ?? '';
+            if (!appState.templates.resguardo) appState.templates.resguardo = {};
+            appState.templates.resguardo.resguardoLegend = val;
+            if (!appState.templates.resguardo.body || !appState.templates.resguardo.body.includes('{LEYENDA_RESGUARDO}')) {
+                appState.templates.resguardo.body = DEFAULT_DOC_TEMPLATES.resguardo.body;
+            }
+            markPanelFormDataDirty();
+            updateDocument(true);
+        }
+
+        function saveResguardoLegendText(btnEl = null) {
+            const val = document.getElementById('txtLeyendaResguardo')?.value ?? '';
+            if (!appState.templates.resguardo) appState.templates.resguardo = {};
+            appState.templates.resguardo.resguardoLegend = val;
+            if (!appState.templates.resguardo.body || !appState.templates.resguardo.body.trim()) {
+                appState.templates.resguardo.body = DEFAULT_DOC_TEMPLATES.resguardo.body;
+            }
+            appState.templates.resguardo.isCustomSaved = true;
+            updateDocument(false);
+            commitSourceCodeAndAutoDeploy('Leyenda de Constancia de Resguardo', btnEl);
         }
 
         function syncAsuntoInputToTemplate() {
@@ -2542,21 +2459,46 @@
             document.getElementById('btnInlineUnlock')?.classList.add('hidden');
             document.getElementById('btnInlineLock')?.classList.remove('hidden');
             document.getElementById('inlineLockedNoticeBar')?.classList.add('hidden');
+            document.getElementById('headerMainTabsBox')?.classList.remove('hidden');
+            document.getElementById('headerQuickActionsBar')?.classList.remove('hidden');
+            const gen = document.getElementById('workspaceTabGenerador');
+            if (gen) {
+                gen.classList.remove('pointer-events-none', 'opacity-45', 'blur-[1px]', 'select-none');
+                gen.querySelectorAll('input, select, textarea, button').forEach(el => { el.disabled = false; });
+            }
             const badge = document.getElementById('headerActiveRoleBadge');
-            if (badge) badge.textContent = `${found.name} · ${found.roleLabel}`;
+            if (badge) {
+                badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold';
+                badge.textContent = `${found.name} · ${found.roleLabel}`;
+            }
             applyActiveUserPermissions(found);
             showToast(`Bienvenido, ${found.name}.`);
         }
 
-        function lockWorkspaceSession() {
+        function lockWorkspaceSession(silent = false) {
             appState.activeSession = null;
             const inp = document.getElementById('inpInlineLoginCode');
             if (inp) { inp.value = ''; inp.classList.remove('hidden'); }
             document.getElementById('btnInlineUnlock')?.classList.remove('hidden');
             document.getElementById('btnInlineLock')?.classList.add('hidden');
             document.getElementById('inlineLockedNoticeBar')?.classList.remove('hidden');
+            document.getElementById('headerMainTabsBox')?.classList.add('hidden');
+            document.getElementById('headerQuickActionsBar')?.classList.add('hidden');
+            const badge = document.getElementById('headerActiveRoleBadge');
+            if (badge) {
+                badge.className = 'px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold';
+                badge.textContent = 'Bloqueado · Ingresa tu código';
+            }
             switchMainWorkspaceTab('generador');
-            showToast('Sesión bloqueada.');
+            const gen = document.getElementById('workspaceTabGenerador');
+            if (gen) {
+                gen.classList.add('pointer-events-none', 'opacity-45', 'blur-[1px]', 'select-none');
+                gen.querySelectorAll('input, select, textarea, button').forEach(el => { el.disabled = true; });
+            }
+            const paper = document.getElementById('constanciaPaper');
+            if (paper) paper.setAttribute('contenteditable', 'false');
+            hideSelectionToolbar();
+            if (!silent) showToast('Sesión bloqueada.');
         }
 
         function applyActiveUserPermissions(profile) {
@@ -2569,143 +2511,10 @@
             });
             const adminBtn = document.getElementById('tabBtnAdminPanel');
             if (adminBtn) adminBtn.style.display = profile.isAdmin ? 'inline-flex' : 'none';
-        }
-
-        function syncLoginUIWithActiveVersion() {
-            const ver = `v${appState.version || 1}.0`;
-            const el1 = document.getElementById('loginVersionBadge');
-            const el2 = document.getElementById('loginBarVersionLabel');
-            const el3 = document.getElementById('inpTargetVersionNumber');
-            if (el1) el1.textContent = ver;
-            if (el2) el2.textContent = `Sesión ${ver}:`;
-            if (el3) el3.value = appState.version || 1;
-        }
-
-        // CRUD ADMIN: PLANTILLAS, LICENCIATURAS, PERIODOS, USUARIOS Y GITHUB
-        function loadAdminTemplateEditor() {
-            const docType = document.getElementById('selAdminTemplateDocType')?.value || 'estudios';
-            const tpl = appState.templates[docType] || DEFAULT_DOC_TEMPLATES[docType];
-            const a = document.getElementById('inpAdminTemplateAsunto');
-            const b = document.getElementById('txtAdminTemplateBody');
-            const fn = document.getElementById('inpAdminFirmanteNombre');
-            const fc = document.getElementById('inpAdminFirmanteCargo');
-            if (a) a.value = tpl?.asunto || '';
-            if (b) b.value = tpl?.body || '';
-            if (fn) fn.value = appState.signer?.name || '';
-            if (fc) fc.value = appState.signer?.title || '';
-        }
-
-        function saveAdminTemplateFromPanel(btnEl) {
-            const docType = document.getElementById('selAdminTemplateDocType')?.value || 'estudios';
-            if (!appState.templates[docType]) appState.templates[docType] = {};
-            appState.templates[docType].asunto = document.getElementById('inpAdminTemplateAsunto')?.value || '';
-            appState.templates[docType].body = document.getElementById('txtAdminTemplateBody')?.value || '';
-            appState.templates[docType].isCustomSaved = true;
-            if (appState.currentDocType === docType) updateDocument(false);
-            commitSourceCodeAndAutoDeploy('Plantilla oficial', btnEl);
-        }
-
-        function renderAdminMajorsList() {
-            const list = document.getElementById('majorsCatalogList');
-            if (!list) return;
-            list.innerHTML = (appState.majors || []).map((m, idx) => `
-                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div>
-                        <div class="font-extrabold text-slate-900">${escapeHtml(m.name)}</div>
-                        <div class="text-slate-500">RVOE: <b>${escapeHtml(m.rvoe)}</b> · Fecha: ${escapeHtml(m.rvoeDate || '')} · Plan: ${escapeHtml(m.plan || 'Semestral')}</div>
-                    </div>
-                    <div class="flex gap-1.5">
-                        <button type="button" onclick="editMajorItemCrud(${idx})" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold">Editar</button>
-                        <button type="button" onclick="appState.majors.splice(${idx},1); renderAdminMajorsList(); populateMajorsSelect(); persistBaseState(false);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>
-                    </div>
-                </div>`).join('');
-        }
-
-        function editMajorItemCrud(idx) {
-            const m = (appState.majors || [])[idx];
-            if (!m) return;
-            document.getElementById('editMajorIndex').value = String(idx);
-            document.getElementById('newMajorName').value = m.name || '';
-            document.getElementById('newMajorRvoe').value = m.rvoe || '';
-            document.getElementById('newMajorRvoeDate').value = m.rvoeDate || '';
-            document.getElementById('newMajorPlan').value = m.plan || 'Semestral';
-            document.getElementById('btnSaveMajorCrud').textContent = 'Actualizar';
-            document.getElementById('btnCancelMajorEdit').classList.remove('hidden');
-        }
-
-        function resetMajorCrudForm() {
-            document.getElementById('editMajorIndex').value = '-1';
-            document.getElementById('newMajorName').value = '';
-            document.getElementById('newMajorRvoe').value = '';
-            document.getElementById('newMajorRvoeDate').value = '';
-            document.getElementById('newMajorPlan').value = '';
-            document.getElementById('btnSaveMajorCrud').textContent = 'Crear';
-            document.getElementById('btnCancelMajorEdit').classList.add('hidden');
-        }
-
-        function saveMajorItemCrud() {
-            const idx = Number(document.getElementById('editMajorIndex')?.value ?? -1);
-            const item = {
-                id: 'maj_' + Date.now(),
-                name: (document.getElementById('newMajorName')?.value || '').trim().toUpperCase(),
-                rvoe: (document.getElementById('newMajorRvoe')?.value || '').trim(),
-                rvoeDate: (document.getElementById('newMajorRvoeDate')?.value || '').trim(),
-                plan: (document.getElementById('newMajorPlan')?.value || 'Semestral').trim()
-            };
-            if (!item.name) return;
-            if (idx >= 0 && appState.majors[idx]) appState.majors[idx] = { ...appState.majors[idx], ...item };
-            else appState.majors.push(item);
-            resetMajorCrudForm();
-            renderAdminMajorsList();
-            populateMajorsSelect();
-            syncMajorFieldsFromSelect();
-            updateDocument(true);
-            persistBaseState(true);
-        }
-
-        function renderAdminPeriodsList() {
-            const list = document.getElementById('adminPeriodsCatalogList');
-            if (!list) return;
-            list.innerHTML = (appState.periods || []).map((p, idx) => `
-                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div>
-                        <div class="font-extrabold text-slate-900">${escapeHtml(p.name)}</div>
-                        <div class="text-slate-500">${escapeHtml(p.dates)} ${p.vacation ? `· ${escapeHtml(p.vacation)}` : ''}</div>
-                    </div>
-                    <button type="button" onclick="appState.periods.splice(${idx},1); renderAdminPeriodsList(); populatePeriodsSelect(); persistBaseState(false);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>
-                </div>`).join('');
-        }
-
-        function saveAdminPeriodCrud() {
-            const name = (document.getElementById('adminNewPeriodName')?.value || '').trim();
-            const dates = (document.getElementById('adminNewPeriodDates')?.value || '').trim();
-            const vacation = (document.getElementById('adminNewPeriodVacation')?.value || '').trim();
-            if (!name || !dates) return;
-            appState.periods.push({ id: 'per_' + Date.now(), name, dates, vacation });
-            document.getElementById('adminNewPeriodName').value = '';
-            document.getElementById('adminNewPeriodDates').value = '';
-            document.getElementById('adminNewPeriodVacation').value = '';
-            renderAdminPeriodsList();
-            populatePeriodsSelect();
-            persistBaseState(true);
-        }
-
-        function resetAdminPeriodCrudForm() {}
-
-        function renderProfilesManagerList() {
-            const list = document.getElementById('profilesManagerList');
-            const selTarget = document.getElementById('selPermissionTargetUser');
-            if (list) {
-                list.innerHTML = (appState.profiles || []).map((p, idx) => `
-                    <div class="p-3 flex items-center justify-between text-xs">
-                        <div><b>${escapeHtml(p.name)}</b> · <span class="font-mono">${escapeHtml(p.code)}</span> (${escapeHtml(p.roleLabel)})</div>
-                        <button type="button" onclick="appState.profiles.splice(${idx},1); renderProfilesManagerList(); persistBaseState(false);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>
-                    </div>`).join('');
-            }
-            if (selTarget) {
-                selTarget.innerHTML = (appState.profiles || []).map((p, idx) =>
-                    `<option value="${idx}">${escapeHtml(p.name)} (${escapeHtml(p.roleLabel)})</option>`
-                ).join('');
+            const paper = document.getElementById('constanciaPaper');
+            if (paper) {
+                const canDirect = profile.isAdmin || perms.fields?.canEditDirectPreview !== false;
+                paper.setAttribute('contenteditable', canDirect ? 'true' : 'false');
             }
         }
 
@@ -2766,79 +2575,192 @@
             commitSourceCodeAndAutoDeploy('Usuarios y Permisos', btnEl);
         }
 
-        function saveSectionToSourceCodeAndSync(label, btnEl) {
-            commitSourceCodeAndAutoDeploy(label, btnEl);
+        function syncLoginUIWithActiveVersion() {
+            const ver = Number(appState.version || 1);
+            const verText = `v${ver}.0`;
+            const shaShort = appState.lastRemoteSha ? ` · #${String(appState.lastRemoteSha).slice(0, 7)}` : '';
+
+            document.querySelectorAll('#loginVersionBadge').forEach(el => {
+                el.textContent = verText;
+            });
+            document.querySelectorAll('#loginVersionSyncTag').forEach(el => {
+                el.textContent = `Global en vivo${shaShort}`;
+            });
+            document.querySelectorAll('#loginBarVersionLabel').forEach(el => {
+                el.textContent = `Sesión ${verText}:`;
+            });
+            const adminBadge = document.getElementById('adminCacheStatusBadge');
+            if (adminBadge) {
+                adminBadge.textContent = `Versión Publicada ${verText}${shaShort}`;
+            }
+            const targetVerInput = document.getElementById('inpTargetVersionNumber');
+            if (targetVerInput) {
+                targetVerInput.value = ver;
+            }
         }
 
-        function applyCustomVersionAndLinkLogin(btnEl) {
-            const val = Number(document.getElementById('inpTargetVersionNumber')?.value || 1);
-            commitSourceCodeAndAutoDeploy('Versión', btnEl, val);
+        function loadAdminTemplateEditor() {
+            const sel = document.getElementById('selAdminTemplateDocType');
+            const docType = sel?.value || appState.currentDocType || 'estudios';
+            const tpl = appState.templates[docType] || DEFAULT_DOC_TEMPLATES[docType] || {};
+            const inpAsunto = document.getElementById('inpAdminTemplateAsunto');
+            const txtBody = document.getElementById('txtAdminTemplateBody');
+            const inpFName = document.getElementById('inpAdminFirmanteNombre');
+            const inpFCargo = document.getElementById('inpAdminFirmanteCargo');
+            if (inpAsunto) inpAsunto.value = tpl.asunto || '';
+            if (txtBody) txtBody.value = tpl.body || '';
+            if (inpFName) inpFName.value = tpl.signer?.name || appState.signer?.name || '';
+            if (inpFCargo) inpFCargo.value = tpl.signer?.title || appState.signer?.title || '';
         }
 
-        function commitAndPublishAllAdminChanges(btnEl) {
-            commitSourceCodeAndAutoDeploy('Cambios administrativos', btnEl);
+        function saveAdminTemplateFromPanel(btnEl) {
+            const docType = document.getElementById('selAdminTemplateDocType')?.value || 'estudios';
+            const asunto = document.getElementById('inpAdminTemplateAsunto')?.value || '';
+            const body = document.getElementById('txtAdminTemplateBody')?.value || '';
+            const name = document.getElementById('inpAdminFirmanteNombre')?.value || appState.signer?.name || '';
+            const title = document.getElementById('inpAdminFirmanteCargo')?.value || appState.signer?.title || '';
+            if (!appState.templates[docType]) appState.templates[docType] = {};
+            appState.templates[docType].asunto = asunto;
+            appState.templates[docType].body = body;
+            appState.templates[docType].isCustomSaved = true;
+            appState.templates[docType].signer = { name, title };
+            syncSavedTemplateAcrossUserProfiles(docType);
+            if (appState.currentDocType === docType) {
+                selectDocType(docType);
+            }
+            commitSourceCodeAndAutoDeploy(`Plantilla ${DOC_TYPE_LABELS[docType] || docType}`, btnEl);
         }
 
-        // MODALES (ALUMNOS EXCEL, PERIODOS, HISTORIAL)
-        function openDatabaseVaultModal() {
-            document.getElementById('databaseVaultModal')?.classList.remove('hidden');
-            renderStudentsVaultList();
-        }
-        function closeDatabaseVaultModal() {
-            document.getElementById('databaseVaultModal')?.classList.add('hidden');
-        }
-        function renderStudentsVaultList() {
-            const box = document.getElementById('studentsVaultList');
+        function renderAdminMajorsList() {
+            const box = document.getElementById('majorsCatalogList');
             if (!box) return;
-            box.innerHTML = (appState.studentsVault || []).map((st, idx) => `
-                <div class="p-3 flex items-center justify-between hover:bg-slate-50">
+            box.innerHTML = (appState.majors || []).map((m, idx) => `
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-slate-50">
                     <div>
-                        <div class="font-extrabold text-slate-900">${escapeHtml(st.nombre)}</div>
-                        <div class="text-slate-500">Matrícula: <b>${escapeHtml(st.matricula)}</b> · CURP: ${escapeHtml(st.curp || '')} · Grado: ${escapeHtml(st.grado || '')}</div>
+                        <div class="font-extrabold text-slate-900">${escapeHtml(m.name)}</div>
+                        <div class="text-slate-500">RVOE: <b>${escapeHtml(m.rvoe)}</b> · Fecha: ${escapeHtml(m.rvoeDate || '')} · Plan: ${escapeHtml(m.plan || '')}</div>
                     </div>
-                    <button type="button" onclick="selectStudentFromVault(${idx})" class="px-3 py-1.5 rounded-xl bg-blue-950 text-white font-bold">Cargar</button>
-                </div>`).join('') || '<div class="p-4 text-center text-slate-500">Sin alumnos cargados.</div>';
-        }
-        function selectStudentFromVault(idx) {
-            const st = (appState.studentsVault || [])[idx];
-            if (!st) return;
-            document.getElementById('inpNombre').value = st.nombre || '';
-            document.getElementById('inpMatricula').value = st.matricula || '';
-            document.getElementById('inpCurp').value = st.curp || '';
-            if (st.grado) document.getElementById('inpPeriodoGrado').value = st.grado;
-            autoDetectGenderFromStudentName(st.nombre);
-            markPanelFormDataDirty();
-            updateDocument(true);
-            closeDatabaseVaultModal();
-        }
-        function importStudentsExcel(event) {
-            const file = event.target.files?.[0];
-            if (!file || typeof XLSX === 'undefined') return;
-            const reader = new FileReader();
-            reader.onload = e => {
-                const wb = XLSX.read(e.target.result, { type: 'array' });
-                const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-                appState.studentsVault = rows.map(r => ({
-                    nombre: String(r.Nombre || r.NOMBRE || '').trim().toUpperCase(),
-                    matricula: String(r.Matricula || r.MATRICULA || '').trim(),
-                    curp: String(r.CURP || r.Curp || '').trim().toUpperCase(),
-                    grado: String(r.Grado || r.GRADO || '').trim()
-                })).filter(r => r.nombre);
-                renderStudentsVaultList();
-                persistBaseState(true);
-            };
-            reader.readAsArrayBuffer(file);
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="editMajorItemCrud(${idx})" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold">Editar</button>
+                        <button type="button" onclick="appState.majors.splice(${idx},1); populateMajorsSelect(); renderAdminMajorsList(); persistBaseState(true);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>`).join('') || '<div class="p-4 text-center text-xs text-slate-500">Sin licenciaturas registradas.</div>';
         }
 
-        function openPeriodsModal() {
-            document.getElementById('periodsModal')?.classList.remove('hidden');
-            const list = document.getElementById('periodsModalList');
+        function editMajorItemCrud(idx) {
+            const m = (appState.majors || [])[idx];
+            if (!m) return;
+            document.getElementById('editMajorIndex').value = idx;
+            document.getElementById('newMajorName').value = m.name || '';
+            document.getElementById('newMajorRvoe').value = m.rvoe || '';
+            document.getElementById('newMajorRvoeDate').value = m.rvoeDate || '';
+            document.getElementById('newMajorPlan').value = m.plan || '';
+            document.getElementById('btnSaveMajorCrud').textContent = 'Actualizar';
+            document.getElementById('btnCancelMajorEdit')?.classList.remove('hidden');
+        }
+
+        function resetMajorCrudForm() {
+            document.getElementById('editMajorIndex').value = '-1';
+            document.getElementById('newMajorName').value = '';
+            document.getElementById('newMajorRvoe').value = '';
+            document.getElementById('newMajorRvoeDate').value = '';
+            document.getElementById('newMajorPlan').value = '';
+            document.getElementById('btnSaveMajorCrud').textContent = 'Crear';
+            document.getElementById('btnCancelMajorEdit')?.classList.add('hidden');
+        }
+
+        function saveMajorItemCrud() {
+            const idx = Number(document.getElementById('editMajorIndex')?.value ?? -1);
+            const name = (document.getElementById('newMajorName')?.value || '').trim().toUpperCase();
+            const rvoe = (document.getElementById('newMajorRvoe')?.value || '').trim();
+            const rvoeDate = (document.getElementById('newMajorRvoeDate')?.value || '').trim();
+            const plan = (document.getElementById('newMajorPlan')?.value || 'Semestral').trim();
+            if (!name) return;
+            const item = { id: 'maj_' + Date.now(), name, rvoe, rvoeDate, plan };
+            if (idx >= 0 && appState.majors[idx]) {
+                appState.majors[idx] = { ...appState.majors[idx], ...item };
+            } else {
+                appState.majors.push(item);
+            }
+            resetMajorCrudForm();
+            populateMajorsSelect();
+            renderAdminMajorsList();
+            persistBaseState(true);
+        }
+
+        function renderAdminPeriodsList() {
+            const box = document.getElementById('adminPeriodsCatalogList');
+            if (!box) return;
+            box.innerHTML = (appState.periods || []).map((p, idx) => `
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-slate-50">
+                    <div>
+                        <div class="font-extrabold text-slate-900">${escapeHtml(p.name)}</div>
+                        <div class="text-slate-500">${escapeHtml(p.dates)} ${p.vacation ? '· ' + escapeHtml(p.vacation) : ''}</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="editAdminPeriodCrud(${idx})" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold">Editar</button>
+                        <button type="button" onclick="appState.periods.splice(${idx},1); populatePeriodsSelect(); renderAdminPeriodsList(); persistBaseState(true);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>`).join('') || '<div class="p-4 text-center text-xs text-slate-500">Sin periodos registrados.</div>';
+        }
+
+        function editAdminPeriodCrud(idx) {
+            const p = (appState.periods || [])[idx];
+            if (!p) return;
+            document.getElementById('editAdminPeriodIndex').value = idx;
+            document.getElementById('adminNewPeriodName').value = p.name || '';
+            document.getElementById('adminNewPeriodDates').value = p.dates || '';
+            document.getElementById('adminNewPeriodVacation').value = p.vacation || '';
+            document.getElementById('btnSavePeriodCrud').textContent = 'Actualizar';
+            document.getElementById('btnCancelPeriodEdit')?.classList.remove('hidden');
+        }
+
+        function resetAdminPeriodCrudForm() {
+            document.getElementById('editAdminPeriodIndex').value = '-1';
+            document.getElementById('adminNewPeriodName').value = '';
+            document.getElementById('adminNewPeriodDates').value = '';
+            document.getElementById('adminNewPeriodVacation').value = '';
+            document.getElementById('btnSavePeriodCrud').textContent = 'Crear Periodo';
+            document.getElementById('btnCancelPeriodEdit')?.classList.add('hidden');
+        }
+
+        function saveAdminPeriodCrud() {
+            const idx = Number(document.getElementById('editAdminPeriodIndex')?.value ?? -1);
+            const name = (document.getElementById('adminNewPeriodName')?.value || '').trim();
+            const dates = (document.getElementById('adminNewPeriodDates')?.value || '').trim();
+            const vacation = (document.getElementById('adminNewPeriodVacation')?.value || '').trim();
+            if (!name || !dates) return;
+            const item = { id: 'per_' + Date.now(), name, dates, vacation };
+            if (idx >= 0 && appState.periods[idx]) {
+                appState.periods[idx] = { ...appState.periods[idx], ...item };
+            } else {
+                appState.periods.push(item);
+            }
+            resetAdminPeriodCrudForm();
+            populatePeriodsSelect();
+            renderAdminPeriodsList();
+            persistBaseState(true);
+        }
+
+        function renderProfilesManagerList() {
+            const list = document.getElementById('profilesManagerList');
+            const selUser = document.getElementById('selPermissionTargetUser');
             if (list) {
-                list.innerHTML = (appState.periods || []).map((p, idx) => `
-                    <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
-                        <div><b>${escapeHtml(p.name)}</b>: ${escapeHtml(p.dates)}</div>
-                        <button type="button" onclick="document.getElementById('selPeriodoCatalogo').value='${idx}'; syncAcademicPeriodInputFromSelect(); updateDocument(true); closePeriodsModal();" class="px-2.5 py-1 rounded-lg bg-blue-950 text-white font-bold">Usar</button>
+                list.innerHTML = (appState.profiles || []).map((u, idx) => `
+                    <div class="p-3 flex items-center justify-between text-xs hover:bg-slate-50">
+                        <div>
+                            <div class="font-extrabold text-slate-900">${escapeHtml(u.name)} <span class="font-mono text-blue-900">(${escapeHtml(u.code)})</span></div>
+                            <div class="text-slate-500">${escapeHtml(u.roleLabel || (u.isAdmin ? 'Administrador' : 'Operador'))}</div>
+                        </div>
+                        ${u.id !== 'admin' ? `<button type="button" onclick="appState.profiles.splice(${idx},1); renderProfilesManagerList(); renderPermissionsMatrixUI(); persistBaseState(true);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>` : '<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10px]">Principal</span>'}
                     </div>`).join('');
+            }
+            if (selUser) {
+                const prevVal = selUser.value;
+                selUser.innerHTML = (appState.profiles || []).map((u, idx) =>
+                    `<option value="${idx}">${escapeHtml(u.name)} (${escapeHtml(u.code)})</option>`
+                ).join('');
+                if (prevVal && selUser.options[Number(prevVal)]) selUser.value = prevVal;
             }
         }
         function closePeriodsModal() { document.getElementById('periodsModal')?.classList.add('hidden'); }
@@ -3018,6 +2940,8 @@
                 updateDocument(true);
             }
             syncLoginUIWithActiveVersion();
+            lockWorkspaceSession(true);
+            document.getElementById('inpInlineLoginCode')?.focus();
             setTimeout(() => setPreviewZoomMode('fitwidth'), 60);
         });
 
