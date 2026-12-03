@@ -3343,16 +3343,11 @@
             }
             updateDocument(true);
             syncLoginUIWithActiveVersion();
-            const defaultAdmin = (appState.profiles || []).find(p => p.id === 'admin') || (appState.profiles || [])[0];
-            if (defaultAdmin) {
-                const codeInp = document.getElementById('inpInlineLoginCode');
-                if (codeInp) codeInp.value = defaultAdmin.code || '12';
-                unlockProfileFromInlineBar();
-            } else {
-                lockWorkspaceSession(true);
+            lockWorkspaceSession(true);
+            setTimeout(() => {
+                setPreviewZoomMode('fitwidth');
                 document.getElementById('inpInlineLoginCode')?.focus();
-            }
-            setTimeout(() => setPreviewZoomMode('fitwidth'), 60);
+            }, 60);
         });
 
         window.addEventListener('beforeunload', () => {
