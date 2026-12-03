@@ -1831,6 +1831,10 @@
                 };
             }
 
+            if (vis.showFecha && docType !== 'resguardo' && docType !== 'kardex') {
+                setTodayExpeditionDate(true);
+            }
+
             const docLabel = DOC_TYPE_LABELS[docType] || docType;
             const btnTopPage = document.getElementById('btnSavePagePerDocTop');
             const btnTopSkel = document.getElementById('btnSaveSkeletonPerDocTop');
@@ -1885,14 +1889,21 @@
             updateDocument(true);
         }
 
-        function setTodayExpeditionDate() {
+        function setTodayExpeditionDate(silent = false) {
             const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
             const now = new Date();
-            const txt = `${String(now.getDate()).padStart(2, '0')} de ${months[now.getMonth()]} de ${now.getFullYear()}`;
+            const day = String(now.getDate()).padStart(2, '0');
+            const monthNum = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            const txt = `${day} de ${months[now.getMonth()]} de ${year}`;
             const inp = document.getElementById('inpFechaExpedicionTexto');
+            const picker = document.getElementById('inpFechaExpedicion');
             if (inp) inp.value = txt;
-            markPanelFormDataDirty();
-            updateDocument(true);
+            if (picker) picker.value = `${year}-${monthNum}-${day}`;
+            if (!silent) {
+                markPanelFormDataDirty();
+                updateDocument(true);
+            }
         }
 
         function syncExpeditionDateTextFromPicker() {
@@ -2988,8 +2999,11 @@
             renderDynamicTableEditor();
             if (appState.formSnapshot) {
                 restoreSavedFormSnapshot(appState.formSnapshot);
-                updateDocument(true);
             }
+            if (getCurrentHeaderVisibilityConfig().showFecha && (appState.currentDocType || 'calificaciones') !== 'resguardo' && (appState.currentDocType || 'calificaciones') !== 'kardex') {
+                setTodayExpeditionDate(true);
+            }
+            updateDocument(true);
             syncLoginUIWithActiveVersion();
             lockWorkspaceSession(true);
             document.getElementById('inpInlineLoginCode')?.focus();
