@@ -1100,6 +1100,8 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <label class="text-xs font-bold text-slate-700">Usuario:</label>
                             <select id="selPermissionTargetUser" onchange="renderPermissionsMatrixUI()" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold text-blue-950"></select>
+                            <button type="button" onclick="toggleAllPermissionsForSelectedUser(true)" class="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-bold transition">Marcar Todo</button>
+                            <button type="button" onclick="toggleAllPermissionsForSelectedUser(false)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Desmarcar Todo</button>
                         </div>
                     </div>
                     <div id="permissionsMatrixContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
@@ -2565,42 +2567,173 @@
         function applyActiveUserPermissions(profile) {
             if (!profile) return;
             const perms = profile.permissions || buildDefaultUserPermissions(Boolean(profile.isAdmin));
+            const isAdmin = Boolean(profile.isAdmin);
+            const f = perms.fields || {};
+
+            let firstAllowedDoc = null;
             document.querySelectorAll('.doc-type-btn').forEach(btn => {
                 const key = btn.getAttribute('data-doc-btn');
-                const allowed = profile.isAdmin || perms.allowedDocs?.[key] !== false;
+                const allowed = isAdmin || perms.allowedDocs?.[key] !== false;
                 btn.style.display = allowed ? '' : 'none';
+                if (allowed && !firstAllowedDoc) firstAllowedDoc = key;
             });
+
+            if (!isAdmin && perms.allowedDocs?.[appState.currentDocType] === false && firstAllowedDoc) {
+                selectDocType(firstAllowedDoc);
+            }
+
+            const setFieldAccess = (ids, canEdit) => {
+                ids.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.disabled = !(isAdmin || canEdit !== false);
+                });
+            };
+
+            setFieldAccess(['inpFolio', 'inpAsuntoConstancia', 'btnIncrementFolio'], f.canEditFolio);
+            setFieldAccess(['inpLugarExpedicion', 'inpFechaExpedicionTexto', 'inpFechaExpedicion', 'btnTodayDate', 'inpSaludoLinea1', 'inpSaludoLinea2'], f.canEditLugarFecha);
+            setFieldAccess(['inpNombre', 'selGeneroAlumno'], f.canEditStudentName);
+            setFieldAccess(['inpMatricula', 'inpCurp'], f.canEditStudentIds);
+            setFieldAccess(['selLicenciaturaCatalogo', 'inpNombreLicenciaturaEditable', 'inpRvoeEditable', 'inpFechaRvoeEditable'], f.canEditMajorRvoe);
+            setFieldAccess(['selPeriodoGradoCatalogo', 'inpPeriodoGrado', 'inpPlanEstudios', 'selPeriodoCatalogo', 'inpPeriodoEscolarEditable', 'selectVerboPeriodo'], f.canEditGradoPeriodo);
+            setFieldAccess(['inpPeriodoVacacional', 'inpDestinoNota', 'txtLeyendaResguardo'], f.canEditVacacionesDestino);
+
+            const panelTables = document.getElementById('panelSectionDynamicTables');
+            if (panelTables) {
+                panelTables.querySelectorAll('input, textarea, button').forEach(el => {
+                    el.disabled = !(isAdmin || f.canEditTables !== false);
+                });
+            }
+
+            const btnSaveSkel = document.getElementById('btnSaveSkeletonPerDocTop');
+            const btnSavePage = document.getElementById('btnSavePagePerDocTop');
+            if (btnSaveSkel) btnSaveSkel.style.display = (isAdmin || f.canEditSkeleton !== false) ? '' : 'none';
+            if (btnSavePage) btnSavePage.style.display = (isAdmin || f.canEditSkeleton !== false) ? '' : 'none';
+
+            const btnVault = document.getElementById('btnQuickVault');
+            if (btnVault) btnVault.style.display = (isAdmin || f.canImportExcel !== false) ? '' : 'none';
+
+            const btnPeriods = document.getElementById('btnQuickPeriods');
+            if (btnPeriods) btnPeriods.style.display = (isAdmin || f.canManagePeriods !== false) ? '' : 'none';
+
             const adminBtn = document.getElementById('tabBtnAdminPanel');
-            if (adminBtn) adminBtn.style.display = profile.isAdmin ? 'inline-flex' : 'none';
+            if (adminBtn) adminBtn.style.display = (isAdmin || f.canManageCatalogs === true) ? 'inline-flex' : 'none';
+
             const paper = document.getElementById('constanciaPaper');
             if (paper) {
-                const canDirect = profile.isAdmin || perms.fields?.canEditDirectPreview !== false;
+                const canDirect = isAdmin || f.canEditDirectPreview !== false;
                 paper.setAttribute('contenteditable', canDirect ? 'true' : 'false');
             }
         }
 
+        function editUserProfileCrud(idx) {
+            const u = (appState.profiles || [])[idx];
+            if (!u) return;
+            document.getElementById('editUserProfileIndex').value = idx;
+            document.getElementById('inpUserProfileName').value = u.name || '';
+            document.getElementById('inpUserProfileCode').value = u.code || '';
+            document.getElementById('selUserProfileRole').value = u.isAdmin ? 'Administrador' : (u.roleLabel || 'Operador');
+            document.getElementById('btnSaveUserCrud').textContent = 'Actualizar Usuario';
+            document.getElementById('btnCancelUserEdit')?.classList.remove('hidden');
+            const selTarget = document.getElementById('selPermissionTargetUser');
+            if (selTarget) {
+                selTarget.value = String(idx);
+                renderPermissionsMatrixUI();
+            }
+        }
+
         function saveUserProfileCrud() {
+            const idx = Number(document.getElementById('editUserProfileIndex')?.value ?? -1);
             const name = (document.getElementById('inpUserProfileName')?.value || '').trim();
             const code = (document.getElementById('inpUserProfileCode')?.value || '').trim();
             const roleLabel = document.getElementById('selUserProfileRole')?.value || 'Operador';
-            if (!name || !code) return;
+            if (!name || !code) {
+                showToast('Escribe el nombre y el código de acceso del usuario.');
+                return;
+            }
+            const duplicate = (appState.profiles || []).some((p, i) => i !== idx && String(p.code).trim() === code);
+            if (duplicate) {
+                showToast('Ese código de acceso ya está asignado a otro usuario.');
+                return;
+            }
             const isAdmin = roleLabel === 'Administrador';
-            appState.profiles.push({
-                id: 'usr_' + Date.now(),
-                name,
-                code,
-                roleLabel,
-                isAdmin,
-                permissions: buildDefaultUserPermissions(isAdmin)
-            });
-            document.getElementById('inpUserProfileName').value = '';
-            document.getElementById('inpUserProfileCode').value = '';
+            if (idx >= 0 && appState.profiles[idx]) {
+                const existing = appState.profiles[idx];
+                const keepAdmin = existing.id === 'admin' ? true : isAdmin;
+                appState.profiles[idx] = {
+                    ...existing,
+                    name,
+                    code,
+                    roleLabel: keepAdmin ? 'Administrador' : roleLabel,
+                    isAdmin: keepAdmin,
+                    permissions: existing.permissions || buildDefaultUserPermissions(keepAdmin)
+                };
+                if (appState.activeSession && appState.activeSession.id === existing.id) {
+                    appState.activeSession = appState.profiles[idx];
+                    applyActiveUserPermissions(appState.activeSession);
+                }
+                showToast(`Usuario ${name} actualizado.`);
+            } else {
+                appState.profiles.push({
+                    id: 'usr_' + Date.now(),
+                    name,
+                    code,
+                    roleLabel,
+                    isAdmin,
+                    permissions: buildDefaultUserPermissions(isAdmin)
+                });
+                showToast(`Usuario ${name} creado.`);
+            }
+            resetUserCrudForm();
             renderProfilesManagerList();
             renderPermissionsMatrixUI();
-            persistBaseState(true);
+            persistBaseState(false);
         }
 
-        function resetUserCrudForm() {}
+        function resetUserCrudForm() {
+            const idxEl = document.getElementById('editUserProfileIndex');
+            if (idxEl) idxEl.value = '-1';
+            const nameEl = document.getElementById('inpUserProfileName');
+            if (nameEl) nameEl.value = '';
+            const codeEl = document.getElementById('inpUserProfileCode');
+            if (codeEl) codeEl.value = '';
+            const roleEl = document.getElementById('selUserProfileRole');
+            if (roleEl) roleEl.value = 'Operador';
+            const btnSave = document.getElementById('btnSaveUserCrud');
+            if (btnSave) btnSave.textContent = 'Crear Usuario';
+            document.getElementById('btnCancelUserEdit')?.classList.add('hidden');
+        }
+
+        function toggleAllPermissionsForSelectedUser(checked) {
+            const idx = Number(document.getElementById('selPermissionTargetUser')?.value || 0);
+            const user = (appState.profiles || [])[idx];
+            if (!user) return;
+            if (!user.permissions) user.permissions = buildDefaultUserPermissions(Boolean(user.isAdmin));
+            Object.keys(DOC_TYPE_LABELS).forEach(k => {
+                user.permissions.allowedDocs[k] = Boolean(checked);
+            });
+            USER_FIELD_PERMISSIONS_META.forEach(f => {
+                user.permissions.fields[f.key] = Boolean(checked);
+            });
+            if (appState.activeSession && appState.activeSession.id === user.id) {
+                appState.activeSession = user;
+                applyActiveUserPermissions(user);
+            }
+            renderPermissionsMatrixUI();
+            persistBaseState(false);
+        }
+
+        function updateSelectedUserPermission(userIdx, category, key, checked) {
+            const user = (appState.profiles || [])[userIdx];
+            if (!user) return;
+            if (!user.permissions) user.permissions = buildDefaultUserPermissions(Boolean(user.isAdmin));
+            if (!user.permissions[category]) user.permissions[category] = {};
+            user.permissions[category][key] = Boolean(checked);
+            if (appState.activeSession && appState.activeSession.id === user.id) {
+                appState.activeSession = user;
+                applyActiveUserPermissions(user);
+            }
+            persistBaseState(false);
+        }
 
         function renderPermissionsMatrixUI() {
             const container = document.getElementById('permissionsMatrixContainer');
@@ -2610,24 +2743,24 @@
             if (!user.permissions) user.permissions = buildDefaultUserPermissions(Boolean(user.isAdmin));
 
             const docsHtml = Object.keys(DOC_TYPE_LABELS).map(k => `
-                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <input type="checkbox" ${user.permissions.allowedDocs?.[k] !== false ? 'checked' : ''} onchange="appState.profiles[${idx}].permissions.allowedDocs['${k}']=this.checked; persistBaseState(false);">
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" ${user.permissions.allowedDocs?.[k] !== false ? 'checked' : ''} onchange="updateSelectedUserPermission(${idx}, 'allowedDocs', '${k}', this.checked)" class="rounded accent-blue-950">
                     <span>${escapeHtml(DOC_TYPE_LABELS[k])}</span>
                 </label>`).join('');
 
             const fieldsHtml = USER_FIELD_PERMISSIONS_META.map(f => `
-                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <input type="checkbox" ${user.permissions.fields?.[f.key] !== false ? 'checked' : ''} onchange="appState.profiles[${idx}].permissions.fields['${f.key}']=this.checked; persistBaseState(false);">
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" ${user.permissions.fields?.[f.key] !== false ? 'checked' : ''} onchange="updateSelectedUserPermission(${idx}, 'fields', '${f.key}', this.checked)" class="rounded accent-blue-950">
                     <span>${escapeHtml(f.label)}</span>
                 </label>`).join('');
 
             container.innerHTML = `
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
-                    <h4 class="text-xs font-extrabold uppercase text-slate-600">Constancias Habilitadas</h4>
+                    <h4 class="text-xs font-extrabold uppercase text-slate-600">Constancias Habilitadas (${escapeHtml(user.name)})</h4>
                     ${docsHtml}
                 </div>
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
-                    <h4 class="text-xs font-extrabold uppercase text-slate-600">Permisos de Edición y Funciones</h4>
+                    <h4 class="text-xs font-extrabold uppercase text-slate-600">Permisos de Edición y Funciones (${escapeHtml(user.name)})</h4>
                     ${fieldsHtml}
                 </div>`;
         }
@@ -2808,12 +2941,15 @@
             const selUser = document.getElementById('selPermissionTargetUser');
             if (list) {
                 list.innerHTML = (appState.profiles || []).map((u, idx) => `
-                    <div class="p-3 flex items-center justify-between text-xs hover:bg-slate-50">
+                    <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-slate-50">
                         <div>
-                            <div class="font-extrabold text-slate-900">${escapeHtml(u.name)} <span class="font-mono text-blue-900">(${escapeHtml(u.code)})</span></div>
+                            <div class="font-extrabold text-slate-900">${escapeHtml(u.name)} <span class="font-mono text-blue-900">(Código: ${escapeHtml(u.code)})</span></div>
                             <div class="text-slate-500">${escapeHtml(u.roleLabel || (u.isAdmin ? 'Administrador' : 'Operador'))}</div>
                         </div>
-                        ${u.id !== 'admin' ? `<button type="button" onclick="appState.profiles.splice(${idx},1); renderProfilesManagerList(); renderPermissionsMatrixUI(); persistBaseState(true);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>` : '<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10px]">Principal</span>'}
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="editUserProfileCrud(${idx})" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold">Editar</button>
+                            ${u.id !== 'admin' ? `<button type="button" onclick="appState.profiles.splice(${idx},1); resetUserCrudForm(); renderProfilesManagerList(); renderPermissionsMatrixUI(); persistBaseState(true);" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>` : '<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10px]">Principal</span>'}
+                        </div>
                     </div>`).join('');
             }
             if (selUser) {
