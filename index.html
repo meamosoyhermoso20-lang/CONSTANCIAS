@@ -2824,6 +2824,139 @@
                 if (prevVal && selUser.options[Number(prevVal)]) selUser.value = prevVal;
             }
         }
+
+        // MODALES: BASE DE ALUMNOS (EXCEL) Y PERIODOS
+        function openDatabaseVaultModal() {
+            document.getElementById('databaseVaultModal')?.classList.remove('hidden');
+            renderStudentsVaultList();
+        }
+
+        function closeDatabaseVaultModal() {
+            document.getElementById('databaseVaultModal')?.classList.add('hidden');
+        }
+
+        function renderStudentsVaultList() {
+            const box = document.getElementById('studentsVaultList');
+            if (!box) return;
+            const list = appState.studentsVault || [];
+            if (!list.length) {
+                box.innerHTML = '<div class="p-4 text-center text-slate-500">No hay alumnos cargados. Selecciona un archivo Excel o CSV para importar.</div>';
+                return;
+            }
+            box.innerHTML = list.map((st, idx) => `
+                <div class="p-3 flex items-center justify-between gap-2 hover:bg-slate-50">
+                    <div>
+                        <div class="font-extrabold text-slate-900">${escapeHtml(st.nombre || '')}</div>
+                        <div class="text-slate-500 font-mono">Matrícula: ${escapeHtml(st.matricula || '')} · CURP: ${escapeHtml(st.curp || '')} · ${escapeHtml(st.grado || '')}</div>
+                    </div>
+                    <button type="button" onclick="selectStudentFromVault(${idx})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold transition">
+                        Usar Alumno
+                    </button>
+                </div>`).join('');
+        }
+
+        function selectStudentFromVault(idx) {
+            const st = (appState.studentsVault || [])[idx];
+            if (!st) return;
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+            setVal('inpNombre', String(st.nombre || '').toUpperCase());
+            setVal('inpMatricula', st.matricula || '');
+            setVal('inpCurp', String(st.curp || '').toUpperCase());
+            if (st.grado) {
+                const selG = document.getElementById('selPeriodoGradoCatalogo');
+                const inpG = document.getElementById('inpPeriodoGrado');
+                if (selG && inpG) {
+                    const hasOpt = Array.from(selG.options).some(o => o.value.toLowerCase() === String(st.grado).toLowerCase());
+                    if (hasOpt) {
+                        selG.value = Array.from(selG.options).find(o => o.value.toLowerCase() === String(st.grado).toLowerCase()).value;
+                        inpG.classList.add('hidden');
+                        inpG.value = selG.value;
+                    } else {
+                        selG.value = '__CUSTOM__';
+                        inpG.classList.remove('hidden');
+                        inpG.value = st.grado;
+                    }
+                }
+            }
+            autoDetectGenderFromStudentName(st.nombre || '');
+            markPanelFormDataDirty();
+            updateDocument(true);
+            closeDatabaseVaultModal();
+            showToast(`Alumno ${st.nombre} cargado en la constancia.`);
+        }
+
+        function importStudentsExcel(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (typeof XLSX === 'undefined') {
+                showToast('Librería Excel no disponible en este momento.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                    const sheet = wb.Sheets[wb.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+                    const mapped = rows.map(r => {
+                        const keys = Object.keys(r);
+                        const findCol = (pats) => {
+                            const k = keys.find(key => pats.some(p => key.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(p)));
+                            return k ? String(r[k]).trim() : '';
+                        };
+                        return {
+                            nombre: findCol(['nombre', 'alumno', 'estudiante']).toUpperCase(),
+                            matricula: findCol(['matricula', 'control', 'id']),
+                            curp: findCol(['curp']).toUpperCase(),
+                            grado: findCol(['grado', 'semestre', 'cuatrimestre'])
+                        };
+                    }).filter(item => item.nombre);
+                    if (!mapped.length) {
+                        showToast('No se encontraron registros válidos en el archivo.');
+                        return;
+                    }
+                    appState.studentsVault = mapped;
+                    renderStudentsVaultList();
+                    persistBaseState(false);
+                    showToast(`Se importaron ${mapped.length} alumnos correctamente.`);
+                } catch (err) {
+                    showToast('No se pudo leer el archivo Excel.');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function openPeriodsModal() {
+            document.getElementById('periodsModal')?.classList.remove('hidden');
+            renderPeriodsModalList();
+        }
+
+        function renderPeriodsModalList() {
+            const box = document.getElementById('periodsModalList');
+            if (!box) return;
+            box.innerHTML = (appState.periods || []).map((p, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                        <div class="font-extrabold text-slate-900">${escapeHtml(p.name)}</div>
+                        <div class="text-slate-600">${escapeHtml(p.dates)}</div>
+                    </div>
+                    <button type="button" onclick="selectPeriodFromModal(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-950 text-white font-extrabold">
+                        Aplicar
+                    </button>
+                </div>`).join('') || '<div class="text-xs text-slate-500 text-center py-3">Sin periodos registrados.</div>';
+        }
+
+        function selectPeriodFromModal(idx) {
+            const sel = document.getElementById('selPeriodoCatalogo');
+            if (sel) {
+                sel.value = String(idx);
+                syncAcademicPeriodInputFromSelect();
+                markPanelFormDataDirty();
+                updateDocument(true);
+            }
+            closePeriodsModal();
+        }
+
         function closePeriodsModal() { document.getElementById('periodsModal')?.classList.add('hidden'); }
         function saveCustomAcademicPeriod() {
             const name = (document.getElementById('newAcademicPeriodNameInput')?.value || '').trim();
@@ -2831,9 +2964,33 @@
             const vacation = (document.getElementById('newAcademicPeriodVacationInput')?.value || '').trim();
             if (!name || !dates) return;
             appState.periods.push({ id: 'per_' + Date.now(), name, dates, vacation });
+            document.getElementById('newAcademicPeriodNameInput').value = '';
+            document.getElementById('newAcademicPeriodInput').value = '';
+            document.getElementById('newAcademicPeriodVacationInput').value = '';
             populatePeriodsSelect();
+            renderPeriodsModalList();
             persistBaseState(true);
             closePeriodsModal();
+        }
+
+        // ACCIONES MAESTRAS DEL PANEL ADMINISTRATIVO
+        function applyCustomVersionAndLinkLogin(btnEl = null) {
+            const val = Number(document.getElementById('inpTargetVersionNumber')?.value || 0);
+            if (!val || val < 1) {
+                showToast('Ingresa un número de versión válido.');
+                return;
+            }
+            commitSourceCodeAndAutoDeploy(`Versión v${val}.0`, btnEl, val);
+        }
+
+        function commitAndPublishAllAdminChanges(btnEl = null) {
+            commitSourceCodeAndAutoDeploy('Todos los cambios administrativos', btnEl);
+        }
+
+        function saveSectionToSourceCodeAndSync(sectionName, btnEl = null) {
+            populateMajorsSelect();
+            populatePeriodsSelect();
+            commitSourceCodeAndAutoDeploy(sectionName, btnEl);
         }
 
         function openHistoryModal() {
