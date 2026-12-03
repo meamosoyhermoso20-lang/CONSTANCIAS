@@ -168,7 +168,7 @@
         }
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">{
-  "version": 150,
+  "version": 151,
   "lastRemoteSha": "6a82acfdc21e7303d0a9e99797e14078232c1763",
   "currentDocType": "kardex",
   "docLineHeight": "1.75",
@@ -402,18 +402,18 @@
         },
         "fields": {
           "canEditFolio": true,
-          "canEditLugarFecha": true,
+          "canEditLugarFecha": false,
           "canEditStudentName": true,
           "canEditStudentIds": true,
-          "canEditMajorRvoe": true,
-          "canEditGradoPeriodo": true,
-          "canEditVacacionesDestino": true,
+          "canEditMajorRvoe": false,
+          "canEditGradoPeriodo": false,
+          "canEditVacacionesDestino": false,
           "canEditTables": true,
-          "canEditSkeleton": true,
-          "canEditDirectPreview": true,
-          "canEditSigner": true,
-          "canImportExcel": true,
-          "canManagePeriods": true,
+          "canEditSkeleton": false,
+          "canEditDirectPreview": false,
+          "canEditSigner": false,
+          "canImportExcel": false,
+          "canManagePeriods": false,
           "canManageCatalogs": false
         },
         "templateMeta": {
@@ -645,7 +645,7 @@
     }
   ],
   "deletedIds": [],
-  "savedTimestamp": 1796327907153,
+  "savedTimestamp": 1796328062803,
   "formSnapshot": {
     "folio": "DIR.C.E. 552/2026",
     "asunto": "Historial Académico / Kárdex Oficial",
@@ -675,7 +675,7 @@
     <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
     <div id="toastBanner" class="fixed bottom-5 right-5 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2.5 max-w-md hidden">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-        <span id="toastMessage">Usuario ABRAHAM actualizado.</span>
+        <span id="toastMessage">Publicado en GitHub (v150.0).</span>
     </div>
 
     <!-- PESTAÑA FLOTANTE DE FORMATO TIPO WORD AL SELECCIONAR TEXTO EN LA CONSTANCIA -->
@@ -743,7 +743,7 @@
                         </div>
                         <p class="text-[11px] text-blue-200">
                             Universidad América Puebla · Control Escolar ·
-                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v150.0</span>
+                            <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v151.0</span>
                             <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.5 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #6a82acf</span>
                         </p>
                     </div>
@@ -751,7 +751,7 @@
 
                 <!-- ACCESO DIRECTO EN EL MISMO PANEL SUPERIOR -->
                 <div id="inlineAccessControlBox" class="flex flex-wrap items-center gap-1.5 bg-blue-900/70 px-2.5 py-1.5 rounded-xl border border-blue-800">
-                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Sesión v150.0:</span>
+                    <span id="loginBarVersionLabel" class="text-[11px] font-bold text-blue-200 px-1">Sesión v151.0:</span>
                     <input type="password" id="inpInlineLoginCode" onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockProfileFromInlineBar(); }" placeholder="Ingresa tu código..." autocomplete="new-password" class="w-40 px-2.5 py-1 rounded-lg bg-blue-950 text-white placeholder-blue-200/70 border border-blue-600 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400 hidden">
                     <button type="button" id="btnInlineUnlock" onclick="unlockProfileFromInlineBar()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer hidden">
                         Desbloquear
@@ -1095,7 +1095,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Panel Administrativo</span>
-                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v150.0 · #6a82acf</span>
+                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v151.0 · #6a82acf</span>
                         </div>
                         <h2 class="text-lg font-extrabold mt-1">Control Maestro del Administrador por Pestañas y Versionado</h2>
                         <p class="text-xs text-slate-300">Gestiona plantillas, licenciaturas, periodos escolares, permisos por usuario y publicación en GitHub.</p>
@@ -1531,7 +1531,7 @@
                             Publicar Versión Actual en GitHub
                         </button>
                     </div>
-                    <div id="githubPipelineLog" class="md:col-span-12 text-[11px] font-mono bg-slate-900 text-emerald-300 px-3.5 py-2.5 rounded-xl border border-slate-800">Listo para sincronizar con meamosoyhermoso20-lang/CONSTANCIAS (main).</div>
+                    <div id="githubPipelineLog" class="md:col-span-12 text-[11px] font-mono bg-slate-900 text-emerald-300 px-3.5 py-2.5 rounded-xl border border-slate-800">Publicado correctamente en GitHub (v150.0).</div>
                 </div>
             </div>
         </main>
