@@ -980,7 +980,7 @@
 
                 <div id="constanciaPreviewViewport" class="w-full flex-1 overflow-auto bg-slate-300/80 rounded-2xl p-3 flex justify-center items-start min-h-[540px] md:max-h-[calc(100vh-8rem)]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transform: scale(0.863);">
-                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="false" onmouseup="handlePreviewTextSelection(); handleTableColumnMouseUp();" onkeyup="handlePreviewTextSelection()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="handleDirectPaperInput()" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.35;">
+                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" onmouseup="handlePreviewTextSelection(); handleTableColumnMouseUp();" onkeyup="handlePreviewTextSelection()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="handleDirectPaperInput()" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.35;">
                             <div id="constanciaPaperInner" style="transform: scale(1); width: 100%; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;">
                                 <div id="docDynamicBody" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt;"><div style="text-align: right; margin-bottom: 18px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.35;"><br></div><div style="margin-top: 28px; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;"><div id="docPreviewAtentamente" style="text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;"><div id="docPreviewFirmanteNombre" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;"><b>LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</b></div><div id="docPreviewFirmanteCargo" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; white-space: nowrap;"><b>CONTROL ESCOLAR</b></div></div></div></div>
                             </div>
@@ -1383,6 +1383,591 @@
         const ADMIN_GITHUB_TOKEN_KEY = 'SISTEMA_BUBU_GH_PAT_V1';
         const BUBU_REALTIME_CHANNEL_NAME = 'SISTEMA_BUBU_REALTIME_BUS_V1';
 
+        const DOC_TYPE_LABELS = {
+            estudios: 'Constancia de Estudios',
+            periodo_vacacional: 'Periodo Vacacional',
+            calificaciones: 'Con Calificaciones',
+            bachillerato: 'Bachillerato',
+            periodos_anteriores: 'Periodos Anteriores',
+            conclusion_estudios: 'Conclusión de Estudios',
+            kardex: 'Kárdex / Historial',
+            montos: 'Pagos y Colegiaturas',
+            resguardo: 'Resguardo de Documentos'
+        };
+
+        const USER_FIELD_PERMISSIONS_META = [
+            { key: 'canEditFolio', label: 'Folio y Asunto' },
+            { key: 'canEditLugarFecha', label: 'Lugar, Fecha y Saludo' },
+            { key: 'canEditStudentName', label: 'Nombre y Género del Alumno' },
+            { key: 'canEditStudentIds', label: 'Matrícula y CURP' },
+            { key: 'canEditMajorRvoe', label: 'Licenciatura, RVOE y Plan' },
+            { key: 'canEditGradoPeriodo', label: 'Grado y Periodo Escolar' },
+            { key: 'canEditVacacionesDestino', label: 'Periodo Vacacional y Destino' },
+            { key: 'canEditTables', label: 'Tablas de Calificaciones / Montos' },
+            { key: 'canEditDirectPreview', label: 'Edición Directa en la Hoja' },
+            { key: 'canEditSkeleton', label: 'Guardar Esqueleto / Página' },
+            { key: 'canEditSigner', label: 'Firmante Oficial' }
+        ];
+
+        const USER_GLOBAL_PERMISSIONS_META = [
+            { key: 'canImportExcel', label: 'Base de Datos de Alumnos (Excel)' },
+            { key: 'canManagePeriods', label: 'Gestionar Periodos Escolares' },
+            { key: 'canManageCatalogs', label: 'Gestionar Catálogos' }
+        ];
+
+        const DEFAULT_DOC_TEMPLATES = (() => {
+            try {
+                const raw = document.getElementById('bubuEmbeddedSystemState')?.textContent;
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed?.templates) return parsed.templates;
+                }
+            } catch (e) {}
+            return {};
+        })();
+
+        let appState = (() => {
+            let base = {
+                version: 84,
+                lastRemoteSha: '',
+                lastManifestSha: '',
+                savedTimestamp: 0,
+                currentDocType: 'estudios',
+                activeSession: null,
+                deletedIds: [],
+                githubConfig: {
+                    owner: 'meamosoyhermoso20-lang',
+                    repo: 'CONSTANCIAS',
+                    branch: 'main',
+                    filePath: 'index.html',
+                    token: ''
+                },
+                majors: [],
+                periods: [],
+                templates: JSON.parse(JSON.stringify(DEFAULT_DOC_TEMPLATES)),
+                profiles: [],
+                signer: {
+                    name: 'LIC. GISELLE SELENE LÓPEZ SÁNCHEZ',
+                    title: 'CONTROL ESCOLAR'
+                },
+                grades: [],
+                montos: [],
+                kardex: [],
+                resguardo: [],
+                studentsVault: [],
+                history: [],
+                docLineHeight: '1.35',
+                folioBold: false,
+                headerVisibility: {
+                    showFolio: true,
+                    showAsunto: true,
+                    showFecha: true,
+                    showSaludoL1: true,
+                    showSaludoL2: true
+                },
+                showBachilleratoTable: true
+            };
+            try {
+                const raw = document.getElementById('bubuEmbeddedSystemState')?.textContent;
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    base = { ...base, ...parsed, activeSession: null };
+                }
+            } catch (e) {}
+            return base;
+        })();
+
+        let isLoginSequenceInProgress = false;
+        let isConstanciaSavedInHistory = false;
+        let hasUnsavedFormDraft = false;
+        let currentDynamicTableTab = 'calificaciones';
+        let currentPreviewZoomMode = 'fitwidth';
+        let currentPreviewScale = 0.863;
+        let savedSelectionRange = null;
+        let directEditAutosaveTimer = null;
+
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            const label = document.getElementById('toastMessage');
+            if (!banner || !label) return;
+            label.textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3400);
+        }
+
+        function normalizePermissionMode(val, fallback = 'both') {
+            if (val === true) return 'both';
+            if (val === false) return 'none';
+            if (['none', 'select', 'edit', 'both'].includes(val)) return val;
+            return fallback;
+        }
+
+        function permissionAllowsSelect(val) {
+            const m = normalizePermissionMode(val, 'both');
+            return m === 'select' || m === 'both';
+        }
+
+        function permissionAllowsEdit(val) {
+            const m = normalizePermissionMode(val, 'both');
+            return m === 'edit' || m === 'both';
+        }
+
+        function buildDefaultUserPermissions(isAdmin = false) {
+            const defaultMode = 'both';
+            const allowedDocs = {};
+            const docSpecs = {};
+            Object.keys(DOC_TYPE_LABELS).forEach(docKey => {
+                allowedDocs[docKey] = true;
+                const fields = {};
+                USER_FIELD_PERMISSIONS_META.forEach(f => { fields[f.key] = defaultMode; });
+                docSpecs[docKey] = { enabled: true, fields };
+            });
+            const fields = {};
+            USER_FIELD_PERMISSIONS_META.forEach(f => { fields[f.key] = defaultMode; });
+            USER_GLOBAL_PERMISSIONS_META.forEach(g => {
+                fields[g.key] = (g.key === 'canManageCatalogs' && !isAdmin) ? 'none' : defaultMode;
+            });
+            return { allowedDocs, fields, docSpecs };
+        }
+
+        function normalizeUserPermissionsStructure(user) {
+            if (!user) return buildDefaultUserPermissions(false);
+            const defaults = buildDefaultUserPermissions(Boolean(user.isAdmin));
+            if (!user.permissions || typeof user.permissions !== 'object') {
+                user.permissions = defaults;
+                return user.permissions;
+            }
+            user.permissions.allowedDocs = { ...defaults.allowedDocs, ...(user.permissions.allowedDocs || {}) };
+            user.permissions.fields = { ...defaults.fields, ...(user.permissions.fields || {}) };
+            user.permissions.docSpecs = user.permissions.docSpecs || {};
+            Object.keys(DOC_TYPE_LABELS).forEach(docKey => {
+                const existingSpec = user.permissions.docSpecs[docKey] || {};
+                const enabled = existingSpec.enabled !== undefined
+                    ? Boolean(existingSpec.enabled)
+                    : Boolean(user.permissions.allowedDocs[docKey]);
+                user.permissions.allowedDocs[docKey] = enabled;
+                const mergedFields = {};
+                USER_FIELD_PERMISSIONS_META.forEach(f => {
+                    const rawVal = existingSpec.fields?.[f.key] !== undefined
+                        ? existingSpec.fields[f.key]
+                        : user.permissions.fields[f.key];
+                    mergedFields[f.key] = normalizePermissionMode(rawVal, 'both');
+                });
+                user.permissions.docSpecs[docKey] = { enabled, fields: mergedFields };
+            });
+            return user.permissions;
+        }
+
+        function applyActiveUserPermissions(profile) {
+            if (!profile) return;
+            const perms = normalizeUserPermissionsStructure(profile);
+            const isAdmin = Boolean(profile.isAdmin);
+
+            const tabsBox = document.getElementById('headerMainTabsBox');
+            const btnAdm = document.getElementById('tabBtnAdminPanel');
+            if (tabsBox) {
+                tabsBox.classList.toggle('hidden', !isAdmin);
+                tabsBox.style.display = isAdmin ? 'flex' : 'none';
+            }
+            if (btnAdm) {
+                btnAdm.classList.toggle('hidden', !isAdmin);
+                btnAdm.style.display = isAdmin ? 'inline-flex' : 'none';
+            }
+
+            document.querySelectorAll('.doc-type-btn').forEach(btn => {
+                const key = btn.getAttribute('data-doc-btn');
+                const allowed = isAdmin || perms.allowedDocs?.[key] !== false;
+                btn.classList.toggle('hidden', !allowed);
+            });
+
+            const activeDoc = appState.currentDocType || 'estudios';
+            if (!isAdmin && perms.allowedDocs?.[activeDoc] === false) {
+                const firstAllowed = Object.keys(DOC_TYPE_LABELS).find(k => perms.allowedDocs?.[k] !== false);
+                if (firstAllowed) appState.currentDocType = firstAllowed;
+            }
+
+            const docFields = perms.docSpecs?.[appState.currentDocType || 'estudios']?.fields || perms.fields || {};
+            const setFieldState = (ids, permKey) => {
+                const allowSel = isAdmin || permissionAllowsSelect(docFields[permKey]);
+                const allowEd = isAdmin || permissionAllowsEdit(docFields[permKey]);
+                ids.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    if (el.tagName === 'SELECT') {
+                        el.disabled = !allowSel;
+                    } else {
+                        el.disabled = !allowEd;
+                    }
+                });
+            };
+
+            setFieldState(['inpFolio', 'inpAsuntoConstancia', 'btnIncrementFolio'], 'canEditFolio');
+            setFieldState(['inpLugarExpedicion', 'inpFechaExpedicionTexto', 'inpFechaExpedicion', 'btnTodayDate', 'inpSaludoLinea1', 'inpSaludoLinea2'], 'canEditLugarFecha');
+            setFieldState(['inpNombre', 'selGeneroAlumno'], 'canEditStudentName');
+            setFieldState(['inpMatricula', 'inpCurp'], 'canEditStudentIds');
+            setFieldState(['selLicenciaturaCatalogo', 'inpNombreLicenciaturaEditable', 'inpRvoeEditable', 'inpFechaRvoeEditable', 'inpPlanEstudios'], 'canEditMajorRvoe');
+            setFieldState(['selPeriodoGradoCatalogo', 'inpPeriodoGrado', 'selPeriodoCatalogo', 'inpPeriodoEscolarEditable', 'selectVerboPeriodo'], 'canEditGradoPeriodo');
+            setFieldState(['inpPeriodoVacacional', 'inpDestinoNota', 'txtLeyendaResguardo'], 'canEditVacacionesDestino');
+
+            const paper = document.getElementById('constanciaPaper');
+            if (paper) {
+                const canDirect = isAdmin || permissionAllowsEdit(docFields.canEditDirectPreview);
+                paper.setAttribute('contenteditable', canDirect ? 'true' : 'false');
+            }
+        }
+
+        function setConstanciaHistorySavedState(saved) {
+            isConstanciaSavedInHistory = Boolean(saved);
+            const btnPdf = document.getElementById('btnQuickDownloadPdf');
+            const btnPrint = document.getElementById('btnQuickPrint');
+            if (btnPdf) {
+                btnPdf.className = saved
+                    ? 'px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow transition cursor-pointer'
+                    : 'px-3 py-1.5 rounded-xl bg-emerald-600/40 text-white/60 border border-emerald-500/30 text-xs font-extrabold transition cursor-not-allowed';
+            }
+            if (btnPrint) {
+                btnPrint.className = saved
+                    ? 'px-3 py-1.5 rounded-xl bg-white hover:bg-blue-100 text-blue-950 text-xs font-extrabold shadow transition cursor-pointer'
+                    : 'px-3 py-1.5 rounded-xl bg-white/40 text-blue-950/60 text-xs font-extrabold transition cursor-not-allowed';
+            }
+        }
+
+        function markPanelFormDataDirty() {
+            hasUnsavedFormDraft = true;
+            setConstanciaHistorySavedState(false);
+        }
+
+        function toggleHeaderElementVisibility(key, visible) {
+            appState.headerVisibility = appState.headerVisibility || {};
+            appState.headerVisibility[key] = Boolean(visible);
+            updateDocument(true);
+            persistBaseState(false);
+        }
+
+        function toggleBachilleratoGradesTableVisibility(visible) {
+            appState.showBachilleratoTable = Boolean(visible);
+            updateDocument(true);
+            persistBaseState(false);
+        }
+
+        function buildGradesTableHtml() {
+            const rows = (appState.grades || []).map(g => `
+                <tr>
+                    <td style="border:1px solid #000; padding:3px 5px; font-family:Arial,Helvetica,sans-serif; font-size:10.5pt;">${escapeHtml(g.group || '')}</td>
+                    <td style="border:1px solid #000; padding:3px 5px; font-family:Arial,Helvetica,sans-serif; font-size:10.5pt;">${escapeHtml(g.code || '')}</td>
+                    <td style="border:1px solid #000; padding:3px 6px; text-align:left !important; font-family:Arial,Helvetica,sans-serif; font-size:10.5pt;">${escapeHtml(g.subject || '')}</td>
+                    <td style="border:1px solid #000; padding:3px 5px; font-weight:bold; font-family:Arial,Helvetica,sans-serif; font-size:10.5pt;">${escapeHtml(g.score || '')}</td>
+                </tr>`).join('');
+            const validScores = (appState.grades || []).map(g => parseFloat(g.score)).filter(n => !isNaN(n));
+            const avg = validScores.length ? (validScores.reduce((a, b) => a + b, 0) / validScores.length).toFixed(1) : '0.0';
+            return `
+                <table style="width:100%; border-collapse:collapse; margin:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:10.5pt;">
+                    <thead>
+                        <tr style="background:#f1f5f9;">
+                            <th style="width:12%; border:1px solid #000; padding:4px; font-weight:bold;">GRUPO</th>
+                            <th style="width:18%; border:1px solid #000; padding:4px; font-weight:bold;">CLAVE</th>
+                            <th style="width:54%; border:1px solid #000; padding:4px; font-weight:bold;">ASIGNATURA</th>
+                            <th style="width:16%; border:1px solid #000; padding:4px; font-weight:bold;">CALIF.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows}
+                        <tr>
+                            <td colspan="3" style="border:1px solid #000; padding:4px 6px; text-align:right !important; font-weight:bold;">PROMEDIO GENERAL</td>
+                            <td style="border:1px solid #000; padding:4px; font-weight:bold;">${avg}</td>
+                        </tr>
+                    </tbody>
+                </table>`;
+        }
+
+        function buildMontosTableHtml() {
+            const rows = (appState.montos || []).map(m => `
+                <tr>
+                    <td style="border:1px solid #000; padding:4px 6px; text-align:left !important; font-family:Arial,Helvetica,sans-serif; font-size:10.5pt;">${escapeHtml(m.concepto || '')}</td>
+                    <td style="border:1px solid #000; padding:4px 6px; font-family:Arial,Helvetica,sans-serif; font-size:10.5pt;">${escapeHtml(m.periodo || '')}</td>
+                    <td style="border:1px solid #000; padding:4px 6px; text-align:right !important; font-family:Arial,Helvetica,sans-serif; font-size:10.5pt;">$${Number(m.importe || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                </tr>`).join('');
+            const total = (appState.montos || []).reduce((acc, m) => acc + (Number(m.importe) || 0), 0);
+            return `
+                <table style="width:100%; border-collapse:collapse; margin:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:10.5pt;">
+                    <thead>
+                        <tr style="background:#f1f5f9;">
+                            <th style="width:54%; border:1px solid #000; padding:4px; font-weight:bold;">CONCEPTO</th>
+                            <th style="width:22%; border:1px solid #000; padding:4px; font-weight:bold;">PERIODO</th>
+                            <th style="width:24%; border:1px solid #000; padding:4px; font-weight:bold;">IMPORTE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows}
+                        <tr>
+                            <td colspan="2" style="border:1px solid #000; padding:4px 6px; text-align:right !important; font-weight:bold;">TOTAL PAGADO</td>
+                            <td style="border:1px solid #000; padding:4px 6px; text-align:right !important; font-weight:bold;">$${total.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        </tr>
+                    </tbody>
+                </table>`;
+        }
+
+        function interpolateTemplateHtml(rawBody, docType) {
+            let html = String(rawBody || '');
+            const vis = appState.headerVisibility || {};
+            const isFem = (document.getElementById('selGeneroAlumno')?.value || 'M') === 'F';
+
+            const folioVal = escapeHtml(document.getElementById('inpFolio')?.value || '');
+            const asuntoVal = escapeHtml(document.getElementById('inpAsuntoConstancia')?.value || '');
+            const lugarVal = escapeHtml(document.getElementById('inpLugarExpedicion')?.value || '');
+            const fechaVal = escapeHtml(document.getElementById('inpFechaExpedicionTexto')?.value || '');
+            const saludo1Val = escapeHtml(document.getElementById('inpSaludoLinea1')?.value || '');
+            const saludo2Val = escapeHtml(document.getElementById('inpSaludoLinea2')?.value || '');
+            const nombreVal = escapeHtml(document.getElementById('inpNombre')?.value || '');
+            const matriculaVal = escapeHtml(document.getElementById('inpMatricula')?.value || '');
+            const curpVal = escapeHtml(document.getElementById('inpCurp')?.value || '');
+            const licVal = escapeHtml(document.getElementById('inpNombreLicenciaturaEditable')?.value || '');
+            const rvoeVal = escapeHtml(document.getElementById('inpRvoeEditable')?.value || '');
+            const fechaRvoeRaw = (document.getElementById('inpFechaRvoeEditable')?.value || '').trim();
+            const fechaRvoeTexto = fechaRvoeRaw ? ` de fecha <b>${escapeHtml(fechaRvoeRaw)}</b>` : '';
+            const gradoVal = escapeHtml(document.getElementById('inpPeriodoGrado')?.value || '');
+            const planVal = escapeHtml(document.getElementById('inpPlanEstudios')?.value || '');
+            const periodoVal = escapeHtml(document.getElementById('inpPeriodoEscolarEditable')?.value || '');
+            const verboVal = escapeHtml(document.getElementById('selectVerboPeriodo')?.value || 'cursó');
+            const vacVal = escapeHtml(document.getElementById('inpPeriodoVacacional')?.value || '');
+            const notaVal = escapeHtml(document.getElementById('inpDestinoNota')?.value || '');
+            const resguardoVal = escapeHtml(document.getElementById('txtLeyendaResguardo')?.value || appState.templates?.resguardo?.resguardoLegend || '');
+
+            const tplSigner = appState.templates?.[docType]?.signer || {};
+            const firmanteNombre = escapeHtml(tplSigner.name || appState.signer?.name || 'LIC. GISELLE SELENE LÓPEZ SÁNCHEZ');
+            const firmanteCargo = escapeHtml(tplSigner.title || appState.signer?.title || 'CONTROL ESCOLAR');
+
+            const showGradesTable = docType !== 'bachillerato' || appState.showBachilleratoTable !== false;
+            const gradesTableHtml = showGradesTable ? buildGradesTableHtml() : '';
+            const montosTableHtml = buildMontosTableHtml();
+
+            const replacements = {
+                '{FOLIO}': vis.showFolio === false ? '' : folioVal,
+                '{ASUNTO}': vis.showAsunto === false ? '' : asuntoVal,
+                '{LUGAR}': lugarVal,
+                '{FECHA}': vis.showFecha === false ? '' : fechaVal,
+                '{SALUDO_L1}': vis.showSaludoL1 === false ? '' : saludo1Val,
+                '{SALUDO_L2}': vis.showSaludoL2 === false ? '' : saludo2Val,
+                '{ARTICULO_ALUMNO}': isFem ? 'la alumna' : 'el alumno',
+                '{INSCRITO_GENERO}': isFem ? 'inscrita' : 'inscrito',
+                '{NOMBRE}': nombreVal,
+                '{MATRICULA}': matriculaVal,
+                '{CURP}': curpVal,
+                '{LICENCIATURA}': licVal,
+                '{RVOE}': rvoeVal,
+                '{FECHA_RVOE_TEXTO}': fechaRvoeTexto,
+                '{GRADO}': gradoVal,
+                '{PLAN}': planVal,
+                '{FECHAS_PERIODO}': periodoVal,
+                '{VERBO_PERIODO}': verboVal,
+                '{PERIODO_VACACIONAL}': vacVal,
+                '{NOTA}': notaVal,
+                '{LEYENDA_RESGUARDO}': resguardoVal,
+                '{TABLA_CALIFICACIONES}': gradesTableHtml,
+                '{TABLA_MONTOS}': montosTableHtml,
+                '{FIRMANTE_NOMBRE}': firmanteNombre,
+                '{FIRMANTE_CARGO}': firmanteCargo
+            };
+
+            Object.entries(replacements).forEach(([token, value]) => {
+                html = html.split(token).join(value);
+            });
+
+            // Normalizar tamaño tipográfico a Arial 12pt en párrafos y bloques de texto
+            html = html.replace(/font-size:\s*10\.5pt/gi, 'font-size: 12pt');
+            return html;
+        }
+
+        function updateDocument(preserveScroll = false) {
+            const docType = appState.currentDocType || 'estudios';
+            const tpl = appState.templates?.[docType] || DEFAULT_DOC_TEMPLATES[docType] || {};
+            const bodyContainer = document.getElementById('docDynamicBody');
+            const viewport = document.getElementById('constanciaPreviewViewport');
+            const prevScroll = viewport ? viewport.scrollTop : 0;
+
+            if (bodyContainer) {
+                bodyContainer.innerHTML = interpolateTemplateHtml(tpl.body || '', docType);
+                const gapPx = Number(tpl.atentamenteGap || parseInt(tpl.spacing?.atentamenteMarginBottom, 10) || document.getElementById('inpAtentamenteGap')?.value || 42);
+                const r = document.getElementById('inpAtentamenteGapRange');
+                const n = document.getElementById('inpAtentamenteGap');
+                if (r) r.value = gapPx;
+                if (n) n.value = gapPx;
+                const atentEl = document.getElementById('docPreviewAtentamente');
+                if (atentEl) atentEl.style.marginBottom = gapPx + 'px';
+                syncPanelInputsWithUsedVariables(tpl.body || '');
+            }
+
+            if (preserveScroll && viewport) {
+                viewport.scrollTop = prevScroll;
+            }
+        }
+
+        function selectDocType(docType) {
+            const key = DOC_TYPE_LABELS[docType] ? docType : 'estudios';
+            appState.currentDocType = key;
+            const tpl = appState.templates?.[key] || DEFAULT_DOC_TEMPLATES[key] || {};
+
+            document.querySelectorAll('.doc-type-btn').forEach(btn => {
+                const active = btn.getAttribute('data-doc-btn') === key;
+                btn.className = active
+                    ? 'doc-type-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-blue-900 bg-blue-900 text-white text-left transition'
+                    : 'doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition';
+            });
+
+            const badge = document.getElementById('currentDocTypeBadge');
+            if (badge) badge.textContent = DOC_TYPE_LABELS[key] || 'Expediente';
+
+            const inpAsunto = document.getElementById('inpAsuntoConstancia');
+            if (inpAsunto && tpl.asunto) inpAsunto.value = tpl.asunto;
+
+            document.getElementById('grupoVerboPeriodoAnterior')?.classList.toggle('hidden', key !== 'periodos_anteriores');
+            document.getElementById('grupoLeyendaResguardo')?.classList.toggle('hidden', key !== 'resguardo');
+            document.getElementById('lblToggleBachilleratoTable')?.classList.toggle('hidden', key !== 'bachillerato');
+
+            if (key === 'resguardo') {
+                const txtRes = document.getElementById('txtLeyendaResguardo');
+                if (txtRes && !txtRes.value) {
+                    txtRes.value = tpl.resguardoLegend || DEFAULT_DOC_TEMPLATES.resguardo?.resguardoLegend || '';
+                }
+            }
+
+            if (key === 'montos') {
+                switchDynamicTableEditorTab('montos');
+            } else {
+                switchDynamicTableEditorTab('calificaciones');
+            }
+
+            if (appState.activeSession) {
+                applyActiveUserPermissions(appState.activeSession);
+            }
+            updateDocument(false);
+        }
+
+        function captureCurrentFormSnapshot() {
+            const getV = (id) => document.getElementById(id)?.value ?? '';
+            return {
+                folio: getV('inpFolio'),
+                asunto: getV('inpAsuntoConstancia'),
+                lugar: getV('inpLugarExpedicion'),
+                fechaTexto: getV('inpFechaExpedicionTexto'),
+                saludoL1: getV('inpSaludoLinea1'),
+                saludoL2: getV('inpSaludoLinea2'),
+                nombre: getV('inpNombre'),
+                genero: getV('selGeneroAlumno'),
+                matricula: getV('inpMatricula'),
+                curp: getV('inpCurp'),
+                licenciaturaIdx: getV('selLicenciaturaCatalogo'),
+                licenciatura: getV('inpNombreLicenciaturaEditable'),
+                rvoe: getV('inpRvoeEditable'),
+                fechaRvoe: getV('inpFechaRvoeEditable'),
+                gradoSel: getV('selPeriodoGradoCatalogo'),
+                grado: getV('inpPeriodoGrado'),
+                plan: getV('inpPlanEstudios'),
+                periodoIdx: getV('selPeriodoCatalogo'),
+                periodoFechas: getV('inpPeriodoEscolarEditable'),
+                verboPeriodo: getV('selectVerboPeriodo'),
+                vacaciones: getV('inpPeriodoVacacional'),
+                nota: getV('inpDestinoNota'),
+                leyendaResguardo: getV('txtLeyendaResguardo')
+            };
+        }
+
+        function restoreSavedFormSnapshot(snap) {
+            if (!snap || typeof snap !== 'object') return;
+            const setV = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val !== undefined && val !== null) el.value = val;
+            };
+            setV('inpFolio', snap.folio);
+            setV('inpAsuntoConstancia', snap.asunto);
+            setV('inpLugarExpedicion', snap.lugar);
+            setV('inpFechaExpedicionTexto', snap.fechaTexto);
+            setV('inpSaludoLinea1', snap.saludoL1);
+            setV('inpSaludoLinea2', snap.saludoL2);
+            setV('inpNombre', snap.nombre);
+            setV('selGeneroAlumno', snap.genero);
+            setV('inpMatricula', snap.matricula);
+            setV('inpCurp', snap.curp);
+            setV('selLicenciaturaCatalogo', snap.licenciaturaIdx);
+            setV('inpNombreLicenciaturaEditable', snap.licenciatura);
+            setV('inpRvoeEditable', snap.rvoe);
+            setV('inpFechaRvoeEditable', snap.fechaRvoe);
+            setV('selPeriodoGradoCatalogo', snap.gradoSel);
+            setV('inpPeriodoGrado', snap.grado);
+            setV('inpPlanEstudios', snap.plan);
+            setV('selPeriodoCatalogo', snap.periodoIdx);
+            setV('inpPeriodoEscolarEditable', snap.periodoFechas);
+            setV('selectVerboPeriodo', snap.verboPeriodo);
+            setV('inpPeriodoVacacional', snap.vacaciones);
+            setV('inpDestinoNota', snap.nota);
+            setV('txtLeyendaResguardo', snap.leyendaResguardo);
+        }
+
+        function buildCleanSerializableStateForSourceCode() {
+            const copy = JSON.parse(JSON.stringify(appState));
+            delete copy.activeSession;
+            if (copy.githubConfig) {
+                copy.githubConfig = { ...copy.githubConfig, token: '' };
+            }
+            copy.formSnapshot = captureCurrentFormSnapshot();
+            return copy;
+        }
+
+        function injectEmbeddedStateIntoCurrentDomScript() {
+            const scriptEl = document.getElementById('bubuEmbeddedSystemState');
+            if (!scriptEl) return;
+            scriptEl.textContent = JSON.stringify(buildCleanSerializableStateForSourceCode(), null, 2);
+        }
+
+        function persistBaseState(showToastMsg = false) {
+            try {
+                const clean = buildCleanSerializableStateForSourceCode();
+                const serialized = JSON.stringify(clean);
+                localStorage.setItem(STORAGE_KEY, serialized);
+                localStorage.setItem(BACKUP_STORAGE_KEY, serialized);
+                writePermanentVaultIDB(clean);
+                injectEmbeddedStateIntoCurrentDomScript();
+                if (showToastMsg) showToast('Cambios guardados correctamente.');
+            } catch (e) {}
+        }
+
+        function loadInitialSystemState() {
+            let embedded = null;
+            try {
+                const rawEmb = document.getElementById('bubuEmbeddedSystemState')?.textContent;
+                if (rawEmb) embedded = JSON.parse(rawEmb);
+            } catch (e) {}
+
+            let stored = null;
+            try {
+                const rawLoc = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(BACKUP_STORAGE_KEY);
+                if (rawLoc) stored = JSON.parse(rawLoc);
+            } catch (e) {}
+
+            const chosen = (stored && ((stored.version || 0) > (embedded?.version || 0) || (stored.savedTimestamp || 0) > (embedded?.savedTimestamp || 0)))
+                ? stored
+                : (embedded || stored || {});
+
+            appState = {
+                ...appState,
+                ...chosen,
+                activeSession: null,
+                templates: { ...DEFAULT_DOC_TEMPLATES, ...(chosen.templates || {}) },
+                githubConfig: { ...appState.githubConfig, ...(chosen.githubConfig || {}) },
+                signer: { ...appState.signer, ...(chosen.signer || {}) }
+            };
+
+            try {
+                const savedToken = localStorage.getItem(ADMIN_GITHUB_TOKEN_KEY) || sessionStorage.getItem(ADMIN_GITHUB_TOKEN_KEY);
+                if (savedToken) appState.githubConfig.token = savedToken;
+            } catch (e) {}
+
+            (appState.profiles || []).forEach(p => normalizeUserPermissionsStructure(p));
+        }
+
         const BUBU_IDB_NAME = 'SISTEMA_BUBU_PERMANENT_DB';
         const BUBU_IDB_STORE = 'vault';
 
@@ -1529,10 +2114,15 @@
             const bodyContainer = document.getElementById('docDynamicBody');
             if (!paper || !bodyContainer) return;
 
-            if (paper.getAttribute('contenteditable') !== 'true') {
+            const profile = appState.activeSession;
+            const activeDocKey = appState.currentDocType || 'estudios';
+            const f = profile?.permissions?.docSpecs?.[activeDocKey]?.fields || profile?.permissions?.fields || {};
+            const canDirectEdit = !profile || profile.isAdmin || permissionAllowsEdit(f.canEditDirectPreview);
+            if (!canDirectEdit) {
                 showToast('No tienes permiso de edición directa en esta constancia.');
                 return;
             }
+            paper.setAttribute('contenteditable', 'true');
 
             paper.focus();
             restorePreviewSelectionRange();
@@ -1569,960 +2159,66 @@
             appState.templates[docType].body = restoreSavedTemplateTokensFromHtml(bodyContainer.innerHTML);
             appState.templates[docType].isCustomSaved = true;
 
+            syncPanelInputsWithUsedVariables(appState.templates[docType].body);
             updateDocument(true);
             persistBaseState(false);
             hideSelectionToolbar();
-            showToast(`Variable ${token} insertada y vinculada al panel.`);
+            showToast(`Variable ${token} insertada y vinculada con el panel izquierdo.`);
         }
 
-        function wrapSelectionWithSpanStyle(styleProp, styleVal) {
-            restorePreviewSelectionRange();
-            const sel = window.getSelection();
-            if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
-                hideSelectionToolbar();
-                return;
-            }
-            const range = sel.getRangeAt(0);
-            const span = document.createElement('span');
-            span.style[styleProp] = styleVal;
-            span.appendChild(range.extractContents());
-            range.insertNode(span);
-            sel.removeAllRanges();
-            const newRange = document.createRange();
-            newRange.selectNodeContents(span);
-            sel.addRange(newRange);
-            savedSelectionRange = newRange.cloneRange();
-            handleDirectPaperInput();
-            hideSelectionToolbar();
-        }
+        function syncPanelInputsWithUsedVariables(templateBodyHtml) {
+            const bodyStr = String(templateBodyHtml || '');
+            const tokenToInputMap = [
+                { token: '{FOLIO}', ids: ['inpFolio'] },
+                { token: '{ASUNTO}', ids: ['inpAsuntoConstancia'] },
+                { token: '{LUGAR}', ids: ['inpLugarExpedicion'] },
+                { token: '{FECHA}', ids: ['inpFechaExpedicionTexto'] },
+                { token: '{SALUDO_L1}', ids: ['inpSaludoLinea1'] },
+                { token: '{SALUDO_L2}', ids: ['inpSaludoLinea2'] },
+                { token: '{NOMBRE}', ids: ['inpNombre'] },
+                { token: '{ARTICULO_ALUMNO}', ids: ['selGeneroAlumno'] },
+                { token: '{INSCRITO_GENERO}', ids: ['selGeneroAlumno'] },
+                { token: '{MATRICULA}', ids: ['inpMatricula'] },
+                { token: '{CURP}', ids: ['inpCurp'] },
+                { token: '{LICENCIATURA}', ids: ['selLicenciaturaCatalogo', 'inpNombreLicenciaturaEditable'] },
+                { token: '{RVOE}', ids: ['inpRvoeEditable'] },
+                { token: '{FECHA_RVOE_TEXTO}', ids: ['inpFechaRvoeEditable'] },
+                { token: '{GRADO}', ids: ['selPeriodoGradoCatalogo', 'inpPeriodoGrado'] },
+                { token: '{PLAN}', ids: ['inpPlanEstudios'] },
+                { token: '{FECHAS_PERIODO}', ids: ['selPeriodoCatalogo', 'inpPeriodoEscolarEditable'] },
+                { token: '{VERBO_PERIODO}', ids: ['selectVerboPeriodo'] },
+                { token: '{PERIODO_VACACIONAL}', ids: ['inpPeriodoVacacional'] },
+                { token: '{NOTA}', ids: ['inpDestinoNota'] },
+                { token: '{LEYENDA_RESGUARDO}', ids: ['txtLeyendaResguardo'] }
+            ];
 
-        function applyFontFamilyToPreviewSelection(font) {
-            wrapSelectionWithSpanStyle('fontFamily', font);
-        }
-
-        function applyFontSizeToPreviewSelection(size) {
-            wrapSelectionWithSpanStyle('fontSize', size);
-        }
-
-        function stepFontSizeInPreviewSelection(delta) {
-            const sel = document.getElementById('selPreviewFontSize');
-            if (!sel) return;
-            const nextIdx = Math.max(0, Math.min(sel.options.length - 1, sel.selectedIndex + delta));
-            sel.selectedIndex = nextIdx;
-            applyFontSizeToPreviewSelection(sel.value);
-        }
-
-        function applyBoldToPreviewSelection() {
-            restorePreviewSelectionRange();
-            document.execCommand('bold', false, null);
-            savePreviewSelectionRange();
-            handleDirectPaperInput();
-            hideSelectionToolbar();
-        }
-
-        function applyLineHeightFromFloatingToolbar(val) {
-            const sel = document.getElementById('inpDocLineHeight');
-            if (sel) sel.value = val;
-            applyLineHeightToSelectedContent(val);
-            hideSelectionToolbar();
-        }
-
-        function applyLineHeightToSelectedContent(val) {
-            appState.docLineHeight = val;
-            const paper = document.getElementById('constanciaPaper');
-            if (paper) paper.style.lineHeight = val;
-            persistBaseState(false);
-        }
-
-        function applyAlignmentToPreviewSelection(align) {
-            restorePreviewSelectionRange();
-            const cmdMap = { left: 'justifyLeft', center: 'justifyCenter', right: 'justifyRight', justify: 'justifyFull' };
-            if (cmdMap[align]) document.execCommand(cmdMap[align], false, null);
-            handleDirectPaperInput();
-            hideSelectionToolbar();
-        }
-
-        function showToast(msg) {
-            const banner = document.getElementById('toastBanner');
-            const label = document.getElementById('toastMessage');
-            if (!banner || !label) return;
-            label.textContent = msg;
-            banner.classList.remove('hidden');
-            clearTimeout(window.__bubuToastTimer);
-            window.__bubuToastTimer = setTimeout(() => banner.classList.add('hidden'), 3600);
-        }
-
-        const DOC_TYPE_LABELS = {
-            estudios: 'Constancia de Estudios',
-            periodo_vacacional: 'Periodo Vacacional',
-            calificaciones: 'Con Calificaciones',
-            bachillerato: 'Bachillerato',
-            periodos_anteriores: 'Periodos Anteriores',
-            conclusion_estudios: 'Conclusión Estudios',
-            kardex: 'Kárdex / Historial',
-            montos: 'Pagos y Colegiaturas',
-            resguardo: 'Resguardo de Documentos'
-        };
-
-        const USER_FIELD_PERMISSIONS_META = [
-            { key: 'canEditFolio', label: 'Folio y Asunto' },
-            { key: 'canEditLugarFecha', label: 'Lugar, Fecha y Saludo' },
-            { key: 'canEditHeaderToggles', label: 'Visibilidad (Folio/Asunto/Fecha/Saludo)' },
-            { key: 'canEditStudentName', label: 'Nombre y Género del Alumno' },
-            { key: 'canEditStudentIds', label: 'Matrícula y CURP' },
-            { key: 'canEditMajorRvoe', label: 'Licenciatura y RVOE' },
-            { key: 'canEditGradoPeriodo', label: 'Grado, Plan y Periodo Escolar' },
-            { key: 'canEditVacacionesDestino', label: 'Periodo Vacacional, Destino y Leyenda' },
-            { key: 'canEditTables', label: 'Tablas de Calificaciones / Montos' },
-            { key: 'canEditSkeleton', label: 'Guardar Esqueleto / Plantilla' },
-            { key: 'canEditDirectPreview', label: 'Edición Directa sobre la Hoja' }
-        ];
-
-        const USER_GLOBAL_PERMISSIONS_META = [
-            { key: 'canEditSigner', label: 'Firmante Oficial' },
-            { key: 'canImportExcel', label: 'Importar Base de Alumnos (Excel)' },
-            { key: 'canManagePeriods', label: 'Gestionar Periodos Escolares' },
-            { key: 'canManageCatalogs', label: 'Acceder al Panel Administrativo y Catálogos' }
-        ];
-
-        // Modos de permiso: 'none' | 'select' | 'edit' | 'both'
-        function normalizePermissionMode(val, defaultTrueMode = 'both') {
-            if (val === 'none' || val === 'select' || val === 'edit' || val === 'both') return val;
-            if (val === false) return 'none';
-            return defaultTrueMode;
-        }
-
-        function permissionAllowsSelect(mode) {
-            const m = normalizePermissionMode(mode);
-            return m === 'select' || m === 'both';
-        }
-
-        function permissionAllowsEdit(mode) {
-            const m = normalizePermissionMode(mode);
-            return m === 'edit' || m === 'both';
-        }
-
-        function buildDefaultDocFieldPermissions(isAdmin = false) {
-            const fields = {};
-            USER_FIELD_PERMISSIONS_META.forEach(f => {
-                fields[f.key] = 'both';
-            });
-            return fields;
-        }
-
-        function buildDefaultUserPermissions(isAdmin = false) {
-            const allowedDocs = {};
-            const docSpecs = {};
-            Object.keys(DOC_TYPE_LABELS).forEach(k => {
-                allowedDocs[k] = true;
-                docSpecs[k] = {
-                    enabled: true,
-                    fields: buildDefaultDocFieldPermissions(isAdmin)
-                };
-            });
-            const fields = buildDefaultDocFieldPermissions(isAdmin);
-            USER_GLOBAL_PERMISSIONS_META.forEach(g => {
-                fields[g.key] = isAdmin ? 'both' : (g.key !== 'canManageCatalogs' ? 'both' : 'none');
-            });
-            return { allowedDocs, docSpecs, fields };
-        }
-
-        function normalizeUserPermissionsStructure(profile) {
-            const isAdmin = Boolean(profile?.isAdmin);
-            const base = buildDefaultUserPermissions(isAdmin);
-            const raw = profile?.permissions || {};
-            const allowedDocs = { ...base.allowedDocs, ...(raw.allowedDocs || {}) };
-            const fields = {};
-            USER_GLOBAL_PERMISSIONS_META.forEach(g => {
-                const rawVal = raw.fields?.[g.key];
-                fields[g.key] = normalizePermissionMode(rawVal, base.fields[g.key]);
-            });
-            const docSpecs = {};
-            Object.keys(DOC_TYPE_LABELS).forEach(docKey => {
-                const existingSpec = raw.docSpecs?.[docKey] || {};
-                const enabled = existingSpec.enabled !== undefined ? Boolean(existingSpec.enabled) : allowedDocs[docKey] !== false;
-                allowedDocs[docKey] = enabled;
-                const mergedDocFields = {};
-                USER_FIELD_PERMISSIONS_META.forEach(f => {
-                    if (existingSpec.fields && existingSpec.fields[f.key] !== undefined) {
-                        mergedDocFields[f.key] = normalizePermissionMode(existingSpec.fields[f.key], 'both');
-                    } else if (raw.fields && raw.fields[f.key] !== undefined) {
-                        mergedDocFields[f.key] = normalizePermissionMode(raw.fields[f.key], 'both');
+            tokenToInputMap.forEach(({ token, ids }) => {
+                const isActiveInDoc = bodyStr.includes(token);
+                ids.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    if (isActiveInDoc) {
+                        el.classList.add('ring-1', 'ring-blue-400', 'bg-blue-50/40');
+                        el.title = `Variable ${token} activa en la constancia`;
                     } else {
-                        mergedDocFields[f.key] = 'both';
+                        el.classList.remove('ring-1', 'ring-blue-400', 'bg-blue-50/40');
                     }
                 });
-                docSpecs[docKey] = { enabled, fields: mergedDocFields };
-            });
-            profile.permissions = { allowedDocs, docSpecs, fields };
-            return profile.permissions;
-        }
-
-        const DEFAULT_HEADER_SKELETON_HTML = `<div style="text-align: right; margin-bottom: 18px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.35;"><div>{FOLIO}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style="margin-bottom: 16px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div>`;
-        const DEFAULT_SIGNER_SKELETON_HTML = `<div style="margin-top: 28px; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;"><div id="docPreviewAtentamente" style="text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:260px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:4px 12px 0 12px; text-align:center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;"><div id="docPreviewFirmanteNombre" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; white-space: nowrap;"><b>{FIRMANTE_NOMBRE}</b></div><div id="docPreviewFirmanteCargo" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; white-space: nowrap;"><b>{FIRMANTE_CARGO}</b></div></div></div>`;
-
-        const DEFAULT_DOC_TEMPLATES = {
-            estudios: {
-                asunto: 'Constancia de Estudios',
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, {INSCRITO_GENERO} en esta Institución, en la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, cursa el <b>{GRADO}</b> a partir <b>{FECHAS_PERIODO}</b>, plan {PLAN}.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
-            },
-            periodo_vacacional: {
-                asunto: 'Constancia de Estudios y Periodo Vacacional',
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), dentro del ciclo escolar <b>{FECHAS_PERIODO}</b>, {PERIODO_VACACIONAL}.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
-            },
-            calificaciones: {
-                asunto: 'Constancia de Estudios con Calificaciones',
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>{FECHA_RVOE_TEXTO}), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
-            },
-            bachillerato: {
-                asunto: 'Constancia de Estudios de Bachillerato',
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} cursando el <b>{GRADO}</b> de <b>BACHILLERATO GENERAL</b>, correspondiente al periodo escolar <b>{FECHAS_PERIODO}</b>, habiendo obtenido las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
-            },
-            periodos_anteriores: {
-                asunto: 'Constancia de Periodos Anteriores',
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que según los archivos que obran en esta institución educativa, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, <b>{VERBO_PERIODO}</b> el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b>, plan {PLAN}, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, durante el periodo comprendido <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente constancia en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
-            },
-            conclusion_estudios: {
-                asunto: 'Constancia de Conclusión de Estudios',
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que según constancias que obran en el archivo escolar, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, concluyó satisfactoriamente el 100% de las asignaturas y créditos correspondientes al plan de estudios de la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, durante el periodo <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
-            },
-            kardex: {
-                asunto: 'Historial Académico / Kárdex Oficial',
-                body: `${DEFAULT_SIGNER_SKELETON_HTML}`
-            },
-            montos: {
-                asunto: 'Constancia de Pagos y Colegiaturas',
-                body: `${DEFAULT_HEADER_SKELETON_HTML}<p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMÉRICA PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>{TABLA_MONTOS}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p>${DEFAULT_SIGNER_SKELETON_HTML}`
-            },
-            resguardo: {
-                asunto: 'Constancia de Resguardo de Documentos',
-                resguardoLegend: 'La que suscribe, Directora del Departamento de Control Escolar de la UNIVERSIDAD AMÉRICA PUEBLA, hace constar que los documentos originales pertenecientes al alumno(a), obran en resguardo dentro de su expediente académico institucional.',
-                body: `<p>{LEYENDA_RESGUARDO}</p>${DEFAULT_SIGNER_SKELETON_HTML}`
-            }
-        };
-
-        let appState = {
-            version: 84,
-            lastRemoteSha: '',
-            lastManifestSha: '',
-            currentDocType: 'calificaciones',
-            docLineHeight: '1.35',
-            folioBold: false,
-            activeSession: null,
-            githubConfig: { owner: '', repo: '', branch: 'main', filePath: 'index.html', token: '' },
-            majors: [],
-            periods: [],
-            templates: JSON.parse(JSON.stringify(DEFAULT_DOC_TEMPLATES)),
-            profiles: [],
-            signer: { name: 'LIC. GISELLE SELENE LÓPEZ SÁNCHEZ', title: 'CONTROL ESCOLAR' },
-            grades: [],
-            montos: [],
-            kardex: [],
-            resguardo: [],
-            studentsVault: [],
-            history: []
-        };
-
-        let currentPreviewZoomMode = 'fitwidth';
-        let currentPreviewScale = 0.86;
-        let currentDynamicTableTab = 'calificaciones';
-        let hasUnsavedFormDraft = false;
-        let isConstanciaSavedInHistory = false;
-        let isCommittingToSource = false;
-        let isLoginSequenceInProgress = false;
-        let savedSelectionRange = null;
-        let directEditAutosaveTimer = null;
-
-        function ensureFullDocumentSkeleton(bodyHtml, boldFolio = false) {
-            let html = String(bodyHtml || '').trim();
-            if (!html) return DEFAULT_DOC_TEMPLATES.estudios.body;
-            if (!html.includes('{FOLIO}') && !html.includes('{ASUNTO}')) {
-                const folioTag = boldFolio ? '<b>{FOLIO}</b>' : '{FOLIO}';
-                const header = `<div style="text-align: right; margin-bottom: 18px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.35;"><div>${folioTag}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style="margin-bottom: 16px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div>`;
-                html = header + html;
-            }
-            if (!html.includes('{FIRMANTE_NOMBRE}') && !html.includes('docPreviewSignerLineBox')) {
-                html += DEFAULT_SIGNER_SKELETON_HTML;
-            }
-            return html;
-        }
-
-        function buildCleanSerializableStateForSourceCode() {
-            const copy = JSON.parse(JSON.stringify(appState));
-            copy.formSnapshot = {
-                folio: document.getElementById('inpFolio')?.value ?? '',
-                asunto: document.getElementById('inpAsuntoConstancia')?.value ?? '',
-                lugar: document.getElementById('inpLugarExpedicion')?.value ?? '',
-                fecha: document.getElementById('inpFechaExpedicionTexto')?.value ?? '',
-                saludo1: document.getElementById('inpSaludoLinea1')?.value ?? '',
-                saludo2: document.getElementById('inpSaludoLinea2')?.value ?? '',
-                nombre: document.getElementById('inpNombre')?.value ?? '',
-                genero: document.getElementById('selGeneroAlumno')?.value ?? 'M',
-                matricula: document.getElementById('inpMatricula')?.value ?? '',
-                curp: document.getElementById('inpCurp')?.value ?? '',
-                licIndex: document.getElementById('selLicenciaturaCatalogo')?.value ?? '0',
-                licName: document.getElementById('inpNombreLicenciaturaEditable')?.value ?? '',
-                rvoe: document.getElementById('inpRvoeEditable')?.value ?? '',
-                rvoeDate: document.getElementById('inpFechaRvoeEditable')?.value ?? '',
-                grado: document.getElementById('inpPeriodoGrado')?.value ?? '',
-                plan: document.getElementById('inpPlanEstudios')?.value ?? '',
-                periodoIndex: document.getElementById('selPeriodoCatalogo')?.value ?? '0',
-                fechasPeriodo: document.getElementById('inpPeriodoEscolarEditable')?.value ?? '',
-                verboPeriodo: document.getElementById('selectVerboPeriodo')?.value ?? 'cursó',
-                periodoVacacional: document.getElementById('inpPeriodoVacacional')?.value ?? '',
-                nota: document.getElementById('inpDestinoNota')?.value ?? ''
-            };
-            delete copy.activeSession;
-            if (copy.githubConfig) copy.githubConfig.token = '';
-            return copy;
-        }
-
-        function injectEmbeddedStateIntoCurrentDomScript() {
-            const scriptEl = document.getElementById('bubuEmbeddedSystemState');
-            if (!scriptEl) return;
-            scriptEl.textContent = JSON.stringify(buildCleanSerializableStateForSourceCode(), null, 2);
-        }
-
-        function persistBaseState(notify = false) {
-            try {
-                appState.savedTimestamp = Date.now();
-                const copy = buildCleanSerializableStateForSourceCode();
-                const json = JSON.stringify(copy);
-                try {
-                    localStorage.setItem(STORAGE_KEY, json);
-                    localStorage.setItem(BACKUP_STORAGE_KEY, json);
-                    localStorage.setItem(PERMANENT_VAULT_KEY, json);
-                } catch (storageErr) {}
-                try {
-                    sessionStorage.setItem(STORAGE_KEY, json);
-                    sessionStorage.setItem(PERMANENT_VAULT_KEY, json);
-                } catch (sessErr) {}
-                try {
-                    window.name = WINDOW_NAME_STATE_PREFIX + json;
-                } catch (winErr) {}
-                writePermanentVaultIDB(copy);
-                injectEmbeddedStateIntoCurrentDomScript();
-                broadcastRealtimeStateUpdate('persist');
-                syncLoginUIWithActiveVersion();
-                if (notify) showToast(`Guardado permanentemente en versión v${appState.version || 1}.0.`);
-            } catch (e) {}
-        }
-
-        function restoreSavedFormSnapshot(snap) {
-            if (!snap || typeof snap !== 'object') return;
-            const setVal = (id, val) => {
-                const el = document.getElementById(id);
-                if (el && val !== undefined && val !== null) el.value = val;
-            };
-            setVal('inpFolio', snap.folio);
-            setVal('inpAsuntoConstancia', snap.asunto);
-            setVal('inpLugarExpedicion', snap.lugar);
-            setVal('inpFechaExpedicionTexto', snap.fecha);
-            setVal('inpSaludoLinea1', snap.saludo1);
-            setVal('inpSaludoLinea2', snap.saludo2);
-            setVal('inpNombre', snap.nombre);
-            setVal('selGeneroAlumno', snap.genero);
-            setVal('inpMatricula', snap.matricula);
-            setVal('inpCurp', snap.curp);
-            setVal('selLicenciaturaCatalogo', snap.licIndex);
-            setVal('inpNombreLicenciaturaEditable', snap.licName);
-            setVal('inpRvoeEditable', snap.rvoe);
-            setVal('inpFechaRvoeEditable', snap.rvoeDate);
-            setVal('inpPeriodoGrado', snap.grado);
-            setVal('inpPlanEstudios', snap.plan);
-            setVal('selPeriodoCatalogo', snap.periodoIndex);
-            setVal('inpPeriodoEscolarEditable', snap.fechasPeriodo);
-            setVal('selectVerboPeriodo', snap.verboPeriodo);
-            setVal('inpPeriodoVacacional', snap.periodoVacacional);
-            setVal('inpDestinoNota', snap.nota);
-        }
-
-        function loadInitialSystemState() {
-            let embedded = null;
-            try {
-                const rawScript = document.getElementById('bubuEmbeddedSystemState')?.textContent;
-                if (rawScript) embedded = JSON.parse(rawScript);
-            } catch (e) {}
-
-            let stored = null;
-            const candidates = [];
-            try {
-                const rawVault = localStorage.getItem(PERMANENT_VAULT_KEY);
-                if (rawVault) candidates.push(JSON.parse(rawVault));
-            } catch (e) {}
-            try {
-                const rawLocal = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(BACKUP_STORAGE_KEY);
-                if (rawLocal) candidates.push(JSON.parse(rawLocal));
-            } catch (e) {}
-            try {
-                const rawSession = sessionStorage.getItem(PERMANENT_VAULT_KEY) || sessionStorage.getItem(STORAGE_KEY);
-                if (rawSession) candidates.push(JSON.parse(rawSession));
-            } catch (e) {}
-            try {
-                if (typeof window.name === 'string' && window.name.startsWith(WINDOW_NAME_STATE_PREFIX)) {
-                    candidates.push(JSON.parse(window.name.slice(WINDOW_NAME_STATE_PREFIX.length)));
-                }
-            } catch (e) {}
-
-            if (candidates.length > 0) {
-                candidates.sort((a, b) => ((b.savedTimestamp || 0) - (a.savedTimestamp || 0)) || ((b.version || 0) - (a.version || 0)));
-                stored = candidates[0];
-            }
-
-            const embeddedVer = Number(embedded?.version || 0);
-            const storedVer = Number(stored?.version || 0);
-            const hasLocalSave = Boolean(stored && (stored.savedTimestamp || 0) > 0);
-            const useStored = Boolean(stored && (hasLocalSave && storedVer >= embeddedVer || storedVer > embeddedVer));
-            const base = useStored ? stored : (embedded || appState);
-            appState = {
-                ...appState,
-                ...base,
-                templates: { ...DEFAULT_DOC_TEMPLATES, ...(base.templates || {}) },
-                githubConfig: { ...appState.githubConfig, ...(base.githubConfig || {}) },
-                signer: { ...appState.signer, ...(base.signer || {}) }
-            };
-
-            const savedToken = localStorage.getItem(ADMIN_GITHUB_TOKEN_KEY);
-            if (savedToken) appState.githubConfig.token = savedToken;
-            if (!appState.githubConfig.token) {
-                try {
-                    const sessTok = sessionStorage.getItem(ADMIN_GITHUB_TOKEN_KEY);
-                    if (sessTok) {
-                        appState.githubConfig.token = sessTok;
-                        localStorage.setItem(ADMIN_GITHUB_TOKEN_KEY, sessTok);
-                    }
-                } catch (e) {}
-            }
-
-            (appState.profiles || []).forEach(p => {
-                normalizeUserPermissionsStructure(p);
             });
 
-            appState.activeSession = null;
-        }
-
-        function setConstanciaHistorySavedState(saved) {
-            isConstanciaSavedInHistory = Boolean(saved);
-            const btnPdf = document.getElementById('btnQuickDownloadPdf');
-            const btnPrint = document.getElementById('btnQuickPrint');
-            const btnHist = document.getElementById('btnQuickSaveHistory');
-            if (btnPdf) {
-                btnPdf.className = saved
-                    ? 'px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition cursor-pointer'
-                    : 'px-3 py-1.5 rounded-xl bg-emerald-600/40 text-white/60 border border-emerald-500/30 text-xs font-extrabold transition cursor-not-allowed';
+            if (bodyStr.includes('{LEYENDA_RESGUARDO}')) {
+                document.getElementById('grupoLeyendaResguardo')?.classList.remove('hidden');
             }
-            if (btnPrint) {
-                btnPrint.className = saved
-                    ? 'px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-blue-950 text-xs font-extrabold shadow transition cursor-pointer'
-                    : 'px-3 py-1.5 rounded-xl bg-white/40 text-blue-950/60 text-xs font-extrabold transition cursor-not-allowed';
+            if (bodyStr.includes('{VERBO_PERIODO}')) {
+                document.getElementById('grupoVerboPeriodoAnterior')?.classList.remove('hidden');
             }
-            if (btnHist) {
-                btnHist.textContent = saved ? '✓ Guardado en Historial' : 'Guardar en Historial';
-            }
-        }
-
-        function markPanelFormDataDirty() {
-            hasUnsavedFormDraft = true;
-            setConstanciaHistorySavedState(false);
-            persistBaseState(false);
-        }
-
-        function setSkeletonDraftDirtyState(isDirty) {
-            const badge = document.getElementById('skeletonDraftStatusBadge');
-            if (!badge) return;
-            if (isDirty) {
-                badge.textContent = 'Borrador sin guardar';
-                badge.className = 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold';
-            } else {
-                badge.textContent = '✓ Guardado automático';
-                badge.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-extrabold';
-            }
-        }
-
-        function autoDetectGenderFromStudentName(fullName) {
-            const sel = document.getElementById('selGeneroAlumno');
-            if (!sel) return;
-            const clean = String(fullName || '').trim().toUpperCase();
-            if (!clean) return;
-            const tokens = clean.split(/\s+/);
-            const femNames = ['MARIA', 'MARÍA', 'ANA', 'SOFIA', 'SOFÍA', 'VALERIA', 'FERNANDA', 'DANIELA', 'PAOLA', 'KARLA', 'LAURA', 'ANDREA', 'GABRIELA', 'ALEJANDRA', 'DIANA', 'JESSICA', 'YESENIA', 'GUADALUPE', 'LUZ', 'ELENA', 'PATRICIA', 'MONICA', 'MÓNICA', 'CLAUDIA', 'VERONICA', 'VERÓNICA', 'GISELLE', 'SELENE', 'FABIOLA', 'LIZBETH', 'ARACELI', 'MARIANA', 'CAMILA', 'REGINA', 'NATALIA', 'XIMENA', 'ABRIL', 'ITZEL', 'CITLALI', 'ESTEFANIA', 'ESTEFANÍA', 'BRENDA', 'KARINA', 'ROCIO', 'ROCÍO', 'NORMA', 'SILVIA', 'ADRIANA', 'BEATRIZ', 'TERESA', 'ROSA', 'MARTHA', 'ALMA', 'YOLANDA', 'LETICIA', 'IRMA', 'LUCIA', 'LUCÍA', 'CECILIA', 'CRISTINA', 'REBECA', 'MIRIAM', 'NANCY', 'SONIA', 'SANDRA', 'ERIKA', 'PERLA', 'ESMERALDA', 'JULIETA', 'PAULINA', 'CAROLINA', 'FATIMA', 'FÁTIMA', 'MICHELLE', 'VANESSA', 'MELISSA', 'SARAI', 'SARAÍ', 'ABIGAIL'];
-            const mascNames = ['ENRIQUE', 'JUAN', 'JOSE', 'JOSÉ', 'LUIS', 'CARLOS', 'MIGUEL', 'ANGEL', 'ÁNGEL', 'JESUS', 'JESÚS', 'ALEJANDRO', 'DANIEL', 'DAVID', 'JORGE', 'FERNANDO', 'RICARDO', 'EDUARDO', 'ROBERTO', 'FRANCISCO', 'ANTONIO', 'PEDRO', 'MANUEL', 'JAVIER', 'RAFAEL', 'ARTURO', 'SERGIO', 'OSCAR', 'ÓSCAR', 'RAUL', 'RAÚL', 'ALBERTO', 'MARIO', 'HECTOR', 'HÉCTOR', 'VICTOR', 'VÍCTOR', 'RUBEN', 'RUBÉN', 'CESAR', 'CÉSAR', 'OMAR', 'IVAN', 'IVÁN', 'EDGAR', 'DIEGO', 'ANDRES', 'ANDRÉS', 'PABLO', 'EMMANUEL', 'CHRISTIAN', 'CRISTIAN', 'JONATHAN', 'KEVIN', 'BRAYAN', 'BRANDON', 'ALAN', 'ERICK', 'ERIC', 'AXEL', 'GAEL', 'MATEO', 'SANTIAGO', 'SEBASTIAN', 'SEBASTIÁN', 'LEONARDO', 'EMILIANO', 'RODRIGO', 'GUSTAVO', 'GUILLERMO', 'ALFREDO', 'ENRIQUE', 'GERARDO', 'ARMANDO', 'SALVADOR', 'ERNESTO', 'MARCO', 'MARCOS', 'GABRIEL', 'SAMUEL', 'ISRAEL', 'MOISES', 'MOISÉS', 'ULISES', 'URIEL', 'SAUL', 'SAÚL', 'NOE', 'NOÉ', 'JOEL', 'ABEL', 'ADAN', 'ADÁN', 'HUGO', 'JAIME', 'MARTIN', 'MARTÍN', 'FELIPE', 'AGUSTIN', 'AGUSTÍN'];
-            let detected = null;
-            for (const t of tokens) {
-                if (femNames.includes(t)) { detected = 'F'; break; }
-                if (mascNames.includes(t)) { detected = 'M'; break; }
-            }
-            if (detected) sel.value = detected;
-        }
-
-        function buildDynamicTableHtml(type) {
-            if (type === 'calificaciones') {
-                const rows = (appState.grades || []).map(g => `<tr>
-                    <td style="border:1px solid #000; padding:4px 6px; text-align:center;">${escapeHtml(g.group)}</td>
-                    <td style="border:1px solid #000; padding:4px 6px; text-align:center;">${escapeHtml(g.code)}</td>
-                    <td style="border:1px solid #000; padding:4px 6px; text-align:left !important;">${escapeHtml(g.subject)}</td>
-                    <td style="border:1px solid #000; padding:4px 6px; text-align:center;"><b>${escapeHtml(g.score)}</b></td>
-                </tr>`).join('');
-                return `<table style="width:100%; border-collapse:collapse; margin:12px 0; font-size:9.5pt;">
-                    <thead>
-                        <tr style="background:#f1f5f9;">
-                            <th style="border:1px solid #000; padding:5px; width:14%;">GRUPO</th>
-                            <th style="border:1px solid #000; padding:5px; width:18%;">CLAVE</th>
-                            <th style="border:1px solid #000; padding:5px; width:50%;">ASIGNATURA</th>
-                            <th style="border:1px solid #000; padding:5px; width:18%;">CALIFICACIÓN</th>
-                        </tr>
-                    </thead>
-                    <tbody>${rows}</tbody>
-                </table>`;
-            }
-            if (type === 'montos') {
-                let total = 0;
-                const rows = (appState.montos || []).map(m => {
-                    const val = Number(m.importe) || 0;
-                    total += val;
-                    return `<tr>
-                        <td style="border:1px solid #000; padding:4px 6px; text-align:left !important;">${escapeHtml(m.concepto)}</td>
-                        <td style="border:1px solid #000; padding:4px 6px; text-align:center;">${escapeHtml(m.periodo)}</td>
-                        <td style="border:1px solid #000; padding:4px 6px; text-align:right !important;">$${val.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
-                    </tr>`;
-                }).join('');
-                return `<table style="width:100%; border-collapse:collapse; margin:12px 0; font-size:9.5pt;">
-                    <thead>
-                        <tr style="background:#f1f5f9;">
-                            <th style="border:1px solid #000; padding:5px; width:54%;">CONCEPTO</th>
-                            <th style="border:1px solid #000; padding:5px; width:24%;">PERIODO</th>
-                            <th style="border:1px solid #000; padding:5px; width:22%;">IMPORTE</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${rows}
-                        <tr>
-                            <td colspan="2" style="border:1px solid #000; padding:5px; text-align:right !important;"><b>TOTAL CUBIERTO:</b></td>
-                            <td style="border:1px solid #000; padding:5px; text-align:right !important;"><b>$${total.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</b></td>
-                        </tr>
-                    </tbody>
-                </table>`;
-            }
-            return '';
-        }
-
-        function getCurrentHeaderVisibilityConfig() {
-            const docType = appState.currentDocType || 'estudios';
-            const tpl = appState.templates[docType] || {};
-            return {
-                showFolio: tpl.showFolio !== false,
-                showAsunto: tpl.showAsunto !== false,
-                showFecha: tpl.showFecha !== false,
-                showSaludoL1: tpl.showSaludoL1 !== false,
-                showSaludoL2: tpl.showSaludoL2 !== false
-            };
-        }
-
-        function toggleHeaderElementVisibility(propKey, isVisible) {
-            const docType = appState.currentDocType || 'estudios';
-            if (!appState.templates[docType]) appState.templates[docType] = {};
-            appState.templates[docType][propKey] = Boolean(isVisible);
-            persistBaseState(false);
-            updateDocument(true);
-        }
-
-        function getTemplateTokensMap() {
-            const gender = document.getElementById('selGeneroAlumno')?.value || 'M';
-            const isFem = gender === 'F';
-            const folio = document.getElementById('inpFolio')?.value || '';
-            const asunto = document.getElementById('inpAsuntoConstancia')?.value || '';
-            const lugar = document.getElementById('inpLugarExpedicion')?.value || '';
-            const fecha = document.getElementById('inpFechaExpedicionTexto')?.value || '';
-            const saludo1 = document.getElementById('inpSaludoLinea1')?.value || '';
-            const saludo2 = document.getElementById('inpSaludoLinea2')?.value || '';
-            const nombre = document.getElementById('inpNombre')?.value || '';
-            const matricula = document.getElementById('inpMatricula')?.value || '';
-            const curp = document.getElementById('inpCurp')?.value || '';
-            const licenciatura = document.getElementById('inpNombreLicenciaturaEditable')?.value || '';
-            const rvoe = document.getElementById('inpRvoeEditable')?.value || '';
-            const rvoeDate = (document.getElementById('inpFechaRvoeEditable')?.value || '').trim();
-            const fechaRvoeTexto = rvoeDate ? ` de fecha <b>${escapeHtml(rvoeDate)}</b>` : '';
-            const grado = document.getElementById('inpPeriodoGrado')?.value || '';
-            const plan = document.getElementById('inpPlanEstudios')?.value || '';
-            const fechasPeriodo = document.getElementById('inpPeriodoEscolarEditable')?.value || '';
-            const periodoVacacional = document.getElementById('inpPeriodoVacacional')?.value || '';
-            const verboPeriodo = document.getElementById('selectVerboPeriodo')?.value || 'cursó';
-            let nota = document.getElementById('inpDestinoNota')?.value || '';
-            if (isFem) {
-                nota = nota
-                    .replace(/\bque\s+a\s+él\(ella\)\s+convengan\b/gi, 'que a la interesada convengan')
-                    .replace(/\bque\s+al\s+interesado\s+convengan\b/gi, 'que a la interesada convengan')
-                    .replace(/\bdel\s+interesado\b/gi, 'de la interesada')
-                    .replace(/\bal\s+interesado\b/gi, 'a la interesada');
-            } else {
-                nota = nota
-                    .replace(/\bque\s+a\s+él\(ella\)\s+convengan\b/gi, 'que al interesado convengan')
-                    .replace(/\bque\s+a\s+la\s+interesada\s+convengan\b/gi, 'que al interesado convengan')
-                    .replace(/\bde\s+la\s+interesada\b/gi, 'del interesado')
-                    .replace(/\ba\s+la\s+interesada\b/gi, 'al interesado');
-            }
-            const docType = appState.currentDocType || 'estudios';
-            const tpl = appState.templates[docType] || {};
-            const resguardoLegend = (document.getElementById('txtLeyendaResguardo')?.value ?? appState.templates?.resguardo?.resguardoLegend ?? DEFAULT_DOC_TEMPLATES.resguardo.resguardoLegend);
-            const firmanteNombre = tpl.signer?.name || document.getElementById('inpFirmanteNombre')?.value || appState.signer?.name || '';
-            const firmanteCargo = tpl.signer?.title || document.getElementById('inpFirmanteCargo')?.value || appState.signer?.title || '';
-
-            return {
-                '{FOLIO}': escapeHtml(folio),
-                '{ASUNTO}': escapeHtml(asunto),
-                '{LUGAR}': escapeHtml(lugar),
-                '{FECHA}': escapeHtml(fecha),
-                '{SALUDO_L1}': escapeHtml(saludo1),
-                '{SALUDO_L2}': escapeHtml(saludo2),
-                '{NOMBRE}': escapeHtml(nombre),
-                '{MATRICULA}': escapeHtml(matricula),
-                '{CURP}': escapeHtml(curp),
-                '{LICENCIATURA}': escapeHtml(licenciatura),
-                '{RVOE}': escapeHtml(rvoe),
-                '{FECHA_RVOE_TEXTO}': fechaRvoeTexto,
-                '{GRADO}': escapeHtml(grado),
-                '{PLAN}': escapeHtml(plan),
-                '{FECHAS_PERIODO}': escapeHtml(fechasPeriodo),
-                '{PERIODO_VACACIONAL}': escapeHtml(periodoVacacional),
-                '{VERBO_PERIODO}': escapeHtml(verboPeriodo),
-                '{NOTA}': escapeHtml(nota),
-                '{LEYENDA_RESGUARDO}': escapeHtml(resguardoLegend).replace(/\r?\n/g, '<br>'),
-                '{ARTICULO_ALUMNO}': isFem ? 'la alumna' : 'el alumno',
-                '{INSCRITO_GENERO}': isFem ? 'inscrita' : 'inscrito',
-                '{INTERESADO_GENERO}': isFem ? 'interesada' : 'interesado',
-                '{DEL_INTERESADO_GENERO}': isFem ? 'de la interesada' : 'del interesado',
-                '{FIRMANTE_NOMBRE}': escapeHtml(firmanteNombre),
-                '{FIRMANTE_CARGO}': escapeHtml(firmanteCargo),
-                '{TABLA_CALIFICACIONES}': buildDynamicTableHtml('calificaciones'),
-                '{TABLA_MONTOS}': buildDynamicTableHtml('montos'),
-                '{TABLA_KARDEX}': '',
-                '{TABLA_RESGUARDO}': ''
-            };
-        }
-
-        function interpolateTemplateHtml(rawHtml) {
-            const docType = appState.currentDocType || 'estudios';
-            const tpl = appState.templates[docType] || {};
-            const vis = getCurrentHeaderVisibilityConfig();
-            let html = String(rawHtml || '');
-            const tokens = getTemplateTokensMap();
-
-            if (docType === 'bachillerato' && tpl.showGradesTable === false) {
-                tokens['{TABLA_CALIFICACIONES}'] = '';
-                html = html.replace(/,\s*habiendo obtenido las siguientes calificaciones:\s*/gi, '.');
-                html = html.replace(/\s*habiendo obtenido las siguientes calificaciones:\s*/gi, '.');
-            }
-
-            if (!vis.showFolio) tokens['{FOLIO}'] = '';
-            if (!vis.showAsunto) {
-                html = html.replace(/<div>\s*<b>\s*Asunto:\s*<\/b>\s*\{ASUNTO\}\s*<\/div>/gi, '');
-                tokens['{ASUNTO}'] = '';
-            }
-            if (!vis.showFecha) {
-                html = html.replace(/<div>\s*\{LUGAR\}\s*,\s*\{FECHA\}\s*<\/div>/gi, '');
-                tokens['{LUGAR}'] = '';
-                tokens['{FECHA}'] = '';
-            }
-            if (!vis.showSaludoL1) tokens['{SALUDO_L1}'] = '';
-            if (!vis.showSaludoL2) tokens['{SALUDO_L2}'] = '';
-
-            // Sincronizar género el alumno / la alumna, inscrito / inscrita e interesado / interesada automáticamente
-            const isFem = (document.getElementById('selGeneroAlumno')?.value || 'M') === 'F';
-            if (isFem) {
-                html = html
-                    .replace(/\bel\s+alumno\b/gi, 'la alumna')
-                    .replace(/\binscrito\b/gi, 'inscrita')
-                    .replace(/\bque\s+a\s+él\(ella\)\s+convengan\b/gi, 'que a la interesada convengan')
-                    .replace(/\bque\s+al\s+interesado\s+convengan\b/gi, 'que a la interesada convengan')
-                    .replace(/\bdel\s+interesad[oa]\b/gi, 'de la interesada')
-                    .replace(/\bal\s+interesad[oa]\b/gi, 'a la interesada');
-            } else {
-                html = html
-                    .replace(/\bla\s+alumna\b/gi, 'el alumno')
-                    .replace(/\binscrita\b/gi, 'inscrito')
-                    .replace(/\bque\s+a\s+él\(ella\)\s+convengan\b/gi, 'que al interesado convengan')
-                    .replace(/\bque\s+a\s+la\s+interesada\s+convengan\b/gi, 'que al interesado convengan')
-                    .replace(/\bde\s+la\s+interesad[oa]\b/gi, 'del interesado')
-                    .replace(/\ba\s+la\s+interesad[oa]\b/gi, 'al interesado');
-            }
-
-            Object.keys(tokens).forEach(tok => {
-                html = html.split(tok).join(tokens[tok]);
-            });
-            return html;
-        }
-
-        function toggleBachilleratoGradesTableVisibility(isVisible) {
-            if (!appState.templates.bachillerato) appState.templates.bachillerato = {};
-            appState.templates.bachillerato.showGradesTable = Boolean(isVisible);
-            persistBaseState(false);
-            updateDocument(true);
-        }
-
-        function updateDocument(skipTextareaSync = false) {
-            const docType = appState.currentDocType || 'estudios';
-            const tpl = appState.templates[docType] || DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios;
-            const container = document.getElementById('docDynamicBody');
-            if (container) {
-                let normalizedBody = String(tpl.body || '').replace(/font-size\s*:\s*10\.5pt/gi, 'font-size: 12pt');
-
-                // Garantizar que si el usuario cambia datos en el panel izquierdo tras guardar esqueleto/página,
-                // cualquier mención de licenciatura o RVOE del catálogo también se actualice en vivo
-                const currentLic = (document.getElementById('inpNombreLicenciaturaEditable')?.value || '').trim();
-                if (currentLic && !normalizedBody.includes('{LICENCIATURA}')) {
-                    (appState.majors || []).forEach(m => {
-                        if (m.name && m.name !== currentLic) {
-                            const esc = m.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                            normalizedBody = normalizedBody.replace(new RegExp(esc, 'gi'), '{LICENCIATURA}');
-                        }
-                    });
-                }
-                const currentRvoe = (document.getElementById('inpRvoeEditable')?.value || '').trim();
-                if (currentRvoe && !normalizedBody.includes('{RVOE}')) {
-                    (appState.majors || []).forEach(m => {
-                        if (m.rvoe && m.rvoe !== currentRvoe) {
-                            const escR = m.rvoe.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                            normalizedBody = normalizedBody.replace(new RegExp(escR, 'g'), '{RVOE}');
-                        }
-                    });
-                }
-
-                container.style.fontFamily = 'Arial, Helvetica, sans-serif';
-                container.style.fontSize = '12pt';
-                container.innerHTML = interpolateTemplateHtml(normalizedBody);
-                container.querySelectorAll('p, div, span, b, strong').forEach(el => {
-                    if (!el.closest('table')) {
-                        el.style.fontFamily = 'Arial, Helvetica, sans-serif';
-                        el.style.fontSize = '12pt';
-                    }
-                });
-                const savedGap = Math.max(10, Math.min(220, Number(tpl.atentamenteGap ?? tpl.spacing?.atentamenteMarginBottom?.replace(/\D/g, '') ?? 42) || 42));
-                const atentamenteEl = document.getElementById('docPreviewAtentamente') || Array.from(container.querySelectorAll('div')).find(d =>
-                    /A\s*T\s*E\s*N\s*T\s*A\s*M\s*E\s*N\s*T\s*E/i.test(d.textContent || '') && d.children.length <= 1
-                );
-                const signerBoxEl = document.getElementById('docPreviewSignerLineBox');
-                if (atentamenteEl) {
-                    atentamenteEl.id = 'docPreviewAtentamente';
-                    atentamenteEl.style.marginBottom = savedGap + 'px';
-                }
-                if (signerBoxEl) {
-                    signerBoxEl.style.marginTop = '0px';
-                }
-                const rangeEl = document.getElementById('inpAtentamenteGapRange');
-                const numEl = document.getElementById('inpAtentamenteGap');
-                if (rangeEl) rangeEl.value = savedGap;
-                if (numEl) numEl.value = savedGap;
-            }
-            if (!skipTextareaSync) {
-                const txt = document.getElementById('txtCustomFormatBody');
-                if (txt) txt.value = tpl.body || '';
-            }
-            const paper = document.getElementById('constanciaPaper');
-            if (paper && appState.docLineHeight) {
-                paper.style.lineHeight = appState.docLineHeight;
-            }
-        }
-
-        function selectDocType(docType) {
-            if (!DEFAULT_DOC_TEMPLATES[docType] && !appState.templates[docType]) docType = 'estudios';
-            appState.currentDocType = docType;
-            const tpl = appState.templates[docType] || DEFAULT_DOC_TEMPLATES[docType];
-
-            document.querySelectorAll('.doc-type-btn').forEach(btn => {
-                const isActive = btn.getAttribute('data-doc-btn') === docType;
-                btn.className = isActive
-                    ? 'doc-type-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-blue-900 bg-blue-900 text-white text-left transition'
-                    : 'doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition';
-            });
-
-            const badge = document.getElementById('currentDocTypeBadge');
-            if (badge) badge.textContent = DOC_TYPE_LABELS[docType] || docType;
-
-            const inpAsunto = document.getElementById('inpAsuntoConstancia');
-            if (inpAsunto) inpAsunto.value = tpl.asunto || DEFAULT_DOC_TEMPLATES[docType]?.asunto || '';
-
-            const fName = document.getElementById('inpFirmanteNombre');
-            const fCargo = document.getElementById('inpFirmanteCargo');
-            if (fName) fName.value = tpl.signer?.name || appState.signer?.name || '';
-            if (fCargo) fCargo.value = tpl.signer?.title || appState.signer?.title || '';
-
-            const vis = getCurrentHeaderVisibilityConfig();
-            const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = val; };
-            setChk('chkShowFolio', vis.showFolio);
-            setChk('chkShowAsunto', vis.showAsunto);
-            setChk('chkShowFecha', vis.showFecha);
-            setChk('chkShowSaludoL1', vis.showSaludoL1);
-            setChk('chkShowSaludoL2', vis.showSaludoL2);
-
-            const grpPrev = document.getElementById('grupoVerboPeriodoAnterior');
-            if (grpPrev) grpPrev.classList.toggle('hidden', docType !== 'periodos_anteriores');
-
-            const panelTables = document.getElementById('panelSectionDynamicTables');
-            const lblBachTable = document.getElementById('lblToggleBachilleratoTable');
-            const chkBachTable = document.getElementById('chkShowBachilleratoTable');
-            const supportsGradesTable = docType === 'calificaciones' || docType === 'bachillerato';
-            const supportsMontosTable = docType === 'montos';
-            if (panelTables) {
-                panelTables.classList.toggle('hidden', !(supportsGradesTable || supportsMontosTable));
-            }
-            if (lblBachTable) {
-                lblBachTable.classList.toggle('hidden', docType !== 'bachillerato');
-            }
-            if (chkBachTable) {
-                chkBachTable.checked = appState.templates.bachillerato?.showGradesTable !== false;
-            }
-            if (supportsGradesTable) {
-                switchDynamicTableEditorTab('calificaciones');
-            } else if (supportsMontosTable) {
-                switchDynamicTableEditorTab('montos');
-            }
-
-            const grpResg = document.getElementById('grupoLeyendaResguardo');
-            if (grpResg) {
-                grpResg.classList.toggle('hidden', docType !== 'resguardo');
-                if (docType === 'resguardo') {
-                    const txtResg = document.getElementById('txtLeyendaResguardo');
-                    if (txtResg) {
-                        txtResg.value = appState.templates.resguardo?.resguardoLegend ?? DEFAULT_DOC_TEMPLATES.resguardo.resguardoLegend;
-                    }
-                    if (!appState.templates.resguardo?.isCustomSaved) {
-                        appState.templates.resguardo = {
-                            ...(appState.templates.resguardo || {}),
-                            body: DEFAULT_DOC_TEMPLATES.resguardo.body
-                        };
-                    } else if (!appState.templates.resguardo.body.includes('{FIRMANTE_NOMBRE}') && !appState.templates.resguardo.body.includes('docPreviewSignerLineBox')) {
-                        appState.templates.resguardo.body += DEFAULT_SIGNER_SKELETON_HTML;
-                    }
-                }
-            }
-
-            if (docType === 'kardex' && !appState.templates.kardex?.isCustomSaved) {
-                appState.templates.kardex = {
-                    ...(appState.templates.kardex || {}),
-                    body: DEFAULT_DOC_TEMPLATES.kardex.body
-                };
-            }
-
-            if (vis.showFecha && docType !== 'resguardo' && docType !== 'kardex') {
-                setTodayExpeditionDate(true);
-            }
-
-            const docLabel = DOC_TYPE_LABELS[docType] || docType;
-            const btnTopPage = document.getElementById('btnSavePagePerDocTop');
-            const btnTopSkel = document.getElementById('btnSaveSkeletonPerDocTop');
-            const btnLeftPage = document.getElementById('btnSavePagePerDocLeft');
-            if (btnTopPage) btnTopPage.textContent = `Guardar Página: ${docLabel}`;
-            if (btnTopSkel) btnTopSkel.textContent = `Guardar Esqueleto: ${docLabel}`;
-            if (btnLeftPage) btnLeftPage.textContent = `Guardar Página: ${docLabel}`;
-
-            setConstanciaHistorySavedState(false);
-            updateDocument(false);
-            if (appState.activeSession) {
-                applyActiveUserPermissions(appState.activeSession);
-            }
-            persistBaseState(false);
-        }
-        function applyActiveUserPermissions(profile) {
-            if (!profile) return;
-            const perms = normalizeUserPermissionsStructure(profile);
-            const isAdmin = Boolean(profile.isAdmin);
-            const globalFields = perms.fields || {};
-
-            let firstAllowedDoc = null;
-            document.querySelectorAll('.doc-type-btn').forEach(btn => {
-                const key = btn.getAttribute('data-doc-btn');
-                const spec = perms.docSpecs?.[key];
-                const allowed = isAdmin || (spec ? spec.enabled !== false : perms.allowedDocs?.[key] !== false);
-                btn.style.display = allowed ? '' : 'none';
-                if (allowed && !firstAllowedDoc) firstAllowedDoc = key;
-            });
-
-            if (!isAdmin && perms.docSpecs?.[appState.currentDocType]?.enabled === false && firstAllowedDoc) {
-                selectDocType(firstAllowedDoc);
-                return;
-            }
-
-            const activeDocKey = appState.currentDocType || 'estudios';
-            const f = perms.docSpecs?.[activeDocKey]?.fields || globalFields;
-
-            const setSelectAccess = (ids, mode) => {
-                const allow = isAdmin || permissionAllowsSelect(mode);
-                ids.forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.disabled = !allow;
-                });
-            };
-            const setEditAccess = (ids, mode) => {
-                const allow = isAdmin || permissionAllowsEdit(mode);
-                ids.forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.disabled = !allow;
-                });
-            };
-
-            setEditAccess(['inpFolio', 'inpAsuntoConstancia', 'btnIncrementFolio'], f.canEditFolio);
-            setSelectAccess(['inpFechaExpedicion', 'btnTodayDate'], f.canEditLugarFecha);
-            setEditAccess(['inpLugarExpedicion', 'inpFechaExpedicionTexto', 'inpSaludoLinea1', 'inpSaludoLinea2'], f.canEditLugarFecha);
-            setSelectAccess(['chkShowFolio', 'chkShowAsunto', 'chkShowFecha', 'chkShowSaludoL1', 'chkShowSaludoL2'], f.canEditHeaderToggles);
-            setEditAccess(['inpNombre'], f.canEditStudentName);
-            setSelectAccess(['selGeneroAlumno'], f.canEditStudentName);
-            setEditAccess(['inpMatricula', 'inpCurp'], f.canEditStudentIds);
-            setSelectAccess(['selLicenciaturaCatalogo'], f.canEditMajorRvoe);
-            setEditAccess(['inpNombreLicenciaturaEditable', 'inpRvoeEditable', 'inpFechaRvoeEditable'], f.canEditMajorRvoe);
-            setSelectAccess(['selPeriodoGradoCatalogo', 'selPeriodoCatalogo', 'selectVerboPeriodo'], f.canEditGradoPeriodo);
-            setEditAccess(['inpPeriodoGrado', 'inpPlanEstudios', 'inpPeriodoEscolarEditable'], f.canEditGradoPeriodo);
-            setEditAccess(['inpPeriodoVacacional', 'inpDestinoNota', 'txtLeyendaResguardo'], f.canEditVacacionesDestino);
-
-            const panelTables = document.getElementById('panelSectionDynamicTables');
-            if (panelTables) {
-                const allowTableSelect = isAdmin || permissionAllowsSelect(f.canEditTables);
-                const allowTableEdit = isAdmin || permissionAllowsEdit(f.canEditTables);
-                panelTables.querySelectorAll('input, textarea').forEach(el => {
-                    el.disabled = !allowTableEdit;
-                });
-                panelTables.querySelectorAll('button, select').forEach(el => {
-                    el.disabled = !(allowTableSelect || allowTableEdit);
-                });
-            }
-
-            const btnSaveSkel = document.getElementById('btnSaveSkeletonPerDocTop');
-            const btnSavePage = document.getElementById('btnSavePagePerDocTop');
-            const allowSkel = isAdmin || permissionAllowsSelect(f.canEditSkeleton) || permissionAllowsEdit(f.canEditSkeleton);
-            if (btnSaveSkel) btnSaveSkel.style.display = allowSkel ? '' : 'none';
-            if (btnSavePage) btnSavePage.style.display = allowSkel ? '' : 'none';
-
-            const btnVault = document.getElementById('btnQuickVault');
-            const allowExcel = isAdmin || permissionAllowsSelect(globalFields.canImportExcel) || permissionAllowsEdit(globalFields.canImportExcel);
-            if (btnVault) btnVault.style.display = allowExcel ? '' : 'none';
-
-            const btnPeriods = document.getElementById('btnQuickPeriods');
-            const allowPeriods = isAdmin || permissionAllowsSelect(globalFields.canManagePeriods) || permissionAllowsEdit(globalFields.canManagePeriods);
-            if (btnPeriods) btnPeriods.style.display = allowPeriods ? '' : 'none';
-
-            const tabsBox = document.getElementById('headerMainTabsBox');
-            const adminBtn = document.getElementById('tabBtnAdminPanel');
-            if (tabsBox) {
-                tabsBox.classList.toggle('hidden', !isAdmin);
-                tabsBox.style.display = isAdmin ? 'flex' : 'none';
-            }
-            if (adminBtn) {
-                adminBtn.classList.toggle('hidden', !isAdmin);
-                adminBtn.style.display = isAdmin ? 'inline-flex' : 'none';
-            }
-            if (!isAdmin) {
-                const tabAdm = document.getElementById('workspaceTabAdmin');
-                if (tabAdm) {
-                    tabAdm.classList.add('hidden');
-                    tabAdm.style.display = 'none';
-                }
-            }
-
-            const paper = document.getElementById('constanciaPaper');
-            if (paper) {
-                paper.style.fontFamily = 'Arial, Helvetica, sans-serif';
-                paper.style.fontSize = '12pt';
-                if (appState.docLineHeight) {
-                    paper.style.lineHeight = appState.docLineHeight;
+            if (bodyStr.includes('{TABLA_CALIFICACIONES}') || bodyStr.includes('{TABLA_MONTOS}')) {
+                const panelTables = document.getElementById('panelSectionDynamicTables');
+                if (panelTables) panelTables.classList.remove('hidden');
+                if (bodyStr.includes('{TABLA_MONTOS}')) {
+                    switchDynamicTableEditorTab('montos');
+                } else {
+                    switchDynamicTableEditorTab('calificaciones');
                 }
             }
         }
@@ -3513,53 +3209,100 @@
 
         function setWorkspaceLockedVisualState(locked) {
             const wrapper = document.getElementById('bubuMainWorkspaceWrapper');
+            const overlay = document.getElementById('bubu3dLoginOverlay');
             const tabGen = document.getElementById('workspaceTabGenerador');
             const tabAdm = document.getElementById('workspaceTabAdmin');
             const tabsBox = document.getElementById('headerMainTabsBox');
+            const btnAdm = document.getElementById('tabBtnAdminPanel');
             const quickBar = document.getElementById('headerQuickActionsBar');
             const inpCode = document.getElementById('inpInlineLoginCode');
             const btnUnlock = document.getElementById('btnInlineUnlock');
             const btnLock = document.getElementById('btnInlineLock');
             const paper = document.getElementById('constanciaPaper');
-            const overlay = document.getElementById('bubu3dLoginOverlay');
-            const formBox = document.getElementById('bubuLoginFormBox');
-            const loadBox = document.getElementById('bubuLoginLoadingBox');
-            const errEl = document.getElementById('overlayLoginErrorMsg');
-
-            if (overlay) {
-                overlay.classList.toggle('hidden', !locked);
-                overlay.style.display = locked ? 'flex' : 'none';
-            }
-            if (wrapper) {
-                wrapper.classList.toggle('hidden', locked);
-                wrapper.style.display = locked ? 'none' : 'flex';
-            }
-            if (tabsBox) {
-                tabsBox.classList.add('hidden');
-                tabsBox.style.display = 'none';
-            }
-            const adminBtn = document.getElementById('tabBtnAdminPanel');
-            if (adminBtn) {
-                adminBtn.classList.add('hidden');
-                adminBtn.style.display = 'none';
-            }
-            if (quickBar) quickBar.classList.toggle('hidden', locked);
-            if (inpCode) inpCode.classList.toggle('hidden', !locked);
-            if (btnUnlock) btnUnlock.classList.toggle('hidden', !locked);
-            if (btnLock) btnLock.classList.toggle('hidden', locked);
 
             if (locked) {
-                if (formBox) formBox.classList.remove('hidden');
-                if (loadBox) loadBox.classList.add('hidden');
-                if (errEl) errEl.classList.add('hidden');
-                if (tabGen) tabGen.style.display = 'none';
-                if (tabAdm) {
-                    tabAdm.style.display = 'none';
-                    tabAdm.classList.add('hidden');
+                if (overlay) {
+                    overlay.classList.remove('hidden');
+                    overlay.style.display = 'flex';
                 }
+                const formBox = document.getElementById('bubuLoginFormBox');
+                const loadBox = document.getElementById('bubuLoginLoadingBox');
+                const errEl = document.getElementById('overlayLoginErrorMsg');
+                formBox?.classList.remove('hidden');
+                loadBox?.classList.add('hidden');
+                errEl?.classList.add('hidden');
+
+                if (wrapper) {
+                    wrapper.classList.add('hidden');
+                    wrapper.style.display = 'none';
+                }
+                if (tabAdm) {
+                    tabAdm.classList.add('hidden');
+                    tabAdm.style.display = 'none';
+                }
+                if (tabsBox) {
+                    tabsBox.classList.add('hidden');
+                    tabsBox.style.display = 'none';
+                }
+                if (btnAdm) {
+                    btnAdm.classList.add('hidden');
+                    btnAdm.style.display = 'none';
+                }
+                quickBar?.classList.add('hidden');
+                btnLock?.classList.add('hidden');
+                inpCode?.classList.remove('hidden');
+                btnUnlock?.classList.remove('hidden');
                 if (paper) paper.setAttribute('contenteditable', 'false');
             } else {
-                if (tabGen) tabGen.style.display = 'flex';
+                const profile = appState.activeSession;
+                const isAdmin = Boolean(profile && profile.isAdmin);
+                if (overlay) {
+                    overlay.classList.add('hidden');
+                    overlay.style.display = 'none';
+                }
+                if (wrapper) {
+                    wrapper.classList.remove('hidden');
+                    wrapper.style.display = 'flex';
+                }
+                if (tabsBox) {
+                    if (isAdmin) {
+                        tabsBox.classList.remove('hidden');
+                        tabsBox.style.display = 'flex';
+                    } else {
+                        tabsBox.classList.add('hidden');
+                        tabsBox.style.display = 'none';
+                    }
+                }
+                if (btnAdm) {
+                    if (isAdmin) {
+                        btnAdm.classList.remove('hidden');
+                        btnAdm.style.display = 'inline-flex';
+                    } else {
+                        btnAdm.classList.add('hidden');
+                        btnAdm.style.display = 'none';
+                    }
+                }
+                if (!isAdmin && tabAdm) {
+                    tabAdm.classList.add('hidden');
+                    tabAdm.style.display = 'none';
+                }
+                if (tabGen && !isAdmin) tabGen.style.display = 'flex';
+                quickBar?.classList.remove('hidden');
+                btnLock?.classList.remove('hidden');
+                inpCode?.classList.add('hidden');
+                btnUnlock?.classList.add('hidden');
+
+                const activeDocKey = appState.currentDocType || 'estudios';
+                const f = profile?.permissions?.docSpecs?.[activeDocKey]?.fields || profile?.permissions?.fields || {};
+                if (paper) {
+                    const canDirectEdit = isAdmin || permissionAllowsEdit(f.canEditDirectPreview);
+                    paper.setAttribute('contenteditable', canDirectEdit ? 'true' : 'false');
+                    paper.style.fontFamily = 'Arial, Helvetica, sans-serif';
+                    paper.style.fontSize = '12pt';
+                    if (appState.docLineHeight) {
+                        paper.style.lineHeight = appState.docLineHeight;
+                    }
+                }
             }
         }
 
@@ -3595,28 +3338,16 @@
             bumpCanvas.height = H;
             const bctx = bumpCanvas.getContext('2d');
 
-            // Base de regolito lunar mineral
-            const baseGrad = ctx.createLinearGradient(0, 0, W, H);
-            baseGrad.addColorStop(0, '#e5e3dc');
-            baseGrad.addColorStop(0.5, '#d8d5cc');
-            baseGrad.addColorStop(1, '#e2dfd7');
+            // Base de regolito lunar plateado-marfil brillante
+            const baseGrad = ctx.createLinearGradient(0, 0, 0, H);
+            baseGrad.addColorStop(0, '#cfd4dc');
+            baseGrad.addColorStop(0.5, '#e8ecf2');
+            baseGrad.addColorStop(1, '#c8ced8');
             ctx.fillStyle = baseGrad;
             ctx.fillRect(0, 0, W, H);
 
             bctx.fillStyle = '#808080';
             bctx.fillRect(0, 0, W, H);
-
-            // Grano fino de regolito en toda la superficie
-            for (let i = 0; i < 18000; i++) {
-                const gx = Math.random() * W;
-                const gy = Math.random() * H;
-                const gs = 0.8 + Math.random() * 2.2;
-                const shade = Math.random() > 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(60,62,70,0.06)';
-                ctx.fillStyle = shade;
-                ctx.fillRect(gx, gy, gs, gs);
-                bctx.fillStyle = Math.random() > 0.5 ? 'rgba(220,220,220,0.08)' : 'rgba(40,40,40,0.08)';
-                bctx.fillRect(gx, gy, gs, gs);
-            }
 
             // Mares lunares irregulares (Mare Imbrium, Serenitatis, Tranquillitatis, Procellarum)
             const maria = [
@@ -3629,33 +3360,18 @@
                 { x: 760, y: 580, rx: 150, ry: 95, rot: 0.15, a: 0.22 }
             ];
             maria.forEach(m => {
-                for (let sub = 0; sub < 5; sub++) {
-                    const ox = m.x + (Math.random() - 0.5) * m.rx * 0.55;
-                    const oy = m.y + (Math.random() - 0.5) * m.ry * 0.55;
-                    const srx = m.rx * (0.55 + Math.random() * 0.55);
-                    const sry = m.ry * (0.55 + Math.random() * 0.55);
-                    const grad = ctx.createRadialGradient(ox, oy, srx * 0.1, ox, oy, srx);
-                    grad.addColorStop(0, `rgba(76, 80, 92, ${m.a})`);
-                    grad.addColorStop(0.65, `rgba(92, 96, 108, ${m.a * 0.65})`);
-                    grad.addColorStop(1, 'rgba(92, 96, 108, 0)');
-                    ctx.save();
-                    ctx.translate(ox, oy);
-                    ctx.rotate(m.rot + (Math.random() - 0.5) * 0.3);
-                    ctx.fillStyle = grad;
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, srx, sry, 0, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-
-                    // Ligeras depresiones en los mares en el bumpMap
-                    const bGrad = bctx.createRadialGradient(ox, oy, 10, ox, oy, srx);
-                    bGrad.addColorStop(0, 'rgba(95, 95, 95, 0.25)');
-                    bGrad.addColorStop(1, 'rgba(128, 128, 128, 0)');
-                    bctx.fillStyle = bGrad;
-                    bctx.beginPath();
-                    bctx.arc(ox, oy, srx, 0, Math.PI * 2);
-                    bctx.fill();
-                }
+                ctx.save();
+                ctx.translate(m.x, m.y);
+                ctx.rotate(m.rot);
+                const mGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, m.rx);
+                mGrad.addColorStop(0, `rgba(92, 99, 114, ${m.a})`);
+                mGrad.addColorStop(0.68, `rgba(110, 117, 132, ${m.a * 0.72})`);
+                mGrad.addColorStop(1, 'rgba(130, 137, 152, 0)');
+                ctx.fillStyle = mGrad;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, m.rx, m.ry, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
             });
 
             // Cráteres grandes con rayos de eyecta (tipo Tycho y Copernicus)
