@@ -25,8 +25,8 @@
             max-height: 279.4mm;
             background: #ffffff;
             color: #000000;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 10.5pt;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 12pt !important;
             line-height: 1.3;
             padding: 34mm 30mm 25mm 30mm;
             box-sizing: border-box;
@@ -37,6 +37,15 @@
             border: 2px solid #94a3b8;
             box-shadow: 0 22px 50px -12px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(148, 163, 184, 0.5);
             overflow: hidden;
+        }
+        .constancia-sheet #docDynamicBody,
+        .constancia-sheet #docDynamicBody p,
+        .constancia-sheet #docDynamicBody div,
+        .constancia-sheet #docDynamicBody span,
+        .constancia-sheet #docDynamicBody b,
+        .constancia-sheet #docDynamicBody strong {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 12pt !important;
         }
         .constancia-sheet th.bubu-col-selected,
         .constancia-sheet td.bubu-col-selected {
@@ -61,6 +70,8 @@
         .constancia-sheet p {
             margin-bottom: 10px;
             text-align: justify;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 12pt !important;
         }
         .constancia-sheet .bubu-align-block {
             display: block !important;
@@ -242,7 +253,7 @@
   "templates": {
     "estudios": {
       "asunto": "Constancia de Estudios",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;\"><div>{FOLIO}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; font-size: 10.5pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div><p>La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, {INSCRITO_GENERO} en esta Institución, en la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, cursa el <b>{GRADO}</b> a partir <b>{FECHAS_PERIODO}</b>, plan {PLAN}.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-size: 12pt; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;\"><div id=\"docPreviewFirmanteNombre\" style=\"font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\" style=\"font-size: 12pt; white-space: nowrap;\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.35;\"><div>{FOLIO}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div><p style=\"font-family: Arial, Helvetica, sans-serif; font-size: 12pt;\">La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, {INSCRITO_GENERO} en esta Institución, en la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b>{FECHA_RVOE_TEXTO}, cursa el <b>{GRADO}</b> a partir <b>{FECHAS_PERIODO}</b>, plan {PLAN}.</p><p style=\"font-family: Arial, Helvetica, sans-serif; font-size: 12pt;\">A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;\"><div id=\"docPreviewFirmanteNombre\" style=\"font-family: Arial, Helvetica, sans-serif; font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\" style=\"font-family: Arial, Helvetica, sans-serif; font-size: 12pt; white-space: nowrap;\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "signer": {
         "name": "LIC. GISELLE SELENE LÓPEZ SÁNCHEZ",
         "title": "CONTROL ESCOLAR"
@@ -536,9 +547,9 @@
                 <option value="9pt">9</option>
                 <option value="9.5pt">9.5</option>
                 <option value="10pt">10</option>
-                <option value="10.5pt" selected="">10.5</option>
+                <option value="10.5pt">10.5</option>
                 <option value="11pt">11</option>
-                <option value="12pt">12</option>
+                <option value="12pt" selected="">12</option>
                 <option value="13pt">13</option>
                 <option value="14pt">14</option>
             </select>
@@ -969,9 +980,9 @@
 
                 <div id="constanciaPreviewViewport" class="w-full flex-1 overflow-auto bg-slate-300/80 rounded-2xl p-3 flex justify-center items-start min-h-[540px] md:max-h-[calc(100vh-8rem)]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transform: scale(0.863);">
-                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="false" onmouseup="handlePreviewTextSelection(); handleTableColumnMouseUp();" onkeyup="handlePreviewTextSelection()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="handleDirectPaperInput()" style="line-height: 1.35;">
-                            <div id="constanciaPaperInner" style="transform: scale(1); width: 100%;">
-                                <div id="docDynamicBody"><div style="text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;"><br></div><div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center;"><div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;"><b>LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</b></div><div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;"><b>CONTROL ESCOLAR</b></div></div></div></div>
+                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="false" onmouseup="handlePreviewTextSelection(); handleTableColumnMouseUp();" onkeyup="handlePreviewTextSelection()" onmousedown="handleTableColumnMouseDown(event)" onmouseover="handleTableColumnMouseOver(event)" onclick="handlePaperSheetClick(event)" onkeydown="handlePaperSheetKeydown(event)" oninput="handleDirectPaperInput()" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.35;">
+                            <div id="constanciaPaperInner" style="transform: scale(1); width: 100%; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;">
+                                <div id="docDynamicBody" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt;"><div style="text-align: right; margin-bottom: 18px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.35;"><br></div><div style="margin-top: 28px; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;"><div id="docPreviewAtentamente" style="text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:340px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:6px 18px 0 18px; text-align:center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;"><div id="docPreviewFirmanteNombre" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; white-space: nowrap; letter-spacing: 0.2px;"><b>LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</b></div><div id="docPreviewFirmanteCargo" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; white-space: nowrap;"><b>CONTROL ESCOLAR</b></div></div></div></div>
                             </div>
                         </div>
                     </div>
@@ -1538,10 +1549,10 @@
 
             range.deleteContents();
             const boldTokens = ['{NOMBRE}', '{MATRICULA}', '{CURP}', '{LICENCIATURA}', '{RVOE}', '{GRADO}', '{FECHAS_PERIODO}', '{LUGAR}', '{FECHA}'];
-            const insertedNode = boldTokens.includes(token) ? document.createElement('b') : document.createTextNode(token);
-            if (boldTokens.includes(token)) {
-                insertedNode.textContent = token;
-            }
+            const insertedNode = boldTokens.includes(token) ? document.createElement('b') : document.createElement('span');
+            insertedNode.style.fontFamily = 'Arial, Helvetica, sans-serif';
+            insertedNode.style.fontSize = '12pt';
+            insertedNode.textContent = token;
             range.insertNode(insertedNode);
 
             const afterRange = document.createRange();
@@ -1747,8 +1758,8 @@
             return profile.permissions;
         }
 
-        const DEFAULT_HEADER_SKELETON_HTML = `<div style="text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;"><div>{FOLIO}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style="margin-bottom: 16px; font-size: 10.5pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div>`;
-        const DEFAULT_SIGNER_SKELETON_HTML = `<div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:260px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:4px 12px 0 12px; text-align:center;"><div id="docPreviewFirmanteNombre" style="font-size: 12pt; white-space: nowrap;"><b>{FIRMANTE_NOMBRE}</b></div><div id="docPreviewFirmanteCargo" style="font-size: 12pt; white-space: nowrap;"><b>{FIRMANTE_CARGO}</b></div></div></div>`;
+        const DEFAULT_HEADER_SKELETON_HTML = `<div style="text-align: right; margin-bottom: 18px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.35;"><div>{FOLIO}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style="margin-bottom: 16px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div>`;
+        const DEFAULT_SIGNER_SKELETON_HTML = `<div style="margin-top: 28px; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;"><div id="docPreviewAtentamente" style="text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; margin-bottom: 42px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width:260px; max-width:92%; width:fit-content; margin:0 auto; border-top:1px solid #000000; padding:4px 12px 0 12px; text-align:center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;"><div id="docPreviewFirmanteNombre" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; white-space: nowrap;"><b>{FIRMANTE_NOMBRE}</b></div><div id="docPreviewFirmanteCargo" style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; white-space: nowrap;"><b>{FIRMANTE_CARGO}</b></div></div></div>`;
 
         const DEFAULT_DOC_TEMPLATES = {
             estudios: {
@@ -1827,7 +1838,7 @@
             if (!html) return DEFAULT_DOC_TEMPLATES.estudios.body;
             if (!html.includes('{FOLIO}') && !html.includes('{ASUNTO}')) {
                 const folioTag = boldFolio ? '<b>{FOLIO}</b>' : '{FOLIO}';
-                const header = `<div style="text-align: right; margin-bottom: 18px; font-size: 10.5pt; line-height: 1.35;"><div>${folioTag}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style="margin-bottom: 16px; font-size: 10.5pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div>`;
+                const header = `<div style="text-align: right; margin-bottom: 18px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.35;"><div>${folioTag}</div><div><b>Asunto:</b> {ASUNTO}</div><div>{LUGAR}, {FECHA}</div></div><div style="margin-bottom: 16px; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div>{SALUDO_L1}</div><div>{SALUDO_L2}</div></div>`;
                 html = header + html;
             }
             if (!html.includes('{FIRMANTE_NOMBRE}') && !html.includes('docPreviewSignerLineBox')) {
@@ -2253,7 +2264,16 @@
             const tpl = appState.templates[docType] || DEFAULT_DOC_TEMPLATES[docType] || DEFAULT_DOC_TEMPLATES.estudios;
             const container = document.getElementById('docDynamicBody');
             if (container) {
-                container.innerHTML = interpolateTemplateHtml(tpl.body || '');
+                const normalizedBody = String(tpl.body || '').replace(/font-size\s*:\s*10\.5pt/gi, 'font-size: 12pt');
+                container.style.fontFamily = 'Arial, Helvetica, sans-serif';
+                container.style.fontSize = '12pt';
+                container.innerHTML = interpolateTemplateHtml(normalizedBody);
+                container.querySelectorAll('p, div, span, b, strong').forEach(el => {
+                    if (!el.closest('table')) {
+                        el.style.fontFamily = 'Arial, Helvetica, sans-serif';
+                        el.style.fontSize = '12pt';
+                    }
+                });
                 const savedGap = Math.max(10, Math.min(220, Number(tpl.atentamenteGap ?? tpl.spacing?.atentamenteMarginBottom?.replace(/\D/g, '') ?? 42) || 42));
                 const atentamenteEl = document.getElementById('docPreviewAtentamente') || Array.from(container.querySelectorAll('div')).find(d =>
                     /A\s*T\s*E\s*N\s*T\s*A\s*M\s*E\s*N\s*T\s*E/i.test(d.textContent || '') && d.children.length <= 1
@@ -2477,8 +2497,11 @@
 
             const paper = document.getElementById('constanciaPaper');
             if (paper) {
-                const canDirect = isAdmin || permissionAllowsEdit(f.canEditDirectPreview);
-                paper.setAttribute('contenteditable', canDirect ? 'true' : 'false');
+                paper.style.fontFamily = 'Arial, Helvetica, sans-serif';
+                paper.style.fontSize = '12pt';
+                if (appState.docLineHeight) {
+                    paper.style.lineHeight = appState.docLineHeight;
+                }
             }
         }
         function toggleAllPermissionsForSelectedUser(checkedOrMode) {
