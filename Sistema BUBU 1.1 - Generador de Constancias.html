@@ -568,7 +568,7 @@
     </div>
 
     <!-- PANTALLA DE INICIO DE SESIÓN CON ESCENA 3D Y BARRA DE CARGA (SISTEMA BUBU 1.1) -->
-    <div id="bubu3dLoginOverlay" class="fixed inset-0 z-[90] bg-slate-950 flex items-center justify-center p-4 overflow-hidden">
+    <div id="bubu3dLoginOverlay" style="display: flex;" class="fixed inset-0 z-[90] bg-slate-950 flex items-center justify-center p-4 overflow-hidden">
         <canvas id="bubu3dLoginCanvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
         <div class="relative z-10 w-full max-w-md bg-slate-900/55 backdrop-blur-md border border-blue-300/35 rounded-3xl p-7 shadow-2xl text-white space-y-5">
             <div class="text-center space-y-1.5">
@@ -622,7 +622,7 @@
     </div>
 
     <!-- CONTENEDOR PRINCIPAL DEL ESPACIO DE TRABAJO -->
-    <div id="bubuMainWorkspaceWrapper" class="min-h-screen flex flex-col hidden">
+    <div id="bubuMainWorkspaceWrapper" style="display: none;" class="min-h-screen flex-col hidden">
         <!-- BARRA SUPERIOR DE NAVEGACIÓN Y ACCIONES RÁPIDAS -->
         <header class="sticky top-0 z-40 bg-blue-950 text-white border-b border-blue-900 shadow-lg">
             <div class="max-w-[1680px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -3324,9 +3324,11 @@
 
             if (overlay) {
                 overlay.classList.toggle('hidden', !locked);
+                overlay.style.display = locked ? 'flex' : 'none';
             }
             if (wrapper) {
                 wrapper.classList.toggle('hidden', locked);
+                wrapper.style.display = locked ? 'none' : 'flex';
             }
             if (tabsBox) {
                 tabsBox.classList.add('hidden');
@@ -4823,6 +4825,7 @@
         window.onload = async function () {
             appState.activeSession = null;
             setWorkspaceLockedVisualState(true);
+            init3dLoginScene();
             loadInitialSystemState();
             try {
                 const idbVault = await readPermanentVaultIDB();
