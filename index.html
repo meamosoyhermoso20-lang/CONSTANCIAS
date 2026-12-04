@@ -585,11 +585,11 @@
                     <label for="inpOverlayLoginCode" class="block text-[11px] font-bold text-blue-200 uppercase mb-1.5">Código de Acceso</label>
                     <input type="password" id="inpOverlayLoginCode" onkeydown="if(event.key==='Enter'){ event.preventDefault(); start3dLoginSequence(); }" placeholder="Escribe tu código..." autocomplete="new-password" class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 text-white placeholder-slate-400 border border-blue-500/50 text-sm font-mono font-extrabold text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400">
                 </div>
-                <p id="overlayLoginErrorMsg" class="hidden text-center text-xs font-bold text-rose-300 bg-rose-500/20 border border-rose-400/40 rounded-xl py-2 px-3">
-                    Código de acceso incorrecto. Verifica e intenta nuevamente.
+                <p id="overlayLoginErrorMsg" class="hidden text-center text-xs font-bold text-rose-300 bg-rose-500/20 border border-rose-400/40 rounded-xl py-1.5 px-3">
+                    Código de acceso incorrecto. Verifica e intenta de nuevo.
                 </p>
-                <button type="button" onclick="start3dLoginSequence()" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black shadow-lg transition cursor-pointer">
-                    Ingresar al Sistema
+                <button type="button" onclick="start3dLoginSequence()" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black tracking-wide shadow-lg transition cursor-pointer">
+                    Iniciar Sesión
                 </button>
             </div>
 
@@ -599,8 +599,8 @@
                     <span id="bubuLoadingStatusText" class="text-emerald-300">Iniciando SISTEMA BUBU 1.1...</span>
                     <span id="bubuLoadingPercentText" class="font-mono text-white">0%</span>
                 </div>
-                <div class="w-full h-3 rounded-full bg-slate-800 border border-slate-700 overflow-hidden p-0.5">
-                    <div id="bubuLoadingProgressBar" class="h-full rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 transition-all duration-150" style="width: 0%;"></div>
+                <div class="w-full h-3.5 rounded-full bg-slate-900/90 border border-slate-700 p-0.5 overflow-hidden">
+                    <div id="bubuLoadingBarFill" style="width: 0%;" class="h-full rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 transition-all duration-100"></div>
                 </div>
                 <p id="bubuLoadingUserWelcome" class="text-center text-xs text-blue-200 font-semibold"></p>
             </div>
@@ -3524,17 +3524,83 @@
 
         window.__cachedJarvisVoiceMap = window.__cachedJarvisVoiceMap || {};
 
+        function formatUserNameForSpeech(rawName) {
+            const clean = String(rawName || '').trim().replace(/\s+/g, ' ');
+            if (!clean) return '';
+            return clean
+                .split(' ')
+                .map(word => {
+                    if (word.length <= 2) return word.toUpperCase();
+                    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+                })
+                .join(' ');
+        }
+
+        function getWelcomeGreetingByUserName(rawName) {
+            const cleanUpper = String(rawName || '').trim().toUpperCase();
+            const tokens = cleanUpper.split(/\s+/).filter(Boolean);
+            const femNames = [
+                'MARIA', 'MARÍA', 'ANA', 'SOFIA', 'SOFÍA', 'VALERIA', 'FERNANDA', 'DANIELA', 'PAOLA', 'KARLA',
+                'LAURA', 'ANDREA', 'GABRIELA', 'ALEJANDRA', 'DIANA', 'JESSICA', 'YESENIA', 'GUADALUPE', 'LUZ',
+                'ELENA', 'PATRICIA', 'MONICA', 'MÓNICA', 'CLAUDIA', 'VERONICA', 'VERÓNICA', 'GISELLE', 'SELENE',
+                'FABIOLA', 'LIZBETH', 'ARACELI', 'MARIANA', 'CAMILA', 'REGINA', 'NATALIA', 'XIMENA', 'ABRIL',
+                'ITZEL', 'CITLALI', 'ESTEFANIA', 'ESTEFANÍA', 'BRENDA', 'KARINA', 'ROCIO', 'ROCÍO', 'NORMA',
+                'SILVIA', 'ADRIANA', 'BEATRIZ', 'TERESA', 'ROSA', 'MARTHA', 'ALMA', 'YOLANDA', 'LETICIA', 'IRMA',
+                'LUCIA', 'LUCÍA', 'CECILIA', 'CRISTINA', 'REBECA', 'MIRIAM', 'NANCY', 'SONIA', 'SANDRA', 'ERIKA',
+                'PERLA', 'ESMERALDA', 'JULIETA', 'PAULINA', 'CAROLINA', 'FATIMA', 'FÁTIMA', 'MICHELLE', 'VANESSA',
+                'MELISSA', 'SARAI', 'SARAÍ', 'ABIGAIL', 'OPERADORA', 'DIRECTORA', 'SECRETARIA'
+            ];
+            const mascNames = [
+                'KIKE', 'ENRIQUE', 'TITO', 'JUAN', 'JOSE', 'JOSÉ', 'LUIS', 'CARLOS', 'MIGUEL', 'ANGEL', 'ÁNGEL',
+                'JESUS', 'JESÚS', 'ALEJANDRO', 'DANIEL', 'DAVID', 'JORGE', 'FERNANDO', 'RICARDO', 'EDUARDO',
+                'ROBERTO', 'FRANCISCO', 'ANTONIO', 'PEDRO', 'MANUEL', 'JAVIER', 'RAFAEL', 'ARTURO', 'SERGIO',
+                'OSCAR', 'ÓSCAR', 'RAUL', 'RAÚL', 'ALBERTO', 'MARIO', 'HECTOR', 'HÉCTOR', 'VICTOR', 'VÍCTOR',
+                'RUBEN', 'RUBÉN', 'CESAR', 'CÉSAR', 'OMAR', 'IVAN', 'IVÁN', 'EDGAR', 'DIEGO', 'ANDRES', 'ANDRÉS',
+                'PABLO', 'EMMANUEL', 'CHRISTIAN', 'CRISTIAN', 'JONATHAN', 'KEVIN', 'BRAYAN', 'BRANDON', 'ALAN',
+                'ERICK', 'ERIC', 'AXEL', 'GAEL', 'MATEO', 'SANTIAGO', 'SEBASTIAN', 'SEBASTIÁN', 'LEONARDO',
+                'EMILIANO', 'RODRIGO', 'GUSTAVO', 'GUILLERMO', 'ALFREDO', 'GERARDO', 'ARMANDO', 'SALVADOR',
+                'ERNESTO', 'MARCO', 'MARCOS', 'GABRIEL', 'SAMUEL', 'ISRAEL', 'MOISES', 'MOISÉS', 'ULISES',
+                'URIEL', 'SAUL', 'SAÚL', 'NOE', 'NOÉ', 'JOEL', 'ABEL', 'ADAN', 'ADÁN', 'HUGO', 'JAIME',
+                'MARTIN', 'MARTÍN', 'FELIPE', 'AGUSTIN', 'AGUSTÍN', 'OPERADOR', 'ADMINISTRADOR', 'DIRECTOR'
+            ];
+
+            for (const t of tokens) {
+                if (femNames.includes(t)) return 'Bienvenida al sistema';
+                if (mascNames.includes(t)) return 'Bienvenido al sistema';
+            }
+            const firstWord = tokens[0] || '';
+            if (firstWord.endsWith('A') && firstWord.length > 2) return 'Bienvenida al sistema';
+            return 'Bienvenido al sistema';
+        }
+
+        function speakBrowserFallbackVoice(spokenPhrase) {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(spokenPhrase);
+                utter.lang = 'es-MX';
+                utter.pitch = 0.72;
+                utter.rate = 1.02;
+                const voices = window.speechSynthesis.getVoices() || [];
+                const mxVoice = voices.find(v => /es-MX|es-419|es-US/i.test(v.lang) && /jorge|raul|alonso|carlos|male|hombre/i.test(v.name))
+                    || voices.find(v => /es-MX|es-419|es-US|es/i.test(v.lang));
+                if (mxVoice) utter.voice = mxVoice;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
         async function fetchJarvisTtsAudioUrl(userName = '') {
-            const cleanName = String(userName || '').trim();
-            const spokenPhrase = cleanName
-                ? `Bienvenido al sistema ${cleanName}`
-                : 'Bienvenido al sistema';
+            const speechName = formatUserNameForSpeech(userName);
+            const greetingWord = getWelcomeGreetingByUserName(userName);
+            const spokenPhrase = speechName
+                ? `${greetingWord}, ${speechName}.`
+                : `${greetingWord}.`;
             if (window.__cachedJarvisVoiceMap[spokenPhrase]) {
                 return window.__cachedJarvisVoiceMap[spokenPhrase];
             }
             const apiKey = "";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
-            const promptText = `Di en español de México con voz masculina gruesa, elegante y con fluidez y velocidad completamente normal, sin hablar lento: ${spokenPhrase}`;
+            const promptText = `Di en español de México con una voz masculina elegante, cálida y con total fluidez y naturalidad en la palabra: "${spokenPhrase}"`;
             const payload = {
                 contents: [{ parts: [{ text: promptText }] }],
                 generationConfig: {
@@ -3548,68 +3614,48 @@
                 model: "gemini-2.5-flash-preview-tts"
             };
             try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3200);
                 const res = await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
                 });
+                clearTimeout(timeoutId);
                 if (!res.ok) return null;
                 const data = await res.json();
                 const inlineData = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
                 if (!inlineData?.data) return null;
-                const mime = inlineData.mimeType || '';
-                const rateMatch = mime.match(/rate=(\d+)/);
-                const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+                let sampleRate = 24000;
+                const rateMatch = String(inlineData.mimeType || '').match(/rate=(\d+)/);
+                if (rateMatch) sampleRate = Number(rateMatch[1]) || 24000;
                 const pcmBuffer = base64ToArrayBufferPcm(inlineData.data);
                 const pcm16 = new Int16Array(pcmBuffer);
                 const wavBlob = pcm16ToWavBlob(pcm16, sampleRate);
                 const url = URL.createObjectURL(wavBlob);
                 window.__cachedJarvisVoiceMap[spokenPhrase] = url;
                 return url;
-            } catch (e) {
+            } catch (err) {
                 return null;
             }
         }
 
         function playJarvisWelcomeSound(totalDurationMs = 6000, userName = '') {
             try {
-                const cleanName = String(userName || '').trim();
-                const spokenPhrase = cleanName
-                    ? `Bienvenido al sistema ${cleanName}`
-                    : 'Bienvenido al sistema';
-
-                // 1. Secuencia sonora de barra cargando durante 6 segundos con Tone.js
-                if (typeof Tone !== 'undefined') {
-                    Tone.start().then(() => {
-                        const now = Tone.now();
-                        const padSynth = new Tone.PolySynth(Tone.Synth, {
-                            oscillator: { type: 'triangle' },
-                            envelope: { attack: 0.04, decay: 0.3, sustain: 0.18, release: 0.65 }
-                        }).toDestination();
-                        padSynth.volume.value = -9;
-                        padSynth.triggerAttackRelease(['D3', 'A3'], '8n', now);
-                        padSynth.triggerAttackRelease(['E3', 'B3', 'F#4'], '4n', now + 0.16);
-
-                        const barSynth = new Tone.Synth({
-                            oscillator: { type: 'sine' },
-                            envelope: { attack: 0.01, decay: 0.08, sustain: 0.02, release: 0.08 }
-                        }).toDestination();
-                        barSynth.volume.value = -16;
-
-                        const totalTicks = 24;
-                        for (let i = 0; i < totalTicks; i++) {
-                            const tickTime = now + 0.22 + (i * 0.23);
-                            const freq = 330 + (i * 18);
-                            barSynth.triggerAttackRelease(freq, 0.045, tickTime);
-                        }
-                        padSynth.triggerAttackRelease(['A3', 'E4', 'A4'], '4n', now + 5.75);
-                    }).catch(() => {});
+                if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
+                    Tone.start().catch(() => {});
                 }
+                const speechName = formatUserNameForSpeech(userName);
+                const greetingWord = getWelcomeGreetingByUserName(userName);
+                const spokenPhrase = speechName
+                    ? `${greetingWord}, ${speechName}.`
+                    : `${greetingWord}.`;
 
-                // 2. Voz gruesa y elegante diciendo "Bienvenido al sistema, [Nombre]" con fluidez normal
                 const startTimestamp = performance.now();
-                fetchJarvisTtsAudioUrl(cleanName).then(audioUrl => {
-                    if (audioUrl) {
+                fetchJarvisTtsAudioUrl(speechName).then(audioUrl => {
+                    const elapsed = performance.now() - startTimestamp;
+                    if (audioUrl && elapsed < totalDurationMs - 400) {
                         if (window.__activeJarvisAudio) {
                             window.__activeJarvisAudio.pause();
                             window.__activeJarvisAudio.currentTime = 0;
@@ -3618,77 +3664,87 @@
                         audio.volume = 1.0;
                         audio.playbackRate = 1.0;
                         window.__activeJarvisAudio = audio;
-                        const elapsed = performance.now() - startTimestamp;
-                        if (elapsed < totalDurationMs - 300) {
-                            audio.play().catch(() => {});
-                        }
-                    } else if ('speechSynthesis' in window) {
-                        window.speechSynthesis.cancel();
-                        const utter = new SpeechSynthesisUtterance(spokenPhrase);
-                        utter.lang = 'es-MX';
-                        utter.pitch = 0.72;
-                        utter.rate = 1.02;
-                        const voices = window.speechSynthesis.getVoices() || [];
-                        const mxVoice = voices.find(v => /es-MX|es-419|es-US/i.test(v.lang) && /jorge|raul|alonso|carlos|male|hombre/i.test(v.name))
-                            || voices.find(v => /es-MX|es-419|es-US|es/i.test(v.lang));
-                        if (mxVoice) utter.voice = mxVoice;
-                        window.speechSynthesis.speak(utter);
+                        audio.play().catch(() => speakBrowserFallbackVoice(spokenPhrase));
+                    } else {
+                        speakBrowserFallbackVoice(spokenPhrase);
                     }
-                }).catch(() => {});
+                }).catch(() => {
+                    speakBrowserFallbackVoice(spokenPhrase);
+                });
             } catch (e) {}
+        }
+
+        function authenticateProfileCode(rawCode) {
+            const clean = String(rawCode || '').trim();
+            if (!clean) return null;
+            return (appState.profiles || []).find(p => String(p.code || '').trim() === clean) || null;
         }
 
         function start3dLoginSequence() {
             const inp = document.getElementById('inpOverlayLoginCode');
             const errEl = document.getElementById('overlayLoginErrorMsg');
-            const code = (inp?.value || '').trim();
-            const found = (appState.profiles || []).find(p => String(p.code).trim() === code);
-            if (!found) {
+            const profile = authenticateProfileCode(inp?.value || '');
+            if (!profile) {
                 errEl?.classList.remove('hidden');
                 inp?.focus();
                 return;
             }
             errEl?.classList.add('hidden');
-            document.getElementById('bubuLoginFormBox')?.classList.add('hidden');
-            document.getElementById('bubuLoginLoadingBox')?.classList.remove('hidden');
+            const formBox = document.getElementById('bubuLoginFormBox');
+            const loadBox = document.getElementById('bubuLoginLoadingBox');
+            const statusText = document.getElementById('bubuLoadingStatusText');
+            const percentText = document.getElementById('bubuLoadingPercentText');
+            const barFill = document.getElementById('bubuLoadingBarFill');
+            const welcomeText = document.getElementById('bubuLoadingUserWelcome');
+
+            formBox?.classList.add('hidden');
+            loadBox?.classList.remove('hidden');
+            const greetingWord = getWelcomeGreetingByUserName(profile.name);
+            if (welcomeText) welcomeText.textContent = `${greetingWord}, ${profile.name} (${profile.roleLabel || 'Usuario'})`;
 
             const totalDurationMs = 6000;
-            playJarvisWelcomeSound(totalDurationMs, found.name);
             bubu3dBootBoost = true;
-
-            const statusEl = document.getElementById('bubuLoadingStatusText');
-            const percentEl = document.getElementById('bubuLoadingPercentText');
-            const barEl = document.getElementById('bubuLoadingProgressBar');
-            const welcomeEl = document.getElementById('bubuLoadingUserWelcome');
-            if (welcomeEl) welcomeEl.textContent = `Bienvenido al sistema, ${found.name} (${found.roleLabel || 'Usuario'})`;
+            playJarvisWelcomeSound(totalDurationMs, profile.name);
 
             const startTime = performance.now();
-            const steps = [
-                { p: 0, text: 'Iniciando SISTEMA BUBU 1.1...' },
-                { p: 25, text: 'Verificando credenciales y permisos...' },
-                { p: 55, text: 'Cargando plantillas y catálogos...' },
-                { p: 82, text: 'Sincronizando espacio de trabajo...' },
-                { p: 100, text: 'Acceso concedido.' }
+            const stages = [
+                { pct: 0, label: 'Autenticando credenciales...' },
+                { pct: 30, label: 'Cargando plantillas y catálogos...' },
+                { pct: 65, label: 'Sincronizando entorno de constancias...' },
+                { pct: 90, label: 'Finalizando inicio de sesión...' }
             ];
 
-            const tick = (now) => {
+            function stepProgress(now) {
                 const elapsed = now - startTime;
-                const progress = Math.min(100, (elapsed / totalDurationMs) * 100);
-                const pctInt = Math.floor(progress);
-                if (barEl) barEl.style.width = `${progress.toFixed(1)}%`;
-                if (percentEl) percentEl.textContent = `${pctInt}%`;
-                if (statusEl) {
-                    const currentStep = [...steps].reverse().find(s => pctInt >= s.p) || steps[0];
-                    statusEl.textContent = currentStep.text;
+                const progress = Math.min(100, Math.floor((elapsed / totalDurationMs) * 100));
+                if (barFill) barFill.style.width = progress + '%';
+                if (percentText) percentText.textContent = progress + '%';
+                for (let i = stages.length - 1; i >= 0; i--) {
+                    if (progress >= stages[i].pct) {
+                        if (statusText) statusText.textContent = stages[i].label;
+                        break;
+                    }
                 }
-                if (progress < 100) {
-                    requestAnimationFrame(tick);
+                if (elapsed < totalDurationMs) {
+                    requestAnimationFrame(stepProgress);
                 } else {
                     bubu3dBootBoost = false;
-                    completeUserLoginSession(found);
+                    completeUserLoginSession(profile);
                 }
-            };
-            requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(stepProgress);
+        }
+
+        function unlockProfileFromInlineBar() {
+            const inp = document.getElementById('inpInlineLoginCode');
+            const profile = authenticateProfileCode(inp?.value || '');
+            if (!profile) {
+                showToast('Código de acceso incorrecto.');
+                return;
+            }
+            if (inp) inp.value = '';
+            playJarvisWelcomeSound(3000, profile.name);
+            completeUserLoginSession(profile);
         }
 
         function completeUserLoginSession(profile) {
@@ -3697,47 +3753,39 @@
             if (roleBadge) {
                 roleBadge.textContent = `${profile.name} · ${profile.roleLabel || (profile.isAdmin ? 'Administrador' : 'Operador')}`;
             }
-            const inpInline = document.getElementById('inpInlineLoginCode');
             const inpOverlay = document.getElementById('inpOverlayLoginCode');
-            if (inpInline) inpInline.value = '';
             if (inpOverlay) inpOverlay.value = '';
             setWorkspaceLockedVisualState(false);
             applyActiveUserPermissions(profile);
             switchMainWorkspaceTab('generador');
-            setPreviewZoomMode(currentPreviewZoomMode);
-            showToast(`Sesión iniciada: ${profile.name}`);
-        }
-
-        function unlockProfileFromInlineBar() {
-            const inp = document.getElementById('inpInlineLoginCode');
-            const code = (inp?.value || '').trim();
-            const found = (appState.profiles || []).find(p => String(p.code).trim() === code);
-            if (!found) {
-                showToast('Código de acceso incorrecto.');
-                inp?.focus();
-                return;
-            }
-            completeUserLoginSession(found);
+            setTimeout(() => setPreviewZoomMode(currentPreviewZoomMode), 60);
+            const greetingWord = getWelcomeGreetingByUserName(profile.name);
+            showToast(`${greetingWord}, ${profile.name}.`);
         }
 
         function lockWorkspaceSession() {
             appState.activeSession = null;
-            bubu3dBootBoost = false;
             setWorkspaceLockedVisualState(true);
             showToast('Sesión bloqueada.');
         }
 
         function switchMainWorkspaceTab(tab) {
-            const tabGen = document.getElementById('workspaceTabGenerador');
-            const tabAdm = document.getElementById('workspaceTabAdmin');
+            const genView = document.getElementById('workspaceTabGenerador');
+            const admView = document.getElementById('workspaceTabAdmin');
             const btnGen = document.getElementById('tabBtnGenerador');
             const btnAdm = document.getElementById('tabBtnAdminPanel');
+            if (!genView || !admView) return;
+
             if (tab === 'admin') {
-                if (tabGen) tabGen.style.display = 'none';
-                if (tabAdm) {
-                    tabAdm.classList.remove('hidden');
-                    tabAdm.style.display = 'block';
+                const isAdmin = Boolean(appState.activeSession?.isAdmin) ||
+                    permissionAllowsSelect(appState.activeSession?.permissions?.fields?.canManageCatalogs);
+                if (!isAdmin) {
+                    showToast('No tienes permisos para acceder al Panel Administrativo.');
+                    return;
                 }
+                genView.style.display = 'none';
+                admView.style.display = 'block';
+                admView.classList.remove('hidden');
                 if (btnGen) btnGen.className = 'px-3.5 py-1.5 rounded-lg text-blue-100 hover:bg-blue-800/70 text-xs font-bold transition';
                 if (btnAdm) btnAdm.className = 'px-3.5 py-1.5 rounded-lg bg-white text-blue-950 text-xs font-extrabold shadow-sm transition';
                 loadAdminTemplateEditor();
@@ -3746,20 +3794,19 @@
                 renderProfilesManagerList();
                 renderPermissionsMatrixUI();
             } else {
-                if (tabAdm) {
-                    tabAdm.style.display = 'none';
-                    tabAdm.classList.add('hidden');
-                }
-                if (tabGen) tabGen.style.display = 'flex';
+                admView.style.display = 'none';
+                admView.classList.add('hidden');
+                genView.style.display = 'flex';
                 if (btnGen) btnGen.className = 'px-3.5 py-1.5 rounded-lg bg-white text-blue-950 text-xs font-extrabold shadow-sm transition';
                 if (btnAdm) btnAdm.className = 'px-3.5 py-1.5 rounded-lg text-blue-100 hover:bg-blue-800/70 text-xs font-bold transition';
-                setPreviewZoomMode(currentPreviewZoomMode);
+                setTimeout(() => setPreviewZoomMode(currentPreviewZoomMode), 50);
             }
         }
 
         function switchAdminSubTab(subTab) {
-            document.querySelectorAll('.admin-subtab-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById(`adminSubTab_${subTab}`)?.classList.remove('hidden');
+            document.querySelectorAll('.admin-subtab-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `adminSubTab_${subTab}`);
+            });
             document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
                 const active = btn.getAttribute('data-admin-subtab') === subTab;
                 btn.className = active
@@ -3783,43 +3830,48 @@
             if (!box) return;
             const list = appState.studentsVault || [];
             box.innerHTML = list.map((s, idx) => `
-                <div class="p-3 flex items-center justify-between gap-2 hover:bg-slate-50">
+                <div class="p-3 flex items-center justify-between gap-2 hover:bg-blue-50/70">
                     <div>
-                        <div class="font-extrabold text-slate-900">${escapeHtml(s.nombre)}</div>
-                        <div class="text-slate-500 font-mono">Mat: ${escapeHtml(s.matricula)} · CURP: ${escapeHtml(s.curp)} · ${escapeHtml(s.grado || '')}</div>
+                        <div class="font-extrabold text-slate-900">${escapeHtml(s.nombre || '')}</div>
+                        <div class="text-slate-500 font-mono">Matrícula: ${escapeHtml(s.matricula || '')} · CURP: ${escapeHtml(s.curp || '')} · ${escapeHtml(s.grado || '')}</div>
                     </div>
-                    <button type="button" onclick="selectStudentFromVault(${idx})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-bold">Seleccionar</button>
-                </div>`).join('') || '<div class="p-4 text-center text-slate-500">No hay alumnos cargados aún.</div>';
+                    <button type="button" onclick="applyStudentFromVault(${idx})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold">Seleccionar</button>
+                </div>`).join('') || '<div class="p-4 text-center text-slate-500">No hay alumnos cargados en la bóveda.</div>';
         }
 
-        function selectStudentFromVault(idx) {
+        function applyStudentFromVault(idx) {
             const s = (appState.studentsVault || [])[idx];
             if (!s) return;
-            if (document.getElementById('inpNombre')) document.getElementById('inpNombre').value = s.nombre || '';
-            if (document.getElementById('inpMatricula')) document.getElementById('inpMatricula').value = s.matricula || '';
-            if (document.getElementById('inpCurp')) document.getElementById('inpCurp').value = s.curp || '';
-            if (s.grado && document.getElementById('inpPeriodoGrado')) document.getElementById('inpPeriodoGrado').value = s.grado;
-            autoDetectGenderFromStudentName(s.nombre || '');
-            updateDocument(true);
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+            setVal('inpNombre', s.nombre);
+            autoDetectGenderFromStudentName(s.nombre);
+            setVal('inpMatricula', s.matricula);
+            setVal('inpCurp', s.curp);
+            setVal('inpPeriodoGrado', s.grado);
             closeDatabaseVaultModal();
-            showToast(`Alumno ${s.nombre} cargado.`);
+            updateDocument(true);
+            showToast(`Datos de ${s.nombre} aplicados.`);
         }
 
         function importStudentsExcel(event) {
-            const file = event.target?.files?.[0];
+            const file = event?.target?.files?.[0];
             if (!file || typeof XLSX === 'undefined') return;
             const reader = new FileReader();
             reader.onload = (e) => {
                 try {
-                    const wb = XLSX.read(e.target.result, { type: 'binary' });
-                    const sheet = wb.Sheets[wb.SheetNames[0]];
-                    const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-                    const imported = rows.map(r => ({
-                        nombre: String(r.NOMBRE || r.Nombre || r.ALUMNO || r.Alumno || '').trim().toUpperCase(),
-                        matricula: String(r.MATRICULA || r.Matricula || r['MATRÍCULA'] || '').trim(),
-                        curp: String(r.CURP || r.Curp || '').trim().toUpperCase(),
-                        grado: String(r.GRADO || r.Grado || r.SEMESTRE || '').trim()
-                    })).filter(x => x.nombre);
+                    const wb = XLSX.read(e.target.result, { type: 'array' });
+                    const ws = wb.Sheets[wb.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+                    const imported = rows.map(r => {
+                        const keys = Object.keys(r);
+                        const findCol = (re) => keys.find(k => re.test(k));
+                        return {
+                            nombre: String(r[findCol(/nombre|alumno/i)] || '').trim().toUpperCase(),
+                            matricula: String(r[findCol(/matric/i)] || '').trim(),
+                            curp: String(r[findCol(/curp/i)] || '').trim().toUpperCase(),
+                            grado: String(r[findCol(/grado|semestre|cuatrimestre/i)] || '1° semestre').trim()
+                        };
+                    }).filter(x => x.nombre);
                     if (imported.length) {
                         appState.studentsVault = imported;
                         renderStudentsVaultList();
@@ -3830,7 +3882,7 @@
                     showToast('Error al leer el archivo Excel.');
                 }
             };
-            reader.readAsBinaryString(file);
+            reader.readAsArrayBuffer(file);
         }
 
         function openPeriodsModal() {
@@ -3851,17 +3903,15 @@
                         <div class="font-extrabold text-slate-900">${escapeHtml(p.name)}</div>
                         <div class="text-slate-500">${escapeHtml(p.dates)}</div>
                     </div>
-                    <button type="button" onclick="applyPeriodFromModal(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-950 text-white font-bold">Aplicar</button>
+                    <button type="button" onclick="applyPeriodFromModal(${idx})" class="px-3 py-1.5 rounded-xl bg-blue-950 text-white font-bold">Aplicar</button>
                 </div>`).join('');
         }
 
         function applyPeriodFromModal(idx) {
             const sel = document.getElementById('selPeriodoCatalogo');
-            if (sel) {
-                sel.value = String(idx);
-                syncAcademicPeriodInputFromSelect();
-                updateDocument(true);
-            }
+            if (sel) sel.value = String(idx);
+            syncAcademicPeriodInputFromSelect();
+            updateDocument(true);
             closePeriodsModal();
         }
 
@@ -3872,23 +3922,12 @@
             if (!name || !dates) return;
             appState.periods.push({ id: 'per_' + Date.now(), name, dates, vacation });
             populatePeriodsSelect();
-            const idx = appState.periods.length - 1;
-            applyPeriodFromModal(idx);
+            applyPeriodFromModal(appState.periods.length - 1);
             persistBaseState(true);
         }
 
         function openHistoryModal() {
-            const box = document.getElementById('historyListContainer');
-            if (box) {
-                box.innerHTML = (appState.history || []).map(h => `
-                    <div class="py-3 flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <div class="font-extrabold text-slate-900">${escapeHtml(h.folio)} · ${escapeHtml(h.student)}</div>
-                            <div class="text-slate-500">${escapeHtml(h.type)} · ${escapeHtml(h.licenciatura)} · ${escapeHtml(h.date)}</div>
-                        </div>
-                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px]">${escapeHtml(h.elaboratedBy || '')}</span>
-                    </div>`).join('') || '<div class="py-6 text-center text-slate-500">Aún no hay constancias en el historial.</div>';
-            }
+            renderHistoryList();
             document.getElementById('historyModal')?.classList.remove('hidden');
         }
 
@@ -3896,38 +3935,52 @@
             document.getElementById('historyModal')?.classList.add('hidden');
         }
 
+        function renderHistoryList() {
+            const box = document.getElementById('historyListContainer');
+            if (!box) return;
+            const items = appState.history || [];
+            box.innerHTML = items.map(h => `
+                <div class="py-3 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="font-extrabold text-slate-900">${escapeHtml(h.folio)} · ${escapeHtml(h.student)}</div>
+                        <div class="text-slate-500">${escapeHtml(h.type)} · ${escapeHtml(h.licenciatura)} (${escapeHtml(h.grado)}) · ${escapeHtml(h.date)}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px]">${escapeHtml(h.elaboratedBy || '')}</span>
+                </div>`).join('') || '<div class="py-6 text-center text-slate-500">No hay constancias registradas en el historial.</div>';
+        }
+
         function exportHistoryToExcel() {
-            if (typeof XLSX === 'undefined' || !(appState.history || []).length) return;
-            const ws = XLSX.utils.json_to_sheet(appState.history);
+            if (typeof XLSX === 'undefined') return;
+            const ws = XLSX.utils.json_to_sheet(appState.history || []);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'Historial');
-            XLSX.writeFile(wb, 'Historial_Constancias_BUBU.xlsx');
+            XLSX.writeFile(wb, 'Historial_Constancias_UAMP.xlsx');
         }
 
-        // VERSIONADO, RESPALDO Y GITHUB
-        function applyCustomVersionAndLinkLogin(btnEl = null) {
-            const val = Number(document.getElementById('inpTargetVersionNumber')?.value || 1);
-            if (val >= 1) {
-                appState.version = Math.floor(val);
-                syncLoginUIWithActiveVersion();
-                persistBaseState(true);
-            }
-        }
-
-        function commitAndPublishAllAdminChanges(btnEl = null) {
+        // VERSIONADO, RESPALDO HTML / JSON Y GITHUB
+        function commitSourceCodeAndAutoDeploy(contextLabel = 'Cambios', btnEl = null) {
             appState.version = (Number(appState.version) || 1) + 1;
             syncLoginUIWithActiveVersion();
-            commitSourceCodeAndAutoDeploy(`Versión v${appState.version}.0`, btnEl);
+            persistBaseState(false);
+            showToast(`${contextLabel} guardados en versión v${appState.version}.0.`);
+            if (appState.githubConfig?.token) {
+                pushEmbeddedHtmlToGithub(contextLabel);
+            }
         }
 
         function saveSectionToSourceCodeAndSync(sectionName, btnEl = null) {
             commitSourceCodeAndAutoDeploy(sectionName, btnEl);
         }
 
-        function commitSourceCodeAndAutoDeploy(label = 'Cambios', btnEl = null) {
-            persistBaseState(false);
+        function commitAndPublishAllAdminChanges(btnEl = null) {
+            commitSourceCodeAndAutoDeploy('Actualización General', btnEl);
+        }
+
+        function applyCustomVersionAndLinkLogin(btnEl = null) {
+            const v = Math.max(1, Number(document.getElementById('inpTargetVersionNumber')?.value || 1));
+            appState.version = v;
             syncLoginUIWithActiveVersion();
-            showToast(`${label} guardado en versión v${appState.version}.0.`);
+            persistBaseState(true);
         }
 
         function downloadSelfContainedPageWithData() {
@@ -3937,28 +3990,24 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'index.html';
-            document.body.appendChild(a);
+            a.download = `index_v${appState.version || 1}.html`;
             a.click();
-            document.body.removeChild(a);
             URL.revokeObjectURL(url);
         }
 
         function exportFullSystemBackupJson() {
-            const dataStr = JSON.stringify(buildCleanSerializableStateForSourceCode(), null, 2);
-            const blob = new Blob([dataStr], { type: 'application/json' });
+            const data = JSON.stringify(buildCleanSerializableStateForSourceCode(), null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Respaldo_Sistema_BUBU_v${appState.version || 1}.json`;
-            document.body.appendChild(a);
+            a.download = `respaldo_bubu_v${appState.version || 1}.json`;
             a.click();
-            document.body.removeChild(a);
             URL.revokeObjectURL(url);
         }
 
         function importSystemBackupFile(event) {
-            const file = event.target?.files?.[0];
+            const file = event?.target?.files?.[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
@@ -3974,60 +4023,153 @@
             reader.readAsText(file);
         }
 
-        function onGithubTokenAutoConnect() {
-            const tok = (document.getElementById('inpGithubToken')?.value || '').trim();
-            appState.githubConfig.token = tok;
-            if (tok) localStorage.setItem(ADMIN_GITHUB_TOKEN_KEY, tok);
-        }
-
         function toggleGithubTokenVisibility() {
             const inp = document.getElementById('inpGithubToken');
             if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
         }
 
         function openGithubTokenGeneratorAndAutoLink() {
-            window.open('https://github.com/settings/tokens/new?scopes=repo&description=SISTEMA_BUBU_1_1', '_blank');
+            window.open('https://github.com/settings/tokens/new?scopes=repo&description=SISTEMA_BUBU', '_blank');
         }
 
-        async function saveAndVerifyGithubToken() {
-            onGithubTokenAutoConnect();
-            const logEl = document.getElementById('githubPipelineLog');
+        function onGithubTokenAutoConnect() {
+            const token = (document.getElementById('inpGithubToken')?.value || '').trim();
+            appState.githubConfig.token = token;
+            if (token) {
+                localStorage.setItem(ADMIN_GITHUB_TOKEN_KEY, token);
+            } else {
+                localStorage.removeItem(ADMIN_GITHUB_TOKEN_KEY);
+            }
+        }
+
+        async function saveAndVerifyGithubToken(btnEl = null) {
             const owner = (document.getElementById('inpGithubOwner')?.value || '').trim();
             const repo = (document.getElementById('inpGithubRepo')?.value || '').trim();
-            const token = appState.githubConfig.token;
-            if (!owner || !repo || !token) {
-                if (logEl) logEl.textContent = 'Completa propietario, repositorio y token PAT para verificar.';
+            const branch = (document.getElementById('selGithubBranch')?.value || 'main').trim();
+            const filePath = (document.getElementById('inpGithubFilePath')?.value || 'index.html').trim();
+            const token = (document.getElementById('inpGithubToken')?.value || '').trim();
+            appState.githubConfig = { owner, repo, branch, filePath, token };
+            if (token) localStorage.setItem(ADMIN_GITHUB_TOKEN_KEY, token);
+            persistBaseState(false);
+
+            const log = document.getElementById('githubPipelineLog');
+            if (!token || !owner || !repo) {
+                if (log) log.textContent = 'Configuración guardada localmente. Ingresa un token PAT válido para conectar con GitHub.';
+                showToast('Configuración de GitHub guardada.');
                 return;
             }
             try {
                 const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-                    headers: { Authorization: `token ${token}` }
+                    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
                 });
-                if (logEl) {
-                    logEl.textContent = res.ok
-                        ? `✓ Conexión verificada con ${owner}/${repo}.`
-                        : `Error al verificar repositorio (HTTP ${res.status}).`;
+                if (res.ok) {
+                    if (log) log.textContent = `Conexión verificada correctamente con ${owner}/${repo} (${branch}).`;
+                    showToast('Conexión con GitHub verificada.');
+                } else {
+                    if (log) log.textContent = `No se pudo verificar el repositorio (HTTP ${res.status}).`;
                 }
             } catch (e) {
-                if (logEl) logEl.textContent = 'No se pudo conectar con la API de GitHub.';
+                if (log) log.textContent = 'Error de red al verificar GitHub.';
             }
         }
 
-        function syncGlobalLiveState(manual = false) {
-            if (manual) showToast(`Sincronizado · Versión v${appState.version || 1}.0`);
+        async function pushEmbeddedHtmlToGithub(commitMsg = 'Actualización') {
+            const { owner, repo, branch, filePath, token } = appState.githubConfig || {};
+            if (!owner || !repo || !token) return;
+            const log = document.getElementById('githubPipelineLog');
+            try {
+                const metaRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=${branch}`, {
+                    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+                });
+                const meta = metaRes.ok ? await metaRes.json() : {};
+                injectEmbeddedStateIntoCurrentDomScript();
+                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const encoded = btoa(unescape(encodeURIComponent(fullHtml)));
+                const putRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`, {
+                    method: 'PUT',
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        Accept: 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: `SISTEMA BUBU v${appState.version}.0 - ${commitMsg}`,
+                        content: encoded,
+                        sha: meta.sha || appState.lastRemoteSha || undefined,
+                        branch
+                    })
+                });
+                if (putRes.ok) {
+                    const putData = await putRes.json();
+                    appState.lastRemoteSha = putData?.content?.sha || appState.lastRemoteSha;
+                    if (log) log.textContent = `Publicado en GitHub v${appState.version}.0 (${new Date().toLocaleTimeString('es-MX')}).`;
+                }
+            } catch (err) {}
         }
 
+        async function syncGlobalLiveState(manual = false) {
+            const { owner, repo, branch, filePath } = appState.githubConfig || {};
+            if (!owner || !repo) {
+                if (manual) showToast('Configura el repositorio GitHub en el Panel de Control.');
+                return;
+            }
+            try {
+                const res = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}?t=${Date.now()}`);
+                if (!res.ok) return;
+                const htmlText = await res.text();
+                const match = htmlText.match(/<script id="bubuEmbeddedSystemState" type="application\/json">([\s\S]*?)<\/script>/);
+                if (match && match[1]) {
+                    const remoteState = JSON.parse(match[1]);
+                    if ((remoteState.version || 0) > (appState.version || 0)) {
+                        const savedTok = appState.githubConfig?.token || '';
+                        const activeSess = appState.activeSession;
+                        appState = { ...appState, ...remoteState };
+                        if (savedTok) appState.githubConfig.token = savedTok;
+                        appState.activeSession = activeSess;
+                        persistBaseState(false);
+                        syncLoginUIWithActiveVersion();
+                        populateMajorsSelect();
+                        populatePeriodsSelect();
+                        selectDocType(appState.currentDocType || 'estudios');
+                        if (manual) showToast(`Sincronizado a la versión global v${appState.version}.0.`);
+                    } else if (manual) {
+                        showToast(`Ya cuentas con la última versión v${appState.version}.0.`);
+                    }
+                }
+            } catch (e) {
+                if (manual) showToast('No se pudo conectar para sincronizar.');
+            }
+        }
+
+        // INICIALIZACIÓN AL CARGAR LA PÁGINA
         window.onload = function () {
             loadInitialSystemState();
+            syncLoginUIWithActiveVersion();
             populateMajorsSelect();
             populatePeriodsSelect();
             if (appState.formSnapshot) {
                 restoreSavedFormSnapshot(appState.formSnapshot);
             }
-            syncLoginUIWithActiveVersion();
+            if (appState.githubConfig) {
+                const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
+                setVal('inpGithubOwner', appState.githubConfig.owner);
+                setVal('inpGithubRepo', appState.githubConfig.repo);
+                setVal('selGithubBranch', appState.githubConfig.branch || 'main');
+                setVal('inpGithubFilePath', appState.githubConfig.filePath || 'index.html');
+                setVal('inpGithubToken', appState.githubConfig.token || '');
+            }
             selectDocType(appState.currentDocType || 'estudios');
             setWorkspaceLockedVisualState(true);
-            window.addEventListener('resize', () => setPreviewZoomMode(currentPreviewZoomMode));
+            setTimeout(() => {
+                document.getElementById('inpOverlayLoginCode')?.focus();
+            }, 120);
         };
+
+        window.addEventListener('resize', () => {
+            if (currentPreviewZoomMode === 'fitwidth' || currentPreviewZoomMode === 'fullpage') {
+                setPreviewZoomMode(currentPreviewZoomMode);
+            }
+        });
     </script>
-</body></html>
+</body>
+</html>
