@@ -2,8 +2,10 @@
 <html lang="es"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SISTEMA BUBU 1.0 · Generador Oficial de Constancias UAMP</title>
+    <title>SISTEMA BUBU 1.1 · Generador Oficial de Constancias</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
@@ -565,6 +567,46 @@
         <button type="button" onclick="hideSelectionToolbar()" class="ml-1 px-1.5 py-0.5 rounded-md text-slate-400 hover:text-white text-[10px]">✕</button>
     </div>
 
+    <!-- PANTALLA DE INICIO DE SESIÓN CON ESCENA 3D Y BARRA DE CARGA (SISTEMA BUBU 1.1) -->
+    <div id="bubu3dLoginOverlay" class="fixed inset-0 z-[90] bg-slate-950 flex items-center justify-center p-4 overflow-hidden">
+        <canvas id="bubu3dLoginCanvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
+        <div class="relative z-10 w-full max-w-md bg-slate-900/55 backdrop-blur-md border border-blue-300/35 rounded-3xl p-7 shadow-2xl text-white space-y-5">
+            <div class="text-center space-y-1.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[11px] font-extrabold tracking-wider uppercase">
+                    Control Escolar · Acceso Seguro
+                </span>
+                <h1 class="text-2xl font-black tracking-tight text-white">SISTEMA BUBU 1.1</h1>
+                <p class="text-xs text-slate-300">Ingresa tu clave de acceso para iniciar sesión</p>
+            </div>
+
+            <!-- FORMULARIO DE ACCESO -->
+            <div id="bubuLoginFormBox" class="space-y-3">
+                <div>
+                    <label for="inpOverlayLoginCode" class="block text-[11px] font-bold text-blue-200 uppercase mb-1.5">Código de Acceso</label>
+                    <input type="password" id="inpOverlayLoginCode" onkeydown="if(event.key==='Enter'){ event.preventDefault(); start3dLoginSequence(); }" placeholder="Escribe tu código..." autocomplete="new-password" class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 text-white placeholder-slate-400 border border-blue-500/50 text-sm font-mono font-extrabold text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                </div>
+                <p id="overlayLoginErrorMsg" class="hidden text-center text-xs font-bold text-rose-300 bg-rose-500/20 border border-rose-400/40 rounded-xl py-2 px-3">
+                    Código de acceso incorrecto. Verifica e intenta nuevamente.
+                </p>
+                <button type="button" onclick="start3dLoginSequence()" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black shadow-lg transition cursor-pointer">
+                    Ingresar al Sistema
+                </button>
+            </div>
+
+            <!-- BARRA DE CARGA ANIMADA SOBRE ESCENA 3D -->
+            <div id="bubuLoginLoadingBox" class="hidden space-y-3 py-2">
+                <div class="flex items-center justify-between text-xs font-extrabold">
+                    <span id="bubuLoadingStatusText" class="text-emerald-300">Iniciando SISTEMA BUBU 1.1...</span>
+                    <span id="bubuLoadingPercentText" class="font-mono text-white">0%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-800 border border-slate-700 overflow-hidden p-0.5">
+                    <div id="bubuLoadingProgressBar" class="h-full rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 transition-all duration-150" style="width: 0%;"></div>
+                </div>
+                <p id="bubuLoadingUserWelcome" class="text-center text-xs text-blue-200 font-semibold"></p>
+            </div>
+        </div>
+    </div>
+
     <!-- APLICACIÓN PRINCIPAL EN UNA SOLA PÁGINA -->
     <div id="mainAppWorkspace" class="min-h-screen flex flex-col">
 
@@ -573,15 +615,15 @@
             <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center font-black text-xs">
-                        UAMP
+                        B1.1
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="font-extrabold text-sm tracking-tight">SISTEMA BUBU 1.0</span>
+                            <span class="font-extrabold text-sm tracking-tight">SISTEMA BUBU 1.1</span>
                             <span id="headerActiveRoleBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">KIKE · Administrador</span>
                         </div>
                         <p class="text-[11px] text-blue-200">
-                            Universidad América Puebla · Control Escolar ·
+                            Control Escolar ·
                             <span id="loginVersionBadge" class="font-mono font-extrabold text-emerald-300">v84.0</span>
                             <span id="loginVersionSyncTag" class="ml-1 px-1.5 py-0.5 rounded bg-blue-900 border border-blue-700 text-[10px] text-blue-100">Global en vivo · #b2b28df</span>
                         </p>
@@ -3067,6 +3109,18 @@
             const btnUnlock = document.getElementById('btnInlineUnlock');
             const btnLock = document.getElementById('btnInlineLock');
             const paper = document.getElementById('constanciaPaper');
+            const overlay = document.getElementById('bubu3dLoginOverlay');
+
+            if (overlay) {
+                overlay.classList.toggle('hidden', !locked);
+                if (locked) {
+                    document.getElementById('bubuLoginFormBox')?.classList.remove('hidden');
+                    document.getElementById('bubuLoginLoadingBox')?.classList.add('hidden');
+                    document.getElementById('overlayLoginErrorMsg')?.classList.add('hidden');
+                    init3dLoginScene();
+                    fetchJarvisTtsAudioUrl().catch(() => {});
+                }
+            }
 
             if (tabsBox) tabsBox.classList.toggle('hidden', locked);
             if (quickBar) quickBar.classList.toggle('hidden', locked);
@@ -3086,33 +3140,578 @@
             }
         }
 
+        let bubu3dAnimId = null;
+        let bubu3dBootBoost = false;
+
+        function init3dLoginScene() {
+            const canvas = document.getElementById('bubu3dLoginCanvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+            if (canvas.dataset.initialized === 'true') return;
+            canvas.dataset.initialized = 'true';
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 9.4;
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.12;
+
+            // Generar textura hiperrealista de Luna Llena (2048x1024) + mapa de relieve
+            const W = 2048;
+            const H = 1024;
+            const texCanvas = document.createElement('canvas');
+            texCanvas.width = W;
+            texCanvas.height = H;
+            const ctx = texCanvas.getContext('2d');
+
+            const bumpCanvas = document.createElement('canvas');
+            bumpCanvas.width = W;
+            bumpCanvas.height = H;
+            const bctx = bumpCanvas.getContext('2d');
+
+            // Base de regolito lunar mineral
+            const baseGrad = ctx.createLinearGradient(0, 0, W, H);
+            baseGrad.addColorStop(0, '#e5e3dc');
+            baseGrad.addColorStop(0.5, '#d8d5cc');
+            baseGrad.addColorStop(1, '#e2dfd7');
+            ctx.fillStyle = baseGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            bctx.fillStyle = '#808080';
+            bctx.fillRect(0, 0, W, H);
+
+            // Grano fino de regolito en toda la superficie
+            for (let i = 0; i < 18000; i++) {
+                const gx = Math.random() * W;
+                const gy = Math.random() * H;
+                const gs = 0.8 + Math.random() * 2.2;
+                const shade = Math.random() > 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(60,62,70,0.06)';
+                ctx.fillStyle = shade;
+                ctx.fillRect(gx, gy, gs, gs);
+                bctx.fillStyle = Math.random() > 0.5 ? 'rgba(220,220,220,0.08)' : 'rgba(40,40,40,0.08)';
+                bctx.fillRect(gx, gy, gs, gs);
+            }
+
+            // Mares lunares irregulares (Mare Imbrium, Serenitatis, Tranquillitatis, Procellarum)
+            const maria = [
+                { x: 640, y: 340, rx: 240, ry: 150, rot: -0.15, a: 0.34 },
+                { x: 890, y: 310, rx: 185, ry: 125, rot: 0.2, a: 0.31 },
+                { x: 1090, y: 420, rx: 220, ry: 165, rot: 0.35, a: 0.29 },
+                { x: 470, y: 480, rx: 260, ry: 210, rot: -0.25, a: 0.33 },
+                { x: 1380, y: 390, rx: 250, ry: 175, rot: 0.1, a: 0.28 },
+                { x: 1250, y: 650, rx: 190, ry: 115, rot: -0.1, a: 0.24 },
+                { x: 760, y: 580, rx: 150, ry: 95, rot: 0.15, a: 0.22 }
+            ];
+            maria.forEach(m => {
+                for (let sub = 0; sub < 5; sub++) {
+                    const ox = m.x + (Math.random() - 0.5) * m.rx * 0.55;
+                    const oy = m.y + (Math.random() - 0.5) * m.ry * 0.55;
+                    const srx = m.rx * (0.55 + Math.random() * 0.55);
+                    const sry = m.ry * (0.55 + Math.random() * 0.55);
+                    const grad = ctx.createRadialGradient(ox, oy, srx * 0.1, ox, oy, srx);
+                    grad.addColorStop(0, `rgba(76, 80, 92, ${m.a})`);
+                    grad.addColorStop(0.65, `rgba(92, 96, 108, ${m.a * 0.65})`);
+                    grad.addColorStop(1, 'rgba(92, 96, 108, 0)');
+                    ctx.save();
+                    ctx.translate(ox, oy);
+                    ctx.rotate(m.rot + (Math.random() - 0.5) * 0.3);
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, srx, sry, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    // Ligeras depresiones en los mares en el bumpMap
+                    const bGrad = bctx.createRadialGradient(ox, oy, 10, ox, oy, srx);
+                    bGrad.addColorStop(0, 'rgba(95, 95, 95, 0.25)');
+                    bGrad.addColorStop(1, 'rgba(128, 128, 128, 0)');
+                    bctx.fillStyle = bGrad;
+                    bctx.beginPath();
+                    bctx.arc(ox, oy, srx, 0, Math.PI * 2);
+                    bctx.fill();
+                }
+            });
+
+            // Cráteres grandes con rayos de eyecta (tipo Tycho y Copernicus)
+            const rayCraters = [
+                { x: 780, y: 740, r: 26, rays: 28, len: 260 },
+                { x: 610, y: 450, r: 22, rays: 22, len: 190 },
+                { x: 1460, y: 520, r: 20, rays: 20, len: 175 }
+            ];
+            rayCraters.forEach(rc => {
+                for (let i = 0; i < rc.rays; i++) {
+                    const ang = (i / rc.rays) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+                    const len = rc.len * (0.45 + Math.random() * 0.7);
+                    const grad = ctx.createLinearGradient(
+                        rc.x + Math.cos(ang) * rc.r,
+                        rc.y + Math.sin(ang) * rc.r,
+                        rc.x + Math.cos(ang) * len,
+                        rc.y + Math.sin(ang) * len
+                    );
+                    grad.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+                    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1.5 + Math.random() * 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(rc.x + Math.cos(ang) * rc.r, rc.y + Math.sin(ang) * rc.r);
+                    ctx.lineTo(rc.x + Math.cos(ang) * len, rc.y + Math.sin(ang) * len);
+                    ctx.stroke();
+                }
+            });
+
+            // Cientos de cráteres con cuenca oscura y borde iluminado
+            for (let i = 0; i < 420; i++) {
+                const cx = Math.random() * W;
+                const cy = 60 + Math.random() * (H - 120);
+                const cr = i < 45 ? (14 + Math.random() * 24) : (2.5 + Math.random() * 11);
+
+                ctx.fillStyle = 'rgba(248, 250, 252, 0.24)';
+                ctx.beginPath();
+                ctx.arc(cx - cr * 0.12, cy - cr * 0.12, cr * 1.08, 0, Math.PI * 2);
+                ctx.fill();
+
+                const cGrad = ctx.createRadialGradient(cx + cr * 0.15, cy + cr * 0.15, cr * 0.1, cx, cy, cr);
+                cGrad.addColorStop(0, 'rgba(84, 88, 100, 0.38)');
+                cGrad.addColorStop(0.82, 'rgba(115, 118, 128, 0.24)');
+                cGrad.addColorStop(1, 'rgba(235, 238, 245, 0.18)');
+                ctx.fillStyle = cGrad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+                ctx.fill();
+
+                bctx.strokeStyle = 'rgba(235, 235, 235, 0.55)';
+                bctx.lineWidth = Math.max(1.2, cr * 0.16);
+                bctx.beginPath();
+                bctx.arc(cx, cy, cr * 1.02, 0, Math.PI * 2);
+                bctx.stroke();
+
+                const bInner = bctx.createRadialGradient(cx, cy, 1, cx, cy, cr * 0.92);
+                bInner.addColorStop(0, 'rgba(40, 40, 40, 0.65)');
+                bInner.addColorStop(1, 'rgba(110, 110, 110, 0.1)');
+                bctx.fillStyle = bInner;
+                bctx.beginPath();
+                bctx.arc(cx, cy, cr * 0.92, 0, Math.PI * 2);
+                bctx.fill();
+            }
+
+            const moonTexture = new THREE.CanvasTexture(texCanvas);
+            const moonBumpMap = new THREE.CanvasTexture(bumpCanvas);
+
+            const coreGroup = new THREE.Group();
+            scene.add(coreGroup);
+
+            // Luna Llena muy grande y centrada en medio (100% completa dentro del viewport)
+            const moonRadius = 2.65;
+            const updateMoonLayoutPosition = () => {
+                const vFovRad = (camera.fov * Math.PI) / 180;
+                const distToMoon = camera.position.z - (-1.2);
+                const visibleHeight = 2 * Math.tan(vFovRad / 2) * distToMoon;
+                const visibleWidth = visibleHeight * camera.aspect;
+                const maxDiameter = Math.min(visibleHeight * 0.9, visibleWidth * 0.88);
+                const s = Math.max(0.75, maxDiameter / (moonRadius * 2));
+                coreGroup.position.set(0, 0, -1.2);
+                coreGroup.scale.set(s, s, s);
+            };
+            updateMoonLayoutPosition();
+
+            // Esfera principal de la Luna Llena de alta geometría
+            const moonGeo = new THREE.SphereGeometry(moonRadius, 96, 96);
+            const moonMat = new THREE.MeshStandardMaterial({
+                map: moonTexture,
+                bumpMap: moonBumpMap,
+                bumpScale: 0.095,
+                roughness: 0.88,
+                metalness: 0.02,
+                emissive: 0x334155,
+                emissiveIntensity: 0.32
+            });
+            const moonMesh = new THREE.Mesh(moonGeo, moonMat);
+            moonMesh.rotation.y = -0.6;
+            coreGroup.add(moonMesh);
+
+            // Corona luminosa realista mediante sprite radial suave
+            const glowCanvas = document.createElement('canvas');
+            glowCanvas.width = 512;
+            glowCanvas.height = 512;
+            const gctx = glowCanvas.getContext('2d');
+            const gGrad = gctx.createRadialGradient(256, 256, 92, 256, 256, 256);
+            gGrad.addColorStop(0, 'rgba(248, 250, 252, 0.78)');
+            gGrad.addColorStop(0.32, 'rgba(186, 230, 253, 0.38)');
+            gGrad.addColorStop(0.65, 'rgba(59, 130, 246, 0.14)');
+            gGrad.addColorStop(1, 'rgba(2, 6, 23, 0)');
+            gctx.fillStyle = gGrad;
+            gctx.fillRect(0, 0, 512, 512);
+            const glowTex = new THREE.CanvasTexture(glowCanvas);
+            const coronaSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: glowTex,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            }));
+            coronaSprite.scale.set(9.8, 9.8, 1);
+            coreGroup.add(coronaSprite);
+
+            // Campo profundo de estrellas con distintos brillos
+            const particlesGeo = new THREE.BufferGeometry();
+            const count = 950;
+            const positions = new Float32Array(count * 3);
+            for (let i = 0; i < count * 3; i += 3) {
+                positions[i] = (Math.random() - 0.5) * 34;
+                positions[i + 1] = (Math.random() - 0.5) * 24;
+                positions[i + 2] = -4 - Math.random() * 18;
+            }
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const particlesMat = new THREE.PointsMaterial({ color: 0xf8fafc, size: 0.06, transparent: true, opacity: 0.92 });
+            const particles = new THREE.Points(particlesGeo, particlesMat);
+            scene.add(particles);
+
+            // Lluvia de estrellas fugaces con estela luminosa
+            const shootingStars = [];
+            const shootingStarCount = 18;
+            const spawnShootingStar = (starObj, initial = false) => {
+                starObj.x = (Math.random() * 24) - 8;
+                starObj.y = 6.5 + Math.random() * 8 + (initial ? Math.random() * 10 : 0);
+                starObj.z = -1.5 - Math.random() * 8;
+                starObj.speed = 0.16 + Math.random() * 0.22;
+                starObj.length = 1.6 + Math.random() * 2.2;
+                starObj.delay = initial ? Math.floor(Math.random() * 140) : Math.floor(Math.random() * 90);
+            };
+
+            for (let i = 0; i < shootingStarCount; i++) {
+                const lineGeo = new THREE.BufferGeometry();
+                const linePositions = new Float32Array(6);
+                lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+                const lineMat = new THREE.LineBasicMaterial({
+                    color: i % 3 === 0 ? 0xbae6fd : 0xffffff,
+                    transparent: true,
+                    opacity: 0.9
+                });
+                const line = new THREE.Line(lineGeo, lineMat);
+
+                const headGeo = new THREE.SphereGeometry(0.042, 8, 8);
+                const headMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95 });
+                const head = new THREE.Mesh(headGeo, headMat);
+
+                scene.add(line);
+                scene.add(head);
+
+                const starObj = { line, head, x: 0, y: 0, z: 0, speed: 0.2, length: 2, delay: 0 };
+                spawnShootingStar(starObj, true);
+                shootingStars.push(starObj);
+            }
+
+            // Iluminación de Luna Llena realista
+            const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.55);
+            sunLight.position.set(-4.5, 3.5, 9.5);
+            scene.add(sunLight);
+
+            const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
+            rimLight.position.set(6, -3, -3);
+            scene.add(rimLight);
+
+            const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.82);
+            scene.add(ambientLight);
+
+            let targetMouseX = 0;
+            let targetMouseY = 0;
+            window.addEventListener('mousemove', (e) => {
+                targetMouseX = (e.clientX / window.innerWidth - 0.5) * 0.35;
+                targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.25;
+            });
+
+            function animate3d() {
+                bubu3dAnimId = requestAnimationFrame(animate3d);
+                const overlayEl = document.getElementById('bubu3dLoginOverlay');
+                if (!overlayEl || overlayEl.classList.contains('hidden')) return;
+                const t = Date.now() * 0.002;
+                const speed = bubu3dBootBoost ? 0.011 : 0.0024;
+                moonMesh.rotation.y += speed;
+
+                // Actualizar lluvia de estrellas fugaces en diagonal
+                const dirX = -0.78;
+                const dirY = -0.62;
+                shootingStars.forEach(s => {
+                    if (s.delay > 0) {
+                        s.delay--;
+                        s.line.visible = false;
+                        s.head.visible = false;
+                        return;
+                    }
+                    s.line.visible = true;
+                    s.head.visible = true;
+                    const mult = bubu3dBootBoost ? 1.7 : 1.0;
+                    s.x += dirX * s.speed * mult;
+                    s.y += dirY * s.speed * mult;
+
+                    const posArr = s.line.geometry.attributes.position.array;
+                    posArr[0] = s.x;
+                    posArr[1] = s.y;
+                    posArr[2] = s.z;
+                    posArr[3] = s.x - dirX * s.length;
+                    posArr[4] = s.y - dirY * s.length;
+                    posArr[5] = s.z;
+                    s.line.geometry.attributes.position.needsUpdate = true;
+                    s.head.position.set(s.x, s.y, s.z);
+
+                    if (s.y < -8.5 || s.x < -16) {
+                        spawnShootingStar(s, false);
+                    }
+                });
+
+                coreGroup.rotation.x += (targetMouseY - coreGroup.rotation.x) * 0.04;
+                coreGroup.rotation.y += (targetMouseX - coreGroup.rotation.y) * 0.04;
+                const pulse = 9.8 + Math.sin(t) * 0.35 + (bubu3dBootBoost ? 0.55 : 0);
+                coronaSprite.scale.set(pulse, pulse, 1);
+                particles.rotation.y += 0.00045;
+                renderer.render(scene, camera);
+            }
+            animate3d();
+
+            window.addEventListener('resize', () => {
+                const overlayEl = document.getElementById('bubu3dLoginOverlay');
+                if (!canvas || !overlayEl || overlayEl.classList.contains('hidden')) return;
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                updateMoonLayoutPosition();
+            });
+        }
+
+        function base64ToArrayBufferPcm(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcm16ToWavBlob(pcm16, sampleRate = 24000) {
+            const numChannels = 1;
+            const bytesPerSample = 2;
+            const blockAlign = numChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+            const dataSize = pcm16.length * bytesPerSample;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            const writeStr = (offset, str) => {
+                for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+            };
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + dataSize, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, dataSize, true);
+
+            let offset = 44;
+            for (let i = 0; i < pcm16.length; i++, offset += 2) {
+                view.setInt16(offset, pcm16[i], true);
+            }
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        async function fetchJarvisTtsAudioUrl() {
+            if (window.__cachedJarvisVoiceUrl) return window.__cachedJarvisVoiceUrl;
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            const promptText = "Di en español de México con una voz masculina gruesa, elegante y con fluidez y ritmo normal: Bienvenido al sistema.";
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Algenib" }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+            try {
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) return null;
+                const data = await res.json();
+                const inlineData = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+                if (!inlineData?.data) return null;
+                const mime = inlineData.mimeType || '';
+                const rateMatch = mime.match(/rate=(\d+)/);
+                const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+                const pcmBuffer = base64ToArrayBufferPcm(inlineData.data);
+                const pcm16 = new Int16Array(pcmBuffer);
+                const wavBlob = pcm16ToWavBlob(pcm16, sampleRate);
+                window.__cachedJarvisVoiceUrl = URL.createObjectURL(wavBlob);
+                return window.__cachedJarvisVoiceUrl;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function playJarvisWelcomeSound(totalDurationMs = 6000) {
+            try {
+                // 1. Secuencia sonora de barra cargando durante 6 segundos con Tone.js
+                if (typeof Tone !== 'undefined') {
+                    Tone.start().then(() => {
+                        const now = Tone.now();
+                        const padSynth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.04, decay: 0.3, sustain: 0.18, release: 0.65 }
+                        }).toDestination();
+                        padSynth.volume.value = -9;
+                        padSynth.triggerAttackRelease(['D3', 'A3'], '8n', now);
+                        padSynth.triggerAttackRelease(['E3', 'B3', 'F#4'], '4n', now + 0.16);
+
+                        const barSynth = new Tone.Synth({
+                            oscillator: { type: 'sine' },
+                            envelope: { attack: 0.01, decay: 0.08, sustain: 0.02, release: 0.08 }
+                        }).toDestination();
+                        barSynth.volume.value = -16;
+
+                        const totalTicks = 24;
+                        for (let i = 0; i < totalTicks; i++) {
+                            const tickTime = now + 0.22 + (i * 0.23);
+                            const freq = 330 + (i * 18);
+                            barSynth.triggerAttackRelease(freq, 0.045, tickTime);
+                        }
+                        padSynth.triggerAttackRelease(['A3', 'E4', 'A4'], '4n', now + 5.75);
+                    }).catch(() => {});
+                }
+
+                // 2. Voz gruesa y elegante diciendo "Bienvenido al sistema" con fluidez normal
+                const startTimestamp = performance.now();
+                fetchJarvisTtsAudioUrl().then(audioUrl => {
+                    if (audioUrl) {
+                        if (window.__activeJarvisAudio) {
+                            window.__activeJarvisAudio.pause();
+                            window.__activeJarvisAudio.currentTime = 0;
+                        }
+                        const audio = new Audio(audioUrl);
+                        audio.volume = 1.0;
+                        audio.playbackRate = 1.0;
+                        window.__activeJarvisAudio = audio;
+                        const elapsed = performance.now() - startTimestamp;
+                        if (elapsed < totalDurationMs - 300) {
+                            audio.play().catch(() => {});
+                        }
+                    } else if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                        const utter = new SpeechSynthesisUtterance('Bienvenido al sistema.');
+                        utter.lang = 'es-MX';
+                        utter.pitch = 0.68;
+                        utter.rate = 0.96;
+                        const voices = window.speechSynthesis.getVoices() || [];
+                        const mxVoice = voices.find(v => /es-MX|es-419|es-US/i.test(v.lang) && /jorge|raul|alonso|carlos|male|hombre/i.test(v.name))
+                            || voices.find(v => /es-MX|es-419|es-US|es/i.test(v.lang));
+                        if (mxVoice) utter.voice = mxVoice;
+                        window.speechSynthesis.speak(utter);
+                    }
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
+        function start3dLoginSequence() {
+            const inp = document.getElementById('inpOverlayLoginCode');
+            const errEl = document.getElementById('overlayLoginErrorMsg');
+            const code = (inp?.value || '').trim();
+            const found = (appState.profiles || []).find(p => String(p.code).trim() === code);
+            if (!found) {
+                errEl?.classList.remove('hidden');
+                inp?.focus();
+                return;
+            }
+            errEl?.classList.add('hidden');
+            document.getElementById('bubuLoginFormBox')?.classList.add('hidden');
+            document.getElementById('bubuLoginLoadingBox')?.classList.remove('hidden');
+
+            const totalDurationMs = 6000;
+            playJarvisWelcomeSound(totalDurationMs);
+            bubu3dBootBoost = true;
+
+            const statusEl = document.getElementById('bubuLoadingStatusText');
+            const percentEl = document.getElementById('bubuLoadingPercentText');
+            const barEl = document.getElementById('bubuLoadingProgressBar');
+            const welcomeEl = document.getElementById('bubuLoadingUserWelcome');
+            if (welcomeEl) welcomeEl.textContent = `Bienvenido al sistema, ${found.name} (${found.roleLabel || 'Usuario'})`;
+
+            const startTime = performance.now();
+            const steps = [
+                { p: 0, text: 'Iniciando SISTEMA BUBU 1.1...' },
+                { p: 25, text: 'Verificando credenciales y permisos...' },
+                { p: 55, text: 'Cargando plantillas y catálogos...' },
+                { p: 82, text: 'Sincronizando espacio de trabajo...' },
+                { p: 100, text: 'Acceso concedido.' }
+            ];
+
+            const tick = (now) => {
+                const elapsed = now - startTime;
+                const progress = Math.min(100, (elapsed / totalDurationMs) * 100);
+                const pctInt = Math.floor(progress);
+                if (barEl) barEl.style.width = `${progress.toFixed(1)}%`;
+                if (percentEl) percentEl.textContent = `${pctInt}%`;
+                if (statusEl) {
+                    const currentStep = [...steps].reverse().find(s => pctInt >= s.p) || steps[0];
+                    statusEl.textContent = currentStep.text;
+                }
+                if (progress < 100) {
+                    requestAnimationFrame(tick);
+                } else {
+                    bubu3dBootBoost = false;
+                    completeUserLoginSession(found);
+                }
+            };
+            requestAnimationFrame(tick);
+        }
+
+        function completeUserLoginSession(profile) {
+            appState.activeSession = profile;
+            const roleBadge = document.getElementById('headerActiveRoleBadge');
+            if (roleBadge) {
+                roleBadge.textContent = `${profile.name} · ${profile.roleLabel || (profile.isAdmin ? 'Administrador' : 'Operador')}`;
+            }
+            const inpInline = document.getElementById('inpInlineLoginCode');
+            const inpOverlay = document.getElementById('inpOverlayLoginCode');
+            if (inpInline) inpInline.value = '';
+            if (inpOverlay) inpOverlay.value = '';
+            setWorkspaceLockedVisualState(false);
+            applyActiveUserPermissions(profile);
+            switchMainWorkspaceTab('generador');
+            setPreviewZoomMode(currentPreviewZoomMode);
+            showToast(`Sesión iniciada: ${profile.name}`);
+        }
+
         function unlockProfileFromInlineBar() {
-            const code = (document.getElementById('inpInlineLoginCode')?.value || '').trim();
+            const inp = document.getElementById('inpInlineLoginCode');
+            const code = (inp?.value || '').trim();
             const found = (appState.profiles || []).find(p => String(p.code).trim() === code);
             if (!found) {
                 showToast('Código de acceso incorrecto.');
+                inp?.focus();
                 return;
             }
-            appState.activeSession = found;
-            const badge = document.getElementById('headerActiveRoleBadge');
-            if (badge) badge.textContent = `${found.name} · ${found.roleLabel || (found.isAdmin ? 'Administrador' : 'Operador')}`;
-            setWorkspaceLockedVisualState(false);
-            document.querySelectorAll('#workspaceTabGenerador input, #workspaceTabGenerador select, #workspaceTabGenerador textarea, #workspaceTabGenerador button, #workspaceTabAdmin input, #workspaceTabAdmin select, #workspaceTabAdmin textarea, #workspaceTabAdmin button').forEach(el => {
-                el.disabled = false;
-            });
-            applyActiveUserPermissions(found);
-            switchMainWorkspaceTab('generador');
-            showToast(`Bienvenido(a), ${found.name}.`);
+            completeUserLoginSession(found);
         }
 
-        function lockWorkspaceSession(silent = false) {
+        function lockWorkspaceSession() {
             appState.activeSession = null;
-            const badge = document.getElementById('headerActiveRoleBadge');
-            if (badge) badge.textContent = 'Sesión Bloqueada';
-            const inpCode = document.getElementById('inpInlineLoginCode');
-            if (inpCode) inpCode.value = '';
+            bubu3dBootBoost = false;
             setWorkspaceLockedVisualState(true);
-            if (!silent) showToast('Sesión bloqueada.');
+            showToast('Sesión bloqueada.');
         }
 
         function switchMainWorkspaceTab(tab) {
@@ -3120,49 +3719,46 @@
             const tabAdm = document.getElementById('workspaceTabAdmin');
             const btnGen = document.getElementById('tabBtnGenerador');
             const btnAdm = document.getElementById('tabBtnAdminPanel');
-            const isAdminTab = tab === 'admin';
-            if (tabGen) tabGen.style.display = isAdminTab ? 'none' : 'flex';
-            if (tabAdm) {
-                tabAdm.style.display = isAdminTab ? 'block' : 'none';
-                tabAdm.classList.toggle('hidden', !isAdminTab);
-            }
-            if (btnGen) {
-                btnGen.className = !isAdminTab
-                    ? 'px-3.5 py-1.5 rounded-lg bg-white text-blue-950 text-xs font-extrabold shadow-sm transition'
-                    : 'px-3.5 py-1.5 rounded-lg text-blue-100 hover:bg-blue-800/70 text-xs font-bold transition';
-            }
-            if (btnAdm) {
-                btnAdm.className = isAdminTab
-                    ? 'px-3.5 py-1.5 rounded-lg bg-white text-blue-950 text-xs font-extrabold shadow-sm transition'
-                    : 'px-3.5 py-1.5 rounded-lg text-blue-100 hover:bg-blue-800/70 text-xs font-bold transition';
-            }
-            if (isAdminTab) {
-                switchAdminSubTab('constancias');
+            if (tab === 'admin') {
+                if (tabGen) tabGen.style.display = 'none';
+                if (tabAdm) {
+                    tabAdm.classList.remove('hidden');
+                    tabAdm.style.display = 'block';
+                }
+                if (btnGen) btnGen.className = 'px-3.5 py-1.5 rounded-lg text-blue-100 hover:bg-blue-800/70 text-xs font-bold transition';
+                if (btnAdm) btnAdm.className = 'px-3.5 py-1.5 rounded-lg bg-white text-blue-950 text-xs font-extrabold shadow-sm transition';
+                loadAdminTemplateEditor();
+                renderAdminMajorsList();
+                renderAdminPeriodsList();
+                renderProfilesManagerList();
+                renderPermissionsMatrixUI();
+            } else {
+                if (tabAdm) {
+                    tabAdm.style.display = 'none';
+                    tabAdm.classList.add('hidden');
+                }
+                if (tabGen) tabGen.style.display = 'flex';
+                if (btnGen) btnGen.className = 'px-3.5 py-1.5 rounded-lg bg-white text-blue-950 text-xs font-extrabold shadow-sm transition';
+                if (btnAdm) btnAdm.className = 'px-3.5 py-1.5 rounded-lg text-blue-100 hover:bg-blue-800/70 text-xs font-bold transition';
+                setPreviewZoomMode(currentPreviewZoomMode);
             }
         }
 
-        function switchAdminSubTab(sub) {
+        function switchAdminSubTab(subTab) {
             document.querySelectorAll('.admin-subtab-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById(`adminSubTab_${sub}`)?.classList.remove('hidden');
+            document.getElementById(`adminSubTab_${subTab}`)?.classList.remove('hidden');
             document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
-                const active = btn.getAttribute('data-admin-subtab') === sub;
+                const active = btn.getAttribute('data-admin-subtab') === subTab;
                 btn.className = active
                     ? 'admin-subtab-btn px-4 py-2 rounded-xl bg-white text-slate-950 text-xs font-extrabold shadow transition'
                     : 'admin-subtab-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs font-bold transition';
             });
-            if (sub === 'constancias') loadAdminTemplateEditor();
-            if (sub === 'licenciaturas') renderAdminMajorsList();
-            if (sub === 'periodos') renderAdminPeriodsList();
-            if (sub === 'usuarios') {
-                renderProfilesManagerList();
-                renderPermissionsMatrixUI();
-            }
         }
 
-        // MODALES: BASE DE ALUMNOS (EXCEL) Y PERIODOS
+        // MODALES: BASE DE ALUMNOS, PERIODOS E HISTORIAL
         function openDatabaseVaultModal() {
-            document.getElementById('databaseVaultModal')?.classList.remove('hidden');
             renderStudentsVaultList();
+            document.getElementById('databaseVaultModal')?.classList.remove('hidden');
         }
 
         function closeDatabaseVaultModal() {
@@ -3173,281 +3769,186 @@
             const box = document.getElementById('studentsVaultList');
             if (!box) return;
             const list = appState.studentsVault || [];
-            if (!list.length) {
-                box.innerHTML = '<div class="p-4 text-center text-slate-500">No hay alumnos cargados. Selecciona un archivo Excel o CSV para importar.</div>';
-                return;
-            }
-            box.innerHTML = list.map((st, idx) => `
+            box.innerHTML = list.map((s, idx) => `
                 <div class="p-3 flex items-center justify-between gap-2 hover:bg-slate-50">
                     <div>
-                        <div class="font-extrabold text-slate-900">${escapeHtml(st.nombre || '')}</div>
-                        <div class="text-slate-500 font-mono">Matrícula: ${escapeHtml(st.matricula || '')} · CURP: ${escapeHtml(st.curp || '')} · ${escapeHtml(st.grado || '')}</div>
+                        <div class="font-extrabold text-slate-900">${escapeHtml(s.nombre)}</div>
+                        <div class="text-slate-500 font-mono">Mat: ${escapeHtml(s.matricula)} · CURP: ${escapeHtml(s.curp)} · ${escapeHtml(s.grado || '')}</div>
                     </div>
-                    <button type="button" onclick="selectStudentFromVault(${idx})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold transition">
-                        Usar Alumno
-                    </button>
-                </div>`).join('');
+                    <button type="button" onclick="selectStudentFromVault(${idx})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-bold">Seleccionar</button>
+                </div>`).join('') || '<div class="p-4 text-center text-slate-500">No hay alumnos cargados aún.</div>';
         }
 
         function selectStudentFromVault(idx) {
-            const st = (appState.studentsVault || [])[idx];
-            if (!st) return;
-            const setVal = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
-            setVal('inpNombre', String(st.nombre || '').toUpperCase());
-            setVal('inpMatricula', st.matricula || '');
-            setVal('inpCurp', String(st.curp || '').toUpperCase());
-            if (st.grado) {
-                const selG = document.getElementById('selPeriodoGradoCatalogo');
-                const inpG = document.getElementById('inpPeriodoGrado');
-                if (selG && inpG) {
-                    const hasOpt = Array.from(selG.options).some(o => o.value.toLowerCase() === String(st.grado).toLowerCase());
-                    if (hasOpt) {
-                        selG.value = Array.from(selG.options).find(o => o.value.toLowerCase() === String(st.grado).toLowerCase()).value;
-                        inpG.classList.add('hidden');
-                        inpG.value = selG.value;
-                    } else {
-                        selG.value = '__CUSTOM__';
-                        inpG.classList.remove('hidden');
-                        inpG.value = st.grado;
-                    }
-                }
-            }
-            autoDetectGenderFromStudentName(st.nombre || '');
-            markPanelFormDataDirty();
+            const s = (appState.studentsVault || [])[idx];
+            if (!s) return;
+            if (document.getElementById('inpNombre')) document.getElementById('inpNombre').value = s.nombre || '';
+            if (document.getElementById('inpMatricula')) document.getElementById('inpMatricula').value = s.matricula || '';
+            if (document.getElementById('inpCurp')) document.getElementById('inpCurp').value = s.curp || '';
+            if (s.grado && document.getElementById('inpPeriodoGrado')) document.getElementById('inpPeriodoGrado').value = s.grado;
+            autoDetectGenderFromStudentName(s.nombre || '');
             updateDocument(true);
             closeDatabaseVaultModal();
-            showToast(`Alumno ${st.nombre} cargado en la constancia.`);
+            showToast(`Alumno ${s.nombre} cargado.`);
         }
 
         function importStudentsExcel(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            if (typeof XLSX === 'undefined') {
-                showToast('Librería Excel no disponible en este momento.');
-                return;
-            }
+            const file = event.target?.files?.[0];
+            if (!file || typeof XLSX === 'undefined') return;
             const reader = new FileReader();
-            reader.onload = e => {
+            reader.onload = (e) => {
                 try {
-                    const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                    const wb = XLSX.read(e.target.result, { type: 'binary' });
                     const sheet = wb.Sheets[wb.SheetNames[0]];
                     const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-                    const mapped = rows.map(r => {
-                        const keys = Object.keys(r);
-                        const findCol = (pats) => {
-                            const k = keys.find(key => pats.some(p => key.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(p)));
-                            return k ? String(r[k]).trim() : '';
-                        };
-                        return {
-                            nombre: findCol(['nombre', 'alumno', 'estudiante']).toUpperCase(),
-                            matricula: findCol(['matricula', 'control', 'id']),
-                            curp: findCol(['curp']).toUpperCase(),
-                            grado: findCol(['grado', 'semestre', 'cuatrimestre'])
-                        };
-                    }).filter(item => item.nombre);
-                    if (!mapped.length) {
-                        showToast('No se encontraron registros válidos en el archivo.');
-                        return;
+                    const imported = rows.map(r => ({
+                        nombre: String(r.NOMBRE || r.Nombre || r.ALUMNO || r.Alumno || '').trim().toUpperCase(),
+                        matricula: String(r.MATRICULA || r.Matricula || r['MATRÍCULA'] || '').trim(),
+                        curp: String(r.CURP || r.Curp || '').trim().toUpperCase(),
+                        grado: String(r.GRADO || r.Grado || r.SEMESTRE || '').trim()
+                    })).filter(x => x.nombre);
+                    if (imported.length) {
+                        appState.studentsVault = imported;
+                        renderStudentsVaultList();
+                        persistBaseState(false);
+                        showToast(`${imported.length} alumnos importados desde Excel.`);
                     }
-                    appState.studentsVault = mapped;
-                    renderStudentsVaultList();
-                    persistBaseState(false);
-                    showToast(`Se importaron ${mapped.length} alumnos correctamente.`);
                 } catch (err) {
-                    showToast('No se pudo leer el archivo Excel.');
+                    showToast('Error al leer el archivo Excel.');
                 }
             };
-            reader.readAsArrayBuffer(file);
+            reader.readAsBinaryString(file);
         }
 
         function openPeriodsModal() {
-            document.getElementById('periodsModal')?.classList.remove('hidden');
             renderPeriodsModalList();
+            document.getElementById('periodsModal')?.classList.remove('hidden');
+        }
+
+        function closePeriodsModal() {
+            document.getElementById('periodsModal')?.classList.add('hidden');
         }
 
         function renderPeriodsModalList() {
             const box = document.getElementById('periodsModalList');
             if (!box) return;
             box.innerHTML = (appState.periods || []).map((p, idx) => `
-                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs">
+                <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2 text-xs">
                     <div>
                         <div class="font-extrabold text-slate-900">${escapeHtml(p.name)}</div>
-                        <div class="text-slate-600">${escapeHtml(p.dates)}</div>
+                        <div class="text-slate-500">${escapeHtml(p.dates)}</div>
                     </div>
-                    <button type="button" onclick="selectPeriodFromModal(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-950 text-white font-extrabold">
-                        Aplicar
-                    </button>
-                </div>`).join('') || '<div class="text-xs text-slate-500 text-center py-3">Sin periodos registrados.</div>';
+                    <button type="button" onclick="applyPeriodFromModal(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-950 text-white font-bold">Aplicar</button>
+                </div>`).join('');
         }
 
-        function selectPeriodFromModal(idx) {
+        function applyPeriodFromModal(idx) {
             const sel = document.getElementById('selPeriodoCatalogo');
             if (sel) {
                 sel.value = String(idx);
                 syncAcademicPeriodInputFromSelect();
-                markPanelFormDataDirty();
                 updateDocument(true);
             }
             closePeriodsModal();
         }
 
-        function closePeriodsModal() { document.getElementById('periodsModal')?.classList.add('hidden'); }
         function saveCustomAcademicPeriod() {
             const name = (document.getElementById('newAcademicPeriodNameInput')?.value || '').trim();
             const dates = (document.getElementById('newAcademicPeriodInput')?.value || '').trim();
             const vacation = (document.getElementById('newAcademicPeriodVacationInput')?.value || '').trim();
             if (!name || !dates) return;
             appState.periods.push({ id: 'per_' + Date.now(), name, dates, vacation });
-            document.getElementById('newAcademicPeriodNameInput').value = '';
-            document.getElementById('newAcademicPeriodInput').value = '';
-            document.getElementById('newAcademicPeriodVacationInput').value = '';
             populatePeriodsSelect();
-            renderPeriodsModalList();
+            const idx = appState.periods.length - 1;
+            applyPeriodFromModal(idx);
             persistBaseState(true);
-            closePeriodsModal();
-        }
-
-        // ACCIONES MAESTRAS DEL PANEL ADMINISTRATIVO
-        function applyCustomVersionAndLinkLogin(btnEl = null) {
-            const val = Number(document.getElementById('inpTargetVersionNumber')?.value || 0);
-            if (!val || val < 1) {
-                showToast('Ingresa un número de versión válido.');
-                return;
-            }
-            commitSourceCodeAndAutoDeploy(`Versión v${val}.0`, btnEl, val);
-        }
-
-        function commitAndPublishAllAdminChanges(btnEl = null) {
-            commitSourceCodeAndAutoDeploy('Todos los cambios administrativos', btnEl);
-        }
-
-        function saveSectionToSourceCodeAndSync(sectionName, btnEl = null) {
-            populateMajorsSelect();
-            populatePeriodsSelect();
-            commitSourceCodeAndAutoDeploy(sectionName, btnEl);
         }
 
         function openHistoryModal() {
-            document.getElementById('historyModal')?.classList.remove('hidden');
             const box = document.getElementById('historyListContainer');
-            if (!box) return;
-            box.innerHTML = (appState.history || []).map(h => `
-                <div class="py-2.5 flex items-center justify-between gap-2">
-                    <div>
-                        <div class="font-extrabold text-slate-900">${escapeHtml(h.folio)} · ${escapeHtml(h.student)}</div>
-                        <div class="text-slate-500">${escapeHtml(h.type)} · Matrícula: ${escapeHtml(h.matricula)} · ${escapeHtml(h.date)}</div>
-                    </div>
-                    <span class="px-2 py-0.5 rounded bg-slate-100 font-mono text-[10px] font-bold">${escapeHtml(h.elaboratedBy || '')}</span>
-                </div>`).join('') || '<div class="p-4 text-center text-slate-500">Sin registros en el historial.</div>';
+            if (box) {
+                box.innerHTML = (appState.history || []).map(h => `
+                    <div class="py-3 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="font-extrabold text-slate-900">${escapeHtml(h.folio)} · ${escapeHtml(h.student)}</div>
+                            <div class="text-slate-500">${escapeHtml(h.type)} · ${escapeHtml(h.licenciatura)} · ${escapeHtml(h.date)}</div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px]">${escapeHtml(h.elaboratedBy || '')}</span>
+                    </div>`).join('') || '<div class="py-6 text-center text-slate-500">Aún no hay constancias en el historial.</div>';
+            }
+            document.getElementById('historyModal')?.classList.remove('hidden');
         }
-        function closeHistoryModal() { document.getElementById('historyModal')?.classList.add('hidden'); }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal')?.classList.add('hidden');
+        }
+
         function exportHistoryToExcel() {
-            if (typeof XLSX === 'undefined') return;
-            const ws = XLSX.utils.json_to_sheet(appState.history || []);
+            if (typeof XLSX === 'undefined' || !(appState.history || []).length) return;
+            const ws = XLSX.utils.json_to_sheet(appState.history);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'Historial');
-            XLSX.writeFile(wb, 'Historial_Constancias_UAMP.xlsx');
+            XLSX.writeFile(wb, 'Historial_Constancias_BUBU.xlsx');
         }
 
-        // GITHUB Y EXPORTACIÓN
-        function getGithubPipelineConfig() {
-            return {
-                owner: (document.getElementById('inpGithubOwner')?.value || appState.githubConfig?.owner || '').trim(),
-                repo: (document.getElementById('inpGithubRepo')?.value || appState.githubConfig?.repo || '').trim(),
-                branch: (document.getElementById('selGithubBranch')?.value || appState.githubConfig?.branch || 'main').trim(),
-                filePath: (document.getElementById('inpGithubFilePath')?.value || appState.githubConfig?.filePath || 'index.html').trim(),
-                token: (document.getElementById('inpGithubToken')?.value || appState.githubConfig?.token || '').trim()
-            };
-        }
-
-        function saveGithubInputsToState() {
-            const cfg = getGithubPipelineConfig();
-            appState.githubConfig = { ...cfg };
-            if (cfg.token) localStorage.setItem(ADMIN_GITHUB_TOKEN_KEY, cfg.token);
-        }
-
-        function onGithubTokenAutoConnect() { saveGithubInputsToState(); }
-        function toggleGithubTokenVisibility() {
-            const inp = document.getElementById('inpGithubToken');
-            if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
-        }
-        function openGithubTokenGeneratorAndAutoLink() {
-            window.open('https://github.com/settings/tokens/new?scopes=repo&description=SistemaBUBU', '_blank');
-        }
-        function saveAndVerifyGithubToken(btnEl) {
-            saveGithubInputsToState();
-            runAutomatedGithubPipeline(btnEl, false);
-        }
-
-        async function runAutomatedGithubPipeline(btnEl = null, shouldPush = false) {
-            saveGithubInputsToState();
-            const cfg = getGithubPipelineConfig();
-            const logEl = document.getElementById('githubPipelineLog');
-            if (!cfg.owner || !cfg.repo || !cfg.token) {
-                if (logEl) logEl.textContent = 'Configura propietario, repositorio y token de GitHub para publicar.';
-                showToast(`Guardado localmente en versión v${appState.version || 1}.0.`);
-                return;
-            }
-            try {
-                const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.filePath}`;
-                const headers = { Authorization: `token ${cfg.token}`, Accept: 'application/vnd.github.v3+json' };
-                const resGet = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
-                const dataGet = resGet.ok ? await resGet.json() : null;
-                if (!shouldPush) {
-                    if (logEl) logEl.textContent = resGet.ok ? `Conexión verificada (${cfg.owner}/${cfg.repo}).` : `Error HTTP ${resGet.status}`;
-                    showToast(resGet.ok ? 'Repositorio GitHub verificado.' : 'No se pudo verificar el repositorio.');
-                    return;
-                }
-                injectEmbeddedStateIntoCurrentDomScript();
-                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const encoded = btoa(unescape(encodeURIComponent(fullHtml)));
-                const resPut = await fetch(apiUrl, {
-                    method: 'PUT',
-                    headers: { ...headers, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        message: `Actualización Sistema BUBU v${appState.version}.0`,
-                        content: encoded,
-                        branch: cfg.branch,
-                        sha: dataGet?.sha
-                    })
-                });
-                if (resPut.ok) {
-                    if (logEl) logEl.textContent = `Publicado correctamente en GitHub (v${appState.version}.0).`;
-                    showToast(`Publicado en GitHub (v${appState.version}.0).`);
-                } else {
-                    if (logEl) logEl.textContent = `Error al publicar en GitHub: HTTP ${resPut.status}`;
-                }
-            } catch (err) {
-                if (logEl) logEl.textContent = `Error de red GitHub: ${err.message}`;
+        // VERSIONADO, RESPALDO Y GITHUB
+        function applyCustomVersionAndLinkLogin(btnEl = null) {
+            const val = Number(document.getElementById('inpTargetVersionNumber')?.value || 1);
+            if (val >= 1) {
+                appState.version = Math.floor(val);
+                syncLoginUIWithActiveVersion();
+                persistBaseState(true);
             }
         }
 
-        function syncGlobalLiveState() {
-            persistBaseState(true);
+        function commitAndPublishAllAdminChanges(btnEl = null) {
+            appState.version = (Number(appState.version) || 1) + 1;
+            syncLoginUIWithActiveVersion();
+            commitSourceCodeAndAutoDeploy(`Versión v${appState.version}.0`, btnEl);
+        }
+
+        function saveSectionToSourceCodeAndSync(sectionName, btnEl = null) {
+            commitSourceCodeAndAutoDeploy(sectionName, btnEl);
+        }
+
+        function commitSourceCodeAndAutoDeploy(label = 'Cambios', btnEl = null) {
+            persistBaseState(false);
+            syncLoginUIWithActiveVersion();
+            showToast(`${label} guardado en versión v${appState.version}.0.`);
         }
 
         function downloadSelfContainedPageWithData() {
             injectEmbeddedStateIntoCurrentDomScript();
-            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `Sistema_BUBU_v${appState.version || 1}.html`;
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
             a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
         }
 
         function exportFullSystemBackupJson() {
-            const blob = new Blob([JSON.stringify(buildCleanSerializableStateForSourceCode(), null, 2)], { type: 'application/json' });
+            const dataStr = JSON.stringify(buildCleanSerializableStateForSourceCode(), null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `Respaldo_BUBU_v${appState.version || 1}.json`;
+            a.href = url;
+            a.download = `Respaldo_Sistema_BUBU_v${appState.version || 1}.json`;
+            document.body.appendChild(a);
             a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
         }
 
         function importSystemBackupFile(event) {
-            const file = event.target.files?.[0];
+            const file = event.target?.files?.[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = e => {
+            reader.onload = (e) => {
                 try {
                     const parsed = JSON.parse(e.target.result);
                     appState = { ...appState, ...parsed };
@@ -3460,56 +3961,60 @@
             reader.readAsText(file);
         }
 
-        async function commitSourceCodeAndAutoDeploy(sectionLabel = 'Cambios', btnEl = null, forcedVersion = null) {
-            if (isCommittingToSource) return;
-            isCommittingToSource = true;
+        function onGithubTokenAutoConnect() {
+            const tok = (document.getElementById('inpGithubToken')?.value || '').trim();
+            appState.githubConfig.token = tok;
+            if (tok) localStorage.setItem(ADMIN_GITHUB_TOKEN_KEY, tok);
+        }
+
+        function toggleGithubTokenVisibility() {
+            const inp = document.getElementById('inpGithubToken');
+            if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+        }
+
+        function openGithubTokenGeneratorAndAutoLink() {
+            window.open('https://github.com/settings/tokens/new?scopes=repo&description=SISTEMA_BUBU_1_1', '_blank');
+        }
+
+        async function saveAndVerifyGithubToken() {
+            onGithubTokenAutoConnect();
+            const logEl = document.getElementById('githubPipelineLog');
+            const owner = (document.getElementById('inpGithubOwner')?.value || '').trim();
+            const repo = (document.getElementById('inpGithubRepo')?.value || '').trim();
+            const token = appState.githubConfig.token;
+            if (!owner || !repo || !token) {
+                if (logEl) logEl.textContent = 'Completa propietario, repositorio y token PAT para verificar.';
+                return;
+            }
             try {
-                appState.version = forcedVersion ? Number(forcedVersion) : (Number(appState.version || 1) + 1);
-                persistBaseState(false);
-                syncLoginUIWithActiveVersion();
-                const cfg = getGithubPipelineConfig();
-                if (cfg.token && cfg.owner && cfg.repo) {
-                    await runAutomatedGithubPipeline(btnEl, true);
-                } else {
-                    showToast(`${sectionLabel} guardado correctamente (v${appState.version}.0).`);
+                const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+                    headers: { Authorization: `token ${token}` }
+                });
+                if (logEl) {
+                    logEl.textContent = res.ok
+                        ? `✓ Conexión verificada con ${owner}/${repo}.`
+                        : `Error al verificar repositorio (HTTP ${res.status}).`;
                 }
-            } finally {
-                isCommittingToSource = false;
+            } catch (e) {
+                if (logEl) logEl.textContent = 'No se pudo conectar con la API de GitHub.';
             }
         }
 
-        // INICIALIZACIÓN DEL SISTEMA
-        window.addEventListener('DOMContentLoaded', () => {
+        function syncGlobalLiveState(manual = false) {
+            if (manual) showToast(`Sincronizado · Versión v${appState.version || 1}.0`);
+        }
+
+        window.onload = function () {
             loadInitialSystemState();
             populateMajorsSelect();
             populatePeriodsSelect();
             if (appState.formSnapshot) {
                 restoreSavedFormSnapshot(appState.formSnapshot);
             }
-            selectDocType(appState.currentDocType || 'calificaciones');
-            renderDynamicTableEditor();
-            if (appState.formSnapshot) {
-                restoreSavedFormSnapshot(appState.formSnapshot);
-            }
-            if (getCurrentHeaderVisibilityConfig().showFecha && (appState.currentDocType || 'calificaciones') !== 'resguardo' && (appState.currentDocType || 'calificaciones') !== 'kardex') {
-                setTodayExpeditionDate(true);
-            }
-            updateDocument(true);
             syncLoginUIWithActiveVersion();
-            lockWorkspaceSession(true);
-            setTimeout(() => {
-                setPreviewZoomMode('fitwidth');
-                document.getElementById('inpInlineLoginCode')?.focus();
-            }, 60);
-        });
-
-        window.addEventListener('beforeunload', () => {
-            try { persistBaseState(false); } catch (e) {}
-        });
-
-        window.addEventListener('resize', () => {
-            setPreviewZoomMode(currentPreviewZoomMode);
-        });
+            selectDocType(appState.currentDocType || 'estudios');
+            setWorkspaceLockedVisualState(true);
+            window.addEventListener('resize', () => setPreviewZoomMode(currentPreviewZoomMode));
+        };
     </script>
-</body>
-</html>
+</body></html>
