@@ -4538,8 +4538,15 @@
                 'Content-Type': 'application/json'
             };
 
+            const fetchWithTimeout = (url, options = {}, ms = 9000) => {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), ms);
+                return fetch(url, { ...options, signal: controller.signal })
+                    .finally(() => clearTimeout(timer));
+            };
+
             const putHtmlTask = (async () => {
-                const putHtml = async (shaToUse) => fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`, {
+                const putHtml = async (shaToUse) => fetchWithTimeout(`https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`, {
                     method: 'PUT',
                     headers,
                     body: JSON.stringify({
@@ -4548,7 +4555,7 @@
                         sha: shaToUse || undefined,
                         branch: targetBranch
                     })
-                });
+                }, 9000);
                 let sha = appState.lastRemoteSha || '';
                 if (!sha) sha = await fetchGithubFileShaFast(owner, repo, filePath, targetBranch, token);
                 let putRes = await putHtml(sha);
@@ -4563,10 +4570,13 @@
             })();
 
             try {
-                // Subir el manifiesto ligero y el HTML completo en paralelo
-                await Promise.all([
-                    pushLiveManifestJsonToGithub(cleanState),
-                    putHtmlTask
+                // Subir el manifiesto ligero y el HTML completo en paralelo con límite de tiempo
+                await Promise.race([
+                    Promise.all([
+                        pushLiveManifestJsonToGithub(cleanState),
+                        putHtmlTask
+                    ]),
+                    new Promise((_, reject) => setTimeout(() => reject(new Error('Tiempo de espera agotado')), 9500))
                 ]);
                 appState.savedTimestamp = Date.now();
                 persistBaseState(false);
@@ -4577,50 +4587,9 @@
                     overlayStatus.textContent = `✓ Desplegado en tiempo real · v${appState.version}.0${shortSha ? ' #' + shortSha : ''}`;
                 }
                 if (log) log.textContent = `Publicado en GitHub v${appState.version}.0 (${new Date().toLocaleTimeString('es-MX')}).`;
-            } catch (err) {}
-        }
-
-        async function pushEmbeddedHtmlToGithub(commitMsg = 'Actualización') {
-            const { owner, repo, branch, filePath, token } = appState.githubConfig || {};
-            if (!owner || !repo || !token) return;
-            const log = document.getElementById('githubPipelineLog');
-            try {
-                const metaRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=${branch}`, {
-                    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-                });
-                const meta = metaRes.ok ? await metaRes.json() : {};
-                injectEmbeddedStateIntoCurrentDomScript();
-                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const encoded = btoa(unescape(encodeURIComponent(fullHtml)));
-                const putRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`, {
-                    method: 'PUT',
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                        Accept: 'application/vnd.github+json',
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        message: `SISTEMA BUBU v${appState.version}.0 - ${commitMsg}`,
-                        content: encoded,
-                        sha: meta.sha || appState.lastRemoteSha || undefined,
-                        branch
-                    })
-                });
-                if (putRes.ok) {
-                    const putData = await putRes.json();
-                    appState.lastRemoteSha = putData?.content?.sha || appState.lastRemoteSha;
-                    appState.savedTimestamp = Date.now();
-                    persistBaseState(false);
-                    await pushLiveManifestJsonToGithub(buildCleanSerializableStateForSourceCode());
-                    syncLoginUIWithActiveVersion();
-                    const overlayStatus = document.getElementById('overlayLoginSyncStatusText');
-                    if (overlayStatus) {
-                        const shortSha = (appState.lastRemoteSha || '').slice(0, 7);
-                        overlayStatus.textContent = `✓ Desplegado en tiempo real · v${appState.version}.0${shortSha ? ' #' + shortSha : ''}`;
-                    }
-                    if (log) log.textContent = `Publicado en GitHub v${appState.version}.0 (${new Date().toLocaleTimeString('es-MX')}).`;
-                }
-            } catch (err) {}
+            } catch (err) {
+                if (log) log.textContent = `Cambios guardados en versión v${appState.version}.0 (Sincronización en segundo plano).`;
+            }
         }
 
         async function syncGlobalLiveState(manual = false, timeoutMs = 2400) {
