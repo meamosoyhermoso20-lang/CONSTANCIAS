@@ -1262,6 +1262,61 @@
                 <span class="text-xs font-bold text-blue-950">Cargar archivo Excel (.xlsx, .xls, .csv):</span>
                 <label class="px-3.5 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold cursor-pointer">
                     Seleccionar Archivo
+                    <input type="file" accept=".xlsx,.xls,.csv" onchange="importStudentsExcel(event)" class="hidden">
+                </label>
+            </div>
+            <div id="studentsVaultList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-80 overflow-y-auto text-xs"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: PERIODOS ESCOLARES -->
+    <div id="periodsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-xl w-full p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-extrabold text-slate-900">Catálogo de Periodos Escolares</h3>
+                <button type="button" onclick="closePeriodsModal()" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">✕</button>
+            </div>
+            <div class="grid grid-cols-1 gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                <input type="text" id="newAcademicPeriodNameInput" placeholder="Nombre del periodo (ej. Ciclo Escolar 2026-2027)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                <input type="text" id="newAcademicPeriodInput" placeholder="Fechas (ej. del 17 de agosto de 2026 al 15 de enero de 2027)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                <input type="text" id="newAcademicPeriodVacationInput" placeholder="Periodo vacacional (opcional)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                <button type="button" onclick="saveCustomAcademicPeriod()" class="px-3.5 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold">Guardar y Aplicar Periodo</button>
+            </div>
+            <div id="periodsModalList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: HISTORIAL DE CONSTANCIAS -->
+    <div id="historyModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-extrabold text-slate-900">Historial de Constancias Emitidas</h3>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="exportHistoryToExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Exportar Excel</button>
+                    <button type="button" onclick="closeHistoryModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">✕</button>
+                </div>
+            </div>
+            <div id="historyListContainer" class="divide-y divide-slate-100 max-h-96 overflow-y-auto text-xs"></div>
+        </div>
+    </div>
+
+    <script>
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function autoDetectGenderFromStudentName(fullName) {
+            const sel = document.getElementById('selGeneroAlumno');
+            if (!sel) return;
+            const clean = String(fullName || '').trim().toUpperCase();
+            if (!clean) return;
+            const tokens = clean.split(/\s+/);
+            const femNames = ['MARIA', 'MARÍA', 'ANA', 'SOFIA', 'SOFÍA', 'VALERIA', 'FERNANDA', 'DANIELA', 'PAOLA', 'KARLA', 'LAURA', 'ANDREA', 'GABRIELA', 'ALEJANDRA', 'DIANA', 'JESSICA', 'YESENIA', 'GUADALUPE', 'LUZ', 'ELENA', 'PATRICIA', 'MONICA', 'MÓNICA', 'CLAUDIA', 'VERONICA', 'VERÓNICA', 'GISELLE', 'SELENE', 'FABIOLA', 'LIZBETH', 'ARACELI', 'MARIANA', 'CAMILA', 'REGINA', 'NATALIA', 'XIMENA', 'ABRIL', 'ITZEL', 'CITLALI', 'ESTEFANIA', 'ESTEFANÍA', 'BRENDA', 'KARINA', 'ROCIO', 'ROCÍO', 'NORMA', 'SILVIA', 'ADRIANA', 'BEATRIZ', 'TERESA', 'ROSA', 'MARTHA', 'ALMA', 'YOLANDA', 'LETICIA', 'IRMA', 'LUCIA', 'LUCÍA', 'CECILIA', 'CRISTINA', 'REBECA', 'MIRIAM', 'NANCY', 'SONIA', 'SANDRA', 'ERIKA', 'PERLA', 'ESMERALDA', 'JULIETA', 'PAULINA', 'CAROLINA', 'FATIMA', 'FÁTIMA', 'MICHELLE', 'VANESSA', 'MELISSA', 'SARAI', 'SARAÍ', 'ABIGAIL'];
             const mascNames = ['ENRIQUE', 'JUAN', 'JOSE', 'JOSÉ', 'LUIS', 'CARLOS', 'MIGUEL', 'ANGEL', 'ÁNGEL', 'JESUS', 'JESÚS', 'ALEJANDRO', 'DANIEL', 'DAVID', 'JORGE', 'FERNANDO', 'RICARDO', 'EDUARDO', 'ROBERTO', 'FRANCISCO', 'ANTONIO', 'PEDRO', 'MANUEL', 'JAVIER', 'RAFAEL', 'ARTURO', 'SERGIO', 'OSCAR', 'ÓSCAR', 'RAUL', 'RAÚL', 'ALBERTO', 'MARIO', 'HECTOR', 'HÉCTOR', 'VICTOR', 'VÍCTOR', 'RUBEN', 'RUBÉN', 'CESAR', 'CÉSAR', 'OMAR', 'IVAN', 'IVÁN', 'EDGAR', 'DIEGO', 'ANDRES', 'ANDRÉS', 'PABLO', 'EMMANUEL', 'CHRISTIAN', 'CRISTIAN', 'JONATHAN', 'KEVIN', 'BRAYAN', 'BRANDON', 'ALAN', 'ERICK', 'ERIC', 'AXEL', 'GAEL', 'MATEO', 'SANTIAGO', 'SEBASTIAN', 'SEBASTIÁN', 'LEONARDO', 'EMILIANO', 'RODRIGO', 'GUSTAVO', 'GUILLERMO', 'ALFREDO', 'GERARDO', 'ARMANDO', 'SALVADOR', 'ERNESTO', 'MARCO', 'MARCOS', 'GABRIEL', 'SAMUEL', 'ISRAEL', 'MOISES', 'MOISÉS', 'ULISES', 'URIEL', 'SAUL', 'SAÚL', 'NOE', 'NOÉ', 'JOEL', 'ABEL', 'ADAN', 'ADÁN', 'HUGO', 'JAIME', 'MARTIN', 'MARTÍN', 'FELIPE', 'AGUSTIN', 'AGUSTÍN'];
             let detected = null;
             for (const t of tokens) {
@@ -2149,6 +2204,17 @@
 
             if (!vis.showFolio) tokens['{FOLIO}'] = '';
             if (!vis.showAsunto) {
+                html = html.replace(/<div>\s*<b>\s*Asunto:\s*<\/b>\s*\{ASUNTO\}\s*<\/div>/gi, '');
+                tokens['{ASUNTO}'] = '';
+            }
+            if (!vis.showFecha) {
+                html = html.replace(/<div>\s*\{LUGAR\}\s*,\s*\{FECHA\}\s*<\/div>/gi, '');
+                tokens['{LUGAR}'] = '';
+                tokens['{FECHA}'] = '';
+            }
+            if (!vis.showSaludoL1) tokens['{SALUDO_L1}'] = '';
+            if (!vis.showSaludoL2) tokens['{SALUDO_L2}'] = '';
+
             // Sincronizar género el alumno / la alumna, inscrito / inscrita e interesado / interesada automáticamente
             const isFem = (document.getElementById('selGeneroAlumno')?.value || 'M') === 'F';
             if (isFem) {
