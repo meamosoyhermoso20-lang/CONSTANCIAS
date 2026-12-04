@@ -3118,7 +3118,6 @@
                     document.getElementById('bubuLoginLoadingBox')?.classList.add('hidden');
                     document.getElementById('overlayLoginErrorMsg')?.classList.add('hidden');
                     init3dLoginScene();
-                    fetchJarvisTtsAudioUrl().catch(() => {});
                 }
             }
 
@@ -3523,18 +3522,26 @@
             return new Blob([buffer], { type: 'audio/wav' });
         }
 
-        async function fetchJarvisTtsAudioUrl() {
-            if (window.__cachedJarvisVoiceUrl) return window.__cachedJarvisVoiceUrl;
+        window.__cachedJarvisVoiceMap = window.__cachedJarvisVoiceMap || {};
+
+        async function fetchJarvisTtsAudioUrl(userName = '') {
+            const cleanName = String(userName || '').trim();
+            const spokenPhrase = cleanName
+                ? `Bienvenido al sistema ${cleanName}`
+                : 'Bienvenido al sistema';
+            if (window.__cachedJarvisVoiceMap[spokenPhrase]) {
+                return window.__cachedJarvisVoiceMap[spokenPhrase];
+            }
             const apiKey = "";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
-            const promptText = "Di en español de México con una voz masculina gruesa, elegante y con fluidez y ritmo normal: Bienvenido al sistema.";
+            const promptText = `Di en español de México con voz masculina gruesa, elegante y con fluidez y velocidad completamente normal, sin hablar lento: ${spokenPhrase}`;
             const payload = {
                 contents: [{ parts: [{ text: promptText }] }],
                 generationConfig: {
                     responseModalities: ["AUDIO"],
                     speechConfig: {
                         voiceConfig: {
-                            prebuiltVoiceConfig: { voiceName: "Algenib" }
+                            prebuiltVoiceConfig: { voiceName: "Orus" }
                         }
                     }
                 },
@@ -3556,15 +3563,21 @@
                 const pcmBuffer = base64ToArrayBufferPcm(inlineData.data);
                 const pcm16 = new Int16Array(pcmBuffer);
                 const wavBlob = pcm16ToWavBlob(pcm16, sampleRate);
-                window.__cachedJarvisVoiceUrl = URL.createObjectURL(wavBlob);
-                return window.__cachedJarvisVoiceUrl;
+                const url = URL.createObjectURL(wavBlob);
+                window.__cachedJarvisVoiceMap[spokenPhrase] = url;
+                return url;
             } catch (e) {
                 return null;
             }
         }
 
-        function playJarvisWelcomeSound(totalDurationMs = 6000) {
+        function playJarvisWelcomeSound(totalDurationMs = 6000, userName = '') {
             try {
+                const cleanName = String(userName || '').trim();
+                const spokenPhrase = cleanName
+                    ? `Bienvenido al sistema ${cleanName}`
+                    : 'Bienvenido al sistema';
+
                 // 1. Secuencia sonora de barra cargando durante 6 segundos con Tone.js
                 if (typeof Tone !== 'undefined') {
                     Tone.start().then(() => {
@@ -3593,9 +3606,9 @@
                     }).catch(() => {});
                 }
 
-                // 2. Voz gruesa y elegante diciendo "Bienvenido al sistema" con fluidez normal
+                // 2. Voz gruesa y elegante diciendo "Bienvenido al sistema, [Nombre]" con fluidez normal
                 const startTimestamp = performance.now();
-                fetchJarvisTtsAudioUrl().then(audioUrl => {
+                fetchJarvisTtsAudioUrl(cleanName).then(audioUrl => {
                     if (audioUrl) {
                         if (window.__activeJarvisAudio) {
                             window.__activeJarvisAudio.pause();
@@ -3611,10 +3624,10 @@
                         }
                     } else if ('speechSynthesis' in window) {
                         window.speechSynthesis.cancel();
-                        const utter = new SpeechSynthesisUtterance('Bienvenido al sistema.');
+                        const utter = new SpeechSynthesisUtterance(spokenPhrase);
                         utter.lang = 'es-MX';
-                        utter.pitch = 0.68;
-                        utter.rate = 0.96;
+                        utter.pitch = 0.72;
+                        utter.rate = 1.02;
                         const voices = window.speechSynthesis.getVoices() || [];
                         const mxVoice = voices.find(v => /es-MX|es-419|es-US/i.test(v.lang) && /jorge|raul|alonso|carlos|male|hombre/i.test(v.name))
                             || voices.find(v => /es-MX|es-419|es-US|es/i.test(v.lang));
@@ -3640,7 +3653,7 @@
             document.getElementById('bubuLoginLoadingBox')?.classList.remove('hidden');
 
             const totalDurationMs = 6000;
-            playJarvisWelcomeSound(totalDurationMs);
+            playJarvisWelcomeSound(totalDurationMs, found.name);
             bubu3dBootBoost = true;
 
             const statusEl = document.getElementById('bubuLoadingStatusText');
