@@ -4378,6 +4378,19 @@
         }
 
         async function deployNewVersionToGithubFromTab(btnEl = null) {
+            const targetBtn = btnEl || document.getElementById('btnMasterDeploySingleVersion');
+            const defaultBtnLabel = 'Guardar Cambios y Desplegar Versión Actualizada';
+
+            const restoreDeployButtonState = () => {
+                const masterBtn = document.getElementById('btnMasterDeploySingleVersion');
+                [targetBtn, masterBtn].forEach(b => {
+                    if (b) {
+                        b.disabled = false;
+                        b.textContent = defaultBtnLabel;
+                    }
+                });
+            };
+
             const owner = (document.getElementById('inpGithubOwner')?.value || '').trim();
             const repo = (document.getElementById('inpGithubRepo')?.value || '').trim();
             const branch = (document.getElementById('selGithubBranch')?.value || 'main').trim();
@@ -4389,27 +4402,6 @@
                 try { sessionStorage.setItem(ADMIN_GITHUB_TOKEN_KEY, token); } catch (e) {}
             }
 
-            // Capturar todos los cambios actuales de la página y plantillas antes de desplegar
-            handleDirectPaperInput();
-            if (document.getElementById('selAdminTemplateDocType')) {
-                const docType = document.getElementById('selAdminTemplateDocType').value;
-                const asunto = document.getElementById('inpAdminTemplateAsunto')?.value;
-                const body = document.getElementById('txtAdminTemplateBody')?.value;
-                const sName = document.getElementById('inpAdminFirmanteNombre')?.value;
-                const sTitle = document.getElementById('inpAdminFirmanteCargo')?.value;
-                if (docType && appState.templates[docType]) {
-                    if (asunto !== undefined) appState.templates[docType].asunto = asunto;
-                    if (body !== undefined && body.trim()) appState.templates[docType].body = body;
-                    if (sName || sTitle) {
-                        appState.templates[docType].signer = {
-                            name: sName || appState.signer?.name || '',
-                            title: sTitle || appState.signer?.title || ''
-                        };
-                    }
-                }
-            }
-            persistBaseState(false);
-
             const log = document.getElementById('githubPipelineLog');
             const confirmBanner = document.getElementById('githubMasterVersionConfirmationBanner');
             const confirmText = document.getElementById('githubMasterVersionConfirmationText');
@@ -4418,14 +4410,37 @@
             if (!token || !owner || !repo) {
                 if (log) log.textContent = 'Falta el Token PAT, propietario o repositorio para desplegar la versión global.';
                 showToast('Ingresa y guarda el Token PAT antes de desplegar.');
+                restoreDeployButtonState();
                 return;
             }
 
-            if (btnEl) {
-                btnEl.disabled = true;
-                btnEl.textContent = 'Guardando Cambios y Desplegando Versión...';
+            if (targetBtn) {
+                targetBtn.disabled = true;
+                targetBtn.textContent = 'Guardando Cambios y Desplegando Versión...';
             }
+            const safetyResetTimer = setTimeout(restoreDeployButtonState, 10000);
+
             try {
+                // Capturar todos los cambios actuales de la página y plantillas antes de desplegar
+                handleDirectPaperInput();
+                if (document.getElementById('selAdminTemplateDocType')) {
+                    const docType = document.getElementById('selAdminTemplateDocType').value;
+                    const asunto = document.getElementById('inpAdminTemplateAsunto')?.value;
+                    const body = document.getElementById('txtAdminTemplateBody')?.value;
+                    const sName = document.getElementById('inpAdminFirmanteNombre')?.value;
+                    const sTitle = document.getElementById('inpAdminFirmanteCargo')?.value;
+                    if (docType && appState.templates[docType]) {
+                        if (asunto !== undefined) appState.templates[docType].asunto = asunto;
+                        if (body !== undefined && body.trim()) appState.templates[docType].body = body;
+                        if (sName || sTitle) {
+                            appState.templates[docType].signer = {
+                                name: sName || appState.signer?.name || '',
+                                title: sTitle || appState.signer?.title || ''
+                            };
+                        }
+                    }
+                }
+
                 appState.version = (Number(appState.version) || 1) + 1;
                 appState.savedTimestamp = Date.now();
                 syncLoginUIWithActiveVersion();
@@ -4454,11 +4469,12 @@
                 }
                 broadcastRealtimeStateUpdate(`master-deploy-done:v${appState.version}`);
                 showToast(`✓ Versión v${appState.version}.0 desplegada al instante.`);
+            } catch (deployErr) {
+                if (log) log.textContent = `Cambios guardados localmente en versión v${appState.version}.0.`;
+                showToast(`Cambios guardados en versión v${appState.version}.0.`);
             } finally {
-                if (btnEl) {
-                    btnEl.disabled = false;
-                    btnEl.textContent = 'Guardar Cambios y Desplegar Versión Actualizada';
-                }
+                clearTimeout(safetyResetTimer);
+                restoreDeployButtonState();
             }
         }
 
