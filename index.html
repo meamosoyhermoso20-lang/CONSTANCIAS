@@ -298,66 +298,34 @@
     "showSaludoL2": true
   },
   "showBachilleratoTable": true,
-  "formSnapshot": {
-    "folio": "",
-    "asunto": "Constancia de Estudios y Periodo Vacacional",
-    "lugar": "Teziutlán, Puebla",
-    "fechaTexto": "",
-    "saludoL1": "A QUIEN CORRESPONDA",
-    "saludoL2": "P R E S E N T E",
-    "nombre": "",
-    "genero": "F",
-    "matricula": "",
-    "curp": "",
-    "licenciaturaIdx": "0",
-    "licenciatura": "",
-    "rvoe": "",
-    "fechaRvoe": "",
-    "gradoSel": "1° semestre",
-    "grado": "1° semestre",
-    "plan": "Semestral",
-    "periodoIdx": "0",
-    "periodoFechas": "",
-    "verboPeriodo": "cursó",
-    "vacaciones": "",
-    "nota": "para los fines legales y administrativos que a la interesada convengan",
-    "leyendaResguardo": "La que suscribe, Directora del Departamento de Control Escolar de la UNIVERSIDAD AMERICANA DE PUEBLA, hace constar que los documentos originales pertenecientes al alumno(a), obran en resguardo dentro de su expediente académico institucional."
-  }
+  "formSnapshot": {}
 }</script>
 </head>
-<body class="text-slate-900">
+<body class="text-slate-900 antialiased selection:bg-blue-900 selection:text-white">
     <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
-    <div id="toastBanner" class="fixed bottom-5 right-5 z-[100] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2.5 max-w-md hidden">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-[9999] hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span id="toastMessage">Listo</span>
     </div>
 
-    <!-- PESTAÑA FLOTANTE DE FORMATO TIPO WORD AL SELECCIONAR TEXTO EN LA CONSTANCIA -->
-    <div id="selectionFormatToolbar" onmousedown="if(event.target.tagName !== 'SELECT') event.preventDefault()" class="fixed z-[95] bg-slate-900/95 backdrop-blur text-white rounded-2xl shadow-2xl border border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs hidden">
-        <select id="selPreviewFontFamily" onchange="applyFontFamilyToPreviewSelection(this.value)" title="Tipo de letra" class="bg-slate-800 text-white rounded-lg px-2 py-1 text-xs font-semibold border border-slate-700 focus:outline-none">
-            <option value="Arial, Helvetica, sans-serif">Arial</option>
-            <option value="'Times New Roman', Times, serif">Times New Roman</option>
-            <option value="Georgia, serif">Georgia</option>
-            <option value="Calibri, sans-serif">Calibri</option>
-        </select>
-        <button type="button" id="btnPreviewBoldToggle" onclick="applyBoldToPreviewSelection()" title="Negrita" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-700 font-black transition">B</button>
-        <button type="button" onclick="applyAlignmentToPreviewSelection('left')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-blue-700 font-bold transition">Izq</button>
-        <button type="button" onclick="applyAlignmentToPreviewSelection('center')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-blue-700 font-bold transition">Centro</button>
-        <button type="button" onclick="applyAlignmentToPreviewSelection('right')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-blue-700 font-bold transition">Der</button>
-        <button type="button" onclick="applyAlignmentToPreviewSelection('justify')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-blue-700 font-bold transition">Just</button>
-        <button type="button" onclick="hideSelectionToolbar()" class="ml-1 px-1.5 py-0.5 rounded-md text-slate-400 hover:text-white text-[10px]">✕</button>
+    <!-- BARRA FLOTANTE DE FORMATO AL SELECCIONAR TEXTO EN LA HOJA -->
+    <div id="selectionFormatToolbar" class="fixed z-[9990] hidden bg-slate-900/95 text-white px-2.5 py-1.5 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-1.5 backdrop-blur">
+        <button type="button" onmousedown="event.preventDefault(); applyBoldToPreviewSelection()" class="px-2 py-1 rounded hover:bg-slate-700 text-xs font-black" title="Negrita">B</button>
+        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('left')" class="px-2 py-1 rounded hover:bg-slate-700 text-[11px] font-bold" title="Alinear Izquierda">Izq</button>
+        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('center')" class="px-2 py-1 rounded hover:bg-slate-700 text-[11px] font-bold" title="Centrar">Cen</button>
+        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('right')" class="px-2 py-1 rounded hover:bg-slate-700 text-[11px] font-bold" title="Alinear Derecha">Der</button>
+        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('justify')" class="px-2 py-1 rounded hover:bg-slate-700 text-[11px] font-bold" title="Justificar (Ctrl+J)">Just</button>
+        <button type="button" onmousedown="event.preventDefault(); hideSelectionToolbar()" class="px-1.5 py-1 rounded hover:bg-rose-600 text-[11px] font-bold">✕</button>
     </div>
 
-    <!-- PANTALLA DE INICIO DE SESIÓN CON ESCENA 3D (SISTEMA BUBU 1.1) -->
-    <div id="bubu3dLoginOverlay" class="fixed inset-0 z-[90] bg-slate-950 flex items-center justify-center p-4 overflow-hidden">
-        <canvas id="bubu3dLoginCanvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
-        <div class="relative z-10 w-full max-w-md bg-slate-900/75 backdrop-blur-md border border-blue-300/35 rounded-3xl p-7 shadow-2xl text-white space-y-5">
+    <!-- PANTALLA 3D DE INICIO DE SESIÓN CON LUNA GIGANTE Y LLUVIA DE ESTRELLAS -->
+    <div id="bubu3dLoginOverlay" class="fixed inset-0 z-[9500] bg-slate-950 flex items-center justify-center p-4 overflow-hidden">
+        <canvas id="bubu3dLoginCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+        <div class="relative z-10 w-full max-w-md bg-slate-900/75 backdrop-blur-xl border border-blue-400/30 rounded-3xl p-7 shadow-2xl text-white space-y-5">
             <div class="text-center space-y-1.5">
-                <div class="flex flex-wrap items-center justify-center gap-1.5">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[11px] font-extrabold tracking-wider uppercase">
-                        Control Escolar · Acceso Seguro
-                    </span>
-                    <span id="overlayLoginVersionBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono font-extrabold">v94.0</span>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono font-extrabold uppercase tracking-wider">
+                    <span>Control Escolar UAMP</span>
+                    <span id="overlayLoginVersionBadge" class="text-emerald-300">v94.0</span>
                 </div>
                 <h1 class="text-2xl font-black tracking-tight text-white">SISTEMA BUBU 1.1</h1>
                 <p id="overlayLoginSyncStatusText" class="text-[11px] text-blue-200/90 font-semibold">Ingresa tu código para cargar tu perfil y permisos asignados</p>
@@ -398,7 +366,7 @@
         <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">Directorio Escolar</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">Bóveda Institucional</span>
                     <h3 class="text-base font-extrabold text-slate-900 mt-1">Base de Datos de Alumnos</h3>
                 </div>
                 <button type="button" onclick="closeModal('modalDatabaseVault')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">Cerrar ✕</button>
@@ -907,37 +875,33 @@
                 <div id="majorsCatalogList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-96 overflow-y-auto"></div>
             </div>
 
-            <!-- PESTAÑA ADMIN 3: PERIODOS -->
+            <!-- PESTAÑA ADMIN 3: PERIODOS ESCOLARES -->
             <div id="adminSubTab_periodos" class="admin-subtab-panel bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4 hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">Ciclos Escolares</span>
-                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Gestión de Periodos Escolares y Vacaciones</h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">Calendario Académico</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Catálogo de Periodos Escolares y Vacacionales</h3>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                     <input type="hidden" id="editAdminPeriodIndex" value="-1">
-                    <input type="text" id="adminNewPeriodName" placeholder="Nombre corto del periodo" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
-                    <input type="text" id="adminNewPeriodDates" placeholder="Fechas oficiales del ciclo" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
-                    <input type="text" id="adminNewPeriodVacation" placeholder="Periodo vacacional" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
-                    <div class="md:col-span-2 flex gap-1.5">
-                        <button type="button" id="btnSavePeriodCrud" onclick="saveAdminPeriodCrud()" class="flex-1 px-3 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold">
-                            Crear Periodo
-                        </button>
-                        <button type="button" id="btnCancelPeriodEdit" onclick="resetAdminPeriodCrudForm()" class="hidden px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
-                            Cancelar
-                        </button>
+                    <input type="text" id="adminNewPeriodName" placeholder="Clave / Nombre (ej. 2026-1 ESC)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                    <input type="text" id="adminNewPeriodDates" placeholder="Fechas del Periodo Escolar" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                    <input type="text" id="adminNewPeriodVacation" placeholder="Fechas de Periodo Vacacional" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                    <div class="flex gap-1.5">
+                        <button type="button" id="btnSavePeriodCrud" onclick="saveAdminPeriodCrud()" class="flex-1 px-3 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold">Crear Periodo</button>
+                        <button type="button" id="btnCancelPeriodEdit" onclick="resetAdminPeriodCrudForm()" class="hidden px-2.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">✕</button>
                     </div>
                 </div>
                 <div id="adminPeriodsCatalogList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-96 overflow-y-auto"></div>
             </div>
 
-            <!-- PESTAÑA ADMIN 4: USUARIOS -->
+            <!-- PESTAÑA ADMIN 4: USUARIOS Y PERMISOS (EXCLUSIVO EN PANEL DEL ADMINISTRADOR) -->
             <div id="adminSubTab_usuarios" class="admin-subtab-panel bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4 hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">Cuentas, Claves y Permisos</span>
-                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Usuarios, Códigos de Acceso y Permisos por Perfil</h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">Exclusivo Administrador · Cuentas, Claves y Permisos</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Usuarios, Códigos de Acceso y Permisos por Constancia</h3>
                     </div>
                 </div>
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
@@ -956,8 +920,8 @@
                             <button type="button" id="btnCancelUserEdit" onclick="resetUserCrudForm()" class="hidden px-2.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">✕</button>
                         </div>
                     </div>
-                    <div class="pt-2 border-t border-slate-200/80">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Permisos Específicos Asignados a este Perfil:</div>
+                    <div class="pt-2 border-t border-slate-200/80 space-y-3">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">1. Permisos Generales del Sistema:</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs font-semibold text-slate-700">
                             <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
                                 <input type="checkbox" id="permCanAccessAdminPanel" class="rounded accent-blue-950">
@@ -965,7 +929,7 @@
                             </label>
                             <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
                                 <input type="checkbox" id="permCanEditSkeleton" class="rounded accent-blue-950">
-                                <span>Editar y Guardar Esqueleto de Hoja</span>
+                                <span>Editar y Guardar Esqueleto (Global)</span>
                             </label>
                             <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
                                 <input type="checkbox" id="permCanManageCatalogs" class="rounded accent-blue-950">
@@ -984,9 +948,34 @@
                                 <span>Exportar Respaldos HTML / JSON</span>
                             </label>
                         </div>
+
+                        <div class="pt-2 border-t border-slate-200/80">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">2. Dictamen de Permisos por Tipo de Constancia y Característica (Solo Seleccionar / Modificar / Ambos):</div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <select id="selGeneralDocPermLevel" onchange="applyGeneralDocPermDropdown(this.value)" class="px-2.5 py-1 rounded-lg border border-blue-300 bg-blue-50 text-blue-950 text-[10px] font-extrabold cursor-pointer">
+                                        <option value="">▾ Dictamen General Desplegable...</option>
+                                        <option value="both">Todas: Ambos (Seleccionar y Modificar)</option>
+                                        <option value="modify_only">Todas: Solo Modificar</option>
+                                        <option value="select_only">Todas: Solo Seleccionar</option>
+                                        <option value="none">Todas: Bloqueadas</option>
+                                    </select>
+                                    <button type="button" onclick="setAllDocPermsPreset('both')" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-[10px] font-extrabold">Todas: Ambos</button>
+                                    <button type="button" onclick="setAllDocPermsPreset('select_only')" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 text-[10px] font-extrabold">Todas: Solo Seleccionar</button>
+                                    <button type="button" onclick="setAllDocPermsPreset('none')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[10px] font-extrabold">Desmarcar Todas</button>
+                                </div>
+                            </div>
+                            <div id="userDocPermissionsMatrixBody" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1"></div>
+                        </div>
+
+                        <div class="flex justify-end pt-1">
+                            <button type="button" onclick="saveUserProfileCrud()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition">
+                                Guardar Usuario y Permisos
+                            </button>
+                        </div>
                     </div>
                 </div>
-                <div id="profilesManagerList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-80 overflow-y-auto"></div>
+                <div id="profilesManagerList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-96 overflow-y-auto"></div>
             </div>
 
             <!-- PESTAÑA ADMIN 5: SINCRONIZACIÓN GITHUB Y DESPLIEGUE GLOBAL -->
@@ -1107,49 +1096,288 @@
             resguardo: 'Resguardo de Documentos'
         };
 
+        const DOC_KEYS_ORDER = [
+            'estudios',
+            'periodo_vacacional',
+            'calificaciones',
+            'bachillerato',
+            'periodos_anteriores',
+            'conclusion_estudios',
+            'kardex',
+            'montos',
+            'resguardo'
+        ];
+
+        const DOC_FEATURES_LIST = [
+            { key: 'docAccess', label: 'Acceso y Selección de la Constancia', desc: 'Ver y elegir este tipo de constancia en el menú' },
+            { key: 'folioFecha', label: 'Folio, Asunto, Lugar y Fecha', desc: 'Número de folio, asunto, lugar y fecha redactada' },
+            { key: 'datosAlumno', label: 'Datos Personales del Alumno', desc: 'Nombre completo, género, matrícula y CURP' },
+            { key: 'programaRvoe', label: 'Licenciatura, RVOE y Plan', desc: 'Catálogo de carrera vs. edición manual de RVOE/fecha' },
+            { key: 'periodoGrado', label: 'Periodo Escolar, Vacaciones y Grado', desc: 'Catálogo de periodos vs. fechas manuales y semestre' },
+            { key: 'notaLeyenda', label: 'Destino / Nota y Leyenda Resguardo', desc: 'Fines de expedición ({NOTA}) y texto de resguardo' },
+            { key: 'tablasDinamicas', label: 'Tablas (Calificaciones / Kárdex / Pagos)', desc: 'Agregar, editar o quitar filas de asignaturas y montos' },
+            { key: 'cuerpoHoja', label: 'Cuerpo / Esqueleto de la Hoja', desc: 'Edición directa en la hoja, formato e insertar variables' },
+            { key: 'espaciadoFirma', label: 'Espaciado de Firma y Encabezados', desc: 'Separación de firma y visibilidad de encabezado' }
+        ];
+
+        function buildDefaultFeaturesMap(mode) {
+            const fMap = {};
+            DOC_FEATURES_LIST.forEach(feat => {
+                fMap[feat.key] = mode; // 'both' | 'select_only' | 'modify_only' | 'none'
+            });
+            return fMap;
+        }
+
+        function deriveLegacyFlagsFromFeatures(features, fallbackSelect = true, fallbackEdit = false) {
+            const access = features && features.docAccess ? features.docAccess : (fallbackSelect ? (fallbackEdit ? 'both' : 'select_only') : 'none');
+            const bodyMode = features && features.cuerpoHoja ? features.cuerpoHoja : (fallbackEdit ? 'both' : 'none');
+            const canSelect = access !== 'none';
+            const canEdit = canSelect && (bodyMode === 'both' || bodyMode === 'modify_only' || access === 'both' || access === 'modify_only');
+            return { canSelect, canEdit };
+        }
+
+        function buildDefaultDocPermissions(isAdm) {
+            const defaultMode = isAdm ? 'both' : 'select_only';
+            const map = {};
+            DOC_KEYS_ORDER.forEach(k => {
+                const features = buildDefaultFeaturesMap(defaultMode);
+                if (!isAdm) {
+                    features.cuerpoHoja = 'none';
+                }
+                map[k] = {
+                    canSelect: true,
+                    canEdit: Boolean(isAdm),
+                    features
+                };
+            });
+            return map;
+        }
+
         function getNormalizedPermissions(profile) {
             const isAdm = Boolean(profile && profile.isAdmin);
             const p = (profile && profile.permissions) || {};
+            const defaultDocs = buildDefaultDocPermissions(isAdm);
+            const rawDocs = p.docTypes || {};
+            const normalizedDocs = {};
+            DOC_KEYS_ORDER.forEach(k => {
+                const item = rawDocs[k] || defaultDocs[k];
+                const canSelect = item.canSelect !== undefined ? Boolean(item.canSelect) : true;
+                const canEdit = canSelect && (item.canEdit !== undefined ? Boolean(item.canEdit) : isAdm);
+                const baseMode = !canSelect ? 'none' : (canEdit ? 'both' : 'select_only');
+                const features = {};
+                DOC_FEATURES_LIST.forEach(feat => {
+                    const savedVal = item.features && item.features[feat.key];
+                    if (savedVal && ['both', 'select_only', 'modify_only', 'none'].includes(savedVal)) {
+                        features[feat.key] = savedVal;
+                    } else if (feat.key === 'cuerpoHoja') {
+                        features[feat.key] = canEdit ? 'both' : 'none';
+                    } else {
+                        features[feat.key] = baseMode;
+                    }
+                });
+                const derived = deriveLegacyFlagsFromFeatures(features, canSelect, canEdit);
+                normalizedDocs[k] = {
+                    canSelect: derived.canSelect,
+                    canEdit: derived.canEdit,
+                    features
+                };
+            });
+
             return {
                 canAccessAdminPanel: p.canAccessAdminPanel !== undefined ? Boolean(p.canAccessAdminPanel) : isAdm,
                 canEditSkeleton: p.canEditSkeleton !== undefined ? Boolean(p.canEditSkeleton) : isAdm,
                 canManageCatalogs: p.canManageCatalogs !== undefined ? Boolean(p.canManageCatalogs) : isAdm,
                 canManageUsers: p.canManageUsers !== undefined ? Boolean(p.canManageUsers) : isAdm,
                 canExportBackup: p.canExportBackup !== undefined ? Boolean(p.canExportBackup) : isAdm,
-                canImportStudents: p.canImportStudents !== undefined ? Boolean(p.canImportStudents) : true
+                canImportStudents: p.canImportStudents !== undefined ? Boolean(p.canImportStudents) : true,
+                docTypes: normalizedDocs
             };
+        }
+
+        function setFieldAccessMode(el, mode) {
+            if (!el) return;
+            const isSelectTag = el.tagName === 'SELECT';
+            if (mode === 'none') {
+                el.disabled = true;
+                el.classList.add('opacity-45', 'cursor-not-allowed', 'bg-slate-100');
+            } else if (mode === 'select_only') {
+                el.classList.remove('opacity-45', 'cursor-not-allowed');
+                if (isSelectTag || el.type === 'checkbox' || el.type === 'date' || el.type === 'range') {
+                    el.disabled = false;
+                } else {
+                    el.disabled = false;
+                    el.readOnly = true;
+                    el.classList.add('bg-slate-100', 'text-slate-600');
+                }
+            } else {
+                // 'both' o 'modify_only'
+                el.disabled = false;
+                if (!isSelectTag) el.readOnly = false;
+                el.classList.remove('opacity-45', 'cursor-not-allowed', 'bg-slate-100', 'text-slate-600');
+            }
+        }
+
+        function applyDocTypeEditPermissionsForCurrentUser(docType) {
+            const perms = getNormalizedPermissions(currentProfile);
+            const isAdm = Boolean(currentProfile && currentProfile.isAdmin);
+            const docPerm = (perms.docTypes && perms.docTypes[docType]) || { canSelect: true, canEdit: perms.canEditSkeleton, features: buildDefaultFeaturesMap(isAdm ? 'both' : 'select_only') };
+            const feats = docPerm.features || buildDefaultFeaturesMap(isAdm ? 'both' : 'select_only');
+
+            const eff = (key) => isAdm ? 'both' : (feats[key] || 'select_only');
+
+            // 1. Folio, Asunto, Lugar y Fecha
+            const mFolio = eff('folioFecha');
+            ['inpFolio', 'inpAsuntoConstancia', 'inpLugarExpedicion', 'inpFechaExpedicionTexto', 'inpFechaExpedicion', 'inpSaludoLinea1', 'inpSaludoLinea2'].forEach(id => {
+                setFieldAccessMode(document.getElementById(id), mFolio);
+            });
+            ['btnIncrementFolio', 'btnTodayDate'].forEach(id => {
+                const b = document.getElementById(id);
+                if (b) b.style.display = (mFolio === 'both' || mFolio === 'modify_only') ? 'inline-flex' : 'none';
+            });
+
+            // 2. Datos del Alumno
+            const mAlumno = eff('datosAlumno');
+            ['inpNombre', 'selGeneroAlumno', 'inpMatricula', 'inpCurp'].forEach(id => {
+                setFieldAccessMode(document.getElementById(id), mAlumno);
+            });
+
+            // 3. Licenciatura, RVOE y Plan
+            const mProg = eff('programaRvoe');
+            const selLic = document.getElementById('selLicenciaturaCatalogo');
+            if (selLic) {
+                selLic.disabled = (mProg === 'none' || mProg === 'modify_only');
+            }
+            ['inpNombreLicenciaturaEditable', 'inpRvoeEditable', 'inpFechaRvoeEditable', 'inpPlanEstudios'].forEach(id => {
+                setFieldAccessMode(document.getElementById(id), mProg);
+            });
+
+            // 4. Periodo Escolar, Vacaciones y Grado
+            const mPer = eff('periodoGrado');
+            const selPer = document.getElementById('selPeriodoCatalogo');
+            const selGrado = document.getElementById('selPeriodoGradoCatalogo');
+            const selVerbo = document.getElementById('selectVerboPeriodo');
+            if (selPer) selPer.disabled = (mPer === 'none' || mPer === 'modify_only');
+            if (selGrado) selGrado.disabled = (mPer === 'none' || mPer === 'modify_only');
+            if (selVerbo) selVerbo.disabled = (mPer === 'none' || mPer === 'modify_only');
+            ['inpPeriodoEscolarEditable', 'inpPeriodoVacacional', 'inpPeriodoGrado'].forEach(id => {
+                setFieldAccessMode(document.getElementById(id), mPer);
+            });
+
+            // 5. Destino / Nota y Leyenda Resguardo
+            const mNota = eff('notaLeyenda');
+            setFieldAccessMode(document.getElementById('inpDestinoNota'), mNota);
+            setFieldAccessMode(document.getElementById('txtLeyendaResguardo'), mNota);
+
+            // 6. Tablas Dinámicas
+            const mTablas = eff('tablasDinamicas');
+            const tblSection = document.getElementById('panelSectionDynamicTables');
+            if (tblSection) {
+                tblSection.style.opacity = mTablas === 'none' ? '0.45' : '1';
+                tblSection.style.pointerEvents = (mTablas === 'both' || mTablas === 'modify_only') ? 'auto' : 'none';
+            }
+
+            // 7. Cuerpo / Esqueleto de la Hoja
+            const mCuerpo = eff('cuerpoHoja');
+            const canEditThisDoc = isAdm || mCuerpo === 'both' || mCuerpo === 'modify_only';
+            const paper = document.getElementById('constanciaPaper');
+            const btnSaveSkel = document.getElementById('btnSaveDirectSkeleton');
+            const selInsertVar = document.getElementById('selInsertDocVariable');
+            if (paper) paper.setAttribute('contenteditable', canEditThisDoc ? 'true' : 'false');
+            if (btnSaveSkel) btnSaveSkel.style.display = canEditThisDoc ? 'inline-flex' : 'none';
+            if (selInsertVar) selInsertVar.style.display = canEditThisDoc ? 'inline-block' : 'none';
+
+            // 8. Espaciado de Firma y Encabezados
+            const mFirma = eff('espaciadoFirma');
+            ['inpAtentamenteGapRange', 'inpAtentamenteGap', 'chkShowFolio', 'chkShowAsunto', 'chkShowFecha', 'chkShowSaludoL1', 'chkShowSaludoL2'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = (mFirma === 'none' || mFirma === 'select_only');
+            });
+        }
+
+        function getNormalizedPermissions(profile) {
+            const isAdm = Boolean(profile && profile.isAdmin);
+            const p = (profile && profile.permissions) || {};
+            const defaultDocs = buildDefaultDocPermissions(isAdm);
+            const rawDocs = p.docTypes || {};
+            const normalizedDocs = {};
+            DOC_KEYS_ORDER.forEach(k => {
+                const item = rawDocs[k] || defaultDocs[k];
+                const canSelect = item.canSelect !== undefined ? Boolean(item.canSelect) : true;
+                const canEdit = canSelect && (item.canEdit !== undefined ? Boolean(item.canEdit) : isAdm);
+                normalizedDocs[k] = { canSelect, canEdit };
+            });
+
+            return {
+                canAccessAdminPanel: p.canAccessAdminPanel !== undefined ? Boolean(p.canAccessAdminPanel) : isAdm,
+                canEditSkeleton: p.canEditSkeleton !== undefined ? Boolean(p.canEditSkeleton) : isAdm,
+                canManageCatalogs: p.canManageCatalogs !== undefined ? Boolean(p.canManageCatalogs) : isAdm,
+                canManageUsers: p.canManageUsers !== undefined ? Boolean(p.canManageUsers) : isAdm,
+                canExportBackup: p.canExportBackup !== undefined ? Boolean(p.canExportBackup) : isAdm,
+                canImportStudents: p.canImportStudents !== undefined ? Boolean(p.canImportStudents) : true,
+                docTypes: normalizedDocs
+            };
+        }
+
+        function applyDocTypeEditPermissionsForCurrentUser(docType) {
+            const perms = getNormalizedPermissions(currentProfile);
+            const docPerm = (perms.docTypes && perms.docTypes[docType]) || { canSelect: true, canEdit: perms.canEditSkeleton };
+            const canEditThisDoc = Boolean(perms.canEditSkeleton || docPerm.canEdit);
+
+            const paper = document.getElementById('constanciaPaper');
+            const btnSaveSkel = document.getElementById('btnSaveDirectSkeleton');
+            const selInsertVar = document.getElementById('selInsertDocVariable');
+
+            if (paper) paper.setAttribute('contenteditable', canEditThisDoc ? 'true' : 'false');
+            if (btnSaveSkel) btnSaveSkel.style.display = canEditThisDoc ? 'inline-flex' : 'none';
+            if (selInsertVar) selInsertVar.style.display = canEditThisDoc ? 'inline-block' : 'none';
         }
 
         function applyProfileAndPermissions(profile) {
             if (!profile) return;
             currentProfile = profile;
             const perms = getNormalizedPermissions(profile);
+            const hasAdminControl = Boolean(profile.isAdmin || perms.canAccessAdminPanel);
 
-            // Actualizar insignia superior con nombre, rol y estado de permisos
+            // Actualizar insignia superior con nombre y rol
             const roleBadge = document.getElementById('headerActiveRoleBadge');
             if (roleBadge) {
                 roleBadge.textContent = `${profile.name} · ${profile.roleLabel}`;
-                roleBadge.className = profile.isAdmin
+                roleBadge.className = hasAdminControl
                     ? 'px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[11px] font-extrabold'
                     : 'px-2.5 py-1 rounded-xl bg-blue-900/90 border border-blue-700 text-blue-100 text-[11px] font-extrabold';
             }
 
-            // Pestaña Panel de Control
+            // Pestaña Panel de Control (solo visible para Administrador)
             const tabAdminBtn = document.getElementById('tabBtnAdminPanel');
             if (tabAdminBtn) {
-                tabAdminBtn.style.display = perms.canAccessAdminPanel ? 'inline-flex' : 'none';
+                tabAdminBtn.style.display = hasAdminControl ? 'inline-flex' : 'none';
             }
-            if (!perms.canAccessAdminPanel) {
+            if (!hasAdminControl) {
                 switchMainWorkspaceTab('generador');
             }
 
-            // Permiso de edición directa y guardado de esqueleto en la hoja
-            const paper = document.getElementById('constanciaPaper');
-            const btnSaveSkel = document.getElementById('btnSaveDirectSkeleton');
-            const selInsertVar = document.getElementById('selInsertDocVariable');
-            if (paper) paper.setAttribute('contenteditable', perms.canEditSkeleton ? 'true' : 'false');
-            if (btnSaveSkel) btnSaveSkel.style.display = perms.canEditSkeleton ? 'inline-flex' : 'none';
-            if (selInsertVar) selInsertVar.style.display = perms.canEditSkeleton ? 'inline-block' : 'none';
+            // Aplicar visibilidad/acceso por tipo de constancia en el panel izquierdo
+            let firstAllowedDoc = null;
+            document.querySelectorAll('.doc-type-btn').forEach(btn => {
+                const dKey = btn.getAttribute('data-doc-btn');
+                const dPerm = perms.docTypes[dKey] || { canSelect: true, canEdit: false };
+                if (dPerm.canSelect) {
+                    btn.classList.remove('hidden');
+                    btn.disabled = false;
+                    if (!firstAllowedDoc) firstAllowedDoc = dKey;
+                } else {
+                    btn.classList.add('hidden');
+                    btn.disabled = true;
+                }
+            });
+
+            const currentType = appState.currentDocType || 'periodo_vacacional';
+            const currentPerm = perms.docTypes[currentType];
+            if ((!currentPerm || !currentPerm.canSelect) && firstAllowedDoc) {
+                selectDocType(firstAllowedDoc);
+            } else {
+                applyDocTypeEditPermissionsForCurrentUser(currentType);
+            }
 
             // Permiso de importar alumnos desde Excel
             const lblImportExcel = document.getElementById('lblImportStudentsExcelBtn');
@@ -1297,6 +1525,14 @@
         }
 
         function selectDocType(docType) {
+            if (currentProfile) {
+                const perms = getNormalizedPermissions(currentProfile);
+                const dPerm = perms.docTypes[docType];
+                if (dPerm && !dPerm.canSelect) {
+                    showToast('Tu perfil no tiene permiso para seleccionar esta constancia.');
+                    return;
+                }
+            }
             appState.currentDocType = docType;
             const badge = document.getElementById('currentDocTypeBadge');
             if (badge) badge.textContent = DOC_LABELS[docType] || docType;
@@ -1306,6 +1542,11 @@
                 btn.className = isSelected
                     ? 'doc-type-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-blue-900 bg-blue-900 text-white text-left transition'
                     : 'doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition';
+                if (currentProfile) {
+                    const perms = getNormalizedPermissions(currentProfile);
+                    const dPerm = perms.docTypes[btn.getAttribute('data-doc-btn')];
+                    if (dPerm && !dPerm.canSelect) btn.classList.add('hidden');
+                }
             });
 
             const tpl = (appState.templates && appState.templates[docType]) || {};
@@ -1327,6 +1568,7 @@
             else if (docType === 'montos') switchDynamicTableEditorTab('montos');
             else switchDynamicTableEditorTab('calificaciones');
 
+            applyDocTypeEditPermissionsForCurrentUser(docType);
             updateDocument();
         }
 
@@ -1608,6 +1850,11 @@
             const btnAdm = document.getElementById('tabBtnAdminPanel');
 
             if (tab === 'admin') {
+                const perms = getNormalizedPermissions(currentProfile);
+                if (!currentProfile || (!currentProfile.isAdmin && !perms.canAccessAdminPanel)) {
+                    showToast('Solo el perfil Administrador puede acceder al Panel de Control.');
+                    return;
+                }
                 genTab.style.display = 'none';
                 admTab.style.display = 'block';
                 btnAdm.className = 'px-3.5 py-1.5 rounded-lg bg-white text-blue-950 text-xs font-extrabold shadow-sm transition';
@@ -1673,7 +1920,7 @@
             document.getElementById('bubuLoginFormBox').classList.add('hidden');
             document.getElementById('bubuLoginLoadingBox').classList.remove('hidden');
             document.getElementById('bubuLoadingUserWelcome').textContent = `Perfil: ${matched.name} (${matched.roleLabel})`;
-            document.getElementById('bubuLoadingRoleSummary').textContent = `Permisos: ${activePermsList.join(' · ')}`;
+            document.getElementById('bubuLoadingRoleSummary').textContent = 'Iniciando espacio de trabajo...';
 
             let pct = 0;
             const fill = document.getElementById('bubuLoadingBarFill');
@@ -2281,6 +2528,115 @@
             }
         }
 
+        function insertVariableIntoPreviewAtCursor(selectEl) {
+            const token = selectEl ? selectEl.value : '';
+            if (!token) return;
+            const paper = document.getElementById('constanciaPaper');
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (!paper || !bodyContainer) return;
+
+            const replacements = getCurrentVariableReplacementsMap();
+            const htmlToInsert = renderBoundVariableHtml(token, replacements) + '&nbsp;';
+
+            paper.focus();
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount > 0 && paper.contains(sel.anchorNode)) {
+                document.execCommand('insertHTML', false, htmlToInsert);
+            } else {
+                const targetP = bodyContainer.querySelector('p') || bodyContainer;
+                targetP.insertAdjacentHTML('beforeend', ' ' + htmlToInsert);
+            }
+            selectEl.value = '';
+            syncLiveInlineEditsToTemplate();
+            updateDocument();
+            showToast(`Variable ${token} insertada y vinculada.`);
+        }
+
+        function saveDirectPreviewSkeletonChanges() {
+            const type = appState.currentDocType || 'periodo_vacacional';
+            if (appState.templates && appState.templates[type]) {
+                appState.templates[type].body = extractSkeletonWithVariablesFromDom();
+                appState.templates[type].asunto = document.getElementById('inpAsuntoConstancia').value;
+                appState.templates[type].atentamenteGap = parseInt(document.getElementById('inpAtentamenteGap').value || '58', 10);
+            }
+            persistBaseState(false);
+            showToast(`Esqueleto de "${DOC_LABELS[type] || type}" guardado correctamente.`);
+        }
+
+        function copyDocumentTextCommand() {
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (!bodyContainer) return;
+            const temp = document.createElement('textarea');
+            temp.value = bodyContainer.innerText || bodyContainer.textContent || '';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Texto de la constancia copiado al portapapeles.');
+            } catch (_) {
+                showToast('No se pudo copiar el texto.');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function saveCurrentConstanciaToHistory() {
+            const folio = (document.getElementById('inpFolio')?.value || '').trim() || computeNextAutoFolio();
+            const student = (document.getElementById('inpNombre')?.value || '').trim().toUpperCase() || 'SIN NOMBRE';
+            const matricula = (document.getElementById('inpMatricula')?.value || '').trim();
+            const licenciatura = (document.getElementById('inpNombreLicenciaturaEditable')?.value || '').trim();
+            const typeKey = appState.currentDocType || 'periodo_vacacional';
+            const fecha = (document.getElementById('inpFechaExpedicionTexto')?.value || '').trim();
+
+            appState.history = appState.history || [];
+            appState.history.unshift({
+                id: 'hist_' + Date.now(),
+                folio,
+                student,
+                matricula,
+                licenciatura,
+                typeKey,
+                type: DOC_LABELS[typeKey] || typeKey,
+                date: fecha,
+                elaboratedBy: currentProfile ? `${currentProfile.name} (${currentProfile.roleLabel})` : 'SISTEMA'
+            });
+            persistBaseState(false);
+            showToast(`Constancia ${folio} guardada en historial.`);
+        }
+
+        async function saveAndDownloadConstanciaPDF() {
+            const paper = document.getElementById('constanciaPaper');
+            if (!paper) return;
+            saveCurrentConstanciaToHistory();
+            const folioClean = (document.getElementById('inpFolio')?.value || 'CONSTANCIA').replace(/[^a-zA-Z0-9_-]/g, '_');
+            const studentClean = (document.getElementById('inpNombre')?.value || 'ALUMNO').trim().replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_-]/g, '');
+
+            if (window.html2canvas && window.jspdf && window.jspdf.jsPDF) {
+                try {
+                    showToast('Generando PDF oficial tamaño carta...');
+                    const canvas = await html2canvas(paper, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#ffffff'
+                    });
+                    const imgData = canvas.toDataURL('image/png');
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF({
+                        orientation: 'portrait',
+                        unit: 'mm',
+                        format: 'letter'
+                    });
+                    pdf.addImage(imgData, 'PNG', 0, 0, 215.9, 279.4);
+                    pdf.save(`${folioClean}_${studentClean || 'CONSTANCIA'}.pdf`);
+                    incrementFolioByOne();
+                    showToast('PDF descargado y folio incrementado.');
+                    return;
+                } catch (err) {
+                    console.warn('Error generando PDF con jsPDF, abriendo vista de impresión:', err);
+                }
+            }
+            window.print();
+        }
+
         function printConstanciaDocument() {
             saveCurrentConstanciaToHistory();
             window.print();
@@ -2547,29 +2903,251 @@
             const list = document.getElementById('profilesManagerList');
             list.innerHTML = (appState.profiles || []).map((u, i) => {
                 const perms = getNormalizedPermissions(u);
-                const badges = [
+                const generalBadges = [
                     perms.canAccessAdminPanel ? 'Panel Control' : null,
-                    perms.canEditSkeleton ? 'Editar Hoja' : null,
+                    perms.canEditSkeleton ? 'Editar Hoja Global' : null,
                     perms.canManageCatalogs ? 'Catálogos' : null,
                     perms.canManageUsers ? 'Usuarios' : null,
                     perms.canImportStudents ? 'Excel' : null,
                     perms.canExportBackup ? 'Respaldos' : null
                 ].filter(Boolean);
+
+                const docSummaryItems = DOC_KEYS_ORDER.map(k => {
+                    const dp = perms.docTypes[k] || { canSelect: true, canEdit: false, features: {} };
+                    const feats = dp.features || {};
+                    const accessMode = feats.docAccess || (!dp.canSelect ? 'none' : (dp.canEdit ? 'both' : 'select_only'));
+                    if (accessMode === 'none') {
+                        return `<span class="px-2 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-bold line-through">${DOC_LABELS[k]} (Bloqueada)</span>`;
+                    }
+                    const modCount = DOC_FEATURES_LIST.filter(f => feats[f.key] === 'both' || feats[f.key] === 'modify_only').length;
+                    const selCount = DOC_FEATURES_LIST.filter(f => feats[f.key] === 'select_only').length;
+                    if (modCount === DOC_FEATURES_LIST.length) {
+                        return `<span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ ${DOC_LABELS[k]} (Ambos: ${modCount}/${DOC_FEATURES_LIST.length})</span>`;
+                    }
+                    return `<span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-bold">⚙ ${DOC_LABELS[k]} (${modCount} Modif · ${selCount} Solo Sel)</span>`;
+                }).join('');
+
                 return `
-                <div class="p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-slate-50">
-                    <div class="space-y-1">
-                        <div class="font-extrabold text-slate-900">${escapeHtml(u.name)} <span class="font-mono text-blue-900">(Código: ${escapeHtml(u.code)})</span> · <span class="text-emerald-700">${escapeHtml(u.roleLabel)}</span></div>
-                        <div class="flex flex-wrap gap-1">
-                            ${badges.length ? badges.map(b => `<span class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-900 text-[10px] font-bold">${b}</span>`).join('') : '<span class="text-[10px] text-slate-400">Solo generación básica de constancias</span>'}
+                <div class="p-4 flex flex-col gap-2.5 text-xs hover:bg-slate-50">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(u.name)} <span class="font-mono text-blue-900">(Código: ${escapeHtml(u.code)})</span> · <span class="text-emerald-700">${escapeHtml(u.roleLabel)}</span></div>
+                            <div class="flex flex-wrap gap-1 mt-1">
+                                ${generalBadges.length ? generalBadges.map(b => `<span class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-900 text-[10px] font-bold">${b}</span>`).join('') : '<span class="text-[10px] text-slate-400">Sin permisos administrativos</span>'}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="editUserProfileCrud(${i})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-extrabold shadow-sm">Editar Permisos</button>
+                            ${i > 0 ? `<button type="button" onclick="appState.profiles.splice(${i},1); renderProfilesManagerList(); persistBaseState(true);" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>` : '<span class="px-2.5 py-1 rounded-xl bg-blue-100 text-blue-900 font-bold text-[10px]">Principal</span>'}
                         </div>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="editUserProfileCrud(${i})" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold">Editar</button>
-                        ${i > 0 ? `<button type="button" onclick="appState.profiles.splice(${i},1); renderProfilesManagerList(); persistBaseState(true);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>` : '<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10px]">Principal</span>'}
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <div class="text-[10px] font-extrabold uppercase text-slate-500">Dictamen por Constancia y Características:</div>
+                            <select onchange="applyQuickGeneralDocPermToUser(${i}, this.value); this.value='';" class="px-2.5 py-1 rounded-lg border border-blue-300 bg-white text-blue-950 text-[10px] font-extrabold cursor-pointer">
+                                <option value="">▾ Cambiar permiso general de constancias...</option>
+                                <option value="both">Todas: Ambos (Seleccionar y Modificar)</option>
+                                <option value="modify_only">Todas: Solo Modificar</option>
+                                <option value="select_only">Todas: Solo Seleccionar</option>
+                                <option value="none">Todas: Bloqueadas</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">${docSummaryItems}</div>
                     </div>
                 </div>
                 `;
             }).join('');
+        }
+
+        function getFeaturePermissionBadgeHtml(mode) {
+            if (mode === 'both') {
+                return '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Ambos (Selecciona + Modifica)</span>';
+            }
+            if (mode === 'modify_only') {
+                return '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">Solo Modificar</span>';
+            }
+            if (mode === 'select_only') {
+                return '<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold">Solo Seleccionar</span>';
+            }
+            return '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">Bloqueado</span>';
+        }
+
+        function renderUserDocPermissionsMatrix(docTypesMap) {
+            const container = document.getElementById('userDocPermissionsMatrixBody');
+            if (!container) return;
+            const docs = docTypesMap || buildDefaultDocPermissions(false);
+
+            container.innerHTML = DOC_KEYS_ORDER.map((docKey, idx) => {
+                const docItem = docs[docKey] || { canSelect: true, canEdit: false, features: buildDefaultFeaturesMap('select_only') };
+                const feats = docItem.features || buildDefaultFeaturesMap(docItem.canEdit ? 'both' : (docItem.canSelect ? 'select_only' : 'none'));
+                const modCount = DOC_FEATURES_LIST.filter(f => feats[f.key] === 'both' || feats[f.key] === 'modify_only').length;
+                const selCount = DOC_FEATURES_LIST.filter(f => feats[f.key] === 'select_only').length;
+                const isBlocked = feats.docAccess === 'none';
+
+                return `
+                    <details class="border border-slate-200 rounded-2xl bg-white overflow-hidden" ${idx === 0 ? 'open' : ''}>
+                        <summary class="px-3.5 py-2.5 bg-slate-100/90 hover:bg-slate-100 cursor-pointer flex flex-wrap items-center justify-between gap-2 select-none">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black text-blue-950">${escapeHtml(DOC_LABELS[docKey])}</span>
+                                <span id="docCardSummaryBadge_${docKey}" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isBlocked ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-950'}">
+                                    ${isBlocked ? 'Constancia Bloqueada' : `${modCount} Modificables · ${selCount} Solo Seleccionar`}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                                <select onchange="setSingleDocAllFeaturesMode('${docKey}', this.value); this.value='';" class="px-2.5 py-1 rounded-lg border border-blue-300 bg-white text-blue-950 text-[10px] font-extrabold cursor-pointer">
+                                    <option value="">▾ Aplicar a toda esta constancia...</option>
+                                    <option value="both">Ambos (Seleccionar y Modificar)</option>
+                                    <option value="modify_only">Solo Modificar</option>
+                                    <option value="select_only">Solo Seleccionar</option>
+                                    <option value="none">Bloquear Constancia</option>
+                                </select>
+                            </div>
+                        </summary>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-y border-slate-200 text-[10px] font-extrabold uppercase text-slate-500">
+                                        <th class="py-1.5 px-3">Característica de la Constancia</th>
+                                        <th class="py-1.5 px-3 text-center">Dictamen Desplegable</th>
+                                        <th class="py-1.5 px-2 text-center">Solo Seleccionar</th>
+                                        <th class="py-1.5 px-2 text-center">Solo Modificar</th>
+                                        <th class="py-1.5 px-2 text-center">Ambos</th>
+                                        <th class="py-1.5 px-3 text-center">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${DOC_FEATURES_LIST.map(feat => {
+                                        const fMode = feats[feat.key] || 'select_only';
+                                        const radioName = `perm_${docKey}_${feat.key}`;
+                                        return `
+                                            <tr class="hover:bg-blue-50/40">
+                                                <td class="py-2 px-3">
+                                                    <div class="font-bold text-slate-800">${escapeHtml(feat.label)}</div>
+                                                    <div class="text-[10px] text-slate-500">${escapeHtml(feat.desc)}</div>
+                                                </td>
+                                                <td class="py-2 px-3 text-center">
+                                                    <select data-feat-drop="${docKey}__${feat.key}" onchange="onFeaturePermissionChange('${docKey}', '${feat.key}', this.value)" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-slate-800 cursor-pointer">
+                                                        <option value="both" ${fMode === 'both' ? 'selected' : ''}>Ambos (Sel + Mod)</option>
+                                                        <option value="select_only" ${fMode === 'select_only' ? 'selected' : ''}>Solo Seleccionar</option>
+                                                        <option value="modify_only" ${fMode === 'modify_only' ? 'selected' : ''}>Solo Modificar</option>
+                                                        <option value="none" ${fMode === 'none' ? 'selected' : ''}>Bloqueado</option>
+                                                    </select>
+                                                </td>
+                                                <td class="py-2 px-2 text-center">
+                                                    <input type="radio" name="${radioName}" value="select_only" ${fMode === 'select_only' ? 'checked' : ''} onchange="onFeaturePermissionChange('${docKey}', '${feat.key}', 'select_only')" class="w-4 h-4 accent-sky-600 cursor-pointer">
+                                                </td>
+                                                <td class="py-2 px-2 text-center">
+                                                    <input type="radio" name="${radioName}" value="modify_only" ${fMode === 'modify_only' ? 'checked' : ''} onchange="onFeaturePermissionChange('${docKey}', '${feat.key}', 'modify_only')" class="w-4 h-4 accent-amber-600 cursor-pointer">
+                                                </td>
+                                                <td class="py-2 px-2 text-center">
+                                                    <input type="radio" name="${radioName}" value="both" ${fMode === 'both' ? 'checked' : ''} onchange="onFeaturePermissionChange('${docKey}', '${feat.key}', 'both')" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                                                </td>
+                                                <td class="py-2 px-3 text-center" id="featStatus_${docKey}_${feat.key}">
+                                                    ${getFeaturePermissionBadgeHtml(fMode)}
+                                                </td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+                `;
+            }).join('');
+        }
+
+        function onFeaturePermissionChange(docKey, featKey, mode) {
+            const drop = document.querySelector(`[data-feat-drop="${docKey}__${featKey}"]`);
+            if (drop) drop.value = mode;
+            const radio = document.querySelector(`input[name="perm_${docKey}_${featKey}"][value="${mode}"]`);
+            if (radio) radio.checked = true;
+            const statusCell = document.getElementById(`featStatus_${docKey}_${featKey}`);
+            if (statusCell) statusCell.innerHTML = getFeaturePermissionBadgeHtml(mode);
+
+            // Actualizar insignia resumen de la tarjeta de constancia
+            const badge = document.getElementById(`docCardSummaryBadge_${docKey}`);
+            if (badge) {
+                const accessDrop = document.querySelector(`[data-feat-drop="${docKey}__docAccess"]`);
+                const isBlocked = accessDrop && accessDrop.value === 'none';
+                let modCount = 0;
+                let selCount = 0;
+                DOC_FEATURES_LIST.forEach(f => {
+                    const val = document.querySelector(`[data-feat-drop="${docKey}__${f.key}"]`)?.value || 'select_only';
+                    if (val === 'both' || val === 'modify_only') modCount++;
+                    if (val === 'select_only') selCount++;
+                });
+                badge.className = `px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isBlocked ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-950'}`;
+                badge.textContent = isBlocked ? 'Constancia Bloqueada' : `${modCount} Modificables · ${selCount} Solo Seleccionar`;
+            }
+        }
+
+        function setSingleDocAllFeaturesMode(docKey, mode) {
+            if (!mode) return;
+            DOC_FEATURES_LIST.forEach(f => {
+                onFeaturePermissionChange(docKey, f.key, mode);
+            });
+        }
+
+        function applyGeneralDocPermDropdown(mode) {
+            if (!mode) return;
+            setAllDocPermsPreset(mode);
+            const sel = document.getElementById('selGeneralDocPermLevel');
+            if (sel) sel.value = '';
+        }
+
+        function applyQuickGeneralDocPermToUser(userIndex, mode) {
+            if (!mode || !appState.profiles || !appState.profiles[userIndex]) return;
+            const user = appState.profiles[userIndex];
+            const perms = getNormalizedPermissions(user);
+            DOC_KEYS_ORDER.forEach(k => {
+                const feats = buildDefaultFeaturesMap(mode);
+                const derived = deriveLegacyFlagsFromFeatures(feats, mode !== 'none', mode === 'both' || mode === 'modify_only');
+                perms.docTypes[k] = {
+                    canSelect: derived.canSelect,
+                    canEdit: derived.canEdit,
+                    features: feats
+                };
+            });
+            perms.canEditSkeleton = (mode === 'both' || mode === 'modify_only');
+            user.permissions = perms;
+            if (currentProfile && currentProfile.id === user.id) {
+                applyProfileAndPermissions(user);
+            }
+            renderProfilesManagerList();
+            persistBaseState(false);
+            showToast(`Dictamen general actualizado para ${user.name}.`);
+        }
+
+        function setAllDocPermsPreset(preset) {
+            const map = {};
+            DOC_KEYS_ORDER.forEach(k => {
+                const feats = buildDefaultFeaturesMap(preset);
+                const derived = deriveLegacyFlagsFromFeatures(feats, preset !== 'none', preset === 'both' || preset === 'modify_only');
+                map[k] = {
+                    canSelect: derived.canSelect,
+                    canEdit: derived.canEdit,
+                    features: feats
+                };
+            });
+            renderUserDocPermissionsMatrix(map);
+        }
+
+        function readDocPermissionsMatrixFromDom() {
+            const docTypes = {};
+            DOC_KEYS_ORDER.forEach(k => {
+                const features = {};
+                DOC_FEATURES_LIST.forEach(feat => {
+                    const drop = document.querySelector(`[data-feat-drop="${k}__${feat.key}"]`);
+                    features[feat.key] = drop ? drop.value : 'select_only';
+                });
+                const derived = deriveLegacyFlagsFromFeatures(features, true, false);
+                docTypes[k] = {
+                    canSelect: derived.canSelect,
+                    canEdit: derived.canEdit,
+                    features
+                };
+            });
+            return docTypes;
         }
 
         function syncDefaultPermissionsByRole(roleLabel) {
@@ -2580,6 +3158,7 @@
             document.getElementById('permCanManageUsers').checked = isAdm;
             document.getElementById('permCanExportBackup').checked = isAdm;
             document.getElementById('permCanImportStudents').checked = true;
+            renderUserDocPermissionsMatrix(buildDefaultDocPermissions(isAdm));
         }
 
         function editUserProfileCrud(i) {
@@ -2595,8 +3174,10 @@
             document.getElementById('permCanManageUsers').checked = perms.canManageUsers;
             document.getElementById('permCanImportStudents').checked = perms.canImportStudents;
             document.getElementById('permCanExportBackup').checked = perms.canExportBackup;
-            document.getElementById('btnSaveUserCrud').textContent = 'Actualizar';
+            renderUserDocPermissionsMatrix(perms.docTypes);
+            document.getElementById('btnSaveUserCrud').textContent = 'Guardar Cambios';
             document.getElementById('btnCancelUserEdit').classList.remove('hidden');
+            document.getElementById('inpUserProfileName').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function resetUserCrudForm() {
@@ -2613,10 +3194,18 @@
             const idx = parseInt(document.getElementById('editUserProfileIndex').value, 10);
             const roleLabel = document.getElementById('selUserProfileRole').value;
             const existing = idx >= 0 ? appState.profiles[idx] : null;
+            const nameVal = document.getElementById('inpUserProfileName').value.trim().toUpperCase();
+            const codeVal = document.getElementById('inpUserProfileCode').value.trim();
+
+            if (!nameVal || !codeVal) {
+                showToast('Ingresa el nombre y el código de acceso del usuario.');
+                return;
+            }
+
             const item = {
                 id: existing ? existing.id : ('usr_' + Date.now()),
-                name: document.getElementById('inpUserProfileName').value.trim().toUpperCase(),
-                code: document.getElementById('inpUserProfileCode').value.trim(),
+                name: nameVal,
+                code: codeVal,
                 roleLabel,
                 isAdmin: roleLabel === 'Administrador',
                 permissions: {
@@ -2625,10 +3214,10 @@
                     canManageCatalogs: document.getElementById('permCanManageCatalogs').checked,
                     canManageUsers: document.getElementById('permCanManageUsers').checked,
                     canImportStudents: document.getElementById('permCanImportStudents').checked,
-                    canExportBackup: document.getElementById('permCanExportBackup').checked
+                    canExportBackup: document.getElementById('permCanExportBackup').checked,
+                    docTypes: readDocPermissionsMatrixFromDom()
                 }
             };
-            if (!item.name || !item.code) return;
             if (idx >= 0) appState.profiles[idx] = item;
             else appState.profiles.push(item);
 
@@ -2639,7 +3228,8 @@
 
             resetUserCrudForm();
             renderProfilesManagerList();
-            persistBaseState(true);
+            persistBaseState(false);
+            showToast(`Usuario ${item.name} y sus permisos por constancia guardados.`);
         }
 
         function exportFullSystemBackupJson() {
@@ -3006,6 +3596,7 @@
             }
 
             selectDocType(appState.currentDocType || 'periodo_vacacional');
+            renderUserDocPermissionsMatrix(buildDefaultDocPermissions(false));
             switchMainWorkspaceTab('generador');
             setPreviewZoomMode('fitwidth');
 
