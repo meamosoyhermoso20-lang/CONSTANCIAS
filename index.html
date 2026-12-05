@@ -48,6 +48,11 @@
             font-family: Arial, Helvetica, sans-serif !important;
             font-size: 12pt !important;
         }
+        .constancia-sheet #docDynamicBody p {
+            text-align: justify !important;
+            text-justify: inter-word;
+            hyphens: none;
+        }
         .constancia-sheet th.bubu-col-selected,
         .constancia-sheet td.bubu-col-selected {
             background-color: #dbeafe !important;
@@ -183,48 +188,48 @@
   "templates": {
     "estudios": {
       "asunto": "Constancia de Estudios",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\">{FOLIO}</div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, {INSCRITO_GENERO} en esta Institución, en la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios (RVOE) número: <b>{RVOE}</b> de fecha <b>{FECHA_RVOE_TEXTO}</b>, cursa el <b>{GRADO}</b> a partir <b>{FECHAS_PERIODO}</b>, correspondiente al ciclo escolar 2026/2027.</p><p style=\"text-align: center; margin-top: 24px;\">Sin más por el momento y {NOTA}, se extiende la presente.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 70px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\">{FOLIO}</div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p style=\"text-align: justify;\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, {INSCRITO_GENERO} en esta Institución, en la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios (RVOE) número: <b>{RVOE}</b> de fecha <b>{FECHA_RVOE_TEXTO}</b>, cursa el <b>{GRADO}</b> a partir <b>{FECHAS_PERIODO}</b>, correspondiente al ciclo escolar 2026/2027.</p><p style=\"text-align: justify; margin-top: 24px;\">Sin más por el momento y {NOTA}, se extiende la presente.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 70px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "atentamenteGap": 70
     },
     "periodo_vacacional": {
       "asunto": "Constancia de Estudios y Periodo Vacacional",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\">{FOLIO}</div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, {INSCRITO_GENERO} en la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios (RVOE) número: <b>{RVOE}</b> de fecha <b>{FECHA_RVOE_TEXTO}</b>, cursa el <b>{GRADO}</b> a partir <b>{FECHAS_PERIODO}</b>, contando con un periodo vacacional <b>{PERIODO_VACACIONAL}</b>, correspondiente al ciclo escolar 2026/2027.</p><p style=\"text-align: center; margin-top: 24px;\">Sin más por el momento y {NOTA} se extiende la presente.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 58px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\">{FOLIO}</div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p style=\"text-align: justify;\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, {INSCRITO_GENERO} en la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios (RVOE) número: <b>{RVOE}</b> de fecha <b>{FECHA_RVOE_TEXTO}</b>, cursa el <b>{GRADO}</b> a partir <b>{FECHAS_PERIODO}</b>, contando con un periodo vacacional <b>{PERIODO_VACACIONAL}</b>, correspondiente al ciclo escolar 2026/2027.</p><p style=\"text-align: justify; margin-top: 24px;\">Sin más por el momento y {NOTA} se extiende la presente.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 58px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "atentamenteGap": 58
     },
     "calificaciones": {
       "asunto": "Constancia de Estudios con Calificaciones",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\">{FOLIO}</div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMERICANA DE PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b> de fecha <b>{FECHA_RVOE_TEXTO}</b>), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 24px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\">{FOLIO}</div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p style=\"text-align: justify;\">La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMERICANA DE PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, obtuvo en el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b> de fecha <b>{FECHA_RVOE_TEXTO}</b>), durante el periodo <b>{FECHAS_PERIODO}</b>, las siguientes calificaciones:</p>{TABLA_CALIFICACIONES}<p style=\"text-align: justify;\">A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 24px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "atentamenteGap": 42
     },
     "bachillerato": {
       "asunto": "Constancia de Estudios de Bachillerato",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMERICANA DE PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} cursando el <b>{GRADO}</b> de <b>BACHILLERATO GENERAL</b>, correspondiente al periodo escolar <b>{FECHAS_PERIODO}</b>.</p>{TABLA_CALIFICACIONES}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 24px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p style=\"text-align: justify;\">La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMERICANA DE PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, se encuentra legalmente {INSCRITO_GENERO} cursando el <b>{GRADO}</b> de <b>BACHILLERATO GENERAL</b>, correspondiente al periodo escolar <b>{FECHAS_PERIODO}</b>.</p>{TABLA_CALIFICACIONES}<p style=\"text-align: justify;\">A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 24px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "atentamenteGap": 42
     },
     "periodos_anteriores": {
       "asunto": "Constancia de Periodos Anteriores",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMERICANA DE PUEBLA</b>, hace constar que según los archivos que obran en esta institución educativa, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, <b>{VERBO_PERIODO}</b> el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b>, plan {PLAN}, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b> de fecha <b>{FECHA_RVOE_TEXTO}</b>, durante el periodo comprendido <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente constancia en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 50px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p style=\"text-align: justify;\">La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMERICANA DE PUEBLA</b>, hace constar que según los archivos que obran en esta institución educativa, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, <b>{VERBO_PERIODO}</b> el <b>{GRADO}</b> de la <b>{LICENCIATURA}</b>, plan {PLAN}, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b> de fecha <b>{FECHA_RVOE_TEXTO}</b>, durante el periodo comprendido <b>{FECHAS_PERIODO}</b>.</p><p style=\"text-align: justify;\">A petición de la parte interesada y {NOTA}, se extiende la presente constancia en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 50px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "atentamenteGap": 50
     },
     "conclusion_estudios": {
       "asunto": "Constancia de Conclusión de Estudios",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMERICANA DE PUEBLA</b>, hace constar que según constancias que obran en el archivo escolar, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, concluyó satisfactoriamente el 100% de las asignaturas y créditos correspondientes al plan de estudios de la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b> de fecha <b>{FECHA_RVOE_TEXTO}</b>, durante el periodo <b>{FECHAS_PERIODO}</b>.</p><p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 50px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p style=\"text-align: justify;\">La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMERICANA DE PUEBLA</b>, hace constar que según constancias que obran en el archivo escolar, {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, concluyó satisfactoriamente el 100% de las asignaturas y créditos correspondientes al plan de estudios de la <b>{LICENCIATURA}</b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios número <b>{RVOE}</b> de fecha <b>{FECHA_RVOE_TEXTO}</b>, durante el periodo <b>{FECHAS_PERIODO}</b>.</p><p style=\"text-align: justify;\">A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 50px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "atentamenteGap": 50
     },
     "kardex": {
       "asunto": "Historial Académico / Kárdex Oficial",
-      "body": "<div style=\"text-align: right; margin-bottom: 14px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 12px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p>Se hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>), cuenta con el siguiente historial académico oficial:</p>{TABLA_KARDEX}<div style=\"margin-top: 22px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 280px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 4px 12px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 14px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 12px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p style=\"text-align: justify;\">Se hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b> y CURP <b>{CURP}</b>, de la <b>{LICENCIATURA}</b> (RVOE <b>{RVOE}</b>), cuenta con el siguiente historial académico oficial:</p>{TABLA_KARDEX}<div style=\"margin-top: 22px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 280px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 4px 12px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "atentamenteGap": 42
     },
     "montos": {
       "asunto": "Constancia de Pagos y Colegiaturas",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p>La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMERICANA DE PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>{TABLA_MONTOS}<p>A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 24px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p style=\"text-align: justify;\">La que suscribe, Directora del Departamento de Control Escolar de la <b>UNIVERSIDAD AMERICANA DE PUEBLA</b>, hace constar que {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, estudiante de la <b>{LICENCIATURA}</b>, ha cubierto los siguientes conceptos administrativos:</p>{TABLA_MONTOS}<p style=\"text-align: justify;\">A petición de la parte interesada y {NOTA}, se extiende la presente en <b>{LUGAR}</b>, a los <b>{FECHA}</b>.</p><div style=\"margin-top: 24px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 42px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "atentamenteGap": 42
     },
     "resguardo": {
       "asunto": "Constancia de Resguardo de Documentos",
       "resguardoLegend": "La que suscribe, Directora del Departamento de Control Escolar de la UNIVERSIDAD AMERICANA DE PUEBLA, hace constar que los documentos originales pertenecientes al alumno(a), obran en resguardo dentro de su expediente académico institucional.",
-      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p>{LEYENDA_RESGUARDO}</p><p>Lo anterior referente a {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, de la <b>{LICENCIATURA}</b>. Se extiende la presente en <b>{LUGAR}</b> a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 48px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 280px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 4px 12px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
+      "body": "<div style=\"text-align: right; margin-bottom: 18px; line-height: 1.35;\"><div data-hdr=\"folio\"><b>{FOLIO}</b></div><div data-hdr=\"asunto\"><b>Asunto:</b> {ASUNTO}</div><div data-hdr=\"fecha\">{LUGAR}, {FECHA}</div></div><div style=\"margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;\"><div data-hdr=\"saludo1\">{SALUDO_L1}</div><div data-hdr=\"saludo2\">{SALUDO_L2}</div></div><p style=\"text-align: justify;\">{LEYENDA_RESGUARDO}</p><p style=\"text-align: justify;\">Lo anterior referente a {ARTICULO_ALUMNO} <b>{NOMBRE}</b>, con matrícula <b>{MATRICULA}</b>, de la <b>{LICENCIATURA}</b>. Se extiende la presente en <b>{LUGAR}</b> a los <b>{FECHA}</b>.</p><div style=\"margin-top: 28px; text-align: center;\"><div id=\"docPreviewAtentamente\" style=\"text-align: center; margin-bottom: 48px;\"><b>A T E N T A M E N T E</b></div><div id=\"docPreviewSignerLineBox\" style=\"min-width: 280px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 4px 12px 0; text-align: center;\"><div id=\"docPreviewFirmanteNombre\"><b>{FIRMANTE_NOMBRE}</b></div><div id=\"docPreviewFirmanteCargo\"><b>{FIRMANTE_CARGO}</b></div></div></div>",
       "atentamenteGap": 48
     }
   },
@@ -779,7 +784,7 @@
 
                 <div id="constanciaPreviewViewport" class="w-full flex-1 overflow-auto bg-slate-300/80 rounded-2xl p-3 flex justify-center items-start min-h-[540px] md:max-h-[calc(100vh-8rem)]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transform: scale(0.82);">
-                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" oninput="syncLiveInlineEditsToTemplate()" onmouseup="handlePreviewTextSelection()" onkeyup="handlePreviewTextSelection()" style="line-height: 1.5;">
+                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" oninput="syncLiveInlineEditsToTemplate()" onkeydown="handlePreviewShortcutKeys(event)" onmouseup="handlePreviewTextSelection()" onkeyup="handlePreviewTextSelection()" style="line-height: 1.5;">
                             <div id="constanciaPaperInner">
                                 <div id="docDynamicBody"></div>
                             </div>
@@ -2147,7 +2152,7 @@
 
             if (existingBound.length > 0 && bodyContainer.dataset.renderedType === type && !hasUnresolvedBraces) {
                 existingBound.forEach(el => {
-                    const token = (el.getAttribute('data-var') || '').toUpperCase();
+                    const token = (el.getAttribute('data-var') || '').trim().toUpperCase();
                     if (token && replacements[token] !== undefined) {
                         const isBlockTable = token === '{TABLA_CALIFICACIONES}' || token === '{TABLA_KARDEX}' || token === '{TABLA_MONTOS}';
                         const rawVal = replacements[token];
@@ -2161,6 +2166,14 @@
                 bodyContainer.innerHTML = replaceTokensInText(rawTemplate);
                 bodyContainer.dataset.renderedType = type;
             }
+
+            // Garantizar que todos los párrafos del cuerpo de la constancia tengan justificación uniforme
+            bodyContainer.querySelectorAll('p').forEach(p => {
+                if (!p.style.textAlign || p.style.textAlign === 'left') {
+                    p.style.textAlign = 'justify';
+                }
+                p.style.textJustify = 'inter-word';
+            });
 
             // Aplicar visibilidad de elementos de encabezado
             const hv = appState.headerVisibility || {};
@@ -2257,119 +2270,14 @@
         function applyAlignmentToPreviewSelection(align) {
             const map = { left: 'justifyLeft', center: 'justifyCenter', right: 'justifyRight', justify: 'justifyFull' };
             document.execCommand(map[align], false, null);
-        }
-
-        function insertVariableIntoPreviewAtCursor(selEl) {
-            const token = selEl.value;
-            if (!token) return;
-            const paper = document.getElementById('constanciaPaper');
-            const bodyContainer = document.getElementById('docDynamicBody');
-            const replacements = getCurrentVariableReplacementsMap();
-            const boundHtml = renderBoundVariableHtml(token, replacements);
-
-            paper.focus();
-            const sel = window.getSelection();
-            let inserted = false;
-            if (sel && sel.rangeCount > 0) {
-                const range = sel.getRangeAt(0);
-                if (bodyContainer && bodyContainer.contains(range.commonAncestorContainer)) {
-                    range.deleteContents();
-                    const temp = document.createElement('div');
-                    temp.innerHTML = boundHtml + '&nbsp;';
-                    const frag = document.createDocumentFragment();
-                    let node, lastNode;
-                    while ((node = temp.firstChild)) {
-                        lastNode = frag.appendChild(node);
-                    }
-                    range.insertNode(frag);
-                    if (lastNode) {
-                        range.setStartAfter(lastNode);
-                        range.collapse(true);
-                        sel.removeAllRanges();
-                        sel.addRange(range);
-                    }
-                    inserted = true;
-                }
-            }
-            if (!inserted && bodyContainer) {
-                const firstP = bodyContainer.querySelector('p') || bodyContainer;
-                firstP.insertAdjacentHTML('beforeend', ' ' + boundHtml + '&nbsp;');
-            }
-
             syncLiveInlineEditsToTemplate();
-            selEl.value = '';
-            showToast(`Variable ${token} vinculada al panel izquierdo e insertada.`);
         }
 
-        function saveDirectPreviewSkeletonChanges() {
-            const type = appState.currentDocType || 'periodo_vacacional';
-            const bodyHtml = extractSkeletonWithVariablesFromDom();
-            if (appState.templates[type]) {
-                appState.templates[type].body = bodyHtml;
-            }
-            const bodyContainer = document.getElementById('docDynamicBody');
-            if (bodyContainer) bodyContainer.dataset.renderedType = '';
-            persistBaseState(false);
-            updateDocument();
-            showToast(`Esqueleto (${DOC_LABELS[type]}) guardado con todas sus variables vinculadas.`);
-        }
-
-        function copyDocumentTextCommand() {
-            const text = document.getElementById('docDynamicBody').innerText;
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showToast('Texto de la constancia copiado al portapapeles.');
-        }
-
-        // =========================================================================
-        // EXPORTACIÓN PDF, IMPRESIÓN, HISTORIAL Y BASE DE ALUMNOS
-        // =========================================================================
-        function saveCurrentConstanciaToHistory() {
-            appState.history = appState.history || [];
-            appState.history.unshift({
-                id: 'hist_' + Date.now(),
-                date: new Date().toLocaleString('es-MX'),
-                folio: document.getElementById('inpFolio').value,
-                type: DOC_LABELS[appState.currentDocType] || appState.currentDocType,
-                student: document.getElementById('inpNombre').value.toUpperCase(),
-                matricula: document.getElementById('inpMatricula').value,
-                licenciatura: document.getElementById('inpNombreLicenciaturaEditable').value,
-                grado: document.getElementById('inpPeriodoGrado').value,
-                elaboratedBy: `${currentProfile.name} (${currentProfile.code})`,
-                version: appState.version || 94
-            });
-            incrementFolioByOne();
-            persistBaseState(false);
-            playSoftTone(640);
-            showToast('Constancia registrada y folio avanzado automáticamente.');
-        }
-
-        async function saveAndDownloadConstanciaPDF() {
-            saveCurrentConstanciaToHistory();
-            const paper = document.getElementById('constanciaPaper');
-            const wrapper = document.getElementById('constanciaPaperScaleWrapper');
-            const prevTransform = wrapper.style.transform;
-            wrapper.style.transform = 'scale(1)';
-
-            showToast('Generando archivo PDF oficial...');
-            try {
-                const canvas = await html2canvas(paper, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-                const imgData = canvas.toDataURL('image/png');
-                const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
-                pdf.addImage(imgData, 'PNG', 0, 0, 215.9, 279.4);
-                const studentClean = (document.getElementById('inpNombre').value || 'CONSTANCIA').replace(/[^A-Z0-9]+/gi, '_');
-                pdf.save(`Constancia_${studentClean}.pdf`);
-                showToast('PDF descargado exitosamente.');
-            } catch (err) {
-                console.error(err);
-                showToast('Error al generar PDF. Usa el botón Imprimir como alternativa.');
-            } finally {
-                wrapper.style.transform = prevTransform;
+        function handlePreviewShortcutKeys(event) {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'j') {
+                event.preventDefault();
+                applyAlignmentToPreviewSelection('justify');
+                showToast('Texto justificado (Ctrl+J)');
             }
         }
 
@@ -3085,6 +2993,16 @@
             if (snap.periodoIdx !== undefined) {
                 document.getElementById('selPeriodoCatalogo').value = snap.periodoIdx;
                 syncAcademicPeriodInputFromSelect();
+            }
+
+            // Enlazar escucha global en todos los campos del panel izquierdo para actualización instantánea
+            const leftPanel = document.getElementById('workspaceTabGenerador');
+            if (leftPanel) {
+                leftPanel.querySelectorAll('input, select, textarea').forEach(ctrl => {
+                    if (ctrl.closest('#constanciaPreviewViewport')) return;
+                    ctrl.addEventListener('input', () => updateDocument());
+                    ctrl.addEventListener('change', () => updateDocument());
+                });
             }
 
             selectDocType(appState.currentDocType || 'periodo_vacacional');
