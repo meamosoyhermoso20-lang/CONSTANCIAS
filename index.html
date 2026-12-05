@@ -1537,6 +1537,8 @@
             else switchDynamicTableEditorTab('calificaciones');
 
             applyDocTypeEditPermissionsForCurrentUser(docType);
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (bodyContainer) bodyContainer.dataset.renderedType = '';
             updateDocument();
         }
 
@@ -1645,28 +1647,33 @@
             } else {
                 inp.classList.add('hidden');
                 inp.value = sel.value;
-                if (sel.value.includes('cuatrimestre')) {
-                    document.getElementById('inpPlanEstudios').value = 'Cuatrimestral';
-                } else if (sel.value.includes('semestre')) {
-                    document.getElementById('inpPlanEstudios').value = 'Semestral';
-                }
             }
         }
 
-        function syncResguardoLegendLive() {
-            if (appState.templates && appState.templates.resguardo) {
-                appState.templates.resguardo.resguardoLegend = document.getElementById('txtLeyendaResguardo').value;
+        function ensureDefaultTableRows() {
+            if (!Array.isArray(appState.grades) || appState.grades.length === 0) {
+                appState.grades = [
+                    { group: '1A', code: 'ASIG-101', subject: 'METODOLOGÍA DE LA INVESTIGACIÓN', score: '9.5' },
+                    { group: '1A', code: 'ASIG-102', subject: 'FUNDAMENTOS DISCIPLINARES I', score: '9.0' }
+                ];
             }
-            updateDocument();
-        }
-
-        function saveResguardoLegendText() {
-            syncResguardoLegendLive();
-            persistBaseState(true);
+            if (!Array.isArray(appState.kardex) || appState.kardex.length === 0) {
+                appState.kardex = [
+                    { clave: 'MAT-01', asignatura: 'INTRODUCCIÓN A LA DISCIPLINA', ciclo: '1° semestre', creditos: '8', calif: '9.4' },
+                    { clave: 'MAT-02', asignatura: 'DESARROLLO HUMANO Y ÉTICA', ciclo: '1° semestre', creditos: '6', calif: '9.8' }
+                ];
+            }
+            if (!Array.isArray(appState.montos) || appState.montos.length === 0) {
+                appState.montos = [
+                    { concepto: 'Inscripción / Reinscripción', periodo: '2026/2027', importe: 2500 },
+                    { concepto: 'Colegiatura Mensual', periodo: '2026/2027', importe: 3200 }
+                ];
+            }
         }
 
         function switchDynamicTableEditorTab(tab) {
             activeDynamicTableTab = tab;
+            ensureDefaultTableRows();
             const titleEl = document.getElementById('dynamicTablePanelTitle');
             const bodyEl = document.getElementById('dynamicTableEditorBody');
             if (!bodyEl) return;
@@ -1678,15 +1685,15 @@
                     <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">
                         ${rows.map((r, i) => `
                             <div class="grid grid-cols-12 gap-1 items-center text-xs">
-                                <input type="text" value="${escapeHtml(r.clave)}" oninput="appState.kardex[${i}].clave=this.value; updateDocument()" placeholder="Clave" class="col-span-2 px-2 py-1 rounded-lg border border-slate-300 font-mono">
-                                <input type="text" value="${escapeHtml(r.asignatura)}" oninput="appState.kardex[${i}].asignatura=this.value; updateDocument()" placeholder="Asignatura" class="col-span-5 px-2 py-1 rounded-lg border border-slate-300">
-                                <input type="text" value="${escapeHtml(r.ciclo)}" oninput="appState.kardex[${i}].ciclo=this.value; updateDocument()" placeholder="Ciclo" class="col-span-2 px-2 py-1 rounded-lg border border-slate-300">
-                                <input type="text" value="${escapeHtml(r.calif)}" oninput="appState.kardex[${i}].calif=this.value; updateDocument()" placeholder="Calif" class="col-span-2 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold">
+                                <input type="text" value="${escapeHtml(r.clave)}" oninput="appState.kardex[${i}].clave=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_KARDEX}'])" placeholder="Clave" class="col-span-2 px-2 py-1 rounded-lg border border-slate-300 font-mono">
+                                <input type="text" value="${escapeHtml(r.asignatura)}" oninput="appState.kardex[${i}].asignatura=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_KARDEX}'])" placeholder="Asignatura" class="col-span-5 px-2 py-1 rounded-lg border border-slate-300">
+                                <input type="text" value="${escapeHtml(r.ciclo)}" oninput="appState.kardex[${i}].ciclo=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_KARDEX}'])" placeholder="Ciclo" class="col-span-2 px-2 py-1 rounded-lg border border-slate-300">
+                                <input type="text" value="${escapeHtml(r.calif)}" oninput="appState.kardex[${i}].calif=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_KARDEX}'])" placeholder="Calif" class="col-span-2 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold">
                                 <button type="button" onclick="appState.kardex.splice(${i},1); switchDynamicTableEditorTab('kardex'); updateDocument()" class="col-span-1 text-rose-600 font-bold">✕</button>
                             </div>
                         `).join('')}
                     </div>
-                    <button type="button" onclick="appState.kardex.push({clave:'MAT-00',asignatura:'Nueva Asignatura',ciclo:'1° semestre',creditos:'8',calif:'9.0'}); switchDynamicTableEditorTab('kardex'); updateDocument()" class="w-full py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-extrabold">+ Agregar Materia al Kárdex</button>
+                    <button type="button" onclick="appState.kardex.push({clave:'MAT-00',asignatura:'Nueva Asignatura',ciclo:'1° semestre',creditos:'8',calif:'9.0'}); switchDynamicTableEditorTab('kardex'); updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_KARDEX}'])" class="w-full py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-extrabold">+ Agregar Materia al Kárdex</button>
                 `;
             } else if (tab === 'montos') {
                 if (titleEl) titleEl.textContent = '4. Conceptos de Pago y Colegiaturas';
@@ -1695,14 +1702,14 @@
                     <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">
                         ${rows.map((r, i) => `
                             <div class="grid grid-cols-12 gap-1 items-center text-xs">
-                                <input type="text" value="${escapeHtml(r.concepto)}" oninput="appState.montos[${i}].concepto=this.value; updateDocument()" placeholder="Concepto" class="col-span-5 px-2 py-1 rounded-lg border border-slate-300">
-                                <input type="text" value="${escapeHtml(r.periodo)}" oninput="appState.montos[${i}].periodo=this.value; updateDocument()" placeholder="Periodo" class="col-span-3 px-2 py-1 rounded-lg border border-slate-300">
-                                <input type="number" value="${escapeHtml(r.importe)}" oninput="appState.montos[${i}].importe=parseFloat(this.value)||0; updateDocument()" placeholder="Importe" class="col-span-3 px-2 py-1 rounded-lg border border-slate-300 font-mono font-bold text-right">
+                                <input type="text" value="${escapeHtml(r.concepto)}" oninput="appState.montos[${i}].concepto=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_MONTOS}','{TOTAL_PAGOS}'])" placeholder="Concepto" class="col-span-5 px-2 py-1 rounded-lg border border-slate-300">
+                                <input type="text" value="${escapeHtml(r.periodo)}" oninput="appState.montos[${i}].periodo=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_MONTOS}'])" placeholder="Periodo" class="col-span-3 px-2 py-1 rounded-lg border border-slate-300">
+                                <input type="number" value="${escapeHtml(r.importe)}" oninput="appState.montos[${i}].importe=parseFloat(this.value)||0; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_MONTOS}','{TOTAL_PAGOS}'])" placeholder="Importe" class="col-span-3 px-2 py-1 rounded-lg border border-slate-300 font-mono font-bold text-right">
                                 <button type="button" onclick="appState.montos.splice(${i},1); switchDynamicTableEditorTab('montos'); updateDocument()" class="col-span-1 text-rose-600 font-bold">✕</button>
                             </div>
                         `).join('')}
                     </div>
-                    <button type="button" onclick="appState.montos.push({concepto:'Colegiatura Mensual',periodo:'2026/2027',importe:3200}); switchDynamicTableEditorTab('montos'); updateDocument()" class="w-full py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-extrabold">+ Agregar Concepto de Pago</button>
+                    <button type="button" onclick="appState.montos.push({concepto:'Colegiatura Mensual',periodo:'2026/2027',importe:3200}); switchDynamicTableEditorTab('montos'); updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_MONTOS}','{TOTAL_PAGOS}'])" class="w-full py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-extrabold">+ Agregar Concepto de Pago</button>
                 `;
             } else {
                 if (titleEl) titleEl.textContent = '4. Cuadro de Calificaciones y Asignaturas';
@@ -1711,14 +1718,14 @@
                     <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">
                         ${rows.map((r, i) => `
                             <div class="grid grid-cols-12 gap-1 items-center text-xs">
-                                <input type="text" value="${escapeHtml(r.code)}" oninput="appState.grades[${i}].code=this.value; updateDocument()" placeholder="Clave" class="col-span-3 px-2 py-1 rounded-lg border border-slate-300 font-mono">
-                                <input type="text" value="${escapeHtml(r.subject)}" oninput="appState.grades[${i}].subject=this.value; updateDocument()" placeholder="Asignatura" class="col-span-6 px-2 py-1 rounded-lg border border-slate-300">
-                                <input type="text" value="${escapeHtml(r.score)}" oninput="appState.grades[${i}].score=this.value; updateDocument()" placeholder="Calif." class="col-span-2 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold">
+                                <input type="text" value="${escapeHtml(r.code)}" oninput="appState.grades[${i}].code=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}'])" placeholder="Clave" class="col-span-3 px-2 py-1 rounded-lg border border-slate-300 font-mono">
+                                <input type="text" value="${escapeHtml(r.subject)}" oninput="appState.grades[${i}].subject=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}'])" placeholder="Asignatura" class="col-span-6 px-2 py-1 rounded-lg border border-slate-300">
+                                <input type="text" value="${escapeHtml(r.score)}" oninput="appState.grades[${i}].score=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}','{PROMEDIO_GENERAL}'])" placeholder="Calif." class="col-span-2 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold">
                                 <button type="button" onclick="appState.grades.splice(${i},1); switchDynamicTableEditorTab('calificaciones'); updateDocument()" class="col-span-1 text-rose-600 font-bold">✕</button>
                             </div>
                         `).join('')}
                     </div>
-                    <button type="button" onclick="appState.grades.push({group:'1A',code:'ASIG-101',subject:'NUEVA ASIGNATURA',score:'9.5'}); switchDynamicTableEditorTab('calificaciones'); updateDocument()" class="w-full py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-extrabold">+ Agregar Asignatura</button>
+                    <button type="button" onclick="appState.grades.push({group:'1A',code:'ASIG-101',subject:'NUEVA ASIGNATURA',score:'9.5'}); switchDynamicTableEditorTab('calificaciones'); updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}','{PROMEDIO_GENERAL}'])" class="w-full py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-extrabold">+ Agregar Asignatura</button>
                 `;
             }
         }
