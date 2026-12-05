@@ -59,7 +59,15 @@
             user-select: none;
         }
         .constancia-sheet [data-var] {
-            border-bottom: 1px dashed rgba(37, 99, 235, 0.35);
+            font-family: inherit !important;
+            font-size: inherit !important;
+            font-weight: inherit !important;
+            font-style: inherit !important;
+            color: inherit !important;
+            line-height: inherit !important;
+            letter-spacing: inherit !important;
+            text-transform: inherit !important;
+            border-bottom: 1px dashed rgba(37, 99, 235, 0.25);
             border-radius: 2px;
         }
         @media print {
@@ -663,37 +671,6 @@
                             <input type="text" id="inpFechaRvoeEditable" value="" placeholder="Fecha de RVOE" oninput="updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-blue-50/40">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Género</label>
-                            <select id="selGeneroAlumno" onchange="syncGenderPhrasesInNoteField(); updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
-                                <option value="M">Masculino (el alumno / inscrito)</option>
-                                <option value="F" selected>Femenino (la alumna / inscrita)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Matrícula</label>
-                            <input type="text" id="inpMatricula" value="26111039" oninput="updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold bg-blue-50/40">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">CURP</label>
-                            <input type="text" id="inpCurp" value="CARA030412MPLRMR01" oninput="updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono uppercase">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Seleccionar Licenciatura del Catálogo</label>
-                            <select id="selLicenciaturaCatalogo" onchange="syncMajorFieldsFromSelect()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-blue-950"></select>
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre de Licenciatura en Constancia</label>
-                            <input type="text" id="inpNombreLicenciaturaEditable" value="LICENCIATURA EN INTELIGENCIA ARTIFICIAL Y CIENCIA DE DATOS" oninput="updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-blue-50/40">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Número de RVOE</label>
-                            <input type="text" id="inpRvoeEditable" value="20261451" oninput="updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold bg-blue-50/40">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Fecha de RVOE</label>
-                            <input type="text" id="inpFechaRvoeEditable" value="07 de abril de 2026" oninput="updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-blue-50/40">
-                        </div>
-                        <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Grado / Semestre / Cuatrimestre</label>
                             <select id="selPeriodoGradoCatalogo" onchange="syncGradoFromSelect(); updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800">
                                 <optgroup label="Semestral">
@@ -744,17 +721,6 @@
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Texto de Periodo Vacacional</label>
                             <input type="text" id="inpPeriodoVacacional" value="" placeholder="Fechas del periodo vacacional" oninput="updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-blue-50/40">
-                        </div>
-                        <div id="grupoVerboPeriodoAnterior" class="hidden sm:col-span-2 p-2.5 bg-amber-50 border border-amber-200 rounded-xl">
-                            <label for="selectVerboPeriodo" class="block text-[11px] font-extrabold text-amber-900 uppercase mb-1">Estatus de Trayectoria (Periodo Anterior)</label>
-                            <select id="selectVerboPeriodo" onchange="updateDocument()" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-800">
-                                <option value="cursó">cursó (periodo específico concluido)</option>
-                                <option value="cursó hasta">cursó hasta (último grado/semestre alcanzado)</option>
-                            </select>
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Texto de Periodo Vacacional</label>
-                            <input type="text" id="inpPeriodoVacacional" value="a partir del 21 de Enero de 2027 al 07 de Febrero de 2027" oninput="updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-blue-50/40">
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Destino / Fines de Expedición ({NOTA})</label>
@@ -868,7 +834,7 @@
 
                 <div id="constanciaPreviewViewport" class="w-full flex-1 overflow-auto bg-slate-300/80 rounded-2xl p-3 flex justify-center items-start min-h-[540px] md:max-h-[calc(100vh-8rem)]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transform: scale(0.82);">
-                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" onmouseup="handlePreviewTextSelection()" onkeyup="handlePreviewTextSelection()" style="line-height: 1.5;">
+                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" oninput="syncLiveInlineEditsToTemplate()" onmouseup="handlePreviewTextSelection()" onkeyup="handlePreviewTextSelection()" style="line-height: 1.5;">
                             <div id="constanciaPaperInner">
                                 <div id="docDynamicBody"></div>
                             </div>
@@ -1377,6 +1343,7 @@
             if (per.vacation) {
                 document.getElementById('inpPeriodoVacacional').value = per.vacation;
             }
+            updateDocument();
         }
 
         function selectDocType(docType) {
@@ -2163,25 +2130,64 @@
         function renderBoundVariableHtml(token, replacementsMap) {
             const isBlockTable = token === '{TABLA_CALIFICACIONES}' || token === '{TABLA_KARDEX}' || token === '{TABLA_MONTOS}';
             const rawVal = replacementsMap[token] !== undefined ? replacementsMap[token] : '';
-            const displayVal = rawVal || `<span style="color:#64748b;font-style:italic;">[${token.slice(1, -1)}]</span>`;
+            const displayVal = rawVal || `<span style="opacity:0.55;font-style:italic;">[${token.slice(1, -1)}]</span>`;
             if (isBlockTable) {
                 return `<div data-var="${token}" contenteditable="false">${rawVal}</div>`;
             }
-            return `<span data-var="${token}" title="Vinculado a ${token}">${displayVal}</span>`;
+            return `<span data-var="${token}" contenteditable="false" title="Variable vinculada: ${token}">${displayVal}</span>`;
+        }
+
+        function extractSkeletonWithVariablesFromDom() {
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (!bodyContainer) return '';
+            const clone = bodyContainer.cloneNode(true);
+            clone.querySelectorAll('[data-var]').forEach(el => {
+                const token = el.getAttribute('data-var');
+                if (token) {
+                    el.replaceWith(document.createTextNode(token));
+                }
+            });
+            return clone.innerHTML;
+        }
+
+        function syncLiveInlineEditsToTemplate() {
+            const type = appState.currentDocType || 'periodo_vacacional';
+            if (appState.templates && appState.templates[type]) {
+                appState.templates[type].body = extractSkeletonWithVariablesFromDom();
+            }
         }
 
         function updateDocument() {
             const type = appState.currentDocType || 'periodo_vacacional';
             const tpl = appState.templates[type] || appState.templates.estudios;
             const replacements = getCurrentVariableReplacementsMap();
-
-            let rendered = tpl.body || '';
-            for (const token of Object.keys(replacements)) {
-                rendered = rendered.split(token).join(renderBoundVariableHtml(token, replacements));
-            }
-
             const bodyContainer = document.getElementById('docDynamicBody');
-            bodyContainer.innerHTML = rendered;
+            if (!bodyContainer) return;
+
+            // Si ya existen etiquetas [data-var] renderizadas, actualizarlas en sitio conservando cualquier edición manual del texto
+            const existingBound = bodyContainer.querySelectorAll('[data-var]');
+            if (existingBound.length > 0 && bodyContainer.dataset.renderedType === type) {
+                existingBound.forEach(el => {
+                    const token = el.getAttribute('data-var');
+                    if (token && replacements[token] !== undefined) {
+                        const isBlockTable = token === '{TABLA_CALIFICACIONES}' || token === '{TABLA_KARDEX}' || token === '{TABLA_MONTOS}';
+                        const rawVal = replacements[token];
+                        const nextHtml = isBlockTable
+                            ? rawVal
+                            : (rawVal || `<span style="opacity:0.55;font-style:italic;">[${token.slice(1, -1)}]</span>`);
+                        if (el.innerHTML !== nextHtml) {
+                            el.innerHTML = nextHtml;
+                        }
+                    }
+                });
+            } else {
+                let rendered = tpl.body || '';
+                for (const token of Object.keys(replacements)) {
+                    rendered = rendered.split(token).join(renderBoundVariableHtml(token, replacements));
+                }
+                bodyContainer.innerHTML = rendered;
+                bodyContainer.dataset.renderedType = type;
+            }
 
             // Aplicar visibilidad de elementos de encabezado
             const hv = appState.headerVisibility || {};
@@ -2317,37 +2323,22 @@
                 firstP.insertAdjacentHTML('beforeend', ' ' + boundHtml + '&nbsp;');
             }
 
+            syncLiveInlineEditsToTemplate();
             selEl.value = '';
             showToast(`Variable ${token} vinculada al panel izquierdo e insertada.`);
         }
 
         function saveDirectPreviewSkeletonChanges() {
             const type = appState.currentDocType || 'periodo_vacacional';
-            const bodyContainer = document.getElementById('docDynamicBody');
-            const clone = bodyContainer.cloneNode(true);
-            clone.querySelectorAll('[data-var]').forEach(el => {
-                const token = el.getAttribute('data-var');
-                if (token) {
-                    el.replaceWith(document.createTextNode(token));
-                }
-            });
-            const bodyHtml = clone.innerHTML;
+            const bodyHtml = extractSkeletonWithVariablesFromDom();
             if (appState.templates[type]) {
                 appState.templates[type].body = bodyHtml;
             }
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (bodyContainer) bodyContainer.dataset.renderedType = '';
             persistBaseState(false);
             updateDocument();
-            showToast(`Esqueleto (${DOC_LABELS[type]}) guardado con variables vinculadas.`);
-        }
-
-        function saveDirectPreviewSkeletonChanges() {
-            const type = appState.currentDocType || 'periodo_vacacional';
-            const bodyHtml = document.getElementById('docDynamicBody').innerHTML;
-            if (appState.templates[type]) {
-                appState.templates[type].body = bodyHtml;
-            }
-            persistBaseState(false);
-            showToast(`Esqueleto (${DOC_LABELS[type]}) guardado correctamente.`);
+            showToast(`Esqueleto (${DOC_LABELS[type]}) guardado con todas sus variables vinculadas.`);
         }
 
         function copyDocumentTextCommand() {
