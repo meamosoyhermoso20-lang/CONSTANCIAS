@@ -2130,11 +2130,11 @@
         function renderBoundVariableHtml(token, replacementsMap) {
             const isBlockTable = token === '{TABLA_CALIFICACIONES}' || token === '{TABLA_KARDEX}' || token === '{TABLA_MONTOS}';
             const rawVal = replacementsMap[token] !== undefined ? replacementsMap[token] : '';
-            const displayVal = rawVal || `<span style="opacity:0.55;font-style:italic;">[${token.slice(1, -1)}]</span>`;
+            const displayVal = rawVal !== '' ? rawVal : '&nbsp;';
             if (isBlockTable) {
                 return `<div data-var="${token}" contenteditable="false">${rawVal}</div>`;
             }
-            return `<span data-var="${token}" contenteditable="false" title="Variable vinculada: ${token}">${displayVal}</span>`;
+            return `<span data-var="${token}" contenteditable="false">${displayVal}</span>`;
         }
 
         function extractSkeletonWithVariablesFromDom() {
@@ -2152,40 +2152,65 @@
 
         function syncLiveInlineEditsToTemplate() {
             const type = appState.currentDocType || 'periodo_vacacional';
+            const bodyContainer = document.getElementById('docDynamicBody');
             if (appState.templates && appState.templates[type]) {
                 appState.templates[type].body = extractSkeletonWithVariablesFromDom();
+            }
+            // Si el usuario escribió manualmente una variable {TOKEN} en la hoja, convertirla a vinculada
+            if (bodyContainer && /\{[A-Z0-9_]+\}/.test(bodyContainer.textContent || '')) {
+                bodyContainer.dataset.renderedType = '';
+                updateDocument();
             }
         }
 
         function updateDocument() {
             const type = appState.currentDocType || 'periodo_vacacional';
-            const tpl = appState.templates[type] || appState.templates.estudios;
+            const tpl = (appState.templates && appState.templates[type]) || (appState.templates && appState.templates.estudios) || { body: '' };
             const replacements = getCurrentVariableReplacementsMap();
             const bodyContainer = document.getElementById('docDynamicBody');
             if (!bodyContainer) return;
 
-            // Si ya existen etiquetas [data-var] renderizadas, actualizarlas en sitio conservando cualquier edición manual del texto
+            // Normalizar plantilla si por alguna edición previa quedó con spans [data-var] guardados
+            let rawTemplate = tpl.body || '';
+            if (rawTemplate.includes('data-var=')) {
+                const tempNorm = document.createElement('div');
+                tempNorm.innerHTML = rawTemplate;
+                tempNorm.querySelectorAll('[data-var]').forEach(el => {
+                    const tok = el.getAttribute('data-var');
+                    if (tok) el.replaceWith(document.createTextNode(tok));
+                });
+                rawTemplate = tempNorm.innerHTML;
+                tpl.body = rawTemplate;
+            }
+
+            // Reemplazar todas las llaves {VARIABLE} en texto plano de forma insensible a mayúsculas/espacios
+            const replaceTokensInText = (htmlStr) => {
+                return htmlStr.replace(/\{\s*([A-Za-z0-9_]+)\s*\}/g, (fullMatch, keyName) => {
+                    const normalizedToken = `{${keyName.toUpperCase()}}`;
+                    if (replacements[normalizedToken] !== undefined) {
+                        return renderBoundVariableHtml(normalizedToken, replacements);
+                    }
+                    return '';
+                });
+            };
+
             const existingBound = bodyContainer.querySelectorAll('[data-var]');
-            if (existingBound.length > 0 && bodyContainer.dataset.renderedType === type) {
+            const hasUnresolvedBraces = /\{\s*[A-Za-z0-9_]+\s*\}/.test(bodyContainer.innerHTML);
+
+            if (existingBound.length > 0 && bodyContainer.dataset.renderedType === type && !hasUnresolvedBraces) {
                 existingBound.forEach(el => {
-                    const token = el.getAttribute('data-var');
+                    const token = (el.getAttribute('data-var') || '').toUpperCase();
                     if (token && replacements[token] !== undefined) {
                         const isBlockTable = token === '{TABLA_CALIFICACIONES}' || token === '{TABLA_KARDEX}' || token === '{TABLA_MONTOS}';
                         const rawVal = replacements[token];
-                        const nextHtml = isBlockTable
-                            ? rawVal
-                            : (rawVal || `<span style="opacity:0.55;font-style:italic;">[${token.slice(1, -1)}]</span>`);
+                        const nextHtml = isBlockTable ? rawVal : (rawVal !== '' ? rawVal : '&nbsp;');
                         if (el.innerHTML !== nextHtml) {
                             el.innerHTML = nextHtml;
                         }
                     }
                 });
             } else {
-                let rendered = tpl.body || '';
-                for (const token of Object.keys(replacements)) {
-                    rendered = rendered.split(token).join(renderBoundVariableHtml(token, replacements));
-                }
-                bodyContainer.innerHTML = rendered;
+                bodyContainer.innerHTML = replaceTokensInText(rawTemplate);
                 bodyContainer.dataset.renderedType = type;
             }
 
