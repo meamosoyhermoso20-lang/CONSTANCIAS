@@ -700,7 +700,7 @@
                         <input type="number" id="inpAtentamenteGap" min="10" max="200" value="58" oninput="updateAtentamenteSpacing(this.value)" class="w-11 px-1 py-0.5 rounded-md border border-slate-300 bg-slate-50 text-[10px] font-mono font-bold text-center">
                     </div>
                     <div class="flex flex-wrap items-center gap-1">
-                        <select id="selInsertDocVariable" onchange="insertVariableIntoPreviewAtCursor(this)" class="px-2 py-1 rounded-md border border-blue-300 bg-blue-50 text-blue-950 text-[10px] font-extrabold focus:outline-none cursor-pointer">
+                        <select id="selInsertDocVariable" onmousedown="capturePreviewCursorRange()" onchange="insertVariableIntoPreviewAtCursor(this)" class="px-2 py-1 rounded-md border border-blue-300 bg-blue-50 text-blue-950 text-[10px] font-extrabold focus:outline-none cursor-pointer">
                             <option value="">+ Insertar Variable...</option>
                             <optgroup label="Alumno y Género">
                                 <option value="{NOMBRE}">Nombre Completo ({NOMBRE})</option>
@@ -758,7 +758,7 @@
 
                 <div id="constanciaPreviewViewport" class="w-full flex-1 overflow-auto bg-slate-300/80 rounded-2xl p-3 flex justify-center items-start min-h-[540px] md:max-h-[calc(100vh-8rem)]">
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transform: scale(0.82);">
-                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" oninput="syncLiveInlineEditsToTemplate()" onkeydown="handlePreviewShortcutKeys(event)" onmouseup="handlePreviewTextSelection()" onkeyup="handlePreviewTextSelection()" style="line-height: 1.5;">
+                        <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" oninput="syncLiveInlineEditsToTemplate()" onkeydown="handlePreviewShortcutKeys(event)" onmouseup="capturePreviewCursorRange(); handlePreviewTextSelection();" onkeyup="capturePreviewCursorRange(); handlePreviewTextSelection();" onfocus="capturePreviewCursorRange()" style="line-height: 1.5;">
                             <div id="constanciaPaperInner">
                                 <div id="docDynamicBody"></div>
                             </div>
@@ -2580,6 +2580,16 @@
             }
         }
 
+        function capturePreviewCursorRange() {
+            const paper = document.getElementById('constanciaPaper');
+            const sel = window.getSelection();
+            if (!paper || !sel || sel.rangeCount === 0) return;
+            const range = sel.getRangeAt(0);
+            if (paper.contains(range.commonAncestorContainer)) {
+                savedSelectionRange = range.cloneRange();
+            }
+        }
+
         function insertVariableIntoPreviewAtCursor(selectEl) {
             const token = selectEl ? selectEl.value : '';
             if (!token) return;
@@ -2588,20 +2598,60 @@
             if (!paper || !bodyContainer) return;
 
             const replacements = getCurrentVariableReplacementsMap();
-            const htmlToInsert = renderBoundVariableHtml(token, replacements) + '&nbsp;';
+            const htmlToInsert = renderBoundVariableHtml(token, replacements);
+
+            // Crear nodo temporal para insertar exactamente en el rango guardado del cursor
+            const tempWrap = document.createElement('span');
+            tempWrap.innerHTML = htmlToInsert;
+            const insertedNode = tempWrap.firstElementChild || tempWrap.firstChild;
+            const spaceAfter = document.createTextNode('\u00A0');
 
             paper.focus();
             const sel = window.getSelection();
-            if (sel && sel.rangeCount > 0 && paper.contains(sel.anchorNode)) {
-                document.execCommand('insertHTML', false, htmlToInsert);
-            } else {
-                const targetP = bodyContainer.querySelector('p') || bodyContainer;
-                targetP.insertAdjacentHTML('beforeend', ' ' + htmlToInsert);
+            let targetRange = null;
+
+            if (savedSelectionRange && paper.contains(savedSelectionRange.commonAncestorContainer)) {
+                targetRange = savedSelectionRange.cloneRange();
+            } else if (sel && sel.rangeCount > 0 && paper.contains(sel.anchorNode)) {
+                targetRange = sel.getRangeAt(0);
             }
+
+            if (targetRange && insertedNode) {
+                // Evitar insertar dentro de otra etiqueta [data-var] protegida; colocar justo después de ella
+                let ancestorEl = targetRange.commonAncestorContainer.nodeType === 1
+                    ? targetRange.commonAncestorContainer
+                    : targetRange.commonAncestorContainer.parentElement;
+                const insideBoundVar = ancestorEl ? ancestorEl.closest('[data-var]') : null;
+                if (insideBoundVar && insideBoundVar.parentNode) {
+                    targetRange.setStartAfter(insideBoundVar);
+                    targetRange.collapse(true);
+                }
+
+                targetRange.deleteContents();
+                targetRange.insertNode(spaceAfter);
+                targetRange.insertNode(insertedNode);
+
+                // Mover el cursor justo después de la variable insertada
+                const newRange = document.createRange();
+                newRange.setStartAfter(spaceAfter);
+                newRange.collapse(true);
+                if (sel) {
+                    sel.removeAllRanges();
+                    sel.addRange(newRange);
+                }
+                savedSelectionRange = newRange.cloneRange();
+            } else if (insertedNode) {
+                const targetP = bodyContainer.querySelector('p') || bodyContainer;
+                targetP.appendChild(document.createTextNode(' '));
+                targetP.appendChild(insertedNode);
+                targetP.appendChild(spaceAfter);
+            }
+
             selectEl.value = '';
             syncLiveInlineEditsToTemplate();
             updateDocument();
-            showToast(`Variable ${token} insertada y vinculada.`);
+            highlightLinkedVariablesInPreview([token]);
+            showToast(`Variable ${token} insertada en la posición del cursor.`);
         }
 
         function saveDirectPreviewSkeletonChanges() {
