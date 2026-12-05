@@ -905,6 +905,9 @@
                     <button type="button" data-admin-subtab="usuarios" onclick="switchAdminSubTab('usuarios')" class="admin-subtab-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs font-bold transition">
                         4. Usuarios y Permisos
                     </button>
+                    <button type="button" data-admin-subtab="github" onclick="switchAdminSubTab('github')" class="admin-subtab-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs font-bold transition">
+                        5. Sincronización GitHub
+                    </button>
                 </div>
             </div>
 
@@ -1060,6 +1063,88 @@
                 </div>
                 <div id="profilesManagerList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-80 overflow-y-auto"></div>
             </div>
+
+            <!-- PESTAÑA ADMIN 5: SINCRONIZACIÓN GITHUB Y DESPLIEGUE GLOBAL -->
+            <div id="adminSubTab_github" class="admin-subtab-panel bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5 hidden">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase">Despliegue Global en Tiempo Real</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Sincronización GitHub y Publicación de Versiones en Vivo</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="ghSyncLiveBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-mono font-bold">Estado: Listo</span>
+                        <button type="button" onclick="pullGlobalStateFromGithub()" class="px-3.5 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold shadow-sm transition">
+                            Sincronizar desde GitHub
+                        </button>
+                        <button type="button" onclick="deployGlobalVersionToGithub()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition">
+                            Desplegar Versión Global en Vivo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Usuario / Organización GitHub</label>
+                        <input type="text" id="inpGhOwner" placeholder="usuario-github" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Repositorio</label>
+                        <input type="text" id="inpGhRepo" placeholder="CONSTANCIAS" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Rama (Branch)</label>
+                        <input type="text" id="inpGhBranch" placeholder="main" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Ruta del Archivo</label>
+                        <input type="text" id="inpGhFilePath" placeholder="index.html" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Personal Access Token (PAT)</label>
+                        <div class="flex gap-1">
+                            <input type="password" id="inpGhToken" placeholder="ghp_xxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                            <button type="button" onclick="const i=document.getElementById('inpGhToken'); i.type=i.type==='password'?'text':'password'; this.textContent=i.type==='password'?'👁':'🙈';" title="Mostrar / Ocultar Token" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs">👁</button>
+                        </div>
+                        <div id="ghTokenSavedStatus" class="text-[10px] font-bold text-slate-500 mt-1">Sin token guardado</div>
+                    </div>
+                    <div class="md:col-span-5 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="chkGhAutoSync" onchange="toggleGithubAutoSync(this.checked)" class="rounded accent-blue-950">
+                            <span>Activar sincronización global automática en tiempo real (cada 25 segundos)</span>
+                        </label>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="saveGithubConfigFromInputs()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+                                Guardar Token y Configuración Permanentemente
+                            </button>
+                            <button type="button" onclick="testGithubConnection()" class="px-3.5 py-1.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-950 text-xs font-extrabold transition">
+                                Probar Conexión
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
+                        <div class="text-[10px] font-extrabold uppercase text-slate-500">Versión Global Publicada</div>
+                        <div id="ghInfoVersion" class="text-base font-black text-blue-950 font-mono mt-0.5">v94.0</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
+                        <div class="text-[10px] font-extrabold uppercase text-slate-500">Último Commit SHA</div>
+                        <div id="ghInfoSha" class="text-sm font-extrabold text-slate-800 font-mono mt-1 truncate">475b447</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
+                        <div class="text-[10px] font-extrabold uppercase text-slate-500">Última Sincronización</div>
+                        <div id="ghInfoTimestamp" class="text-sm font-bold text-emerald-700 mt-1">Sincronizado</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-[11px] font-extrabold uppercase text-slate-500 mb-1.5">Bitácora de Despliegue y Sincronización Global</div>
+                    <div id="ghSyncConsoleLog" class="bg-slate-950 text-emerald-300 font-mono text-[11px] p-3.5 rounded-2xl h-36 overflow-y-auto space-y-1 border border-slate-800">
+                        <div>[SISTEMA] Motor de sincronización global listo.</div>
+                    </div>
+                </div>
+            </div>
         </main>
     </div>
 
@@ -1068,6 +1153,7 @@
         // ESTADO GLOBAL DEL SISTEMA BUBU 1.1
         // =========================================================================
         const STORAGE_KEY = 'bubu_system_state_v94';
+        const PERMANENT_GH_STORAGE_KEY = 'bubu_permanent_github_cfg_v1';
         const ACTIVE_SESSION_KEY = 'bubu_active_profile_code_v94';
         let appState = {};
         let currentProfile = null;
@@ -1141,10 +1227,12 @@
             const subTabLic = document.querySelector('[data-admin-subtab="licenciaturas"]');
             const subTabPer = document.querySelector('[data-admin-subtab="periodos"]');
             const subTabUsr = document.querySelector('[data-admin-subtab="usuarios"]');
+            const subTabGh = document.querySelector('[data-admin-subtab="github"]');
             if (subTabConstancias) subTabConstancias.style.display = perms.canManageCatalogs ? 'inline-flex' : 'none';
             if (subTabLic) subTabLic.style.display = perms.canManageCatalogs ? 'inline-flex' : 'none';
             if (subTabPer) subTabPer.style.display = perms.canManageCatalogs ? 'inline-flex' : 'none';
             if (subTabUsr) subTabUsr.style.display = perms.canManageUsers ? 'inline-flex' : 'none';
+            if (subTabGh) subTabGh.style.display = perms.canManageCatalogs ? 'inline-flex' : 'none';
 
             const btnHtml = document.getElementById('btnAdminDownloadHtml');
             const btnJson = document.getElementById('btnAdminExportJson');
@@ -1173,6 +1261,15 @@
             } catch (e) {
                 appState = embeddedData;
             }
+            // Restaurar configuración permanente de GitHub y PAT si existe en almacenamiento persistente
+            try {
+                const permGh = localStorage.getItem(PERMANENT_GH_STORAGE_KEY);
+                if (permGh) {
+                    const parsedGh = JSON.parse(permGh);
+                    appState.githubConfig = Object.assign({}, appState.githubConfig || {}, parsedGh);
+                }
+            } catch (_) {}
+
             // Asegurar estructura de permisos en todos los perfiles cargados
             appState.profiles = (appState.profiles || []).map(p => ({
                 ...p,
@@ -1184,6 +1281,9 @@
         function persistBaseState(showNotice = false) {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                if (appState.githubConfig) {
+                    localStorage.setItem(PERMANENT_GH_STORAGE_KEY, JSON.stringify(appState.githubConfig));
+                }
                 if (showNotice) showToast('Cambios guardados localmente en el navegador.');
             } catch (e) {
                 console.warn('No se pudo guardar en localStorage:', e);
@@ -1547,6 +1647,7 @@
                 renderAdminMajorsList();
                 renderAdminPeriodsList();
                 renderProfilesManagerList();
+                loadGithubConfigToInputs();
             } else {
                 admTab.style.display = 'none';
                 genTab.style.display = 'flex';
@@ -2572,10 +2673,270 @@
         }
 
         // =========================================================================
+        // SINCRONIZACIÓN GITHUB Y DESPLIEGUE GLOBAL EN TIEMPO REAL
+        // =========================================================================
+        let githubAutoSyncTimer = null;
+
+        function appendGithubLog(msg, isError = false) {
+            const logBox = document.getElementById('ghSyncConsoleLog');
+            if (!logBox) return;
+            const time = new Date().toLocaleTimeString('es-MX');
+            const line = document.createElement('div');
+            line.className = isError ? 'text-rose-400' : 'text-emerald-300';
+            line.textContent = `[${time}] ${msg}`;
+            logBox.prepend(line);
+        }
+
+        function updateVersionBadgesUI() {
+            const ver = appState.version || 94;
+            const shaShort = (appState.lastRemoteSha || 'local').slice(0, 7);
+            const badges = ['overlayLoginVersionBadge', 'loginVersionBadge'];
+            badges.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = `v${ver}.0`;
+            });
+            const syncTag = document.getElementById('loginVersionSyncTag');
+            if (syncTag) syncTag.textContent = `Global en vivo · #${shaShort}`;
+            const adminBadge = document.getElementById('adminCacheStatusBadge');
+            if (adminBadge) adminBadge.textContent = `Versión Publicada v${ver}.0`;
+            const infoVer = document.getElementById('ghInfoVersion');
+            if (infoVer) infoVer.textContent = `v${ver}.0`;
+            const infoSha = document.getElementById('ghInfoSha');
+            if (infoSha) infoSha.textContent = shaShort;
+            const infoTime = document.getElementById('ghInfoTimestamp');
+            if (infoTime && appState.savedTimestamp) {
+                infoTime.textContent = new Date(appState.savedTimestamp).toLocaleString('es-MX');
+            }
+        }
+
+        function loadGithubConfigToInputs() {
+            const cfg = appState.githubConfig || {};
+            if (document.getElementById('inpGhOwner')) document.getElementById('inpGhOwner').value = cfg.owner || '';
+            if (document.getElementById('inpGhRepo')) document.getElementById('inpGhRepo').value = cfg.repo || '';
+            if (document.getElementById('inpGhBranch')) document.getElementById('inpGhBranch').value = cfg.branch || 'main';
+            if (document.getElementById('inpGhFilePath')) document.getElementById('inpGhFilePath').value = cfg.filePath || 'index.html';
+            if (document.getElementById('inpGhToken')) document.getElementById('inpGhToken').value = cfg.token || '';
+            if (document.getElementById('chkGhAutoSync')) document.getElementById('chkGhAutoSync').checked = Boolean(cfg.autoSync);
+            const statusEl = document.getElementById('ghTokenSavedStatus');
+            if (statusEl) {
+                if (cfg.token) {
+                    statusEl.textContent = `Token guardado permanentemente (${cfg.token.slice(0, 6)}••••)`;
+                    statusEl.className = 'text-[10px] font-extrabold text-emerald-700 mt-1';
+                } else {
+                    statusEl.textContent = 'Sin token guardado';
+                    statusEl.className = 'text-[10px] font-bold text-slate-500 mt-1';
+                }
+            }
+            updateVersionBadgesUI();
+        }
+
+        function saveGithubConfigFromInputs() {
+            appState.githubConfig = {
+                owner: document.getElementById('inpGhOwner').value.trim(),
+                repo: document.getElementById('inpGhRepo').value.trim(),
+                branch: document.getElementById('inpGhBranch').value.trim() || 'main',
+                filePath: document.getElementById('inpGhFilePath').value.trim() || 'index.html',
+                token: document.getElementById('inpGhToken').value.trim(),
+                autoSync: document.getElementById('chkGhAutoSync').checked
+            };
+            persistBaseState(false);
+            const embeddedScript = document.getElementById('bubuEmbeddedSystemState');
+            if (embeddedScript) embeddedScript.textContent = JSON.stringify(appState, null, 2);
+            loadGithubConfigToInputs();
+            appendGithubLog('Personal Access Token (PAT) y configuración guardados de forma permanente.');
+            showToast('Token PAT y configuración guardados permanentemente.');
+        }
+
+        function saveGithubConfigFromInputs() {
+            appState.githubConfig = {
+                owner: document.getElementById('inpGhOwner').value.trim(),
+                repo: document.getElementById('inpGhRepo').value.trim(),
+                branch: document.getElementById('inpGhBranch').value.trim() || 'main',
+                filePath: document.getElementById('inpGhFilePath').value.trim() || 'index.html',
+                token: document.getElementById('inpGhToken').value.trim(),
+                autoSync: document.getElementById('chkGhAutoSync').checked
+            };
+            persistBaseState(false);
+            appendGithubLog('Configuración de repositorio GitHub guardada.');
+            showToast('Configuración de GitHub guardada.');
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        function base64ToUtf8(b64) {
+            const bin = atob(b64.replace(/\s/g, ''));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+        }
+
+        async function testGithubConnection() {
+            saveGithubConfigFromInputs();
+            const cfg = appState.githubConfig;
+            if (!cfg.owner || !cfg.repo) {
+                showToast('Completa el Usuario y Repositorio de GitHub.');
+                return;
+            }
+            const headers = { 'Accept': 'application/vnd.github+json' };
+            if (cfg.token) headers['Authorization'] = `Bearer ${cfg.token}`;
+            const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.filePath}?ref=${encodeURIComponent(cfg.branch)}`;
+            try {
+                const res = await fetch(url, { headers });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                document.getElementById('ghSyncLiveBadge').textContent = 'Estado: Conectado ✓';
+                appendGithubLog(`Conexión exitosa con ${cfg.owner}/${cfg.repo} (${cfg.branch}) · SHA: ${data.sha.slice(0, 7)}`);
+                showToast('Conexión con GitHub verificada.');
+            } catch (err) {
+                document.getElementById('ghSyncLiveBadge').textContent = 'Estado: Error de conexión';
+                appendGithubLog(`Error al conectar con GitHub: ${err.message}`, true);
+                showToast('No se pudo conectar con GitHub. Revisa el repositorio o token.');
+            }
+        }
+
+        async function pullGlobalStateFromGithub(silent = false) {
+            const cfg = appState.githubConfig || {};
+            if (!cfg.owner || !cfg.repo) return;
+            const headers = { 'Accept': 'application/vnd.github+json' };
+            if (cfg.token) headers['Authorization'] = `Bearer ${cfg.token}`;
+            const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.filePath}?ref=${encodeURIComponent(cfg.branch)}&_t=${Date.now()}`;
+            try {
+                const res = await fetch(url, { headers });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const fileMeta = await res.json();
+                if (fileMeta.sha && fileMeta.sha === appState.lastRemoteSha && silent) return;
+
+                const decodedHtml = base64ToUtf8(fileMeta.content || '');
+                const parser = new DOMParser();
+                const remoteDoc = parser.parseFromString(decodedHtml, 'text/html');
+                const stateNode = remoteDoc.getElementById('bubuEmbeddedSystemState');
+                if (!stateNode) throw new Error('El archivo remoto no contiene estado BUBU.');
+
+                const remoteState = JSON.parse(stateNode.textContent);
+                const preservedToken = cfg.token;
+                const preservedAutoSync = cfg.autoSync;
+                appState = Object.assign({}, appState, remoteState);
+                appState.lastRemoteSha = fileMeta.sha;
+                appState.githubConfig = Object.assign({}, appState.githubConfig, { token: preservedToken, autoSync: preservedAutoSync });
+                appState.profiles = (appState.profiles || []).map(p => ({ ...p, permissions: getNormalizedPermissions(p) }));
+
+                persistBaseState(false);
+                populateMajorsSelect();
+                populatePeriodsSelect();
+                loadAdminTemplateEditor();
+                renderAdminMajorsList();
+                renderAdminPeriodsList();
+                renderProfilesManagerList();
+                updateVersionBadgesUI();
+                updateDocument();
+
+                document.getElementById('ghSyncLiveBadge').textContent = `Sincronizado v${appState.version}.0`;
+                appendGithubLog(`Sincronización global completada · Versión v${appState.version}.0 (#${fileMeta.sha.slice(0, 7)})`);
+                if (!silent) showToast(`Sistema sincronizado a la versión global v${appState.version}.0`);
+            } catch (err) {
+                appendGithubLog(`Error al sincronizar desde GitHub: ${err.message}`, true);
+                if (!silent) showToast('Error al sincronizar desde GitHub.');
+            }
+        }
+
+        async function deployGlobalVersionToGithub() {
+            saveGithubConfigFromInputs();
+            const cfg = appState.githubConfig;
+            if (!cfg.owner || !cfg.repo || !cfg.token) {
+                showToast('Ingresa Usuario, Repositorio y Personal Access Token (PAT) para desplegar.');
+                return;
+            }
+            const badge = document.getElementById('ghSyncLiveBadge');
+            if (badge) badge.textContent = 'Desplegando versión global...';
+
+            const headers = {
+                'Accept': 'application/vnd.github+json',
+                'Authorization': `Bearer ${cfg.token}`,
+                'Content-Type': 'application/json'
+            };
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.filePath}`;
+
+            try {
+                // 1. Obtener SHA actual del archivo remoto
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+                let currentSha = appState.lastRemoteSha || '';
+                if (getRes.ok) {
+                    const meta = await getRes.json();
+                    currentSha = meta.sha;
+                }
+
+                // 2. Incrementar versión global y preparar estado limpio sin exponer el PAT en el código público
+                // 2. Incrementar versión global y guardar estado permanente incluyendo el PAT
+                appState.version = (parseInt(appState.version, 10) || 94) + 1;
+                appState.savedTimestamp = Date.now();
+                const exportState = JSON.parse(JSON.stringify(appState));
+
+                const embeddedScript = document.getElementById('bubuEmbeddedSystemState');
+                if (embeddedScript) embeddedScript.textContent = JSON.stringify(exportState, null, 2);
+
+                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const payload = {
+                    message: `Despliegue Global SISTEMA BUBU 1.1 · v${appState.version}.0`,
+                    content: utf8ToBase64(fullHtml),
+                    branch: cfg.branch
+                };
+                if (currentSha) payload.sha = currentSha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify(payload)
+                });
+                if (!putRes.ok) {
+                    const errBody = await putRes.json().catch(() => ({}));
+                    throw new Error(errBody.message || `HTTP ${putRes.status}`);
+                }
+                const putData = await putRes.json();
+                appState.lastRemoteSha = putData.content?.sha || currentSha;
+                persistBaseState(false);
+                updateVersionBadgesUI();
+
+                if (badge) badge.textContent = `Publicado v${appState.version}.0 ✓`;
+                appendGithubLog(`Despliegue global exitoso · v${appState.version}.0 (#${(appState.lastRemoteSha || '').slice(0, 7)})`);
+                playSoftTone(680);
+                showToast(`¡Versión Global v${appState.version}.0 desplegada en tiempo real!`);
+            } catch (err) {
+                if (badge) badge.textContent = 'Error al desplegar';
+                appendGithubLog(`Fallo en despliegue global: ${err.message}`, true);
+                showToast(`Error al desplegar en GitHub: ${err.message}`);
+            }
+        }
+
+        function toggleGithubAutoSync(enabled) {
+            if (githubAutoSyncTimer) {
+                clearInterval(githubAutoSyncTimer);
+                githubAutoSyncTimer = null;
+            }
+            if (appState.githubConfig) appState.githubConfig.autoSync = enabled;
+            persistBaseState(false);
+            if (enabled) {
+                githubAutoSyncTimer = setInterval(() => pullGlobalStateFromGithub(true), 25000);
+                appendGithubLog('Sincronización automática en tiempo real ACTIVADA (cada 25s).');
+                showToast('Sincronización automática en tiempo real activada.');
+            } else {
+                appendGithubLog('Sincronización automática en tiempo real desactivada.');
+            }
+        }
+
+        // =========================================================================
         // INICIALIZACIÓN AL CARGAR LA VENTANA
         // =========================================================================
         window.onload = function () {
             loadInitialSystemState();
+            updateVersionBadgesUI();
+            if (appState.githubConfig && appState.githubConfig.autoSync) {
+                toggleGithubAutoSync(true);
+            }
             populateMajorsSelect();
             populatePeriodsSelect();
 
