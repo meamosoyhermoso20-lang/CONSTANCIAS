@@ -70,64 +70,9 @@
             border-bottom: 1px dashed rgba(37, 99, 235, 0.25);
             border-radius: 2px;
         }
-        @media print {
-            .constancia-sheet [data-var] {
-                border-bottom: none !important;
-            }
-        }
-        #constanciaPaperInner {
-            width: 100%;
-            height: auto;
-            max-height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            transform-origin: top left;
-            overflow: visible;
-        }
-        .constancia-sheet p {
-            margin-bottom: 10px;
-            text-align: justify;
-            font-family: Arial, Helvetica, sans-serif !important;
-            font-size: 12pt !important;
-        }
-        .constancia-sheet table {
-            width: 100% !important;
-            max-width: 100% !important;
-            table-layout: fixed !important;
-            border-collapse: collapse !important;
-            word-wrap: break-word !important;
-            overflow-wrap: break-word !important;
-            margin: 12px 0 !important;
-        }
-        .constancia-sheet th,
-        .constancia-sheet td {
-            border: 1px solid #000000 !important;
-            padding: 5px 6px !important;
-            font-size: 10pt !important;
-            word-wrap: break-word !important;
-            overflow-wrap: break-word !important;
-            word-break: break-word !important;
-            white-space: normal !important;
-            text-align: center !important;
-            vertical-align: middle !important;
-            line-height: 1.25 !important;
-        }
-        .constancia-sheet th {
-            background-color: #f1f5f9 !important;
-            font-weight: bold !important;
-        }
-        #docPreviewFirmanteNombre,
-        #docPreviewFirmanteCargo {
-            font-weight: inherit;
-            letter-spacing: -0.25px !important;
-            line-height: 1.15 !important;
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-        #docPreviewSignerLineBox {
-            min-width: 280px !important;
-            padding: 5px 14px 0 14px !important;
+        .constancia-sheet [data-var="{NOMBRE}"],
+        .constancia-sheet [data-var="{MATRICULA}"] {
+            font-weight: 700 !important;
         }
         @media print {
             @page {
@@ -2133,6 +2078,9 @@
             const displayVal = rawVal !== '' ? rawVal : '&nbsp;';
             if (isBlockTable) {
                 return `<div data-var="${token}" contenteditable="false">${rawVal}</div>`;
+            }
+            if (token === '{NOMBRE}' || token === '{MATRICULA}') {
+                return `<b data-var="${token}" contenteditable="false">${displayVal}</b>`;
             }
             return `<span data-var="${token}" contenteditable="false">${displayVal}</span>`;
         }
