@@ -1102,10 +1102,18 @@
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Personal Access Token (PAT)</label>
                         <div class="flex gap-1">
-                            <input type="password" id="inpGhToken" placeholder="ghp_xxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                            <input type="password" id="inpGhToken" oninput="if(document.getElementById('chkGhRememberToken')?.checked){ savePermanentTokenOnly(true); }" placeholder="ghp_xxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
                             <button type="button" onclick="const i=document.getElementById('inpGhToken'); i.type=i.type==='password'?'text':'password'; this.textContent=i.type==='password'?'👁':'🙈';" title="Mostrar / Ocultar Token" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs">👁</button>
+                            <button type="button" onclick="savePermanentTokenOnly(false)" title="Guardar PAT ahora" class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shrink-0">Guardar</button>
                         </div>
-                        <div id="ghTokenSavedStatus" class="text-[10px] font-bold text-slate-500 mt-1">Sin token guardado</div>
+                        <div class="flex items-center justify-between gap-1 mt-1.5">
+                            <label class="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="chkGhRememberToken" checked onchange="togglePermanentTokenPreference(this.checked)" class="rounded accent-emerald-600">
+                                <span>Mantener PAT guardado permanentemente</span>
+                            </label>
+                            <button type="button" onclick="clearPermanentToken()" class="text-[10px] font-bold text-rose-600 hover:underline">Borrar</button>
+                        </div>
+                        <div id="ghTokenSavedStatus" class="text-[10px] font-bold text-slate-500 mt-0.5">Sin token guardado</div>
                     </div>
                     <div class="md:col-span-5 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
                         <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
@@ -2711,54 +2719,103 @@
 
         function loadGithubConfigToInputs() {
             const cfg = appState.githubConfig || {};
-            if (document.getElementById('inpGhOwner')) document.getElementById('inpGhOwner').value = cfg.owner || '';
-            if (document.getElementById('inpGhRepo')) document.getElementById('inpGhRepo').value = cfg.repo || '';
-            if (document.getElementById('inpGhBranch')) document.getElementById('inpGhBranch').value = cfg.branch || 'main';
-            if (document.getElementById('inpGhFilePath')) document.getElementById('inpGhFilePath').value = cfg.filePath || 'index.html';
-            if (document.getElementById('inpGhToken')) document.getElementById('inpGhToken').value = cfg.token || '';
+            let permCfg = {};
+            try {
+                permCfg = JSON.parse(localStorage.getItem(PERMANENT_GH_STORAGE_KEY) || '{}');
+            } catch (_) {}
+            const activeToken = cfg.token || permCfg.token || '';
+            const rememberFlag = permCfg.rememberToken !== undefined ? Boolean(permCfg.rememberToken) : true;
+
+            if (document.getElementById('inpGhOwner')) document.getElementById('inpGhOwner').value = cfg.owner || permCfg.owner || '';
+            if (document.getElementById('inpGhRepo')) document.getElementById('inpGhRepo').value = cfg.repo || permCfg.repo || '';
+            if (document.getElementById('inpGhBranch')) document.getElementById('inpGhBranch').value = cfg.branch || permCfg.branch || 'main';
+            if (document.getElementById('inpGhFilePath')) document.getElementById('inpGhFilePath').value = cfg.filePath || permCfg.filePath || 'index.html';
+            if (document.getElementById('inpGhToken')) document.getElementById('inpGhToken').value = activeToken;
+            if (document.getElementById('chkGhRememberToken')) document.getElementById('chkGhRememberToken').checked = rememberFlag;
             if (document.getElementById('chkGhAutoSync')) document.getElementById('chkGhAutoSync').checked = Boolean(cfg.autoSync);
+
             const statusEl = document.getElementById('ghTokenSavedStatus');
             if (statusEl) {
-                if (cfg.token) {
-                    statusEl.textContent = `Token guardado permanentemente (${cfg.token.slice(0, 6)}••••)`;
-                    statusEl.className = 'text-[10px] font-extrabold text-emerald-700 mt-1';
+                if (activeToken && rememberFlag) {
+                    statusEl.textContent = `✓ PAT guardado permanentemente en este equipo (${activeToken.slice(0, 6)}••••)`;
+                    statusEl.className = 'text-[10px] font-extrabold text-emerald-700 mt-0.5';
+                } else if (activeToken) {
+                    statusEl.textContent = 'PAT activo solo para esta sesión (no guardado)';
+                    statusEl.className = 'text-[10px] font-bold text-amber-700 mt-0.5';
                 } else {
                     statusEl.textContent = 'Sin token guardado';
-                    statusEl.className = 'text-[10px] font-bold text-slate-500 mt-1';
+                    statusEl.className = 'text-[10px] font-bold text-slate-500 mt-0.5';
                 }
             }
             updateVersionBadgesUI();
         }
 
-        function saveGithubConfigFromInputs() {
-            appState.githubConfig = {
-                owner: document.getElementById('inpGhOwner').value.trim(),
-                repo: document.getElementById('inpGhRepo').value.trim(),
-                branch: document.getElementById('inpGhBranch').value.trim() || 'main',
-                filePath: document.getElementById('inpGhFilePath').value.trim() || 'index.html',
-                token: document.getElementById('inpGhToken').value.trim(),
-                autoSync: document.getElementById('chkGhAutoSync').checked
-            };
+        function savePermanentTokenOnly(silent = false) {
+            const tokenVal = (document.getElementById('inpGhToken')?.value || '').trim();
+            const remember = document.getElementById('chkGhRememberToken')?.checked !== false;
+            appState.githubConfig = Object.assign({}, appState.githubConfig || {}, {
+                owner: (document.getElementById('inpGhOwner')?.value || '').trim(),
+                repo: (document.getElementById('inpGhRepo')?.value || '').trim(),
+                branch: (document.getElementById('inpGhBranch')?.value || '').trim() || 'main',
+                filePath: (document.getElementById('inpGhFilePath')?.value || '').trim() || 'index.html',
+                token: tokenVal,
+                rememberToken: remember
+            });
+            if (remember) {
+                try {
+                    localStorage.setItem(PERMANENT_GH_STORAGE_KEY, JSON.stringify(appState.githubConfig));
+                } catch (_) {}
+            } else {
+                try { localStorage.removeItem(PERMANENT_GH_STORAGE_KEY); } catch (_) {}
+            }
+            if (!silent) {
+                loadGithubConfigToInputs();
+                appendGithubLog(remember ? 'Personal Access Token (PAT) guardado permanentemente.' : 'PAT aplicado solo para esta sesión.');
+                showToast(remember ? 'PAT guardado permanentemente en este navegador.' : 'PAT activo solo en sesión.');
+            }
+        }
+
+        function togglePermanentTokenPreference(isChecked) {
+            savePermanentTokenOnly(false);
+        }
+
+        function clearPermanentToken() {
+            const inp = document.getElementById('inpGhToken');
+            if (inp) inp.value = '';
+            if (appState.githubConfig) appState.githubConfig.token = '';
+            try { localStorage.removeItem(PERMANENT_GH_STORAGE_KEY); } catch (_) {}
             persistBaseState(false);
-            const embeddedScript = document.getElementById('bubuEmbeddedSystemState');
-            if (embeddedScript) embeddedScript.textContent = JSON.stringify(appState, null, 2);
             loadGithubConfigToInputs();
-            appendGithubLog('Personal Access Token (PAT) y configuración guardados de forma permanente.');
-            showToast('Token PAT y configuración guardados permanentemente.');
+            appendGithubLog('Personal Access Token (PAT) eliminado del almacenamiento local.');
+            showToast('Token PAT eliminado.');
         }
 
         function saveGithubConfigFromInputs() {
+            const remember = document.getElementById('chkGhRememberToken')?.checked !== false;
             appState.githubConfig = {
                 owner: document.getElementById('inpGhOwner').value.trim(),
                 repo: document.getElementById('inpGhRepo').value.trim(),
                 branch: document.getElementById('inpGhBranch').value.trim() || 'main',
                 filePath: document.getElementById('inpGhFilePath').value.trim() || 'index.html',
                 token: document.getElementById('inpGhToken').value.trim(),
+                rememberToken: remember,
                 autoSync: document.getElementById('chkGhAutoSync').checked
             };
-            persistBaseState(false);
-            appendGithubLog('Configuración de repositorio GitHub guardada.');
-            showToast('Configuración de GitHub guardada.');
+            if (remember) {
+                persistBaseState(false);
+            } else {
+                try { localStorage.removeItem(PERMANENT_GH_STORAGE_KEY); } catch (_) {}
+            }
+
+            // Guardar estado embebido en el DOM sin exponer el token para cumplir con GitHub Secret Scanning
+            const safeDomState = JSON.parse(JSON.stringify(appState));
+            if (safeDomState.githubConfig) safeDomState.githubConfig.token = '';
+            const embeddedScript = document.getElementById('bubuEmbeddedSystemState');
+            if (embeddedScript) embeddedScript.textContent = JSON.stringify(safeDomState, null, 2);
+
+            loadGithubConfigToInputs();
+            appendGithubLog(remember ? 'Configuración y Personal Access Token (PAT) guardados permanentemente.' : 'Configuración guardada (PAT sin persistencia).');
+            showToast(remember ? 'Token PAT y configuración guardados permanentemente.' : 'Configuración guardada.');
         }
 
         function utf8ToBase64(str) {
@@ -2866,20 +2923,24 @@
                 const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
                 let currentSha = appState.lastRemoteSha || '';
                 if (getRes.ok) {
-                    const meta = await getRes.json();
-                    currentSha = meta.sha;
+                    const getData = await getRes.json();
+                    currentSha = getData.sha || currentSha;
                 }
 
-                // 2. Incrementar versión global y preparar estado limpio sin exponer el PAT en el código público
-                // 2. Incrementar versión global y guardar estado permanente incluyendo el PAT
+                // 2. Incrementar versión global y omitir el PAT en el HTML público para evitar bloqueo de GitHub Push Protection
                 appState.version = (parseInt(appState.version, 10) || 94) + 1;
                 appState.savedTimestamp = Date.now();
                 const exportState = JSON.parse(JSON.stringify(appState));
+                if (exportState.githubConfig) {
+                    exportState.githubConfig.token = '';
+                }
 
                 const embeddedScript = document.getElementById('bubuEmbeddedSystemState');
                 if (embeddedScript) embeddedScript.textContent = JSON.stringify(exportState, null, 2);
 
-                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                // Asegurar que ningún patrón de token GitHub (ghp_ / github_pat_) viaje en el HTML subido
+                const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const fullHtml = rawHtml.replace(/(ghp_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})/g, '');
                 const payload = {
                     message: `Despliegue Global SISTEMA BUBU 1.1 · v${appState.version}.0`,
                     content: utf8ToBase64(fullHtml),
