@@ -667,9 +667,9 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 id="dynamicTablePanelTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">4. Cuadro de Calificaciones y Asignaturas</h2>
                         <div class="flex gap-1">
-                            <button type="button" onclick="switchDynamicTableEditorTab('calificaciones')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">Calif.</button>
-                            <button type="button" onclick="switchDynamicTableEditorTab('kardex')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">Kárdex</button>
-                            <button type="button" onclick="switchDynamicTableEditorTab('montos')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">Montos</button>
+                            <button type="button" data-tbl-tab="calificaciones" onclick="switchDynamicTableEditorTab('calificaciones')" class="px-2 py-0.5 rounded bg-blue-950 text-white text-[10px] font-extrabold transition">Calif.</button>
+                            <button type="button" data-tbl-tab="kardex" onclick="switchDynamicTableEditorTab('kardex')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold transition">Kárdex</button>
+                            <button type="button" data-tbl-tab="montos" onclick="switchDynamicTableEditorTab('montos')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold transition">Montos</button>
                         </div>
                     </div>
                     <div id="dynamicTableEditorBody" class="space-y-2.5"></div>
@@ -1654,13 +1654,15 @@
             if (!Array.isArray(appState.grades) || appState.grades.length === 0) {
                 appState.grades = [
                     { group: '1A', code: 'ASIG-101', subject: 'METODOLOGÍA DE LA INVESTIGACIÓN', score: '9.5' },
-                    { group: '1A', code: 'ASIG-102', subject: 'FUNDAMENTOS DISCIPLINARES I', score: '9.0' }
+                    { group: '1A', code: 'ASIG-102', subject: 'FUNDAMENTOS DISCIPLINARES I', score: '9.0' },
+                    { group: '1A', code: 'ASIG-103', subject: 'COMUNICACIÓN ORAL Y ESCRITA', score: '9.3' }
                 ];
             }
             if (!Array.isArray(appState.kardex) || appState.kardex.length === 0) {
                 appState.kardex = [
                     { clave: 'MAT-01', asignatura: 'INTRODUCCIÓN A LA DISCIPLINA', ciclo: '1° semestre', creditos: '8', calif: '9.4' },
-                    { clave: 'MAT-02', asignatura: 'DESARROLLO HUMANO Y ÉTICA', ciclo: '1° semestre', creditos: '6', calif: '9.8' }
+                    { clave: 'MAT-02', asignatura: 'DESARROLLO HUMANO Y ÉTICA', ciclo: '1° semestre', creditos: '6', calif: '9.8' },
+                    { clave: 'MAT-03', asignatura: 'HERRAMIENTAS DIGITALES', ciclo: '1° semestre', creditos: '6', calif: '9.2' }
                 ];
             }
             if (!Array.isArray(appState.montos) || appState.montos.length === 0) {
@@ -1674,6 +1676,12 @@
         function switchDynamicTableEditorTab(tab) {
             activeDynamicTableTab = tab;
             ensureDefaultTableRows();
+            document.querySelectorAll('[data-tbl-tab]').forEach(btn => {
+                const isAct = btn.getAttribute('data-tbl-tab') === tab;
+                btn.className = isAct
+                    ? 'px-2 py-0.5 rounded bg-blue-950 text-white text-[10px] font-extrabold transition'
+                    : 'px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold transition';
+            });
             const titleEl = document.getElementById('dynamicTablePanelTitle');
             const bodyEl = document.getElementById('dynamicTableEditorBody');
             if (!bodyEl) return;
@@ -1689,7 +1697,7 @@
                                 <input type="text" value="${escapeHtml(r.asignatura)}" oninput="appState.kardex[${i}].asignatura=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_KARDEX}'])" placeholder="Asignatura" class="col-span-5 px-2 py-1 rounded-lg border border-slate-300">
                                 <input type="text" value="${escapeHtml(r.ciclo)}" oninput="appState.kardex[${i}].ciclo=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_KARDEX}'])" placeholder="Ciclo" class="col-span-2 px-2 py-1 rounded-lg border border-slate-300">
                                 <input type="text" value="${escapeHtml(r.calif)}" oninput="appState.kardex[${i}].calif=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_KARDEX}'])" placeholder="Calif" class="col-span-2 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold">
-                                <button type="button" onclick="appState.kardex.splice(${i},1); switchDynamicTableEditorTab('kardex'); updateDocument()" class="col-span-1 text-rose-600 font-bold">✕</button>
+                                <button type="button" onclick="appState.kardex.splice(${i},1); switchDynamicTableEditorTab('kardex'); updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_KARDEX}'])" class="col-span-1 text-rose-600 font-bold">✕</button>
                             </div>
                         `).join('')}
                     </div>
@@ -1705,7 +1713,7 @@
                                 <input type="text" value="${escapeHtml(r.concepto)}" oninput="appState.montos[${i}].concepto=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_MONTOS}','{TOTAL_PAGOS}'])" placeholder="Concepto" class="col-span-5 px-2 py-1 rounded-lg border border-slate-300">
                                 <input type="text" value="${escapeHtml(r.periodo)}" oninput="appState.montos[${i}].periodo=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_MONTOS}'])" placeholder="Periodo" class="col-span-3 px-2 py-1 rounded-lg border border-slate-300">
                                 <input type="number" value="${escapeHtml(r.importe)}" oninput="appState.montos[${i}].importe=parseFloat(this.value)||0; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_MONTOS}','{TOTAL_PAGOS}'])" placeholder="Importe" class="col-span-3 px-2 py-1 rounded-lg border border-slate-300 font-mono font-bold text-right">
-                                <button type="button" onclick="appState.montos.splice(${i},1); switchDynamicTableEditorTab('montos'); updateDocument()" class="col-span-1 text-rose-600 font-bold">✕</button>
+                                <button type="button" onclick="appState.montos.splice(${i},1); switchDynamicTableEditorTab('montos'); updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_MONTOS}','{TOTAL_PAGOS}'])" class="col-span-1 text-rose-600 font-bold">✕</button>
                             </div>
                         `).join('')}
                     </div>
@@ -1721,7 +1729,7 @@
                                 <input type="text" value="${escapeHtml(r.code)}" oninput="appState.grades[${i}].code=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}'])" placeholder="Clave" class="col-span-3 px-2 py-1 rounded-lg border border-slate-300 font-mono">
                                 <input type="text" value="${escapeHtml(r.subject)}" oninput="appState.grades[${i}].subject=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}'])" placeholder="Asignatura" class="col-span-6 px-2 py-1 rounded-lg border border-slate-300">
                                 <input type="text" value="${escapeHtml(r.score)}" oninput="appState.grades[${i}].score=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}','{PROMEDIO_GENERAL}'])" placeholder="Calif." class="col-span-2 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold">
-                                <button type="button" onclick="appState.grades.splice(${i},1); switchDynamicTableEditorTab('calificaciones'); updateDocument()" class="col-span-1 text-rose-600 font-bold">✕</button>
+                                <button type="button" onclick="appState.grades.splice(${i},1); switchDynamicTableEditorTab('calificaciones'); updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}','{PROMEDIO_GENERAL}'])" class="col-span-1 text-rose-600 font-bold">✕</button>
                             </div>
                         `).join('')}
                     </div>
@@ -2433,6 +2441,18 @@
                 bodyContainer.innerHTML = replaceTokensInText(rawTemplate);
                 bodyContainer.dataset.renderedType = type;
             }
+
+            // Si en cualquier constancia (incluyendo plantillas personalizadas) existen tablas embebidas sin marcador, asegurar estilo limpio
+            bodyContainer.querySelectorAll('table').forEach(tbl => {
+                tbl.style.width = '100%';
+                tbl.style.borderCollapse = 'collapse';
+                tbl.style.margin = '12px 0';
+                tbl.querySelectorAll('th, td').forEach(cell => {
+                    cell.style.border = '1px solid #000000';
+                    cell.style.padding = '4px 6px';
+                    if (!cell.style.textAlign) cell.style.textAlign = 'center';
+                });
+            });
 
             // Re-verificar que ningún nodo [data-var] haya quedado desfasado
             bodyContainer.querySelectorAll('[data-var]').forEach(el => {
@@ -3678,7 +3698,7 @@
             const leftPanel = document.getElementById('workspaceTabGenerador');
             if (leftPanel) {
                 leftPanel.querySelectorAll('input, select, textarea').forEach(ctrl => {
-                    if (ctrl.closest('#constanciaPreviewViewport')) return;
+                    if (ctrl.closest('#constanciaPreviewViewport') || ctrl.closest('#dynamicTableEditorBody')) return;
                     const linkedTokens = INPUT_ID_TO_TOKENS[ctrl.id] || [];
                     const handleSyncAndHighlight = () => {
                         if (ctrl.id === 'selLicenciaturaCatalogo') syncMajorFieldsFromSelect();
@@ -3699,6 +3719,7 @@
                 });
             }
 
+            ensureDefaultTableRows();
             selectDocType(appState.currentDocType || 'periodo_vacacional');
             renderUserDocPermissionsMatrix(buildDefaultDocPermissions(false));
             switchMainWorkspaceTab('generador');
