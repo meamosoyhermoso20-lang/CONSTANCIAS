@@ -1300,44 +1300,6 @@
             });
         }
 
-        function getNormalizedPermissions(profile) {
-            const isAdm = Boolean(profile && profile.isAdmin);
-            const p = (profile && profile.permissions) || {};
-            const defaultDocs = buildDefaultDocPermissions(isAdm);
-            const rawDocs = p.docTypes || {};
-            const normalizedDocs = {};
-            DOC_KEYS_ORDER.forEach(k => {
-                const item = rawDocs[k] || defaultDocs[k];
-                const canSelect = item.canSelect !== undefined ? Boolean(item.canSelect) : true;
-                const canEdit = canSelect && (item.canEdit !== undefined ? Boolean(item.canEdit) : isAdm);
-                normalizedDocs[k] = { canSelect, canEdit };
-            });
-
-            return {
-                canAccessAdminPanel: p.canAccessAdminPanel !== undefined ? Boolean(p.canAccessAdminPanel) : isAdm,
-                canEditSkeleton: p.canEditSkeleton !== undefined ? Boolean(p.canEditSkeleton) : isAdm,
-                canManageCatalogs: p.canManageCatalogs !== undefined ? Boolean(p.canManageCatalogs) : isAdm,
-                canManageUsers: p.canManageUsers !== undefined ? Boolean(p.canManageUsers) : isAdm,
-                canExportBackup: p.canExportBackup !== undefined ? Boolean(p.canExportBackup) : isAdm,
-                canImportStudents: p.canImportStudents !== undefined ? Boolean(p.canImportStudents) : true,
-                docTypes: normalizedDocs
-            };
-        }
-
-        function applyDocTypeEditPermissionsForCurrentUser(docType) {
-            const perms = getNormalizedPermissions(currentProfile);
-            const docPerm = (perms.docTypes && perms.docTypes[docType]) || { canSelect: true, canEdit: perms.canEditSkeleton };
-            const canEditThisDoc = Boolean(perms.canEditSkeleton || docPerm.canEdit);
-
-            const paper = document.getElementById('constanciaPaper');
-            const btnSaveSkel = document.getElementById('btnSaveDirectSkeleton');
-            const selInsertVar = document.getElementById('selInsertDocVariable');
-
-            if (paper) paper.setAttribute('contenteditable', canEditThisDoc ? 'true' : 'false');
-            if (btnSaveSkel) btnSaveSkel.style.display = canEditThisDoc ? 'inline-flex' : 'none';
-            if (selInsertVar) selInsertVar.style.display = canEditThisDoc ? 'inline-block' : 'none';
-        }
-
         function applyProfileAndPermissions(profile) {
             if (!profile) return;
             currentProfile = profile;
@@ -2446,6 +2408,7 @@
                 });
             };
 
+            // Reconstruir o actualizar todos los nodos vinculados [data-var] directamente desde los valores actuales del panel izquierdo
             const existingBound = bodyContainer.querySelectorAll('[data-var]');
             const hasUnresolvedBraces = /\{\s*[A-Za-z0-9_]+\s*\}/.test(bodyContainer.innerHTML);
 
@@ -2456,15 +2419,23 @@
                         const isBlockTable = token === '{TABLA_CALIFICACIONES}' || token === '{TABLA_KARDEX}' || token === '{TABLA_MONTOS}';
                         const rawVal = replacements[token];
                         const nextHtml = isBlockTable ? rawVal : (rawVal !== '' ? rawVal : '&nbsp;');
-                        if (el.innerHTML !== nextHtml) {
-                            el.innerHTML = nextHtml;
-                        }
+                        el.innerHTML = nextHtml;
                     }
                 });
             } else {
                 bodyContainer.innerHTML = replaceTokensInText(rawTemplate);
                 bodyContainer.dataset.renderedType = type;
             }
+
+            // Re-verificar que ningún nodo [data-var] haya quedado desfasado
+            bodyContainer.querySelectorAll('[data-var]').forEach(el => {
+                const token = (el.getAttribute('data-var') || '').trim().toUpperCase();
+                if (token && replacements[token] !== undefined) {
+                    const isBlockTable = token === '{TABLA_CALIFICACIONES}' || token === '{TABLA_KARDEX}' || token === '{TABLA_MONTOS}';
+                    const rawVal = replacements[token];
+                    el.innerHTML = isBlockTable ? rawVal : (rawVal !== '' ? rawVal : '&nbsp;');
+                }
+            });
 
             // Garantizar que todos los párrafos del cuerpo de la constancia tengan justificación uniforme
             bodyContainer.querySelectorAll('p').forEach(p => {
@@ -2567,16 +2538,23 @@
         }
 
         function applyAlignmentToPreviewSelection(align) {
-            const map = { left: 'justifyLeft', center: 'justifyCenter', right: 'justifyRight', justify: 'justifyFull' };
-            document.execCommand(map[align], false, null);
-            syncLiveInlineEditsToTemplate();
+            const cmdMap = {
+                left: 'justifyLeft',
+                center: 'justifyCenter',
+                right: 'justifyRight',
+                justify: 'justifyFull'
+            };
+            const cmd = cmdMap[align];
+            if (cmd) {
+                document.execCommand(cmd, false, null);
+                syncLiveInlineEditsToTemplate();
+            }
         }
 
         function handlePreviewShortcutKeys(event) {
-            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'j') {
+            if ((event.ctrlKey || event.metaKey) && (event.key === 'j' || event.key === 'J')) {
                 event.preventDefault();
                 applyAlignmentToPreviewSelection('justify');
-                showToast('Texto justificado (Ctrl+J)');
             }
         }
 
