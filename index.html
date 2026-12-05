@@ -58,6 +58,15 @@
             cursor: pointer;
             user-select: none;
         }
+        .constancia-sheet [data-var] {
+            border-bottom: 1px dashed rgba(37, 99, 235, 0.35);
+            border-radius: 2px;
+        }
+        @media print {
+            .constancia-sheet [data-var] {
+                border-bottom: none !important;
+            }
+        }
         #constanciaPaperInner {
             width: 100%;
             height: auto;
@@ -1411,13 +1420,48 @@
             }
         }
 
+        function computeNextAutoFolio() {
+            const year = new Date().getFullYear();
+            let maxNum = 0;
+            (appState.history || []).forEach(h => {
+                const match = String(h.folio || '').match(/(\d+)\s*\/\s*\d{4}/);
+                if (match) {
+                    const n = parseInt(match[1], 10);
+                    if (!isNaN(n) && n > maxNum) maxNum = n;
+                }
+            });
+            const currentVal = (document.getElementById('inpFolio')?.value || '').trim();
+            const curMatch = currentVal.match(/(\d+)\s*\/\s*\d{4}/);
+            if (curMatch) {
+                const cn = parseInt(curMatch[1], 10);
+                if (!isNaN(cn) && cn > maxNum) maxNum = cn;
+            }
+            const nextStr = String(maxNum + 1).padStart(3, '0');
+            return `DIR.C.E. ${nextStr}/${year}`;
+        }
+
+        function setAutoFolio(force = false) {
+            const inp = document.getElementById('inpFolio');
+            if (!inp) return;
+            if (force || !inp.value.trim()) {
+                inp.value = computeNextAutoFolio();
+            }
+        }
+
         function incrementFolioByOne() {
             const inp = document.getElementById('inpFolio');
-            const val = inp.value || '';
-            const updated = val.replace(/(\d+)(?!.*\d)/, (match) => String(parseInt(match, 10) + 1));
-            inp.value = updated === val ? val + ' 1' : updated;
+            const val = (inp.value || '').trim();
+            if (!val) {
+                inp.value = computeNextAutoFolio();
+            } else {
+                const updated = val.replace(/(\d+)(?=\s*\/|\s*$)/, (match) => {
+                    const next = parseInt(match, 10) + 1;
+                    return String(next).padStart(match.length, '0');
+                });
+                inp.value = updated === val ? computeNextAutoFolio() : updated;
+            }
             updateDocument();
-            showToast(`Folio incrementado: ${inp.value}`);
+            showToast(`Folio actualizado: ${inp.value}`);
         }
 
         function setTodayExpeditionDate() {
@@ -2063,11 +2107,8 @@
             '{TABLA_CALIFICACIONES}', '{TABLA_KARDEX}', '{TABLA_MONTOS}'
         ];
 
-        function updateDocument() {
-            const type = appState.currentDocType || 'periodo_vacacional';
-            const tpl = appState.templates[type] || appState.templates.estudios;
+        function getCurrentVariableReplacementsMap() {
             const isFemale = document.getElementById('selGeneroAlumno').value === 'F';
-
             const periodoSel = document.getElementById('selPeriodoCatalogo');
             const periodoObj = (appState.periods || [])[parseInt(periodoSel ? periodoSel.value : '0', 10)] || {};
 
@@ -2079,7 +2120,7 @@
             const fechaCorta = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
             const anioActual = String(now.getFullYear());
 
-            const replacements = {
+            return {
                 '{FOLIO}': escapeHtml(document.getElementById('inpFolio').value),
                 '{ASUNTO}': escapeHtml(document.getElementById('inpAsuntoConstancia').value),
                 '{LUGAR}': escapeHtml(document.getElementById('inpLugarExpedicion').value),
@@ -2117,10 +2158,26 @@
                 '{TABLA_KARDEX}': buildKardexTableHtml(),
                 '{TABLA_MONTOS}': buildMontosTableHtml()
             };
+        }
+
+        function renderBoundVariableHtml(token, replacementsMap) {
+            const isBlockTable = token === '{TABLA_CALIFICACIONES}' || token === '{TABLA_KARDEX}' || token === '{TABLA_MONTOS}';
+            const rawVal = replacementsMap[token] !== undefined ? replacementsMap[token] : '';
+            const displayVal = rawVal || `<span style="color:#64748b;font-style:italic;">[${token.slice(1, -1)}]</span>`;
+            if (isBlockTable) {
+                return `<div data-var="${token}" contenteditable="false">${rawVal}</div>`;
+            }
+            return `<span data-var="${token}" title="Vinculado a ${token}">${displayVal}</span>`;
+        }
+
+        function updateDocument() {
+            const type = appState.currentDocType || 'periodo_vacacional';
+            const tpl = appState.templates[type] || appState.templates.estudios;
+            const replacements = getCurrentVariableReplacementsMap();
 
             let rendered = tpl.body || '';
-            for (const [token, val] of Object.entries(replacements)) {
-                rendered = rendered.split(token).join(val);
+            for (const token of Object.keys(replacements)) {
+                rendered = rendered.split(token).join(renderBoundVariableHtml(token, replacements));
             }
 
             const bodyContainer = document.getElementById('docDynamicBody');
@@ -2224,13 +2281,63 @@
         }
 
         function insertVariableIntoPreviewAtCursor(selEl) {
-            const val = selEl.value;
-            if (!val) return;
+            const token = selEl.value;
+            if (!token) return;
             const paper = document.getElementById('constanciaPaper');
+            const bodyContainer = document.getElementById('docDynamicBody');
+            const replacements = getCurrentVariableReplacementsMap();
+            const boundHtml = renderBoundVariableHtml(token, replacements);
+
             paper.focus();
-            document.execCommand('insertText', false, ' ' + val + ' ');
+            const sel = window.getSelection();
+            let inserted = false;
+            if (sel && sel.rangeCount > 0) {
+                const range = sel.getRangeAt(0);
+                if (bodyContainer && bodyContainer.contains(range.commonAncestorContainer)) {
+                    range.deleteContents();
+                    const temp = document.createElement('div');
+                    temp.innerHTML = boundHtml + '&nbsp;';
+                    const frag = document.createDocumentFragment();
+                    let node, lastNode;
+                    while ((node = temp.firstChild)) {
+                        lastNode = frag.appendChild(node);
+                    }
+                    range.insertNode(frag);
+                    if (lastNode) {
+                        range.setStartAfter(lastNode);
+                        range.collapse(true);
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                    }
+                    inserted = true;
+                }
+            }
+            if (!inserted && bodyContainer) {
+                const firstP = bodyContainer.querySelector('p') || bodyContainer;
+                firstP.insertAdjacentHTML('beforeend', ' ' + boundHtml + '&nbsp;');
+            }
+
             selEl.value = '';
-            showToast(`Variable ${val} insertada en la hoja.`);
+            showToast(`Variable ${token} vinculada al panel izquierdo e insertada.`);
+        }
+
+        function saveDirectPreviewSkeletonChanges() {
+            const type = appState.currentDocType || 'periodo_vacacional';
+            const bodyContainer = document.getElementById('docDynamicBody');
+            const clone = bodyContainer.cloneNode(true);
+            clone.querySelectorAll('[data-var]').forEach(el => {
+                const token = el.getAttribute('data-var');
+                if (token) {
+                    el.replaceWith(document.createTextNode(token));
+                }
+            });
+            const bodyHtml = clone.innerHTML;
+            if (appState.templates[type]) {
+                appState.templates[type].body = bodyHtml;
+            }
+            persistBaseState(false);
+            updateDocument();
+            showToast(`Esqueleto (${DOC_LABELS[type]}) guardado con variables vinculadas.`);
         }
 
         function saveDirectPreviewSkeletonChanges() {
@@ -2271,9 +2378,10 @@
                 elaboratedBy: `${currentProfile.name} (${currentProfile.code})`,
                 version: appState.version || 94
             });
+            incrementFolioByOne();
             persistBaseState(false);
             playSoftTone(640);
-            showToast('Constancia registrada en el historial oficial.');
+            showToast('Constancia registrada y folio avanzado automáticamente.');
         }
 
         async function saveAndDownloadConstanciaPDF() {
@@ -3000,6 +3108,10 @@
             }
             populateMajorsSelect();
             populatePeriodsSelect();
+
+            // Colocar fecha de expedición y folio consecutivos automáticamente al iniciar
+            setTodayExpeditionDate();
+            setAutoFolio(false);
 
             const snap = appState.formSnapshot || {};
             if (snap.licenciaturaIdx !== undefined) {
