@@ -85,6 +85,42 @@
             padding: 0 3px;
             transition: background-color 0.15s ease, outline 0.15s ease;
         }
+        /* Celdas color negro fino en todas las tablas de constancias */
+        .constancia-sheet table {
+            width: 100%;
+            border-collapse: collapse !important;
+            margin: 12px 0;
+        }
+        .constancia-sheet th,
+        .constancia-sheet td {
+            border: 0.75px solid #000000 !important;
+            padding: 4px 6px;
+            font-size: 11pt !important;
+            color: #000000;
+        }
+        .constancia-sheet th {
+            background-color: #f8fafc;
+            font-weight: 700;
+        }
+        /* Escala automática compacta cuando la tabla tiene muchas filas para no desbordar hoja carta */
+        .constancia-sheet table.bubu-table-compact {
+            margin: 6px 0 !important;
+        }
+        .constancia-sheet table.bubu-table-compact th,
+        .constancia-sheet table.bubu-table-compact td {
+            padding: 2px 5px !important;
+            font-size: 9.5pt !important;
+            line-height: 1.15 !important;
+        }
+        .constancia-sheet table.bubu-table-ultra-compact {
+            margin: 4px 0 !important;
+        }
+        .constancia-sheet table.bubu-table-ultra-compact th,
+        .constancia-sheet table.bubu-table-ultra-compact td {
+            padding: 1.5px 4px !important;
+            font-size: 8.2pt !important;
+            line-height: 1.08 !important;
+        }
         @media print {
             @page {
                 size: 215.9mm 279.4mm;
@@ -306,61 +342,62 @@
   "showBachilleratoTable": true,
   "formSnapshot": {}
 }</script>
-</head>
-<body class="text-slate-900 antialiased selection:bg-blue-900 selection:text-white">
-    <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
-    <div id="toastBanner" class="fixed bottom-5 right-5 z-[9999] hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="toastMessage">Listo</span>
-    </div>
-
-    <!-- BARRA FLOTANTE DE FORMATO AL SELECCIONAR TEXTO EN LA HOJA -->
-    <div id="selectionFormatToolbar" class="fixed z-[9990] hidden bg-slate-900/95 text-white px-2.5 py-1.5 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-1.5 backdrop-blur">
-        <button type="button" onmousedown="event.preventDefault(); applyBoldToPreviewSelection()" class="px-2 py-1 rounded hover:bg-slate-700 text-xs font-black" title="Negrita">B</button>
-        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('left')" class="px-2 py-1 rounded hover:bg-slate-700 text-[11px] font-bold" title="Alinear Izquierda">Izq</button>
-        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('center')" class="px-2 py-1 rounded hover:bg-slate-700 text-[11px] font-bold" title="Centrar">Cen</button>
-        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('right')" class="px-2 py-1 rounded hover:bg-slate-700 text-[11px] font-bold" title="Alinear Derecha">Der</button>
-        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('justify')" class="px-2 py-1 rounded hover:bg-slate-700 text-[11px] font-bold" title="Justificar (Ctrl+J)">Just</button>
-        <button type="button" onmousedown="event.preventDefault(); hideSelectionToolbar()" class="px-1.5 py-1 rounded hover:bg-rose-600 text-[11px] font-bold">✕</button>
-    </div>
-
-    <!-- PANTALLA 3D DE INICIO DE SESIÓN CON LUNA GIGANTE Y LLUVIA DE ESTRELLAS -->
-    <div id="bubu3dLoginOverlay" class="fixed inset-0 z-[9500] bg-slate-950 flex items-center justify-center p-4 overflow-hidden">
+    <!-- PANTALLA 3D DE INICIO DE SESIÓN CON LUNA GIGANTE Y LLUVIA DE ESTRELLAS (OCULTA POR DEFECTO) -->
+    <div id="bubu3dLoginOverlay" style="display: none;" class="fixed inset-0 z-[9500] bg-slate-950 hidden items-center justify-center p-4 overflow-hidden">
         <canvas id="bubu3dLoginCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
-        <div class="relative z-10 w-full max-w-md bg-slate-900/75 backdrop-blur-xl border border-blue-400/30 rounded-3xl p-7 shadow-2xl text-white space-y-5">
+        <div class="relative z-10 w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-blue-400/30 rounded-3xl p-7 shadow-2xl text-white space-y-5">
             <div class="text-center space-y-1.5">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono font-extrabold uppercase tracking-wider">
                     <span>Control Escolar UAMP</span>
                     <span id="overlayLoginVersionBadge" class="text-emerald-300">v94.0</span>
                 </div>
                 <h1 class="text-2xl font-black tracking-tight text-white">SISTEMA BUBU 1.1</h1>
-                <p id="overlayLoginSyncStatusText" class="text-[11px] text-blue-200/90 font-semibold">Ingresa tu código para cargar tu perfil y permisos asignados</p>
+                <p id="overlayLoginSyncStatusText" class="text-[11px] text-blue-200/90 font-semibold">Selecciona un usuario rápido o ingresa tu código de acceso</p>
             </div>
 
-            <div id="bubuLoginFormBox" class="space-y-3">
-                <div>
-                    <label for="inpOverlayLoginCode" class="block text-[11px] font-bold text-blue-200 uppercase mb-1.5">Código de Acceso</label>
-                    <input type="password" id="inpOverlayLoginCode" onkeydown="if(event.key==='Enter'){ event.preventDefault(); start3dLoginSequence(); }" placeholder="Ingresa tu código de acceso..." autocomplete="new-password" class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 text-white placeholder-slate-400 border border-blue-500/50 text-sm font-mono font-extrabold text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            <div id="bubuLoginFormBox" class="space-y-3.5">
+                <!-- ACCESO RÁPIDO CON UN CLIC POR USUARIO REGISTRADO -->
+                <div class="space-y-1.5">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-200">Acceso Rápido con un Clic:</div>
+                    <div id="bubuQuickLoginUsersGrid" class="grid grid-cols-1 gap-1.5 max-h-36 overflow-y-auto pr-0.5"></div>
+                </div>
+
+                <div class="border-t border-slate-700/80 pt-3">
+                    <label for="inpOverlayLoginCode" class="block text-[11px] font-bold text-blue-200 uppercase mb-1.5">O Ingresa tu Código Manual</label>
+                    <div class="flex gap-2">
+                        <input type="password" id="inpOverlayLoginCode" onkeydown="if(event.key==='Enter'){ event.preventDefault(); start3dLoginSequence(); }" placeholder="Código de acceso..." autocomplete="new-password" class="flex-1 px-4 py-2.5 rounded-2xl bg-slate-950/90 text-white placeholder-slate-400 border border-blue-500/50 text-sm font-mono font-extrabold text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        <button type="button" onclick="start3dLoginSequence()" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase tracking-wide shadow-lg transition cursor-pointer">
+                            Entrar
+                        </button>
+                    </div>
                 </div>
                 <p id="overlayLoginErrorMsg" class="hidden text-center text-xs font-bold text-rose-300 bg-rose-500/20 border border-rose-400/40 rounded-xl py-1.5 px-3">
                     Código de acceso incorrecto. Verifica e intenta de nuevo.
                 </p>
-                <button type="button" id="btnOverlayLoginSubmit" onclick="start3dLoginSequence()" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black tracking-wide shadow-lg transition cursor-pointer">
-                    Iniciar Sesión
-                </button>
+                <div class="pt-1 text-center">
+                    <button type="button" onclick="enterWorkspaceDirectlyAsDefault()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-blue-100 text-xs font-extrabold transition cursor-pointer">
+                        Entrar Directo al Espacio de Trabajo →
+                    </button>
+                </div>
             </div>
 
-            <div id="bubuLoginLoadingBox" class="hidden space-y-3 pt-1">
-                <div class="text-center">
-                    <div id="bubuLoadingUserWelcome" class="text-xs font-extrabold text-emerald-300 tracking-wide">Bienvenido al sistema</div>
-                    <div id="bubuLoadingRoleSummary" class="text-[11px] font-bold text-cyan-200 mt-0.5">Cargando perfil y permisos...</div>
-                    <div id="bubuLoadingStatusText" class="text-[11px] text-blue-100 mt-0.5">Verificando credenciales de acceso...</div>
+            <div id="bubuLoginLoadingBox" class="hidden space-y-3.5 pt-1">
+                <div class="text-center space-y-1">
+                    <div id="bubuLoadingUserWelcome" class="text-sm font-black text-emerald-300 tracking-wide">Bienvenido al sistema</div>
+                    <div id="bubuLoadingRoleSummary" class="text-[11px] font-bold text-cyan-200">Cargando perfil y permisos...</div>
+                    <div id="bubuLoadingStatusText" class="text-[11px] text-blue-100">Verificando credenciales de acceso...</div>
                 </div>
-                <div class="w-full h-3.5 bg-slate-950/90 rounded-full overflow-hidden border border-blue-400/40 p-0.5">
-                    <div id="bubuLoadingBarFill" class="h-full rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 transition-all duration-150" style="width: 0%;"></div>
+                <div class="w-full h-4 bg-slate-950/95 rounded-full overflow-hidden border border-blue-400/50 p-0.5 shadow-inner relative">
+                    <div id="bubuLoadingBarFill" class="h-full rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-emerald-400 transition-all duration-200 shadow-[0_0_12px_rgba(52,211,153,0.7)]" style="width: 0%;"></div>
+                </div>
+                <div class="grid grid-cols-4 gap-1 text-[9px] font-bold text-center">
+                    <div id="loginStep1Badge" class="py-1 px-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-400 transition">1. Credenciales</div>
+                    <div id="loginStep2Badge" class="py-1 px-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-400 transition">2. Perfil y Rol</div>
+                    <div id="loginStep3Badge" class="py-1 px-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-400 transition">3. Catálogos</div>
+                    <div id="loginStep4Badge" class="py-1 px-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-400 transition">4. Hoja Oficial</div>
                 </div>
                 <div class="flex items-center justify-between text-[11px] font-mono text-blue-200">
-                    <span>SISTEMA BUBU 1.1</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>SISTEMA BUBU 1.1</span>
                     <span id="bubuLoadingPercentText" class="font-extrabold text-emerald-300">0%</span>
                 </div>
             </div>
@@ -401,15 +438,25 @@
 
     <!-- MODAL: HISTORIAL DE CONSTANCIAS -->
     <div id="modalHistoryVault" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-4xl w-full p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase">Bitácora Oficial</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase">Bitácora Oficial · Consulta y Edición</span>
                     <h3 class="text-base font-extrabold text-slate-900 mt-1">Historial de Constancias Emitidas</h3>
                 </div>
-                <button type="button" onclick="closeModal('modalHistoryVault')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">Cerrar ✕</button>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="inpSearchHistoryVault" oninput="renderHistoryVaultList()" placeholder="Buscar folio, alumno o matrícula..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold">
+                    <button type="button" onclick="closeModal('modalHistoryVault')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">Cerrar ✕</button>
+                </div>
             </div>
-            <div id="historyVaultList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl max-h-80 overflow-y-auto"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div id="historyVaultList" class="lg:col-span-7 divide-y divide-slate-100 border border-slate-200 rounded-2xl max-h-96 overflow-y-auto"></div>
+                <div id="historyQuickPreviewBox" class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between max-h-96 overflow-y-auto">
+                    <div class="text-center text-xs text-slate-400 my-auto py-8">
+                        Selecciona <b>"Vista Rápida"</b> en cualquier registro del historial para inspeccionarlo o presiona <b>"Abrir y Corregir"</b> para cargarlo en el generador.
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -459,8 +506,23 @@
                     </div>
 
                     <button type="button" id="btnInlineLock" onclick="lockWorkspaceSession()" class="px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow transition">
-                        Cerrar Sesión
+                        Cambiar Usuario / Cerrar Sesión
                     </button>
+                </div>
+            </div>
+            <!-- BARRA SUPERIOR DE ACCESO RÁPIDO CON SIMBOLOGÍA PARA TIPOS DE CONSTANCIA -->
+            <div id="headerDocSymbolsBar" class="bg-blue-900/60 border-t border-blue-800/80 px-4 py-1.5 overflow-x-auto">
+                <div class="max-w-[1680px] mx-auto flex items-center gap-1.5 min-w-max">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 mr-1">Acceso Rápido:</span>
+                    <button type="button" data-doc-btn="estudios" onclick="selectDocType('estudios')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">📄 Estudios</button>
+                    <button type="button" data-doc-btn="periodo_vacacional" onclick="selectDocType('periodo_vacacional')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-blue-950 border border-white shadow-sm transition flex items-center gap-1">🏖️ Periodo Vacacional</button>
+                    <button type="button" data-doc-btn="calificaciones" onclick="selectDocType('calificaciones')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">📊 Con Calificaciones</button>
+                    <button type="button" data-doc-btn="bachillerato" onclick="selectDocType('bachillerato')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">🎒 Bachillerato</button>
+                    <button type="button" data-doc-btn="periodos_anteriores" onclick="selectDocType('periodos_anteriores')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">⏪ Periodos Anteriores</button>
+                    <button type="button" data-doc-btn="conclusion_estudios" onclick="selectDocType('conclusion_estudios')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">🎓 Conclusión</button>
+                    <button type="button" data-doc-btn="kardex" onclick="selectDocType('kardex')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">🗂️ Kárdex</button>
+                    <button type="button" data-doc-btn="montos" onclick="selectDocType('montos')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">💳 Pagos y Montos</button>
+                    <button type="button" data-doc-btn="resguardo" onclick="selectDocType('resguardo')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">📁 Resguardo</button>
                 </div>
             </div>
         </header>
@@ -469,22 +531,31 @@
         <main id="workspaceTabGenerador" class="flex-1 max-w-[1680px] w-full mx-auto p-4 flex flex-col md:flex-row gap-5 items-start transition-opacity duration-200">
             <!-- COLUMNA IZQUIERDA: FORMULARIO DE CAPTURA -->
             <section class="w-full md:w-[440px] lg:w-[480px] shrink-0 space-y-4">
-                <!-- 1. TIPO DE CONSTANCIA -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <!-- 1. TIPO DE CONSTANCIA (DESPLEGABLE CON SIMBOLOGÍA) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
                     <div class="flex items-center justify-between">
                         <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Tipo de Constancia</h2>
-                        <span id="currentDocTypeBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">Periodo Vacacional</span>
+                        <span id="currentDocTypeBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">🏖️ Periodo Vacacional</span>
                     </div>
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" data-doc-btn="estudios" onclick="selectDocType('estudios')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Constancia de Estudios</button>
-                        <button type="button" data-doc-btn="periodo_vacacional" onclick="selectDocType('periodo_vacacional')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-blue-900 bg-blue-900 text-white text-left transition">Periodo Vacacional</button>
-                        <button type="button" data-doc-btn="calificaciones" onclick="selectDocType('calificaciones')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Con Calificaciones</button>
-                        <button type="button" data-doc-btn="bachillerato" onclick="selectDocType('bachillerato')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Bachillerato</button>
-                        <button type="button" data-doc-btn="periodos_anteriores" onclick="selectDocType('periodos_anteriores')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Periodos Anteriores</button>
-                        <button type="button" data-doc-btn="conclusion_estudios" onclick="selectDocType('conclusion_estudios')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Conclusión Estudios</button>
-                        <button type="button" data-doc-btn="kardex" onclick="selectDocType('kardex')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Kárdex / Historial</button>
-                        <button type="button" data-doc-btn="montos" onclick="selectDocType('montos')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Pagos y Colegiaturas</button>
-                        <button type="button" data-doc-btn="resguardo" onclick="selectDocType('resguardo')" class="doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition">Resguardo de Documentos</button>
+                    <div class="relative">
+                        <select id="selDocTypeDropdown" onchange="selectDocType(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-900/80 bg-blue-50/40 text-blue-950 text-xs font-extrabold cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="estudios">📄 Constancia de Estudios (Alumno Inscrito Activo)</option>
+                            <option value="periodo_vacacional" selected>🏖️ Constancia de Estudios y Periodo Vacacional</option>
+                            <option value="calificaciones">📊 Constancia de Estudios con Calificaciones</option>
+                            <option value="bachillerato">🎒 Constancia de Estudios de Bachillerato</option>
+                            <option value="periodos_anteriores">⏪ Constancia de Periodos Anteriores (Historial)</option>
+                            <option value="conclusion_estudios">🎓 Constancia de Conclusión de Estudios (100%)</option>
+                            <option value="kardex">🗂️ Historial Académico / Kárdex Oficial</option>
+                            <option value="montos">💳 Constancia de Pagos y Colegiaturas</option>
+                            <option value="resguardo">📁 Constancia de Resguardo de Documentos</option>
+                        </select>
+                    </div>
+                    <!-- OPCIÓN EXCLUSIVA PARA CONSTANCIA DE BACHILLERATO: MOSTRAR / OCULTAR TABLA -->
+                    <div id="grupoOpcionTablaBachillerato" class="hidden pt-1.5 border-t border-slate-100">
+                        <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer select-none">
+                            <span class="text-xs font-extrabold text-amber-950">📊 Incluir Tabla de Calificaciones en Bachillerato</span>
+                            <input type="checkbox" id="chkShowBachilleratoTable" checked onchange="toggleBachilleratoTableVisibility(this.checked)" class="w-4 h-4 rounded accent-blue-950 cursor-pointer">
+                        </label>
                     </div>
                 </div>
 
@@ -676,16 +747,16 @@
                 </div>
             </section>
 
-            <!-- COLUMNA DERECHA: HOJA DE VISTA PREVIA OFICIAL -->
-            <section class="flex-1 min-w-0 flex flex-col items-center gap-2 md:sticky md:top-16 md:max-h-[calc(100vh-4.75rem)]">
-                <div class="w-full bg-white rounded-xl border border-slate-200 px-2.5 py-1.5 shadow-sm flex flex-wrap items-center justify-between gap-1.5">
+            <!-- COLUMNA DERECHA: HOJA DE VISTA PREVIA OFICIAL (ESTÁTICA Y COMPLETA) -->
+            <section class="flex-1 min-w-0 flex flex-col items-center gap-2 md:sticky md:top-24 md:h-[calc(100vh-6.5rem)]">
+                <div class="w-full bg-white rounded-xl border border-slate-200 px-2.5 py-1.5 shadow-sm flex flex-wrap items-center justify-between gap-1.5 shrink-0">
                     <div class="flex flex-wrap items-center gap-1">
-                        <button type="button" id="btnZoomFullPage" onclick="setPreviewZoomMode('fullpage')" class="px-2 py-0.5 rounded-md text-slate-700 hover:bg-slate-100 text-[10px] font-bold transition">Hoja</button>
-                        <button type="button" id="btnZoomFitWidth" onclick="setPreviewZoomMode('fitwidth')" class="px-2 py-0.5 rounded-md bg-blue-950 text-white text-[10px] font-extrabold transition">Ancho</button>
+                        <button type="button" id="btnZoomFullPage" onclick="setPreviewZoomMode('fullpage')" class="px-2 py-0.5 rounded-md bg-blue-950 text-white text-[10px] font-extrabold transition">Hoja Completa</button>
+                        <button type="button" id="btnZoomFitWidth" onclick="setPreviewZoomMode('fitwidth')" class="px-2 py-0.5 rounded-md text-slate-700 hover:bg-slate-100 text-[10px] font-bold transition">Ancho</button>
                         <button type="button" id="btnZoom100" onclick="setPreviewZoomMode('100')" class="px-2 py-0.5 rounded-md text-slate-700 hover:bg-slate-100 text-[10px] font-bold transition">100%</button>
-                        <button type="button" onclick="stepPreviewZoom(-0.08)" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">−</button>
-                        <span id="previewZoomPercentLabel" class="text-[10px] font-mono font-bold text-slate-600 px-1">82%</span>
-                        <button type="button" onclick="stepPreviewZoom(0.08)" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">+</button>
+                        <button type="button" onclick="stepPreviewZoom(-0.06)" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">−</button>
+                        <span id="previewZoomPercentLabel" class="text-[10px] font-mono font-bold text-slate-600 px-1">64%</span>
+                        <button type="button" onclick="stepPreviewZoom(0.06)" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">+</button>
                         <div class="h-3.5 w-[1px] bg-slate-200 mx-0.5"></div>
                         <label for="inpDocLineHeight" class="text-[10px] font-bold text-slate-600">Int:</label>
                         <select id="inpDocLineHeight" onchange="applyLineHeightToSelectedContent(this.value)" class="px-1.5 py-0.5 rounded-md border border-slate-300 bg-slate-50 text-[10px] font-bold text-slate-800">
@@ -756,8 +827,8 @@
                     </div>
                 </div>
 
-                <div id="constanciaPreviewViewport" class="w-full flex-1 overflow-auto bg-slate-300/80 rounded-2xl p-3 flex justify-center items-start min-h-[540px] md:max-h-[calc(100vh-8rem)]">
-                    <div id="constanciaPaperScaleWrapper" style="transform-origin: center top; transform: scale(0.82);">
+                <div id="constanciaPreviewViewport" class="w-full flex-1 overflow-hidden bg-slate-300/80 rounded-2xl p-2 flex justify-center items-center min-h-[540px]">
+                    <div id="constanciaPaperScaleWrapper" style="transform-origin: center center; transform: scale(0.64);">
                         <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" oninput="syncLiveInlineEditsToTemplate()" onkeydown="handlePreviewShortcutKeys(event)" onmouseup="capturePreviewCursorRange(); handlePreviewTextSelection();" onkeyup="capturePreviewCursorRange(); handlePreviewTextSelection();" onfocus="capturePreviewCursorRange()" style="line-height: 1.5;">
                             <div id="constanciaPaperInner">
                                 <div id="docDynamicBody"></div>
@@ -903,27 +974,56 @@
             </div>
 
             <!-- PESTAÑA ADMIN 4: USUARIOS Y PERMISOS (EXCLUSIVO EN PANEL DEL ADMINISTRADOR) -->
-            <div id="adminSubTab_usuarios" class="admin-subtab-panel bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4 hidden">
+            <div id="adminSubTab_usuarios" class="admin-subtab-panel bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5 hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
                         <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">Exclusivo Administrador · Cuentas, Claves y Permisos</span>
-                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Usuarios, Códigos de Acceso y Permisos por Constancia</h3>
+                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Gestión de Usuarios, Códigos y Permisos por Constancia</h3>
                     </div>
+                    <button type="button" onclick="openAddNewUserForm()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+                        <span>+ Agregar Nuevo Usuario</span>
+                    </button>
                 </div>
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
-                    <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5">
-                        <input type="hidden" id="editUserProfileIndex" value="-1">
-                        <input type="text" id="inpUserProfileName" placeholder="Nombre del Usuario / Operador" class="md:col-span-2 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
-                        <input type="text" id="inpUserProfileCode" placeholder="Código de Acceso" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
-                        <select id="selUserProfileRole" onchange="syncDefaultPermissionsByRole(this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
-                            <option value="Operador">Operador</option>
-                            <option value="Administrador">Administrador</option>
-                        </select>
-                        <div class="flex gap-1.5">
-                            <button type="button" id="btnSaveUserCrud" onclick="saveUserProfileCrud()" class="flex-1 px-3 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-extrabold">
-                                Crear Usuario
+
+                <!-- LISTA DIRECTA DE USUARIOS REGISTRADOS CON MODIFICAR, GUARDAR Y ELIMINAR -->
+                <div class="space-y-2">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Usuarios Registrados en el Sistema:</div>
+                    <div id="profilesManagerList" class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm"></div>
+                </div>
+
+                <!-- PANEL DESPLEGABLE / FORMULARIO PARA AGREGAR O MODIFICAR USUARIO Y PERMISOS -->
+                <div id="userPermissionsEditorPanel" class="bg-slate-50 p-5 rounded-2xl border-2 border-blue-900/20 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span id="userFormModeBadge" class="px-2.5 py-0.5 rounded-full bg-blue-950 text-white text-[10px] font-extrabold uppercase">Nuevo Usuario</span>
+                            <h4 id="userFormModeTitle" class="text-sm font-extrabold text-slate-900">Configurar Datos y Permisos del Usuario</h4>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btnSaveUserCrud" onclick="saveUserProfileCrud()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition">
+                                Guardar Usuario y Permisos
                             </button>
-                            <button type="button" id="btnCancelUserEdit" onclick="resetUserCrudForm()" class="hidden px-2.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">✕</button>
+                            <button type="button" id="btnCancelUserEdit" onclick="resetUserCrudForm()" class="hidden px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
+                        <input type="hidden" id="editUserProfileIndex" value="-1">
+                        <div class="md:col-span-2">
+                            <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Nombre del Usuario</label>
+                            <input type="text" id="inpUserProfileName" placeholder="Ej. LIC. ANA GARCÍA" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Código de Acceso</label>
+                            <input type="text" id="inpUserProfileCode" placeholder="Código numérico o clave" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Rol del Perfil</label>
+                            <select id="selUserProfileRole" onchange="syncDefaultPermissionsByRole(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                                <option value="Operador">Operador</option>
+                                <option value="Administrador">Administrador</option>
+                            </select>
                         </div>
                     </div>
                     <div class="pt-2 border-t border-slate-200/80 space-y-3">
@@ -975,13 +1075,12 @@
                         </div>
 
                         <div class="flex justify-end pt-1">
-                            <button type="button" onclick="saveUserProfileCrud()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition">
+                            <button type="button" onclick="saveUserProfileCrud()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition">
                                 Guardar Usuario y Permisos
                             </button>
                         </div>
                     </div>
                 </div>
-                <div id="profilesManagerList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-96 overflow-y-auto"></div>
             </div>
 
             <!-- PESTAÑA ADMIN 5: SINCRONIZACIÓN GITHUB Y DESPLIEGUE GLOBAL -->
@@ -1013,94 +1112,91 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Rama (Branch)</label>
-                        <input type="text" id="inpGhBranch" placeholder="main" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                        <input type="text" id="inpGhBranch" value="main" placeholder="main" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Ruta del Archivo</label>
-                        <input type="text" id="inpGhFilePath" placeholder="index.html" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Archivo Destino</label>
+                        <input type="text" id="inpGhFilePath" value="index.html" placeholder="index.html" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Personal Access Token (PAT)</label>
-                        <div class="flex gap-1">
-                            <input type="password" id="inpGhToken" oninput="if(document.getElementById('chkGhRememberToken')?.checked){ savePermanentTokenOnly(true); }" placeholder="ghp_xxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
-                            <button type="button" onclick="const i=document.getElementById('inpGhToken'); i.type=i.type==='password'?'text':'password'; this.textContent=i.type==='password'?'👁':'🙈';" title="Mostrar / Ocultar Token" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs">👁</button>
-                            <button type="button" onclick="savePermanentTokenOnly(false)" title="Guardar PAT ahora" class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shrink-0">Guardar</button>
-                        </div>
-                        <div class="flex items-center justify-between gap-1 mt-1.5">
-                            <label class="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-slate-700 cursor-pointer select-none">
-                                <input type="checkbox" id="chkGhRememberToken" checked onchange="togglePermanentTokenPreference(this.checked)" class="rounded accent-emerald-600">
-                                <span>Mantener PAT guardado permanentemente</span>
-                            </label>
-                            <button type="button" onclick="clearPermanentToken()" class="text-[10px] font-bold text-rose-600 hover:underline">Borrar</button>
-                        </div>
+                        <input type="password" id="inpGhToken" placeholder="ghp_xxxxxxxxxxxx" oninput="savePermanentTokenOnly(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
                         <div id="ghTokenSavedStatus" class="text-[10px] font-bold text-slate-500 mt-0.5">Sin token guardado</div>
                     </div>
-                    <div class="md:col-span-5 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
-                        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-                            <input type="checkbox" id="chkGhAutoSync" onchange="toggleGithubAutoSync(this.checked)" class="rounded accent-blue-950">
-                            <span>Activar sincronización global automática en tiempo real (cada 25 segundos)</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200 text-xs">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <label class="inline-flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="chkGhRememberToken" checked onchange="togglePermanentTokenPreference(this.checked)" class="rounded accent-blue-950">
+                            <span>Guardar PAT permanentemente en este navegador</span>
                         </label>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="saveGithubConfigFromInputs()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
-                                Guardar Token y Configuración Permanentemente
-                            </button>
-                            <button type="button" onclick="testGithubConnection()" class="px-3.5 py-1.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-950 text-xs font-extrabold transition">
-                                Probar Conexión
-                            </button>
-                        </div>
+                        <label class="inline-flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="chkGhAutoSync" onchange="toggleGithubAutoSync(this.checked)" class="rounded accent-blue-950">
+                            <span>Sincronización automática cada 25s</span>
+                        </label>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="saveGithubConfigFromInputs()" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-extrabold">Guardar Config</button>
+                        <button type="button" onclick="testGithubConnection()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold">Probar Conexión</button>
+                        <button type="button" onclick="clearPermanentToken()" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">Borrar PAT</button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
-                        <div class="text-[10px] font-extrabold uppercase text-slate-500">Versión Global Publicada</div>
-                        <div id="ghInfoVersion" class="text-base font-black text-blue-950 font-mono mt-0.5">v94.0</div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-[10px] font-extrabold uppercase text-slate-400">Versión Global</div>
+                        <div id="ghInfoVersion" class="text-sm font-black text-blue-950 mt-0.5">v94.0</div>
                     </div>
-                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
-                        <div class="text-[10px] font-extrabold uppercase text-slate-500">Último Commit SHA</div>
-                        <div id="ghInfoSha" class="text-sm font-extrabold text-slate-800 font-mono mt-1 truncate">475b447</div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-[10px] font-extrabold uppercase text-slate-400">Commit SHA Activo</div>
+                        <div id="ghInfoSha" class="text-sm font-mono font-black text-slate-800 mt-0.5">475b447</div>
                     </div>
-                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
-                        <div class="text-[10px] font-extrabold uppercase text-slate-500">Última Sincronización</div>
-                        <div id="ghInfoTimestamp" class="text-sm font-bold text-emerald-700 mt-1">Sincronizado</div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-[10px] font-extrabold uppercase text-slate-400">Última Publicación</div>
+                        <div id="ghInfoTimestamp" class="text-sm font-bold text-slate-700 mt-0.5">—</div>
                     </div>
                 </div>
 
-                <div>
-                    <div class="text-[11px] font-extrabold uppercase text-slate-500 mb-1.5">Bitácora de Despliegue y Sincronización Global</div>
-                    <div id="ghSyncConsoleLog" class="bg-slate-950 text-emerald-300 font-mono text-[11px] p-3.5 rounded-2xl h-36 overflow-y-auto space-y-1 border border-slate-800">
-                        <div>[SISTEMA] Motor de sincronización global listo.</div>
-                    </div>
+                <div id="ghSyncConsoleLog" class="bg-slate-950 text-emerald-300 font-mono text-[11px] p-3 rounded-2xl max-h-36 overflow-y-auto space-y-1">
+                    <div>[Sistema] Listo para sincronización con GitHub.</div>
                 </div>
             </div>
         </main>
     </div>
 
+    <!-- BARRA FLOTANTE DE FORMATO AL SELECCIONAR TEXTO EN LA HOJA (AUTO-OCULTABLE) -->
+    <div id="selectionFormatToolbar" class="fixed z-[9600] hidden bg-slate-900 text-white border border-slate-700 rounded-2xl shadow-2xl px-2.5 py-1.5 flex items-center gap-1.5">
+        <button type="button" onmousedown="event.preventDefault(); applyBoldToPreviewSelection();" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 text-xs font-black transition" title="Negrita">B</button>
+        <div class="h-4 w-[1px] bg-slate-700"></div>
+        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('left');" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 text-xs font-bold transition" title="Alinear a la izquierda">Izq</button>
+        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('center');" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 text-xs font-bold transition" title="Centrar">Centro</button>
+        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('right');" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 text-xs font-bold transition" title="Alinear a la derecha">Der</button>
+        <button type="button" onmousedown="event.preventDefault(); applyAlignmentToPreviewSelection('justify');" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 text-xs font-bold transition" title="Justificar">Justificar</button>
+        <div class="h-4 w-[1px] bg-slate-700"></div>
+        <button type="button" onmousedown="event.preventDefault(); hideSelectionToolbar();" class="px-2 py-1 rounded-lg hover:bg-rose-600 text-xs font-bold text-slate-300 hover:text-white transition">✕</button>
+    </div>
+
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-[9700] hidden bg-slate-900 text-white border border-emerald-400/40 px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-extrabold">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toastMessage">Listo</span>
+    </div>
+
     <script>
         // =========================================================================
-        // ESTADO GLOBAL DEL SISTEMA BUBU 1.1
+        // ESTADO GLOBAL Y CONSTANTES DEL SISTEMA BUBU 1.1
         // =========================================================================
-        const STORAGE_KEY = 'bubu_system_state_v94';
-        const PERMANENT_GH_STORAGE_KEY = 'bubu_permanent_github_cfg_v1';
-        const ACTIVE_SESSION_KEY = 'bubu_active_profile_code_v94';
+        const STORAGE_KEY = 'SISTEMA_BUBU_1_1_STATE_V94';
+        const PERMANENT_GH_STORAGE_KEY = 'SISTEMA_BUBU_PERMANENT_GH_CFG';
+        const ACTIVE_SESSION_KEY = 'SISTEMA_BUBU_ACTIVE_USER_CODE';
+
         let appState = {};
         let currentProfile = null;
-        let currentZoomScale = 0.82;
-        let currentZoomMode = 'fitwidth';
+        let currentZoomMode = 'fullpage';
+        let currentZoomScale = 0.64;
         let activeDynamicTableTab = 'calificaciones';
         let savedSelectionRange = null;
-
-        const DOC_LABELS = {
-            estudios: 'Constancia de Estudios',
-            periodo_vacacional: 'Periodo Vacacional',
-            calificaciones: 'Con Calificaciones',
-            bachillerato: 'Bachillerato',
-            periodos_anteriores: 'Periodos Anteriores',
-            conclusion_estudios: 'Conclusión Estudios',
-            kardex: 'Kárdex / Historial',
-            montos: 'Pagos y Colegiaturas',
-            resguardo: 'Resguardo de Documentos'
-        };
 
         const DOC_KEYS_ORDER = [
             'estudios',
@@ -1114,24 +1210,158 @@
             'resguardo'
         ];
 
+        const DOC_LABELS = {
+            estudios: '📄 Estudios',
+            periodo_vacacional: '🏖️ Periodo Vacacional',
+            calificaciones: '📊 Con Calificaciones',
+            bachillerato: '🎒 Bachillerato',
+            periodos_anteriores: '⏪ Periodos Anteriores',
+            conclusion_estudios: '🎓 Conclusión',
+            kardex: '🗂️ Kárdex',
+            montos: '💳 Pagos y Montos',
+            resguardo: '📁 Resguardo'
+        };
+
         const DOC_FEATURES_LIST = [
-            { key: 'docAccess', label: 'Acceso y Selección de la Constancia', desc: 'Ver y elegir este tipo de constancia en el menú' },
-            { key: 'folioFecha', label: 'Folio, Asunto, Lugar y Fecha', desc: 'Número de folio, asunto, lugar y fecha redactada' },
-            { key: 'datosAlumno', label: 'Datos Personales del Alumno', desc: 'Nombre completo, género, matrícula y CURP' },
-            { key: 'programaRvoe', label: 'Licenciatura, RVOE y Plan', desc: 'Catálogo de carrera vs. edición manual de RVOE/fecha' },
-            { key: 'periodoGrado', label: 'Periodo Escolar, Vacaciones y Grado', desc: 'Catálogo de periodos vs. fechas manuales y semestre' },
-            { key: 'notaLeyenda', label: 'Destino / Nota y Leyenda Resguardo', desc: 'Fines de expedición ({NOTA}) y texto de resguardo' },
-            { key: 'tablasDinamicas', label: 'Tablas (Calificaciones / Kárdex / Pagos)', desc: 'Agregar, editar o quitar filas de asignaturas y montos' },
-            { key: 'cuerpoHoja', label: 'Cuerpo / Esqueleto de la Hoja', desc: 'Edición directa en la hoja, formato e insertar variables' },
-            { key: 'espaciadoFirma', label: 'Espaciado de Firma y Encabezados', desc: 'Separación de firma y visibilidad de encabezado' }
+            { key: 'docAccess', label: 'Acceso a la Constancia', desc: 'Permite seleccionar o emitir este tipo de constancia' },
+            { key: 'folioFecha', label: 'Folio, Asunto y Fecha', desc: 'Editar número de folio, asunto, lugar y fecha de expedición' },
+            { key: 'datosAlumno', label: 'Datos del Alumno', desc: 'Capturar o modificar nombre, género, matrícula y CURP' },
+            { key: 'programaRvoe', label: 'Licenciatura y RVOE', desc: 'Seleccionar o modificar carrera, acuerdo RVOE y plan' },
+            { key: 'periodoGrado', label: 'Periodo Escolar y Grado', desc: 'Modificar semestre/cuatrimestre, fechas de ciclo y vacaciones' },
+            { key: 'notaLeyenda', label: 'Destino y Leyendas', desc: 'Editar fines de expedición ({NOTA}) y leyenda de resguardo' },
+            { key: 'tablasDinamicas', label: 'Tablas (Calif / Kárdex / Pagos)', desc: 'Agregar, editar o quitar filas en cuadros académicos o de pago' },
+            { key: 'cuerpoHoja', label: 'Edición Directa de Hoja', desc: 'Modificar redacción, alineación o variables en la vista previa' },
+            { key: 'espaciadoFirma', label: 'Separación de Firma y Encabezado', desc: 'Ajustar espacio de firma y visibilidad de folio/asunto/saludo' }
         ];
 
-        function buildDefaultFeaturesMap(mode) {
-            const fMap = {};
-            DOC_FEATURES_LIST.forEach(feat => {
-                fMap[feat.key] = mode; // 'both' | 'select_only' | 'modify_only' | 'none'
+        function buildDefaultFeaturesMap(mode = 'select_only') {
+            const map = {};
+            DOC_FEATURES_LIST.forEach(f => {
+                map[f.key] = mode;
             });
-            return fMap;
+            return map;
+        }
+
+        function renderQuickLoginUserButtons() {
+            const grid = document.getElementById('bubuQuickLoginUsersGrid');
+            if (!grid) return;
+            const profiles = appState.profiles || [];
+            grid.innerHTML = profiles.map(p => `
+                <button type="button" onclick="quickLoginWithProfileCode('${escapeHtml(p.code)}')" class="w-full px-3 py-2 rounded-xl bg-slate-950/80 hover:bg-blue-900/80 border border-blue-500/40 flex items-center justify-between text-left transition cursor-pointer">
+                    <div>
+                        <div class="text-xs font-extrabold text-white">${escapeHtml(p.name)}</div>
+                        <div class="text-[10px] text-blue-200">${escapeHtml(p.roleLabel)}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono font-extrabold">Entrar →</span>
+                </button>
+            `).join('');
+        }
+
+        function quickLoginWithProfileCode(code) {
+            const inp = document.getElementById('inpOverlayLoginCode');
+            if (inp) inp.value = code;
+            start3dLoginSequence();
+        }
+
+        function hide3dLoginOverlayCompletely() {
+            const overlay = document.getElementById('bubu3dLoginOverlay');
+            if (overlay) {
+                overlay.style.display = 'none';
+                overlay.style.pointerEvents = 'none';
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }
+        }
+
+        function enterWorkspaceDirectlyAsDefault() {
+            const fallbackUser = (appState.profiles || [])[0] || { name: 'KIKE', roleLabel: 'Administrador', code: '12', isAdmin: true };
+            try { sessionStorage.setItem(ACTIVE_SESSION_KEY, String(fallbackUser.code)); } catch (_) {}
+            hide3dLoginOverlayCompletely();
+            applyProfileAndPermissions(fallbackUser);
+            showToast(`Sesión activa: ${fallbackUser.name} (${fallbackUser.roleLabel})`);
+        }
+
+        function lockWorkspaceSession() {
+            try { sessionStorage.removeItem(ACTIVE_SESSION_KEY); } catch (_) {}
+            renderQuickLoginUserButtons();
+            const overlay = document.getElementById('bubu3dLoginOverlay');
+            document.getElementById('bubuLoginFormBox').classList.remove('hidden');
+            document.getElementById('bubuLoginLoadingBox').classList.add('hidden');
+            document.getElementById('inpOverlayLoginCode').value = '';
+            document.getElementById('overlayLoginErrorMsg').classList.add('hidden');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            overlay.style.display = 'flex';
+            overlay.style.pointerEvents = 'auto';
+            init3dBackgroundScene();
+            setTimeout(() => {
+                const inp = document.getElementById('inpOverlayLoginCode');
+                if (inp) inp.focus();
+            }, 80);
+        }
+
+        function start3dLoginSequence() {
+            const code = document.getElementById('inpOverlayLoginCode').value.trim();
+            const matched = (appState.profiles || []).find(p => String(p.code) === code);
+            if (!matched) {
+                document.getElementById('overlayLoginErrorMsg').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('overlayLoginErrorMsg').classList.add('hidden');
+            document.getElementById('bubuLoginFormBox').classList.add('hidden');
+            document.getElementById('bubuLoginLoadingBox').classList.remove('hidden');
+            document.getElementById('bubuLoadingUserWelcome').textContent = `Bienvenido, ${matched.name}`;
+            document.getElementById('bubuLoadingRoleSummary').textContent = `Perfil: ${matched.roleLabel} · Preparando entorno institucional...`;
+
+            let pct = 0;
+            const fill = document.getElementById('bubuLoadingBarFill');
+            const pctTxt = document.getElementById('bubuLoadingPercentText');
+            const statusTxt = document.getElementById('bubuLoadingStatusText');
+            const s1 = document.getElementById('loginStep1Badge');
+            const s2 = document.getElementById('loginStep2Badge');
+            const s3 = document.getElementById('loginStep3Badge');
+            const s4 = document.getElementById('loginStep4Badge');
+            [s1, s2, s3, s4].forEach(el => {
+                if (el) el.className = 'py-1 px-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-400 transition';
+            });
+            fill.style.width = '0%';
+            pctTxt.textContent = '0%';
+
+            const activeStepClass = 'py-1 px-1 rounded-lg bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 transition';
+
+            const interval = setInterval(() => {
+                pct += 5;
+                if (pct > 100) pct = 100;
+                fill.style.width = pct + '%';
+                pctTxt.textContent = pct + '%';
+
+                if (pct >= 5 && pct < 30) {
+                    statusTxt.textContent = 'Autenticando código de acceso y sesión segura...';
+                    if (s1) s1.className = activeStepClass;
+                } else if (pct >= 30 && pct < 55) {
+                    statusTxt.textContent = `Asignando permisos del rol ${matched.roleLabel}...`;
+                    if (s2) s2.className = activeStepClass;
+                } else if (pct >= 55 && pct < 80) {
+                    statusTxt.textContent = 'Sincronizando catálogos de licenciaturas, RVOE y periodos...';
+                    if (s3) s3.className = activeStepClass;
+                } else if (pct >= 80) {
+                    statusTxt.textContent = 'Inicializando hoja oficial tamaño carta y plantillas...';
+                    if (s4) s4.className = activeStepClass;
+                }
+
+                if (pct >= 100) {
+                    clearInterval(interval);
+                    statusTxt.textContent = '¡Entorno listo! Iniciando sesión...';
+                    setTimeout(() => {
+                        try { sessionStorage.setItem(ACTIVE_SESSION_KEY, String(matched.code)); } catch (_) {}
+                        hide3dLoginOverlayCompletely();
+                        applyProfileAndPermissions(matched);
+                        playSoftTone(580);
+                        showToast(`Bienvenido ${matched.name} · Perfil: ${matched.roleLabel}`);
+                    }, 300);
+                }
+            }, 130);
         }
 
         function deriveLegacyFlagsFromFeatures(features, fallbackSelect = true, fallbackEdit = false) {
@@ -1316,16 +1546,9 @@
             }
 
             // Pestaña Panel de Control (solo visible para Administrador)
-            const tabAdminBtn = document.getElementById('tabBtnAdminPanel');
-            if (tabAdminBtn) {
-                tabAdminBtn.style.display = hasAdminControl ? 'inline-flex' : 'none';
-            }
-            if (!hasAdminControl) {
-                switchMainWorkspaceTab('generador');
-            }
-
-            // Aplicar visibilidad/acceso por tipo de constancia en el panel izquierdo
+            // Aplicar visibilidad/acceso por tipo de constancia en barra superior y desplegable
             let firstAllowedDoc = null;
+            const docDropdown = document.getElementById('selDocTypeDropdown');
             document.querySelectorAll('.doc-type-btn').forEach(btn => {
                 const dKey = btn.getAttribute('data-doc-btn');
                 const dPerm = perms.docTypes[dKey] || { canSelect: true, canEdit: false };
@@ -1338,6 +1561,13 @@
                     btn.disabled = true;
                 }
             });
+            if (docDropdown) {
+                Array.from(docDropdown.options).forEach(opt => {
+                    const dPerm = perms.docTypes[opt.value] || { canSelect: true, canEdit: false };
+                    opt.hidden = !dPerm.canSelect;
+                    opt.disabled = !dPerm.canSelect;
+                });
+            }
 
             const currentType = appState.currentDocType || 'periodo_vacacional';
             const currentPerm = perms.docTypes[currentType];
@@ -1505,17 +1735,29 @@
             const badge = document.getElementById('currentDocTypeBadge');
             if (badge) badge.textContent = DOC_LABELS[docType] || docType;
 
+            const dropdown = document.getElementById('selDocTypeDropdown');
+            if (dropdown && dropdown.value !== docType) {
+                dropdown.value = docType;
+            }
+
             document.querySelectorAll('.doc-type-btn').forEach(btn => {
                 const isSelected = btn.getAttribute('data-doc-btn') === docType;
                 btn.className = isSelected
-                    ? 'doc-type-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-blue-900 bg-blue-900 text-white text-left transition'
-                    : 'doc-type-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-left transition';
+                    ? 'doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-blue-950 border border-white shadow-sm transition flex items-center gap-1'
+                    : 'doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1';
                 if (currentProfile) {
                     const perms = getNormalizedPermissions(currentProfile);
                     const dPerm = perms.docTypes[btn.getAttribute('data-doc-btn')];
                     if (dPerm && !dPerm.canSelect) btn.classList.add('hidden');
                 }
             });
+
+            const grpBachillerato = document.getElementById('grupoOpcionTablaBachillerato');
+            if (grpBachillerato) {
+                grpBachillerato.classList.toggle('hidden', docType !== 'bachillerato');
+                const chkBach = document.getElementById('chkShowBachilleratoTable');
+                if (chkBach) chkBach.checked = appState.showBachilleratoTable !== false;
+            }
 
             const tpl = (appState.templates && appState.templates[docType]) || {};
             if (tpl.asunto) {
@@ -1540,6 +1782,15 @@
             const bodyContainer = document.getElementById('docDynamicBody');
             if (bodyContainer) bodyContainer.dataset.renderedType = '';
             updateDocument();
+        }
+
+        function toggleBachilleratoTableVisibility(isVisible) {
+            appState.showBachilleratoTable = Boolean(isVisible);
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (bodyContainer) bodyContainer.dataset.renderedType = '';
+            updateDocument();
+            persistBaseState(false);
+            showToast(isVisible ? 'Tabla de calificaciones activada en Bachillerato.' : 'Tabla de calificaciones ocultada en Bachillerato.');
         }
 
         function syncAsuntoInputToTemplate() {
@@ -1723,7 +1974,27 @@
                 if (titleEl) titleEl.textContent = '4. Cuadro de Calificaciones y Asignaturas';
                 const rows = appState.grades || [];
                 bodyEl.innerHTML = `
-                    <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">
+                    <!-- CUADRO DE PEGADO RÁPIDO CON SEPARACIÓN AUTOMÁTICA -->
+                    <div class="bg-blue-50/90 border border-blue-200 rounded-xl p-2.5 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-950">📋 Pegado Rápido (Excel o Lista) · Separación Automática</span>
+                            <span class="text-[9px] font-bold text-blue-700">${rows.length} fila(s)</span>
+                        </div>
+                        <textarea id="txtPasteGradesBulk" rows="3" placeholder="Pega aquí desde Excel o texto (ej. ASIG-101 [Tab] MATEMÁTICAS I [Tab] 9.5)..." class="w-full px-2.5 py-1.5 rounded-lg border border-blue-300 bg-white text-[11px] font-mono leading-snug focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="parseAndReplaceGradesFromBulkText(true)" class="flex-1 py-1.5 px-2.5 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[10px] font-extrabold shadow-sm transition cursor-pointer">
+                                Reemplazar Tabla Automáticamente
+                            </button>
+                            <button type="button" onclick="parseAndReplaceGradesFromBulkText(false)" class="py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold shadow-sm transition cursor-pointer">
+                                + Añadir Filas
+                            </button>
+                            <button type="button" onclick="appState.grades=[]; switchDynamicTableEditorTab('calificaciones'); updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}']);" class="py-1.5 px-2 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold transition cursor-pointer">
+                                Limpiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
                         ${rows.map((r, i) => `
                             <div class="grid grid-cols-12 gap-1 items-center text-xs">
                                 <input type="text" value="${escapeHtml(r.code)}" oninput="appState.grades[${i}].code=this.value; updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}'])" placeholder="Clave" class="col-span-3 px-2 py-1 rounded-lg border border-slate-300 font-mono">
@@ -1733,17 +2004,116 @@
                             </div>
                         `).join('')}
                     </div>
-                    <button type="button" onclick="appState.grades.push({group:'1A',code:'ASIG-101',subject:'NUEVA ASIGNATURA',score:'9.5'}); switchDynamicTableEditorTab('calificaciones'); updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}','{PROMEDIO_GENERAL}'])" class="w-full py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-extrabold">+ Agregar Asignatura</button>
+                    <button type="button" onclick="appState.grades.push({group:'1A',code:'ASIG-101',subject:'NUEVA ASIGNATURA',score:'9.5'}); switchDynamicTableEditorTab('calificaciones'); updateDocument(); highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}','{PROMEDIO_GENERAL}'])" class="w-full py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-extrabold">+ Agregar Asignatura Manual</button>
                 `;
             }
+        }
+
+        function parseAndReplaceGradesFromBulkText(replaceAll = true) {
+            const ta = document.getElementById('txtPasteGradesBulk');
+            const raw = ta ? ta.value.trim() : '';
+            if (!raw) {
+                showToast('Pega primero los datos de las materias y calificaciones en el cuadro.');
+                return;
+            }
+            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const parsedRows = [];
+
+            lines.forEach((line, idx) => {
+                // Ignorar encabezados comunes si se copiaron desde Excel
+                if (/^(clave|c[oó]digo|asignatura|materia|calificaci[oó]n|promedio)/i.test(line) && !/\d/.test(line)) {
+                    return;
+                }
+                let code = '';
+                let subject = '';
+                let score = '';
+
+                if (line.includes('\t')) {
+                    const cols = line.split('\t').map(c => c.trim()).filter(c => c !== '');
+                    if (cols.length >= 3) {
+                        code = cols[0];
+                        score = cols[cols.length - 1];
+                        subject = cols.slice(1, cols.length - 1).join(' ');
+                    } else if (cols.length === 2) {
+                        if (/^(\d+(\.\d+)?|NA|NP|AC)$/i.test(cols[1])) {
+                            code = `ASIG-${String(idx + 1).padStart(2, '0')}`;
+                            subject = cols[0];
+                            score = cols[1];
+                        } else {
+                            code = cols[0];
+                            subject = cols[1];
+                            score = '10.0';
+                        }
+                    } else if (cols.length === 1) {
+                        code = `ASIG-${String(idx + 1).padStart(2, '0')}`;
+                        subject = cols[0];
+                        score = '10.0';
+                    }
+                } else if (line.includes('|') || line.includes(';')) {
+                    const sep = line.includes('|') ? '|' : ';';
+                    const cols = line.split(sep).map(c => c.trim()).filter(Boolean);
+                    if (cols.length >= 3) {
+                        code = cols[0];
+                        subject = cols.slice(1, cols.length - 1).join(' ');
+                        score = cols[cols.length - 1];
+                    } else if (cols.length === 2) {
+                        code = `ASIG-${String(idx + 1).padStart(2, '0')}`;
+                        subject = cols[0];
+                        score = cols[1];
+                    }
+                } else {
+                    // Separación inteligente por espacios: [CLAVE OPCIONAL AL INICIO] + [ASIGNATURA] + [CALIFICACIÓN AL FINAL]
+                    const matchFull = line.match(/^([A-Z0-9._-]{2,14})\s+(.+?)\s+(\d{1,2}(?:\.\d{1,2})?|NA|NP|AC)$/i);
+                    const matchNoCode = line.match(/^(.+?)\s+(\d{1,2}(?:\.\d{1,2})?|NA|NP|AC)$/i);
+                    if (matchFull) {
+                        code = matchFull[1].toUpperCase();
+                        subject = matchFull[2].trim().toUpperCase();
+                        score = matchFull[3].toUpperCase();
+                    } else if (matchNoCode) {
+                        code = `ASIG-${String(idx + 1).padStart(2, '0')}`;
+                        subject = matchNoCode[1].trim().toUpperCase();
+                        score = matchNoCode[2].toUpperCase();
+                    } else {
+                        code = `ASIG-${String(idx + 1).padStart(2, '0')}`;
+                        subject = line.toUpperCase();
+                        score = '9.0';
+                    }
+                }
+
+                if (subject) {
+                    parsedRows.push({
+                        group: '1A',
+                        code: code.toUpperCase(),
+                        subject: subject.toUpperCase(),
+                        score
+                    });
+                }
+            });
+
+            if (!parsedRows.length) {
+                showToast('No se detectaron filas válidas para separar.');
+                return;
+            }
+
+            if (replaceAll) {
+                appState.grades = parsedRows;
+            } else {
+                appState.grades = (appState.grades || []).concat(parsedRows);
+            }
+
+            switchDynamicTableEditorTab('calificaciones');
+            updateDocument();
+            highlightLinkedVariablesInPreview(['{TABLA_CALIFICACIONES}', '{PROMEDIO_GENERAL}']);
+            showToast(`Tabla actualizada con ${parsedRows.length} asignatura(s) y ajustada a hoja carta.`);
         }
 
         function buildGradesTableHtml() {
             const rows = appState.grades || [];
             const scores = rows.map(g => parseFloat(g.score)).filter(n => !isNaN(n));
             const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : '0.0';
+            const densityClass = rows.length > 13 ? 'bubu-table-ultra-compact' : (rows.length > 7 ? 'bubu-table-compact' : '');
             return `
-                <table>
+                <table class="${densityClass}">
                     <thead>
                         <tr>
                             <th style="width: 22%;">CLAVE</th>
@@ -1890,38 +2260,52 @@
                 document.getElementById('overlayLoginErrorMsg').classList.remove('hidden');
                 return;
             }
-            const perms = getNormalizedPermissions(matched);
-            const activePermsList = [
-                perms.canAccessAdminPanel ? 'Panel Control' : null,
-                perms.canEditSkeleton ? 'Edición Plantilla' : null,
-                perms.canManageCatalogs ? 'Catálogos' : null,
-                perms.canManageUsers ? 'Usuarios' : null,
-                'Generación PDF/Impresión'
-            ].filter(Boolean);
 
             document.getElementById('overlayLoginErrorMsg').classList.add('hidden');
             document.getElementById('bubuLoginFormBox').classList.add('hidden');
             document.getElementById('bubuLoginLoadingBox').classList.remove('hidden');
-            document.getElementById('bubuLoadingUserWelcome').textContent = `Perfil: ${matched.name} (${matched.roleLabel})`;
-            document.getElementById('bubuLoadingRoleSummary').textContent = 'Iniciando espacio de trabajo...';
+            document.getElementById('bubuLoadingUserWelcome').textContent = `Bienvenido, ${matched.name}`;
+            document.getElementById('bubuLoadingRoleSummary').textContent = `Perfil: ${matched.roleLabel} · Preparando entorno institucional...`;
 
             let pct = 0;
             const fill = document.getElementById('bubuLoadingBarFill');
             const pctTxt = document.getElementById('bubuLoadingPercentText');
             const statusTxt = document.getElementById('bubuLoadingStatusText');
+            const s1 = document.getElementById('loginStep1Badge');
+            const s2 = document.getElementById('loginStep2Badge');
+            const s3 = document.getElementById('loginStep3Badge');
+            const s4 = document.getElementById('loginStep4Badge');
+            [s1, s2, s3, s4].forEach(el => {
+                if (el) el.className = 'py-1 px-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-400 transition';
+            });
             fill.style.width = '0%';
             pctTxt.textContent = '0%';
 
+            const activeStepClass = 'py-1 px-1 rounded-lg bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 transition';
+
             const interval = setInterval(() => {
-                pct += 25;
+                pct += 4;
+                if (pct > 100) pct = 100;
                 fill.style.width = pct + '%';
                 pctTxt.textContent = pct + '%';
-                if (pct === 25) statusTxt.textContent = 'Validando credenciales de usuario...';
-                if (pct === 50) statusTxt.textContent = `Aplicando rol de ${matched.roleLabel}...`;
-                if (pct === 75) statusTxt.textContent = 'Cargando permisos y espacio de trabajo...';
+
+                if (pct >= 4 && pct < 28) {
+                    statusTxt.textContent = 'Autenticando código de acceso y sesión segura...';
+                    if (s1) s1.className = activeStepClass;
+                } else if (pct >= 28 && pct < 56) {
+                    statusTxt.textContent = `Asignando permisos del rol ${matched.roleLabel}...`;
+                    if (s2) s2.className = activeStepClass;
+                } else if (pct >= 56 && pct < 84) {
+                    statusTxt.textContent = 'Sincronizando catálogos de licenciaturas, RVOE y periodos...';
+                    if (s3) s3.className = activeStepClass;
+                } else if (pct >= 84) {
+                    statusTxt.textContent = 'Inicializando hoja oficial tamaño carta y plantillas...';
+                    if (s4) s4.className = activeStepClass;
+                }
+
                 if (pct >= 100) {
                     clearInterval(interval);
-                    statusTxt.textContent = '¡Acceso autorizado!';
+                    statusTxt.textContent = '¡Entorno listo! Iniciando sesión...';
                     setTimeout(() => {
                         try { sessionStorage.setItem(ACTIVE_SESSION_KEY, String(matched.code)); } catch (_) {}
                         const overlay = document.getElementById('bubu3dLoginOverlay');
@@ -1930,9 +2314,9 @@
                         applyProfileAndPermissions(matched);
                         playSoftTone(580);
                         showToast(`Bienvenido ${matched.name} · Perfil: ${matched.roleLabel}`);
-                    }, 220);
+                    }, 380);
                 }
-            }, 110);
+            }, 145);
         }
 
         function init3dBackgroundScene() {
@@ -2301,7 +2685,7 @@
                 '{ELABORADO_POR}': escapeHtml(currentProfile ? `${currentProfile.name} (${currentProfile.code})` : 'CONTROL ESCOLAR'),
                 '{PROMEDIO_GENERAL}': escapeHtml(avgScore),
                 '{TOTAL_PAGOS}': '$' + totalMontos.toLocaleString('es-MX', { minimumFractionDigits: 2 }),
-                '{TABLA_CALIFICACIONES}': buildGradesTableHtml(),
+                '{TABLA_CALIFICACIONES}': ((appState.currentDocType === 'bachillerato' && appState.showBachilleratoTable === false) ? '' : buildGradesTableHtml()),
                 '{TABLA_KARDEX}': buildKardexTableHtml(),
                 '{TABLA_MONTOS}': buildMontosTableHtml()
             };
@@ -2312,6 +2696,9 @@
             const rawVal = replacementsMap[token] !== undefined ? replacementsMap[token] : '';
             const displayVal = rawVal !== '' ? rawVal : '&nbsp;';
             if (isBlockTable) {
+                if (rawVal === '') {
+                    return `<div data-var="${token}" contenteditable="false" style="display:none;"></div>`;
+                }
                 return `<div data-var="${token}" contenteditable="false">${rawVal}</div>`;
             }
             if (token === '{NOMBRE}' || token === '{MATRICULA}') {
@@ -2433,6 +2820,9 @@
                     if (token && replacements[token] !== undefined) {
                         const isBlockTable = token === '{TABLA_CALIFICACIONES}' || token === '{TABLA_KARDEX}' || token === '{TABLA_MONTOS}';
                         const rawVal = replacements[token];
+                        if (isBlockTable) {
+                            el.style.display = rawVal === '' ? 'none' : '';
+                        }
                         const nextHtml = isBlockTable ? rawVal : (rawVal !== '' ? rawVal : '&nbsp;');
                         el.innerHTML = nextHtml;
                     }
@@ -2442,13 +2832,13 @@
                 bodyContainer.dataset.renderedType = type;
             }
 
-            // Si en cualquier constancia (incluyendo plantillas personalizadas) existen tablas embebidas sin marcador, asegurar estilo limpio
+            // Si en cualquier constancia (incluyendo plantillas personalizadas) existen tablas embebidas sin marcador, asegurar estilo limpio con bordes negros finos
             bodyContainer.querySelectorAll('table').forEach(tbl => {
                 tbl.style.width = '100%';
                 tbl.style.borderCollapse = 'collapse';
                 tbl.style.margin = '12px 0';
                 tbl.querySelectorAll('th, td').forEach(cell => {
-                    cell.style.border = '1px solid #000000';
+                    cell.style.border = '0.75px solid #000000';
                     cell.style.padding = '4px 6px';
                     if (!cell.style.textAlign) cell.style.textAlign = 'center';
                 });
@@ -2460,6 +2850,9 @@
                 if (token && replacements[token] !== undefined) {
                     const isBlockTable = token === '{TABLA_CALIFICACIONES}' || token === '{TABLA_KARDEX}' || token === '{TABLA_MONTOS}';
                     const rawVal = replacements[token];
+                    if (isBlockTable) {
+                        el.style.display = rawVal === '' ? 'none' : '';
+                    }
                     el.innerHTML = isBlockTable ? rawVal : (rawVal !== '' ? rawVal : '&nbsp;');
                 }
             });
@@ -2490,78 +2883,143 @@
             const gap = document.getElementById('inpAtentamenteGap').value || 58;
             const atentEl = document.getElementById('docPreviewAtentamente');
             if (atentEl) atentEl.style.marginBottom = gap + 'px';
+
+            // Auto-ajuste inteligente para evitar que las tablas desborden la hoja tamaño carta (279.4mm)
+            autoFitDocumentToLetterSheet();
         }
 
         // =========================================================================
-        // ZOOM, FORMATO FLOTANTE Y EDICIÓN DIRECTA
+        // ZOOM DE VISTA PREVIA, INTERLINEADO, FIRMA Y BARRA FLOTANTE DE FORMATO
         // =========================================================================
+        function applyPreviewScale() {
+            const wrapper = document.getElementById('constanciaPaperScaleWrapper');
+            const label = document.getElementById('previewZoomPercentLabel');
+            if (wrapper) {
+                wrapper.style.transformOrigin = 'center center';
+                wrapper.style.transform = `scale(${currentZoomScale.toFixed(3)})`;
+            }
+            if (label) {
+                label.textContent = Math.round(currentZoomScale * 100) + '%';
+            }
+        }
+
         function setPreviewZoomMode(mode) {
             currentZoomMode = mode;
             const viewport = document.getElementById('constanciaPreviewViewport');
+            const sheet = document.getElementById('constanciaPaper');
+
+            const btns = {
+                fullpage: document.getElementById('btnZoomFullPage'),
+                fitwidth: document.getElementById('btnZoomFitWidth'),
+                '100': document.getElementById('btnZoom100')
+            };
+            Object.entries(btns).forEach(([key, btn]) => {
+                if (!btn) return;
+                btn.className = key === mode
+                    ? 'px-2 py-0.5 rounded-md bg-blue-950 text-white text-[10px] font-extrabold transition'
+                    : 'px-2 py-0.5 rounded-md text-slate-700 hover:bg-slate-100 text-[10px] font-bold transition';
+            });
+
             if (mode === '100') {
                 currentZoomScale = 1.0;
-            } else if (mode === 'fullpage') {
-                const availH = viewport ? viewport.clientHeight - 32 : 650;
-                currentZoomScale = Math.max(0.45, Math.min(1.0, availH / 1056));
+            } else if (viewport && sheet) {
+                const availW = Math.max(260, viewport.clientWidth - 28);
+                const availH = Math.max(360, viewport.clientHeight - 24);
+                const sheetW = sheet.offsetWidth || 816;
+                const sheetH = sheet.offsetHeight || 1056;
+                if (mode === 'fitwidth') {
+                    currentZoomScale = Math.min(1.15, Math.max(0.35, availW / sheetW));
+                } else {
+                    const scaleW = availW / sheetW;
+                    const scaleH = availH / sheetH;
+                    currentZoomScale = Math.min(1.0, Math.max(0.35, Math.min(scaleW, scaleH)));
+                }
             } else {
-                const availW = viewport ? viewport.clientWidth - 36 : 700;
-                currentZoomScale = Math.max(0.45, Math.min(1.15, availW / 816));
+                currentZoomScale = 0.64;
             }
             applyPreviewScale();
         }
 
         function stepPreviewZoom(delta) {
             currentZoomMode = 'custom';
-            currentZoomScale = Math.max(0.4, Math.min(1.4, currentZoomScale + delta));
+            ['btnZoomFullPage', 'btnZoomFitWidth', 'btnZoom100'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.className = 'px-2 py-0.5 rounded-md text-slate-700 hover:bg-slate-100 text-[10px] font-bold transition';
+            });
+            currentZoomScale = Math.min(1.4, Math.max(0.3, (currentZoomScale || 0.64) + delta));
             applyPreviewScale();
         }
 
-        function applyPreviewScale() {
-            const wrapper = document.getElementById('constanciaPaperScaleWrapper');
-            const label = document.getElementById('previewZoomPercentLabel');
-            if (wrapper) wrapper.style.transform = `scale(${currentZoomScale.toFixed(3)})`;
-            if (label) label.textContent = `${Math.round(currentZoomScale * 100)}%`;
-        }
-
         function applyLineHeightToSelectedContent(val) {
-            appState.docLineHeight = val;
             const paper = document.getElementById('constanciaPaper');
-            if (paper) paper.style.lineHeight = val;
+            if (paper) paper.style.lineHeight = val || '1.5';
+            appState.docLineHeight = val || '1.5';
+            autoFitDocumentToLetterSheet();
+            persistBaseState(false);
         }
 
         function updateAtentamenteSpacing(val) {
-            document.getElementById('inpAtentamenteGap').value = val;
-            document.getElementById('inpAtentamenteGapRange').value = val;
+            const num = Math.max(10, Math.min(200, parseInt(val, 10) || 58));
+            const inpNum = document.getElementById('inpAtentamenteGap');
+            const inpRng = document.getElementById('inpAtentamenteGapRange');
+            if (inpNum) inpNum.value = num;
+            if (inpRng) inpRng.value = num;
             const type = appState.currentDocType || 'periodo_vacacional';
-            if (appState.templates[type]) appState.templates[type].atentamenteGap = parseInt(val, 10);
+            if (appState.templates && appState.templates[type]) {
+                appState.templates[type].atentamenteGap = num;
+            }
             const atentEl = document.getElementById('docPreviewAtentamente');
-            if (atentEl) atentEl.style.marginBottom = val + 'px';
+            if (atentEl) atentEl.style.marginBottom = num + 'px';
+            autoFitDocumentToLetterSheet();
+        }
+
+        function syncResguardoLegendLive() {
+            const ta = document.getElementById('txtLeyendaResguardo');
+            if (ta && appState.templates && appState.templates.resguardo) {
+                appState.templates.resguardo.resguardoLegend = ta.value;
+            }
+            updateDocument();
+        }
+
+        function saveResguardoLegendText() {
+            syncResguardoLegendLive();
+            persistBaseState(false);
+            showToast('Leyenda de resguardo guardada.');
         }
 
         function handlePreviewTextSelection() {
-            const sel = window.getSelection();
             const toolbar = document.getElementById('selectionFormatToolbar');
-            if (!sel || sel.isCollapsed || !sel.toString().trim()) {
-                toolbar.classList.add('hidden');
+            const paper = document.getElementById('constanciaPaper');
+            if (!toolbar || !paper) return;
+            const sel = window.getSelection();
+            if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+                hideSelectionToolbar();
                 return;
             }
             const range = sel.getRangeAt(0);
+            if (!paper.contains(range.commonAncestorContainer) || !sel.toString().trim()) {
+                hideSelectionToolbar();
+                return;
+            }
             const rect = range.getBoundingClientRect();
-            toolbar.style.top = Math.max(12, rect.top - 48) + 'px';
-            toolbar.style.left = Math.max(12, Math.min(window.innerWidth - 360, rect.left)) + 'px';
             toolbar.classList.remove('hidden');
+            const topPos = Math.max(12, rect.top - toolbar.offsetHeight - 10);
+            const leftPos = Math.min(window.innerWidth - toolbar.offsetWidth - 16, Math.max(12, rect.left + (rect.width / 2) - (toolbar.offsetWidth / 2)));
+            toolbar.style.top = topPos + 'px';
+            toolbar.style.left = leftPos + 'px';
         }
 
         function hideSelectionToolbar() {
-            document.getElementById('selectionFormatToolbar').classList.add('hidden');
+            const toolbar = document.getElementById('selectionFormatToolbar');
+            if (toolbar) toolbar.classList.add('hidden');
         }
 
         function applyBoldToPreviewSelection() {
-            document.execCommand('bold', false, null);
-        }
-
-        function applyFontFamilyToPreviewSelection(font) {
-            document.execCommand('fontName', false, font);
+            try { document.execCommand('bold', false, null); } catch (_) {}
+            syncLiveInlineEditsToTemplate();
+            const sel = window.getSelection();
+            if (sel) sel.removeAllRanges();
+            hideSelectionToolbar();
         }
 
         function applyAlignmentToPreviewSelection(align) {
@@ -2571,17 +3029,57 @@
                 right: 'justifyRight',
                 justify: 'justifyFull'
             };
-            const cmd = cmdMap[align];
-            if (cmd) {
-                document.execCommand(cmd, false, null);
-                syncLiveInlineEditsToTemplate();
-            }
+            try { document.execCommand(cmdMap[align] || 'justifyFull', false, null); } catch (_) {}
+            syncLiveInlineEditsToTemplate();
+            const sel = window.getSelection();
+            if (sel) sel.removeAllRanges();
+            hideSelectionToolbar();
         }
 
         function handlePreviewShortcutKeys(event) {
-            if ((event.ctrlKey || event.metaKey) && (event.key === 'j' || event.key === 'J')) {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'b') {
                 event.preventDefault();
-                applyAlignmentToPreviewSelection('justify');
+                applyBoldToPreviewSelection();
+            }
+        }
+
+        function autoFitDocumentToLetterSheet() {
+            const sheet = document.getElementById('constanciaPaper');
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (!sheet || !bodyContainer) return;
+
+            // Restaurar márgenes base antes de medir
+            sheet.style.paddingTop = '';
+            sheet.style.paddingBottom = '';
+            const tables = bodyContainer.querySelectorAll('table');
+            tables.forEach(t => {
+                t.style.fontSize = '';
+            });
+
+            const maxAllowedHeight = sheet.clientHeight - 16;
+            if (bodyContainer.scrollHeight <= maxAllowedHeight) return;
+
+            // Paso 1: Reducir suavemente padding vertical de la hoja y espacio de firma
+            sheet.style.paddingTop = '26mm';
+            sheet.style.paddingBottom = '18mm';
+            const atentEl = document.getElementById('docPreviewAtentamente');
+            if (atentEl) {
+                const currentGap = parseInt(atentEl.style.marginBottom || '42', 10);
+                if (currentGap > 26) atentEl.style.marginBottom = '26px';
+            }
+
+            // Paso 2: Si aún excede la altura carta, compactar celdas de tabla progresivamente
+            let stepSize = 9.5;
+            while (bodyContainer.scrollHeight > (sheet.clientHeight - 12) && stepSize >= 6.8) {
+                tables.forEach(tbl => {
+                    tbl.style.margin = '4px 0';
+                    tbl.querySelectorAll('th, td').forEach(cell => {
+                        cell.style.fontSize = stepSize.toFixed(1) + 'pt';
+                        cell.style.padding = '1.5px 4px';
+                        cell.style.lineHeight = '1.08';
+                    });
+                });
+                stepSize -= 0.4;
             }
         }
 
@@ -2693,6 +3191,40 @@
             const licenciatura = (document.getElementById('inpNombreLicenciaturaEditable')?.value || '').trim();
             const typeKey = appState.currentDocType || 'periodo_vacacional';
             const fecha = (document.getElementById('inpFechaExpedicionTexto')?.value || '').trim();
+            const bodyContainer = document.getElementById('docDynamicBody');
+            const renderedHtmlSnapshot = bodyContainer ? bodyContainer.innerHTML : '';
+
+            const snapshotData = {
+                docType: typeKey,
+                folio,
+                asunto: document.getElementById('inpAsuntoConstancia')?.value || '',
+                lugar: document.getElementById('inpLugarExpedicion')?.value || '',
+                fechaTexto: fecha,
+                saludo1: document.getElementById('inpSaludoLinea1')?.value || '',
+                saludo2: document.getElementById('inpSaludoLinea2')?.value || '',
+                nombre: student,
+                genero: document.getElementById('selGeneroAlumno')?.value || 'F',
+                matricula,
+                curp: document.getElementById('inpCurp')?.value || '',
+                licenciaturaIdx: document.getElementById('selLicenciaturaCatalogo')?.value || '0',
+                licenciatura,
+                rvoe: document.getElementById('inpRvoeEditable')?.value || '',
+                fechaRvoe: document.getElementById('inpFechaRvoeEditable')?.value || '',
+                grado: document.getElementById('inpPeriodoGrado')?.value || '',
+                plan: document.getElementById('inpPlanEstudios')?.value || '',
+                periodoIdx: document.getElementById('selPeriodoCatalogo')?.value || '0',
+                fechasPeriodo: document.getElementById('inpPeriodoEscolarEditable')?.value || '',
+                verboPeriodo: document.getElementById('selectVerboPeriodo')?.value || 'cursó',
+                periodoVacacional: document.getElementById('inpPeriodoVacacional')?.value || '',
+                nota: document.getElementById('inpDestinoNota')?.value || '',
+                leyendaResguardo: document.getElementById('txtLeyendaResguardo')?.value || '',
+                atentamenteGap: document.getElementById('inpAtentamenteGap')?.value || '58',
+                showBachilleratoTable: appState.showBachilleratoTable !== false,
+                grades: JSON.parse(JSON.stringify(appState.grades || [])),
+                kardex: JSON.parse(JSON.stringify(appState.kardex || [])),
+                montos: JSON.parse(JSON.stringify(appState.montos || [])),
+                skeletonHtml: extractSkeletonWithVariablesFromDom()
+            };
 
             appState.history = appState.history || [];
             appState.history.unshift({
@@ -2704,7 +3236,9 @@
                 typeKey,
                 type: DOC_LABELS[typeKey] || typeKey,
                 date: fecha,
-                elaboratedBy: currentProfile ? `${currentProfile.name} (${currentProfile.roleLabel})` : 'SISTEMA'
+                elaboratedBy: currentProfile ? `${currentProfile.name} (${currentProfile.roleLabel})` : 'SISTEMA',
+                renderedHtmlSnapshot,
+                snapshotData
             });
             persistBaseState(false);
             showToast(`Constancia ${folio} guardada en historial.`);
@@ -2837,19 +3371,128 @@
         }
 
         function openHistoryModal() {
-            const list = document.getElementById('historyVaultList');
-            list.innerHTML = (appState.history || []).map(h => `
-                <div class="p-3 flex items-center justify-between gap-2 text-xs hover:bg-slate-50">
-                    <div>
-                        <div class="font-extrabold text-slate-900">${escapeHtml(h.folio)} · ${escapeHtml(h.student)}</div>
-                        <div class="text-slate-500">${escapeHtml(h.type)} · ${escapeHtml(h.licenciatura)} (${escapeHtml(h.date)})</div>
-                    </div>
-                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px]">${escapeHtml(h.elaboratedBy || '')}</span>
-                </div>
-            `).join('');
+            const searchInp = document.getElementById('inpSearchHistoryVault');
+            if (searchInp) searchInp.value = '';
+            const previewBox = document.getElementById('historyQuickPreviewBox');
+            if (previewBox) {
+                previewBox.innerHTML = `<div class="text-center text-xs text-slate-400 my-auto py-8">Selecciona <b>"Vista Rápida"</b> en cualquier registro del historial para inspeccionarlo o presiona <b>"Abrir y Corregir"</b> para cargarlo en el generador.</div>`;
+            }
+            renderHistoryVaultList();
             const m = document.getElementById('modalHistoryVault');
             m.classList.remove('hidden');
             m.classList.add('flex');
+        }
+
+        function renderHistoryVaultList() {
+            const list = document.getElementById('historyVaultList');
+            if (!list) return;
+            const q = (document.getElementById('inpSearchHistoryVault')?.value || '').toLowerCase();
+            const items = (appState.history || []).map((h, idx) => ({ h, idx })).filter(({ h }) =>
+                (h.folio || '').toLowerCase().includes(q) ||
+                (h.student || '').toLowerCase().includes(q) ||
+                (h.matricula || '').toLowerCase().includes(q) ||
+                (h.type || '').toLowerCase().includes(q)
+            );
+            list.innerHTML = items.length ? items.map(({ h, idx }) => `
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-blue-50/50 transition">
+                    <div class="min-w-0 flex-1">
+                        <div class="font-extrabold text-slate-900 truncate">${escapeHtml(h.folio)} · ${escapeHtml(h.student)}</div>
+                        <div class="text-slate-500 text-[11px]">${escapeHtml(h.type)} · Mat: <b>${escapeHtml(h.matricula || 'S/M')}</b> (${escapeHtml(h.date)})</div>
+                        <div class="text-[10px] text-slate-400">Emitido por: ${escapeHtml(h.elaboratedBy || '')}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="previewHistoryItemModal(${idx})" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">Vista Rápida</button>
+                        <button type="button" onclick="loadHistoryItemIntoGenerator(${idx})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-extrabold shadow-sm transition">Abrir y Corregir</button>
+                    </div>
+                </div>
+            `).join('') : '<div class="p-6 text-center text-xs text-slate-400">No hay constancias registradas con ese criterio.</div>';
+        }
+
+        function previewHistoryItemModal(idx) {
+            const item = (appState.history || [])[idx];
+            const box = document.getElementById('historyQuickPreviewBox');
+            if (!item || !box) return;
+            const snap = item.snapshotData || {};
+            box.innerHTML = `
+                <div class="space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <span class="px-2 py-0.5 rounded bg-blue-950 text-white font-mono font-bold text-[10px]">${escapeHtml(item.folio)}</span>
+                        <span class="text-[10px] font-bold text-slate-500">${escapeHtml(item.date)}</span>
+                    </div>
+                    <div><span class="font-bold text-slate-500">Tipo:</span> <b class="text-blue-950">${escapeHtml(item.type)}</b></div>
+                    <div><span class="font-bold text-slate-500">Alumno(a):</span> <b>${escapeHtml(item.student)}</b></div>
+                    <div><span class="font-bold text-slate-500">Matrícula / CURP:</span> <span class="font-mono">${escapeHtml(item.matricula || '—')} / ${escapeHtml(snap.curp || '—')}</span></div>
+                    <div><span class="font-bold text-slate-500">Licenciatura:</span> ${escapeHtml(item.licenciatura || '—')}</div>
+                    <div><span class="font-bold text-slate-500">Grado y Periodo:</span> ${escapeHtml(snap.grado || '—')} · ${escapeHtml(snap.fechasPeriodo || '—')}</div>
+                    ${item.renderedHtmlSnapshot ? `<div class="mt-2 p-2.5 bg-white border border-slate-300 rounded-xl text-[10px] max-h-40 overflow-y-auto leading-snug">${item.renderedHtmlSnapshot}</div>` : ''}
+                </div>
+                <button type="button" onclick="loadHistoryItemIntoGenerator(${idx})" class="mt-3 w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
+                    Cargar en el Generador para Corregir / Reimprimir
+                </button>
+            `;
+        }
+
+        function loadHistoryItemIntoGenerator(idx) {
+            const item = (appState.history || [])[idx];
+            if (!item) return;
+            const snap = item.snapshotData || {};
+            const targetType = snap.docType || item.typeKey || 'periodo_vacacional';
+
+            selectDocType(targetType);
+
+            if (document.getElementById('inpFolio')) document.getElementById('inpFolio').value = snap.folio || item.folio || '';
+            if (document.getElementById('inpAsuntoConstancia') && snap.asunto) document.getElementById('inpAsuntoConstancia').value = snap.asunto;
+            if (document.getElementById('inpLugarExpedicion') && snap.lugar) document.getElementById('inpLugarExpedicion').value = snap.lugar;
+            if (document.getElementById('inpFechaExpedicionTexto')) document.getElementById('inpFechaExpedicionTexto').value = snap.fechaTexto || item.date || '';
+            if (document.getElementById('inpSaludoLinea1') && snap.saludo1) document.getElementById('inpSaludoLinea1').value = snap.saludo1;
+            if (document.getElementById('inpSaludoLinea2') && snap.saludo2) document.getElementById('inpSaludoLinea2').value = snap.saludo2;
+
+            if (document.getElementById('inpNombre')) document.getElementById('inpNombre').value = snap.nombre || item.student || '';
+            if (document.getElementById('selGeneroAlumno') && snap.genero) document.getElementById('selGeneroAlumno').value = snap.genero;
+            if (document.getElementById('inpMatricula')) document.getElementById('inpMatricula').value = snap.matricula || item.matricula || '';
+            if (document.getElementById('inpCurp')) document.getElementById('inpCurp').value = snap.curp || '';
+
+            if (document.getElementById('selLicenciaturaCatalogo') && snap.licenciaturaIdx !== undefined) {
+                document.getElementById('selLicenciaturaCatalogo').value = snap.licenciaturaIdx;
+            }
+            if (document.getElementById('inpNombreLicenciaturaEditable')) document.getElementById('inpNombreLicenciaturaEditable').value = snap.licenciatura || item.licenciatura || '';
+            if (document.getElementById('inpRvoeEditable') && snap.rvoe !== undefined) document.getElementById('inpRvoeEditable').value = snap.rvoe;
+            if (document.getElementById('inpFechaRvoeEditable') && snap.fechaRvoe !== undefined) document.getElementById('inpFechaRvoeEditable').value = snap.fechaRvoe;
+            if (document.getElementById('inpPeriodoGrado') && snap.grado) document.getElementById('inpPeriodoGrado').value = snap.grado;
+            if (document.getElementById('inpPlanEstudios') && snap.plan) document.getElementById('inpPlanEstudios').value = snap.plan;
+
+            if (document.getElementById('selPeriodoCatalogo') && snap.periodoIdx !== undefined) {
+                document.getElementById('selPeriodoCatalogo').value = snap.periodoIdx;
+            }
+            if (document.getElementById('inpPeriodoEscolarEditable') && snap.fechasPeriodo !== undefined) document.getElementById('inpPeriodoEscolarEditable').value = snap.fechasPeriodo;
+            if (document.getElementById('selectVerboPeriodo') && snap.verboPeriodo) document.getElementById('selectVerboPeriodo').value = snap.verboPeriodo;
+            if (document.getElementById('inpPeriodoVacacional') && snap.periodoVacacional !== undefined) document.getElementById('inpPeriodoVacacional').value = snap.periodoVacacional;
+            if (document.getElementById('inpDestinoNota') && snap.nota !== undefined) document.getElementById('inpDestinoNota').value = snap.nota;
+            if (document.getElementById('txtLeyendaResguardo') && snap.leyendaResguardo !== undefined) document.getElementById('txtLeyendaResguardo').value = snap.leyendaResguardo;
+
+            if (snap.atentamenteGap) {
+                document.getElementById('inpAtentamenteGap').value = snap.atentamenteGap;
+                document.getElementById('inpAtentamenteGapRange').value = snap.atentamenteGap;
+            }
+            if (snap.showBachilleratoTable !== undefined) {
+                appState.showBachilleratoTable = snap.showBachilleratoTable;
+                const chkBach = document.getElementById('chkShowBachilleratoTable');
+                if (chkBach) chkBach.checked = appState.showBachilleratoTable;
+            }
+            if (Array.isArray(snap.grades)) appState.grades = JSON.parse(JSON.stringify(snap.grades));
+            if (Array.isArray(snap.kardex)) appState.kardex = JSON.parse(JSON.stringify(snap.kardex));
+            if (Array.isArray(snap.montos)) appState.montos = JSON.parse(JSON.stringify(snap.montos));
+
+            if (snap.skeletonHtml && appState.templates && appState.templates[targetType]) {
+                appState.templates[targetType].body = snap.skeletonHtml;
+            }
+
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (bodyContainer) bodyContainer.dataset.renderedType = '';
+            switchDynamicTableEditorTab(activeDynamicTableTab);
+            updateDocument();
+            closeModal('modalHistoryVault');
+            showToast(`Constancia ${item.folio} cargada en el generador lista para corregir.`);
         }
 
         function closeModal(id) {
@@ -3035,17 +3678,23 @@
                 }).join('');
 
                 return `
-                <div class="p-4 flex flex-col gap-2.5 text-xs hover:bg-slate-50">
+                <div class="p-4 flex flex-col gap-2.5 text-xs hover:bg-blue-50/30 transition">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(u.name)} <span class="font-mono text-blue-900">(Código: ${escapeHtml(u.code)})</span> · <span class="text-emerald-700">${escapeHtml(u.roleLabel)}</span></div>
-                            <div class="flex flex-wrap gap-1 mt-1">
-                                ${generalBadges.length ? generalBadges.map(b => `<span class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-900 text-[10px] font-bold">${b}</span>`).join('') : '<span class="text-[10px] text-slate-400">Sin permisos administrativos</span>'}
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-blue-950 text-white font-black flex items-center justify-center text-sm shadow-sm">
+                                ${escapeHtml((u.name || 'U').charAt(0))}
+                            </div>
+                            <div>
+                                <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(u.name)} <span class="font-mono text-blue-900 text-xs">(Código: ${escapeHtml(u.code)})</span> · <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">${escapeHtml(u.roleLabel)}</span></div>
+                                <div class="flex flex-wrap gap-1 mt-1">
+                                    ${generalBadges.length ? generalBadges.map(b => `<span class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-900 text-[10px] font-bold">${b}</span>`).join('') : '<span class="text-[10px] text-slate-400">Sin permisos administrativos</span>'}
+                                </div>
                             </div>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="editUserProfileCrud(${i})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-extrabold shadow-sm">Editar Permisos</button>
-                            ${i > 0 ? `<button type="button" onclick="appState.profiles.splice(${i},1); renderProfilesManagerList(); persistBaseState(true);" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>` : '<span class="px-2.5 py-1 rounded-xl bg-blue-100 text-blue-900 font-bold text-[10px]">Principal</span>'}
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="editUserProfileCrud(${i})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-extrabold shadow-sm transition">Modificar Usuario / Permisos</button>
+                            <button type="button" onclick="quickSaveUserRow(${i})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold shadow-sm transition">Guardar</button>
+                            ${i > 0 ? `<button type="button" onclick="deleteUserProfileCrud(${i})" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold shadow-sm transition">Eliminar</button>` : '<span class="px-2.5 py-1 rounded-xl bg-blue-100 text-blue-900 font-bold text-[10px]">Admin Principal</span>'}
                         </div>
                     </div>
                     <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
@@ -3064,6 +3713,44 @@
                 </div>
                 `;
             }).join('');
+        }
+
+        function openAddNewUserForm() {
+            resetUserCrudForm();
+            const badge = document.getElementById('userFormModeBadge');
+            const title = document.getElementById('userFormModeTitle');
+            if (badge) {
+                badge.textContent = 'Agregar Usuario';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase';
+            }
+            if (title) title.textContent = 'Crear Nuevo Usuario y Asignar Permisos';
+            const panel = document.getElementById('userPermissionsEditorPanel');
+            if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const nameInp = document.getElementById('inpUserProfileName');
+            if (nameInp) nameInp.focus();
+        }
+
+        function quickSaveUserRow(i) {
+            const editingIdx = parseInt(document.getElementById('editUserProfileIndex').value, 10);
+            if (editingIdx === i) {
+                saveUserProfileCrud();
+            } else {
+                persistBaseState(false);
+                const u = appState.profiles[i];
+                showToast(`Configuración y permisos de ${u ? u.name : 'usuario'} guardados.`);
+            }
+        }
+
+        function deleteUserProfileCrud(i) {
+            if (i <= 0 || !appState.profiles[i]) return;
+            const removedName = appState.profiles[i].name;
+            appState.profiles.splice(i, 1);
+            if (parseInt(document.getElementById('editUserProfileIndex').value, 10) === i) {
+                resetUserCrudForm();
+            }
+            renderProfilesManagerList();
+            persistBaseState(false);
+            showToast(`Usuario ${removedName} eliminado correctamente.`);
         }
 
         function getFeaturePermissionBadgeHtml(mode) {
@@ -3282,9 +3969,17 @@
             document.getElementById('permCanImportStudents').checked = perms.canImportStudents;
             document.getElementById('permCanExportBackup').checked = perms.canExportBackup;
             renderUserDocPermissionsMatrix(perms.docTypes);
+            const badge = document.getElementById('userFormModeBadge');
+            const title = document.getElementById('userFormModeTitle');
+            if (badge) {
+                badge.textContent = 'Modificando Usuario';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase';
+            }
+            if (title) title.textContent = `Editando Permisos de: ${u.name}`;
             document.getElementById('btnSaveUserCrud').textContent = 'Guardar Cambios';
             document.getElementById('btnCancelUserEdit').classList.remove('hidden');
-            document.getElementById('inpUserProfileName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const panel = document.getElementById('userPermissionsEditorPanel');
+            if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function resetUserCrudForm() {
@@ -3293,7 +3988,14 @@
             document.getElementById('inpUserProfileCode').value = '';
             document.getElementById('selUserProfileRole').value = 'Operador';
             syncDefaultPermissionsByRole('Operador');
-            document.getElementById('btnSaveUserCrud').textContent = 'Crear Usuario';
+            const badge = document.getElementById('userFormModeBadge');
+            const title = document.getElementById('userFormModeTitle');
+            if (badge) {
+                badge.textContent = 'Nuevo Usuario';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-blue-950 text-white text-[10px] font-extrabold uppercase';
+            }
+            if (title) title.textContent = 'Configurar Datos y Permisos del Usuario';
+            document.getElementById('btnSaveUserCrud').textContent = 'Guardar Usuario y Permisos';
             document.getElementById('btnCancelUserEdit').classList.add('hidden');
         }
 
@@ -3697,54 +4399,46 @@
             // Enlazar escucha global en todos los campos del panel izquierdo para actualización instantánea y resaltado en su lugar
             const leftPanel = document.getElementById('workspaceTabGenerador');
             if (leftPanel) {
-                leftPanel.querySelectorAll('input, select, textarea').forEach(ctrl => {
-                    if (ctrl.closest('#constanciaPreviewViewport') || ctrl.closest('#dynamicTableEditorBody')) return;
-                    const linkedTokens = INPUT_ID_TO_TOKENS[ctrl.id] || [];
-                    const handleSyncAndHighlight = () => {
-                        if (ctrl.id === 'selLicenciaturaCatalogo') syncMajorFieldsFromSelect();
-                        else if (ctrl.id === 'selPeriodoCatalogo') syncAcademicPeriodInputFromSelect();
-                        else if (ctrl.id === 'selPeriodoGradoCatalogo') syncGradoFromSelect();
-                        else if (ctrl.id === 'selGeneroAlumno') syncGenderPhrasesInNoteField();
-                        else if (ctrl.id === 'inpAsuntoConstancia') syncAsuntoInputToTemplate();
-                        else if (ctrl.id === 'inpFechaExpedicion') syncExpeditionDateTextFromPicker();
+                leftPanel.querySelectorAll('input, select, textarea').forEach(el => {
+                    if (el.closest('#constanciaPreviewViewport')) return;
+                    const tokens = INPUT_ID_TO_TOKENS[el.id] || [];
+                    const onInteract = () => {
                         updateDocument();
-                        if (linkedTokens.length) highlightLinkedVariablesInPreview(linkedTokens);
+                        if (tokens.length) highlightLinkedVariablesInPreview(tokens);
                     };
-                    ctrl.addEventListener('focus', () => {
-                        if (linkedTokens.length) highlightLinkedVariablesInPreview(linkedTokens);
+                    el.addEventListener('input', onInteract);
+                    el.addEventListener('change', onInteract);
+                    el.addEventListener('focus', () => {
+                        if (tokens.length) highlightLinkedVariablesInPreview(tokens);
                     });
-                    ctrl.addEventListener('blur', () => highlightLinkedVariablesInPreview([]));
-                    ctrl.addEventListener('input', handleSyncAndHighlight);
-                    ctrl.addEventListener('change', handleSyncAndHighlight);
+                    el.addEventListener('blur', () => {
+                        highlightLinkedVariablesInPreview([]);
+                    });
                 });
             }
 
-            ensureDefaultTableRows();
             selectDocType(appState.currentDocType || 'periodo_vacacional');
             renderUserDocPermissionsMatrix(buildDefaultDocPermissions(false));
-            switchMainWorkspaceTab('generador');
-            setPreviewZoomMode('fitwidth');
+            setPreviewZoomMode('fullpage');
 
-            // Verificar si existe una sesión activa en esta pestaña o mostrar pantalla 3D de acceso
+            // Iniciar automáticamente desbloqueado con la sesión guardada o el perfil principal (KIKE · Administrador)
+            // para permitir trabajar de inmediato sin bloqueos; el overlay 3D se abre al pulsar "Cambiar Usuario / Cerrar Sesión"
             let savedCode = null;
             try { savedCode = sessionStorage.getItem(ACTIVE_SESSION_KEY); } catch (_) {}
-            const activeUser = savedCode ? (appState.profiles || []).find(p => String(p.code) === savedCode) : null;
+            const activeUser = (savedCode && (appState.profiles || []).find(p => String(p.code) === String(savedCode)))
+                || (appState.profiles || [])[0]
+                || { name: 'KIKE', roleLabel: 'Administrador', code: '12', isAdmin: true };
 
-            if (activeUser) {
-                const overlay = document.getElementById('bubu3dLoginOverlay');
-                overlay.style.display = 'none';
-                overlay.classList.add('hidden');
-                applyProfileAndPermissions(activeUser);
-            } else {
-                lockWorkspaceSession();
-            }
+            try { sessionStorage.setItem(ACTIVE_SESSION_KEY, String(activeUser.code)); } catch (_) {}
+            hide3dLoginOverlayCompletely();
+            applyProfileAndPermissions(activeUser);
+
+            window.addEventListener('resize', () => {
+                if (currentZoomMode === 'fitwidth' || currentZoomMode === 'fullpage') {
+                    setPreviewZoomMode(currentZoomMode);
+                }
+            });
         };
-
-        window.addEventListener('resize', () => {
-            if (currentZoomMode === 'fitwidth' || currentZoomMode === 'fullpage') {
-                setPreviewZoomMode(currentZoomMode);
-            }
-        });
     </script>
 </body>
 </html>
