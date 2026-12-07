@@ -2656,11 +2656,23 @@
             const bodyContainer = document.getElementById('docDynamicBody');
             if (!bodyContainer) return '';
             const clone = bodyContainer.cloneNode(true);
+            // Evitar duplicidad cuando un nodo [data-var] se dividió por Enter en el editor
             clone.querySelectorAll('[data-var]').forEach(el => {
                 const tok = el.getAttribute('data-var');
-                if (tok) el.replaceWith(document.createTextNode(tok));
+                if (!tok) return;
+                const innerText = (el.textContent || '').replace(/\u00a0/g, ' ').trim();
+                const prev = el.previousSibling;
+                // Si el hermano inmediato anterior ya es el mismo token (producto de dividir un span con Enter), eliminar el duplicado
+                if (prev && prev.nodeType === Node.TEXT_NODE && prev.textContent.endsWith(tok) && !innerText) {
+                    el.remove();
+                    return;
+                }
+                el.replaceWith(document.createTextNode(tok));
             });
-            return clone.innerHTML;
+            // Limpiar posibles tokens repetidos contiguos por división de nodos
+            let htmlOut = clone.innerHTML;
+            htmlOut = htmlOut.replace(/(\{[A-Z0-9_]+\})(?:\s*<br\s*\/?>\s*|\s*<\/p>\s*<p[^>]*>\s*)\1/g, '$1<br>');
+            return htmlOut;
         }
 
         function syncLiveInlineEditsToTemplate() {
@@ -2673,14 +2685,45 @@
 
         function saveDirectPreviewSkeletonChanges() {
             syncLiveInlineEditsToTemplate();
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (bodyContainer) bodyContainer.dataset.renderedType = '';
             persistBaseState(false);
-            showToast('Esqueleto y diseño de la constancia guardados.');
+            updateDocument();
+            showToast('Esqueleto y diseño de la constancia guardados sin duplicados.');
         }
 
         function handlePreviewShortcutKeys(event) {
             if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'b') {
                 event.preventDefault();
                 applyBoldToPreviewSelection();
+                return;
+            }
+            // Interceptar Enter para evitar que contenteditable clone nodos [data-var] y genere doble línea duplicada
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const sel = window.getSelection();
+                if (!sel || !sel.rangeCount) return;
+                const range = sel.getRangeAt(0);
+                range.deleteContents();
+
+                // Si el cursor está dentro de un [data-var], moverlo justo después del span para no partir la variable
+                let container = range.startContainer;
+                const varWrapper = (container.nodeType === Node.ELEMENT_NODE ? container : container.parentElement)?.closest('[data-var]');
+                if (varWrapper) {
+                    range.setStartAfter(varWrapper);
+                    range.collapse(true);
+                }
+
+                const br = document.createElement('br');
+                range.insertNode(br);
+                // Asegurar salto visual inmediato si es el final del bloque
+                const zws = document.createTextNode('\u200B');
+                br.parentNode.insertBefore(zws, br.nextSibling);
+                range.setStartAfter(zws);
+                range.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(range);
+                syncLiveInlineEditsToTemplate();
             }
         }
 
