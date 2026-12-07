@@ -226,11 +226,11 @@
         }
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">{
-  "version": 101,
-  "lastRemoteSha": "e7ab9f6c0209d147eba4a9848b2fb364d823756a",
+  "version": 102,
+  "lastRemoteSha": "ca4b6afa94e6f7dc5a46346a577c4f4f15844a4d",
   "lastManifestSha": "4e8efeb6a6f77bf701824f4a897426c75a151a41",
-  "savedTimestamp": 1796683229712,
-  "currentDocType": "resguardo",
+  "savedTimestamp": 1796683699827,
+  "currentDocType": "periodo_vacacional",
   "deletedIds": [],
   "githubConfig": {
     "owner": "meamosoyhermoso20-lang",
@@ -275,6 +275,13 @@
       "rvoe": "20231085",
       "rvoeDate": "12 de abril de 2023",
       "plan": "SEMESTRAL"
+    },
+    {
+      "id": "maj_1796683689850",
+      "name": "LICENCIATURA EN ACONDICIONAMIENTO FÍSICO",
+      "rvoe": "20262323",
+      "rvoeDate": "25 de Mayo de 2026",
+      "plan": "semestral"
     }
   ],
   "periods": [
@@ -1693,14 +1700,14 @@
             <div class="text-center space-y-1.5">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono font-extrabold uppercase tracking-wider">
                     <span>Control Escolar UAMP</span>
-                    <span id="overlayLoginVersionBadge" class="text-emerald-300">v100.0</span>
+                    <span id="overlayLoginVersionBadge" class="text-emerald-300">v101.0</span>
                 </div>
                 <h1 class="text-2xl font-black tracking-tight text-white">SISTEMA BUBU 1.1</h1>
                 <p id="overlayLoginSyncStatusText" class="text-[11px] text-blue-200/90 font-semibold">Sincronizado con la versión global desplegada en vivo</p>
                 <div class="flex items-center justify-center gap-2 pt-0.5">
                     <span id="overlayLoginGlobalSyncPill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/75 border border-blue-400/30 text-[10px] font-mono text-cyan-200">
                         <span id="overlayLoginGlobalSyncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        <span id="overlayLoginGlobalSyncLabel">En vivo v100.0 · #e7ab9f6</span>
+                        <span id="overlayLoginGlobalSyncLabel">En vivo v101.0 · #ca4b6af</span>
                     </span>
                     <button type="button" onclick="syncGlobalStateForLoginScreen(false)" class="px-2 py-0.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 text-blue-100 text-[10px] font-bold transition cursor-pointer" title="Forzar sincronización con la versión desplegada en GitHub">
                         ↻ Sincronizar
@@ -1754,8 +1761,8 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 class="text-base font-black tracking-tight">SISTEMA BUBU 1.1</h1>
-                            <span id="loginVersionBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono font-extrabold">v100.0</span>
-                            <span id="loginVersionSyncTag" class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-blue-900/90 border border-blue-700 text-blue-200 text-[10px] font-mono">Global en vivo · #e7ab9f6</span>
+                            <span id="loginVersionBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono font-extrabold">v101.0</span>
+                            <span id="loginVersionSyncTag" class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-blue-900/90 border border-blue-700 text-blue-200 text-[10px] font-mono">Global en vivo · #ca4b6af</span>
                         </div>
                         <p class="text-[11px] text-blue-200">Control Escolar · Universidad Americana de Puebla</p>
                     </div>
@@ -1804,14 +1811,14 @@
                 <div class="max-w-[1680px] mx-auto flex items-center gap-1.5 min-w-max">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 mr-1">Acceso Rápido:</span>
                     <button type="button" data-doc-btn="estudios" onclick="selectDocType('estudios')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">📄 Estudios</button>
-                    <button type="button" data-doc-btn="periodo_vacacional" onclick="selectDocType('periodo_vacacional')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">🏖️ Periodo Vacacional</button>
+                    <button type="button" data-doc-btn="periodo_vacacional" onclick="selectDocType('periodo_vacacional')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-blue-950 border border-white shadow-sm transition flex items-center gap-1">🏖️ Periodo Vacacional</button>
                     <button type="button" data-doc-btn="calificaciones" onclick="selectDocType('calificaciones')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">📊 Con Calificaciones</button>
                     <button type="button" data-doc-btn="bachillerato" onclick="selectDocType('bachillerato')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">🎒 Bachillerato</button>
                     <button type="button" data-doc-btn="periodos_anteriores" onclick="selectDocType('periodos_anteriores')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">⏪ Periodos Anteriores</button>
                     <button type="button" data-doc-btn="conclusion_estudios" onclick="selectDocType('conclusion_estudios')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">🎓 Conclusión</button>
                     <button type="button" data-doc-btn="kardex" onclick="selectDocType('kardex')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">🗂️ Kárdex</button>
                     <button type="button" data-doc-btn="montos" onclick="selectDocType('montos')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">💳 Pagos y Montos</button>
-                    <button type="button" data-doc-btn="resguardo" onclick="selectDocType('resguardo')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-blue-950 border border-white shadow-sm transition flex items-center gap-1">📁 Resguardo</button>
+                    <button type="button" data-doc-btn="resguardo" onclick="selectDocType('resguardo')" class="doc-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-950/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70 transition flex items-center gap-1">📁 Resguardo</button>
                 </div>
             </div>
         </header>
@@ -1824,7 +1831,7 @@
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
                     <div class="flex items-center justify-between">
                         <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Tipo de Constancia</h2>
-                        <span id="currentDocTypeBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">📁 Resguardo de Documentos</span>
+                        <span id="currentDocTypeBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold uppercase">🏖️ Estudios y Periodo Vacacional</span>
                     </div>
                     <div class="relative">
                         <select id="selDocTypeDropdown" onchange="selectDocType(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-900/80 bg-blue-50/40 text-blue-950 text-xs font-extrabold cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
@@ -1940,7 +1947,7 @@
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Licenciatura</label>
-                            <select id="selLicenciaturaCatalogo" onchange="syncMajorFieldsFromSelect()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-blue-950"><option value="0">LICENCIATURA EN FISIOTERAPIA</option><option value="1">LICENCIATURA EN NEGOCIOS INTERNACIONALES</option><option value="2">LICENCIATURA EN INTELIGENCIA ARTIFICIAL Y CIENCIA DE DATOS</option><option value="3">LICENCIATURA EN DERECHO</option><option value="4">LICENCIATURA EN ENFERMERÍA</option></select>
+                            <select id="selLicenciaturaCatalogo" onchange="syncMajorFieldsFromSelect()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-blue-950"><option value="0">LICENCIATURA EN FISIOTERAPIA</option><option value="1">LICENCIATURA EN NEGOCIOS INTERNACIONALES</option><option value="2">LICENCIATURA EN INTELIGENCIA ARTIFICIAL Y CIENCIA DE DATOS</option><option value="3">LICENCIATURA EN DERECHO</option><option value="4">LICENCIATURA EN ENFERMERÍA</option><option value="5">LICENCIATURA EN ACONDICIONAMIENTO FÍSICO</option></select>
                         </div>
                         <div class="hidden sm:col-span-2" data-bubu-internal-hidden="true" style="display: none;">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre de Licenciatura en Constancia</label>
@@ -2010,7 +2017,7 @@
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Destino / Fines de Expedición ({NOTA})</label>
                             <input type="text" id="inpDestinoNota" value="para los fines que a la interesada convengan" oninput="updateDocument()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
                         </div>
-                        <div id="grupoLeyendaResguardo" class="sm:col-span-2 p-3 bg-blue-50/80 border border-blue-200 rounded-xl space-y-2">
+                        <div id="grupoLeyendaResguardo" class="sm:col-span-2 p-3 bg-blue-50/80 border border-blue-200 rounded-xl space-y-2 hidden">
                             <div class="flex items-center justify-between gap-2">
                                 <label for="txtLeyendaResguardo" class="block text-[11px] font-extrabold text-blue-950 uppercase">Leyenda de Constancia de Resguardo</label>
                                 <button type="button" onclick="saveResguardoLegendText()" class="px-3 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 text-white text-[11px] font-extrabold shadow-sm transition">
@@ -2060,7 +2067,7 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                         <button type="button" id="btnZoomFitWidth" onclick="setPreviewZoomMode('fitwidth')" class="px-2 py-0.5 rounded-md text-slate-700 hover:bg-slate-100 text-[10px] font-bold transition">Ancho</button>
                         <button type="button" id="btnZoom100" onclick="setPreviewZoomMode('100')" class="px-2 py-0.5 rounded-md text-slate-700 hover:bg-slate-100 text-[10px] font-bold transition">100%</button>
                         <button type="button" onclick="stepPreviewZoom(-0.06)" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">−</button>
-                        <span id="previewZoomPercentLabel" class="text-[10px] font-mono font-bold text-slate-600 px-1">35%</span>
+                        <span id="previewZoomPercentLabel" class="text-[10px] font-mono font-bold text-slate-600 px-1">49%</span>
                         <button type="button" onclick="stepPreviewZoom(0.06)" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">+</button>
                         <div class="h-3.5 w-[1px] bg-slate-200 mx-0.5"></div>
                         <label for="inpDocLineHeight" class="text-[10px] font-bold text-slate-600">Int:</label>
@@ -2132,14 +2139,10 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                 </div>
 
                 <div id="constanciaPreviewViewport" class="w-full flex-1 overflow-hidden bg-slate-300/80 rounded-2xl p-2 flex justify-center items-center min-h-[540px]">
-                    <div id="constanciaPaperScaleWrapper" style="transform-origin: center center; transform: scale(0.35);">
+                    <div id="constanciaPaperScaleWrapper" style="transform-origin: center center; transform: scale(0.492);">
                         <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" oninput="syncLiveInlineEditsToTemplate(); capturePreviewCursorRange();" onkeydown="handlePreviewShortcutKeys(event)" onmouseup="capturePreviewCursorRange(); handlePreviewTextSelection();" onkeyup="capturePreviewCursorRange(); handlePreviewTextSelection();" onfocus="capturePreviewCursorRange()" onclick="capturePreviewCursorRange()" style="line-height: 1.5;">
                             <div id="constanciaPaperInner">
-                                <div id="docDynamicBody" data-rendered-type="resguardo"><div style="text-align: right; margin-bottom: 18px; line-height: 1.35;"><div data-hdr="folio"><p class="MsoNormal" style="text-align: justify; text-justify: inter-word;"><o:p>&nbsp;</o:p></p><p class="MsoNormal" style="text-align: justify; text-justify: inter-word;"><o:p><br></o:p></p><p class="MsoNormal" style="text-align: justify; text-justify: inter-word;"><o:p><br></o:p></p><p class="MsoNormal" style="text-align: justify; text-justify: inter-word;"><o:p><br></o:p></p><p class="MsoNormal" style="text-align: justify; text-justify: inter-word;"><o:p><br></o:p></p>
-
-<p class="MsoNormal" style="text-align: justify; text-justify: inter-word;"><br></p><p class="MsoNormal" style="text-align: justify; text-justify: inter-word;">Por medio de la presente se hace
-contar que el documento original se encuentra en resguardo de la institución
-UAMP, Plantel Teziutlán.<o:p></o:p></p><p class="MsoNormal" style="text-align: justify; text-justify: inter-word;"><br></p><p class="MsoNormal" style="text-align: justify; text-justify: inter-word;"><br></p></div></div><div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; margin-bottom: 60px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width: 280px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 4px 12px 0; text-align: center;"><div id="docPreviewFirmanteNombre"><b><span data-var="{FIRMANTE_NOMBRE}">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</span></b></div><div id="docPreviewFirmanteCargo"><b><span data-var="{FIRMANTE_CARGO}">CONTROL ESCOLAR</span></b></div></div></div></div>
+                                <div id="docDynamicBody" data-rendered-type="periodo_vacacional"><br><br><div style="text-align: right; margin-bottom: 18px; line-height: 1.35;"><div data-hdr="folio"><span data-var="{FOLIO}">DIR.C.E. 549/2026</span></div><div data-hdr="asunto"><b>Asunto:</b> <span data-var="{ASUNTO}">Constancia de Estudios y Periodo Vacacional</span></div><div data-hdr="fecha"><span data-var="{LUGAR}">Teziutlán, Puebla</span>, <span data-var="{FECHA}">07 de Diciembre de 2026</span><br><br><br></div></div><div style="margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div data-hdr="saludo1"><span data-var="{SALUDO_L1}">A QUIEN CORRESPONDA</span></div><div data-hdr="saludo2"><span data-var="{SALUDO_L2}">P R E S E N T E</span><br><br></div></div><p style="text-align: justify; text-justify: inter-word; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que <span data-var="{ARTICULO_ALUMNO}">el alumno</span> <b><span data-var="{NOMBRE}">GARCIA HERNANDEZ AXEL FELIPE</span></b>, con matrícula <b><span data-var="{MATRICULA}">26110126</span></b>, <span data-var="{INSCRITO_GENERO}">inscrito</span> en la <b><span data-var="{LICENCIATURA}">LICENCIATURA EN ENFERMERÍA</span></b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios (RVOE) número: <b><span data-var="{RVOE}">20231085</span></b> de fecha <b><span data-var="{FECHA_RVOE_TEXTO}">12 de abril de 2023</span></b>, cursa el <b><span data-var="{GRADO}">1° semestre</span></b> a partir <b><span data-var="{FECHAS_PERIODO}">del 10 de Agosto de 2026 al 20 de Enero de 2027</span></b>, contando con un periodo vacacional <b><span data-var="{PERIODO_VACACIONAL}">a partir del 21 de Enero de 2027 al 07 de Febrero de 2027</span></b>, correspondiente al ciclo escolar 2026/2027.</p><p style="text-align: justify; margin-top: 24px; text-justify: inter-word; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;">Sin más por el momento y <span data-var="{NOTA}">para los fines que al interesado convengan</span> se extiende la presente.<br><br></p><div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; margin-bottom: 58px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;"><div id="docPreviewFirmanteNombre"><b><span data-var="{FIRMANTE_NOMBRE}">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</span></b></div><div id="docPreviewFirmanteCargo"><b><span data-var="{FIRMANTE_CARGO}">CONTROL ESCOLAR</span></b></div></div></div></div>
                             </div>
                         </div>
                     </div>
@@ -2154,7 +2157,7 @@ UAMP, Plantel Teziutlán.<o:p></o:p></p><p class="MsoNormal" style="text-align: 
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Panel Administrativo</span>
-                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v100.0</span>
+                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v101.0</span>
                         </div>
                         <h2 class="text-lg font-extrabold mt-1">Control Maestro del Administrador por Pestañas</h2>
                         <p class="text-xs text-slate-300">Gestiona plantillas, licenciaturas, periodos escolares, usuarios y respaldos del sistema.</p>
@@ -2310,6 +2313,17 @@ UAMP, Plantel Teziutlán.<o:p></o:p></p><p class="MsoNormal" style="text-align: 
                     <div class="flex gap-1.5">
                         <button type="button" onclick="editMajorItemCrud(4)" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold">Editar</button>
                         <button type="button" onclick="appState.majors.splice(4,1); populateMajorsSelect(); renderAdminMajorsList(); persistBaseState(true);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-slate-50">
+                    <div>
+                        <div class="font-extrabold text-slate-900">LICENCIATURA EN ACONDICIONAMIENTO FÍSICO</div>
+                        <div class="text-slate-500">RVOE: <b>20262323</b> · Fecha: 25 de Mayo de 2026 · Plan: semestral</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="editMajorItemCrud(5)" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold">Editar</button>
+                        <button type="button" onclick="appState.majors.splice(5,1); populateMajorsSelect(); renderAdminMajorsList(); persistBaseState(true);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>
                     </div>
                 </div>
             </div>
@@ -7786,11 +7800,11 @@ UAMP, Plantel Teziutlán.<o:p></o:p></p><p class="MsoNormal" style="text-align: 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
                         <div class="text-[10px] font-extrabold uppercase text-slate-400">Versión Global</div>
-                        <div id="ghInfoVersion" class="text-sm font-black text-blue-950 mt-0.5">v100.0</div>
+                        <div id="ghInfoVersion" class="text-sm font-black text-blue-950 mt-0.5">v101.0</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
                         <div class="text-[10px] font-extrabold uppercase text-slate-400">Commit SHA Activo</div>
-                        <div id="ghInfoSha" class="text-sm font-mono font-black text-slate-800 mt-0.5">e7ab9f6</div>
+                        <div id="ghInfoSha" class="text-sm font-mono font-black text-slate-800 mt-0.5">ca4b6af</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
                         <div class="text-[10px] font-extrabold uppercase text-slate-400">Última Publicación</div>
@@ -7800,7 +7814,7 @@ UAMP, Plantel Teziutlán.<o:p></o:p></p><p class="MsoNormal" style="text-align: 
 
                 <div id="ghSyncConsoleLog" class="bg-slate-950 text-emerald-300 font-mono text-[11px] p-3 rounded-2xl max-h-36 overflow-y-auto space-y-1">
                     <div>[Sistema] Listo para sincronización con GitHub.</div>
-                <div>[12:23:52] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:53] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:54] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:23:55] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:58] Publicado en vivo v98 (f4ef55b).</div><div>[12:25:25] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:27] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:28] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:25:30] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:33] Publicado en vivo v99 (83a9287).</div><div>[12:28:31] Configuración y Token PAT guardados permanentemente.</div><div>[12:28:31] Configuración y Token PAT guardados permanentemente.</div><div>[12:28:32] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:28:36] Configuración y Token PAT guardados permanentemente.</div><div>[12:28:40] Publicado en vivo v100 (e7ab9f6).</div><div>[16:40:25] Configuración y Token PAT guardados permanentemente.</div><div>[16:40:26] Configuración y Token PAT guardados permanentemente.</div><div>[16:40:27] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[16:40:29] Configuración y Token PAT guardados permanentemente.</div></div>
+                <div>[12:23:52] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:53] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:54] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:23:55] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:58] Publicado en vivo v98 (f4ef55b).</div><div>[12:25:25] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:27] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:28] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:25:30] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:33] Publicado en vivo v99 (83a9287).</div><div>[12:28:31] Configuración y Token PAT guardados permanentemente.</div><div>[12:28:31] Configuración y Token PAT guardados permanentemente.</div><div>[12:28:32] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:28:36] Configuración y Token PAT guardados permanentemente.</div><div>[12:28:40] Publicado en vivo v100 (e7ab9f6).</div><div>[16:40:25] Configuración y Token PAT guardados permanentemente.</div><div>[16:40:26] Configuración y Token PAT guardados permanentemente.</div><div>[16:40:27] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[16:40:29] Configuración y Token PAT guardados permanentemente.</div><div>[16:40:32] Publicado en vivo v101 (ca4b6af).</div><div>[16:48:16] Configuración y Token PAT guardados permanentemente.</div><div>[16:48:17] Configuración y Token PAT guardados permanentemente.</div><div>[16:48:18] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[16:48:19] Configuración y Token PAT guardados permanentemente.</div></div>
             </div>
         </main>
     </div>
