@@ -2604,11 +2604,28 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
         };
 
         const DOC_FEATURES_LIST = [
-            { key: 'docAccess', label: 'Acceso a la Constancia', desc: 'Seleccionar y emitir este tipo de constancia' },
-            { key: 'folioDate', label: 'Folio, Lugar y Fecha', desc: 'Modificar folio, asunto, lugar y fecha de expedición' },
-            { key: 'studentData', label: 'Datos del Alumno y Programa', desc: 'Editar nombre, matrícula, CURP, carrera, grado y periodo' },
-            { key: 'tablesData', label: 'Tablas y Calificaciones', desc: 'Agregar, pegar o editar filas de calificaciones, kárdex y montos' },
-            { key: 'bodyText', label: 'Redacción y Esqueleto', desc: 'Editar directamente el texto de la hoja y guardar esqueleto' }
+            { key: 'docAccess', label: 'Acceso a la Constancia', desc: 'Habilitar o bloquear el acceso a este tipo de constancia', fieldIds: [] },
+            { key: 'field_folio', label: 'Campo: Número de Folio', desc: 'Folio oficial y botón +1 Folio', fieldIds: ['inpFolio', 'btnIncrementFolio'] },
+            { key: 'field_asunto', label: 'Campo: Asunto en Bloque Superior', desc: 'Título del asunto en la constancia', fieldIds: ['inpAsuntoConstancia'] },
+            { key: 'field_lugar', label: 'Campo: Lugar de Expedición', desc: 'Ciudad / estado de expedición', fieldIds: ['inpLugarExpedicion'] },
+            { key: 'field_fecha', label: 'Campo: Fecha Redactada y Selector', desc: 'Fecha de expedición y botón Fecha Hoy', fieldIds: ['inpFechaExpedicionTexto', 'inpFechaExpedicion', 'btnTodayDate'] },
+            { key: 'field_saludo', label: 'Campo: Destinatario / Saludo', desc: 'Líneas A QUIEN CORRESPONDA y PRESENTE', fieldIds: ['inpSaludoLinea1', 'inpSaludoLinea2'] },
+            { key: 'field_headerVis', label: 'Campo: Mostrar / Ocultar Elementos', desc: 'Casillas para ocultar Folio, Asunto, Fecha o Saludo', fieldIds: ['chkShowFolio', 'chkShowAsunto', 'chkShowFecha', 'chkShowSaludoL1', 'chkShowSaludoL2'] },
+            { key: 'field_nombre', label: 'Campo: Nombre Completo del Alumno(a)', desc: 'Captura del nombre completo del estudiante', fieldIds: ['inpNombre'] },
+            { key: 'field_genero', label: 'Campo: Género (Masculino / Femenino)', desc: 'Selector de género y concordancia gramatical', fieldIds: ['selGeneroAlumno'] },
+            { key: 'field_matricula', label: 'Campo: Matrícula', desc: 'Matrícula institucional del alumno', fieldIds: ['inpMatricula'] },
+            { key: 'field_curp', label: 'Campo: CURP', desc: 'Clave Única de Registro de Población', fieldIds: ['inpCurp'] },
+            { key: 'field_licenciatura', label: 'Campo: Licenciatura (Catálogo y Texto)', desc: 'Selector del catálogo y nombre de licenciatura', fieldIds: ['selLicenciaturaCatalogo', 'inpNombreLicenciaturaEditable'] },
+            { key: 'field_rvoe', label: 'Campo: Número de RVOE', desc: 'Acuerdo RVOE editable en constancia', fieldIds: ['inpRvoeEditable'] },
+            { key: 'field_fechaRvoe', label: 'Campo: Fecha de RVOE', desc: 'Fecha oficial del acuerdo RVOE', fieldIds: ['inpFechaRvoeEditable'] },
+            { key: 'field_grado', label: 'Campo: Grado / Semestre / Cuatrimestre', desc: 'Selector y texto de grado o semestre', fieldIds: ['selPeriodoGradoCatalogo', 'inpPeriodoGrado'] },
+            { key: 'field_plan', label: 'Campo: Plan de Estudios', desc: 'Modalidad Semestral / Cuatrimestral / Modular', fieldIds: ['inpPlanEstudios'] },
+            { key: 'field_periodo', label: 'Campo: Periodo Escolar y Estatus', desc: 'Catálogo de periodos, fechas y verbo de trayectoria', fieldIds: ['selPeriodoCatalogo', 'inpPeriodoEscolarEditable', 'selectVerboPeriodo'] },
+            { key: 'field_vacaciones', label: 'Campo: Periodo Vacacional', desc: 'Texto de fechas del periodo vacacional', fieldIds: ['inpPeriodoVacacional'] },
+            { key: 'field_nota', label: 'Campo: Destino / Fines de Expedición ({NOTA})', desc: 'Texto final de fines que convengan', fieldIds: ['inpDestinoNota'] },
+            { key: 'field_resguardo', label: 'Campo: Leyenda de Resguardo', desc: 'Texto personalizado de constancia de resguardo', fieldIds: ['txtLeyendaResguardo'] },
+            { key: 'tablesData', label: 'Campo: Tablas, Calificaciones y Montos', desc: 'Pegado rápido, filas de calificaciones, montos y tabla bachillerato', fieldIds: ['chkShowBachilleratoTable'] },
+            { key: 'bodyText', label: 'Campo: Redacción y Esqueleto en Hoja', desc: 'Edición directa sobre la hoja tamaño carta y guardado de esqueleto', fieldIds: [] }
         ];
 
         const ALL_SYSTEM_VARIABLES = [
@@ -2707,7 +2724,19 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
             const mergedDocs = {};
             DOC_KEYS_ORDER.forEach(k => {
                 const src = (raw.docTypes && raw.docTypes[k]) || baseDocs[k];
-                const feats = Object.assign({}, baseDocs[k].features, src.features || {});
+                const rawFeats = src.features || {};
+                const feats = Object.assign({}, baseDocs[k].features, rawFeats);
+
+                // Migrar permisos agrupados antiguos (folioDate, studentData) a los campos individuales si aún no existen
+                const legacyFolioMode = rawFeats.folioDate || 'both';
+                ['field_folio', 'field_asunto', 'field_lugar', 'field_fecha', 'field_saludo', 'field_headerVis'].forEach(fk => {
+                    if (rawFeats[fk] === undefined) feats[fk] = legacyFolioMode;
+                });
+                const legacyStudentMode = rawFeats.studentData || 'both';
+                ['field_nombre', 'field_genero', 'field_matricula', 'field_curp', 'field_licenciatura', 'field_rvoe', 'field_fechaRvoe', 'field_grado', 'field_plan', 'field_periodo', 'field_vacaciones', 'field_nota', 'field_resguardo'].forEach(sk => {
+                    if (rawFeats[sk] === undefined) feats[sk] = legacyStudentMode;
+                });
+
                 const derived = deriveLegacyFlagsFromFeatures(feats, src.canSelect !== false, Boolean(src.canEdit));
                 mergedDocs[k] = {
                     canSelect: derived.canSelect,
@@ -3362,26 +3391,58 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
             const perms = getNormalizedPermissions(currentProfile);
             const docPerm = perms.docTypes[docType] || { features: buildDefaultFeaturesMap('both') };
             const feats = docPerm.features || {};
+            const isAdmin = Boolean(currentProfile.isAdmin || currentProfile.roleLabel === 'Administrador');
 
-            const canEditFolio = feats.folioDate === 'both' || feats.folioDate === 'modify_only';
-            ['inpFolio', 'inpAsuntoConstancia', 'inpLugarExpedicion', 'inpFechaExpedicionTexto', 'inpFechaExpedicion', 'inpSaludoLinea1', 'inpSaludoLinea2'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.disabled = !canEditFolio;
+            const isModeEditable = (mode) => isAdmin || mode === 'both' || mode === 'modify_only';
+            const isModeVisible = (mode) => isAdmin || mode !== 'none';
+
+            // Aplicar permisos campo por campo de manera individual
+            DOC_FEATURES_LIST.forEach(feat => {
+                if (!Array.isArray(feat.fieldIds) || !feat.fieldIds.length) return;
+                const mode = feats[feat.key] || 'both';
+                const canModifyField = isModeEditable(mode);
+                const canSeeField = isModeVisible(mode);
+
+                feat.fieldIds.forEach(elId => {
+                    const el = document.getElementById(elId);
+                    if (!el) return;
+                    el.disabled = !canModifyField;
+                    el.classList.toggle('opacity-60', !canModifyField);
+                    el.classList.toggle('cursor-not-allowed', !canModifyField);
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.readOnly = !canModifyField;
+                    }
+                    const wrapper = el.closest('div');
+                    if (wrapper && wrapper.parentElement && wrapper.parentElement.classList.contains('grid')) {
+                        wrapper.style.display = canSeeField ? '' : 'none';
+                    }
+                });
             });
 
-            const canEditStudent = feats.studentData === 'both' || feats.studentData === 'modify_only';
-            const studentSec = document.getElementById('panelSectionStudentData');
-            if (studentSec) {
-                studentSec.querySelectorAll('input, select, textarea').forEach(el => {
-                    el.disabled = !canEditStudent;
+            // Control individual de sección de tablas y calificaciones
+            const tablesMode = feats.tablesData || 'both';
+            const canModifyTables = isModeEditable(tablesMode);
+            const canSeeTables = isModeVisible(tablesMode);
+            const tablesSection = document.getElementById('panelSectionDynamicTables');
+            if (tablesSection && docType !== 'kardex') {
+                tablesSection.style.display = canSeeTables ? '' : 'none';
+                tablesSection.querySelectorAll('input, textarea, button').forEach(el => {
+                    if (el.hasAttribute('data-tbl-tab')) return;
+                    el.disabled = !canModifyTables;
+                    el.classList.toggle('opacity-60', !canModifyTables);
+                    el.classList.toggle('cursor-not-allowed', !canModifyTables);
                 });
             }
 
-            const canEditBody = perms.canEditSkeleton || feats.bodyText === 'both' || feats.bodyText === 'modify_only';
+            // Control individual de redacción directa en hoja y esqueleto
+            const bodyMode = feats.bodyText || 'select_only';
+            const canEditBody = isAdmin || perms.canEditSkeleton || bodyMode === 'both' || bodyMode === 'modify_only';
             const paper = document.getElementById('constanciaPaper');
             if (paper) paper.setAttribute('contenteditable', canEditBody ? 'true' : 'false');
             const btnSaveSkel = document.getElementById('btnSaveDirectSkeleton');
             if (btnSaveSkel) btnSaveSkel.style.display = canEditBody ? '' : 'none';
+            const selInsertVar = document.getElementById('selInsertDocVariable');
+            if (selInsertVar) selInsertVar.style.display = canEditBody ? '' : 'none';
         }
 
         // =========================================================================
@@ -5110,21 +5171,21 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                 const isBlocked = feats.docAccess === 'none';
 
                 return `
-                    <details class="border border-slate-200 rounded-2xl bg-white overflow-hidden" ${idx === 0 ? 'open' : ''}>
+                    <details class="border border-slate-200 rounded-2xl bg-white overflow-hidden shadow-sm" ${idx === 0 ? 'open' : ''}>
                         <summary class="px-3.5 py-2.5 bg-slate-100/90 hover:bg-slate-100 cursor-pointer flex flex-wrap items-center justify-between gap-2 select-none">
                             <div class="flex items-center gap-2">
-                                <span class="text-xs font-black text-blue-950">${escapeHtml(DOC_LABELS[docKey])}</span>
+                                <span class="text-xs font-black text-blue-950">${DOC_SYMBOLS[docKey] || '📄'} ${escapeHtml(DOC_LABELS[docKey])}</span>
                                 <span id="docCardSummaryBadge_${docKey}" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isBlocked ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-950'}">
-                                    ${isBlocked ? 'Constancia Bloqueada' : `${modCount}/${DOC_FEATURES_LIST.length} Habilitadas`}
+                                    ${isBlocked ? 'Constancia Bloqueada' : `${modCount}/${DOC_FEATURES_LIST.length} Campos Modificables`}
                                 </span>
                             </div>
                             <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
                                 <select onchange="setSingleDocAllFeaturesMode('${docKey}', this.value); this.value='';" class="px-2.5 py-1 rounded-lg border border-blue-300 bg-white text-blue-950 text-[10px] font-extrabold cursor-pointer">
-                                    <option value="">▾ Aplicar a toda esta constancia...</option>
-                                    <option value="both">Ambos (Seleccionar y Modificar)</option>
-                                    <option value="modify_only">Solo Modificar</option>
-                                    <option value="select_only">Solo Seleccionar</option>
-                                    <option value="none">Bloquear Constancia</option>
+                                    <option value="">▾ Aplicar a todos los campos de esta constancia...</option>
+                                    <option value="both">Todos los campos: Ambos (Seleccionar y Modificar)</option>
+                                    <option value="modify_only">Todos los campos: Solo Modificar</option>
+                                    <option value="select_only">Todos los campos: Solo Seleccionar (Solo lectura)</option>
+                                    <option value="none">Bloquear Constancia y Campos</option>
                                 </select>
                             </div>
                         </summary>
@@ -5132,9 +5193,10 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                             <table class="w-full text-xs text-left border-collapse">
                                 <thead>
                                     <tr class="bg-slate-50 border-y border-slate-200 text-[10px] font-extrabold uppercase text-slate-500">
-                                        <th class="py-1.5 px-3">Característica</th>
+                                        <th class="py-1.5 px-3">Campo Individual de la Constancia</th>
                                         <th class="py-1.5 px-2 text-center w-24">Seleccionar</th>
                                         <th class="py-1.5 px-2 text-center w-24">Modificar</th>
+                                        <th class="py-1.5 px-2 text-center w-36">Selector Rápido</th>
                                         <th class="py-1.5 px-3 text-center w-32">Dictamen</th>
                                     </tr>
                                 </thead>
@@ -5155,6 +5217,14 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                                                 <td class="py-2 px-2 text-center">
                                                     <input type="checkbox" id="chkFeatMod_${docKey}_${feat.key}" ${hasModify ? 'checked' : ''} onchange="onFeatureCheckboxChanged('${docKey}', '${feat.key}')" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
                                                 </td>
+                                                <td class="py-2 px-2 text-center">
+                                                    <select id="selFeatMode_${docKey}_${feat.key}" onchange="setSingleFeatureModeFromDropdown('${docKey}', '${feat.key}', this.value)" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-bold text-slate-800 cursor-pointer">
+                                                        <option value="both" ${mode === 'both' ? 'selected' : ''}>Ambos</option>
+                                                        <option value="select_only" ${mode === 'select_only' ? 'selected' : ''}>Solo Seleccionar</option>
+                                                        <option value="modify_only" ${mode === 'modify_only' ? 'selected' : ''}>Solo Modificar</option>
+                                                        <option value="none" ${mode === 'none' ? 'selected' : ''}>Bloqueado</option>
+                                                    </select>
+                                                </td>
                                                 <td id="badgeFeat_${docKey}_${feat.key}" class="py-2 px-3 text-center">
                                                     ${getFeaturePermissionBadgeHtml(mode)}
                                                 </td>
@@ -5167,6 +5237,14 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                     </details>
                 `;
             }).join('');
+        }
+
+        function setSingleFeatureModeFromDropdown(docKey, featKey, mode) {
+            const cSel = document.getElementById(`chkFeatSel_${docKey}_${featKey}`);
+            const cMod = document.getElementById(`chkFeatMod_${docKey}_${featKey}`);
+            if (cSel) cSel.checked = (mode === 'both' || mode === 'select_only');
+            if (cMod) cMod.checked = (mode === 'both' || mode === 'modify_only');
+            onFeatureCheckboxChanged(docKey, featKey);
         }
 
         function computeFeatureModeFromCheckboxes(docKey, featKey) {
@@ -5192,30 +5270,36 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                 return m === 'both' || m === 'modify_only';
             }).length;
             badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-950';
-            badge.textContent = `${modCount}/${DOC_FEATURES_LIST.length} Habilitadas`;
+            badge.textContent = `${modCount}/${DOC_FEATURES_LIST.length} Campos Modificables`;
         }
 
         function onFeatureCheckboxChanged(docKey, featKey) {
             const mode = computeFeatureModeFromCheckboxes(docKey, featKey);
             const badge = document.getElementById(`badgeFeat_${docKey}_${featKey}`);
+            const selDrop = document.getElementById(`selFeatMode_${docKey}_${featKey}`);
             if (badge) badge.innerHTML = getFeaturePermissionBadgeHtml(mode);
+            if (selDrop) selDrop.value = mode;
 
             if (featKey === 'docAccess' && mode === 'none') {
                 DOC_FEATURES_LIST.forEach(f => {
                     const cSel = document.getElementById(`chkFeatSel_${docKey}_${f.key}`);
                     const cMod = document.getElementById(`chkFeatMod_${docKey}_${f.key}`);
                     const b = document.getElementById(`badgeFeat_${docKey}_${f.key}`);
+                    const d = document.getElementById(`selFeatMode_${docKey}_${f.key}`);
                     if (cSel) cSel.checked = false;
                     if (cMod) cMod.checked = false;
                     if (b) b.innerHTML = getFeaturePermissionBadgeHtml('none');
+                    if (d) d.value = 'none';
                 });
             } else if (featKey !== 'docAccess' && mode !== 'none') {
                 const accessMode = computeFeatureModeFromCheckboxes(docKey, 'docAccess');
                 if (accessMode === 'none') {
                     const cAccSel = document.getElementById(`chkFeatSel_${docKey}_docAccess`);
                     const bAcc = document.getElementById(`badgeFeat_${docKey}_docAccess`);
+                    const dAcc = document.getElementById(`selFeatMode_${docKey}_docAccess`);
                     if (cAccSel) cAccSel.checked = true;
                     if (bAcc) bAcc.innerHTML = getFeaturePermissionBadgeHtml('select_only');
+                    if (dAcc) dAcc.value = 'select_only';
                 }
             }
             refreshSingleDocCardSummaryBadge(docKey);
@@ -5229,9 +5313,11 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                 const cSel = document.getElementById(`chkFeatSel_${docKey}_${f.key}`);
                 const cMod = document.getElementById(`chkFeatMod_${docKey}_${f.key}`);
                 const b = document.getElementById(`badgeFeat_${docKey}_${f.key}`);
+                const d = document.getElementById(`selFeatMode_${docKey}_${f.key}`);
                 if (cSel) cSel.checked = hasSel;
                 if (cMod) cMod.checked = hasMod;
                 if (b) b.innerHTML = getFeaturePermissionBadgeHtml(mode);
+                if (d) d.value = mode;
             });
             refreshSingleDocCardSummaryBadge(docKey);
         }
