@@ -1128,7 +1128,10 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Personal Access Token (PAT)</label>
-                        <input type="password" id="inpGhToken" placeholder="ghp_xxxxxxxxxxxx" oninput="savePermanentTokenOnly(true)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                        <div class="flex gap-1">
+                            <input type="password" id="inpGhToken" placeholder="ghp_xxxxxxxxxxxx" oninput="savePermanentTokenOnly(true)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold">
+                            <button type="button" onclick="savePermanentTokenOnly(false)" class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold shrink-0 transition" title="Guardar PAT permanentemente">Guardar</button>
+                        </div>
                         <div id="ghTokenSavedStatus" class="text-[10px] font-bold text-slate-500 mt-0.5">Sin token guardado</div>
                     </div>
                 </div>
@@ -1392,7 +1395,7 @@
             try {
                 const permGh = JSON.parse(localStorage.getItem(PERMANENT_GH_STORAGE_KEY) || '{}');
                 if (permGh && permGh.token) {
-                    appState.githubConfig = Object.assign({}, appState.githubConfig || {}, permGh);
+                    appState.githubConfig = Object.assign({}, appState.githubConfig || {}, permGh, { rememberToken: true });
                 }
             } catch (_) {}
 
@@ -1445,8 +1448,8 @@
             bumpCanvas.height = height;
             const bCtx = bumpCanvas.getContext('2d');
 
-            // Base de regolito lunar realista con gradación suave
-            cCtx.fillStyle = '#cfd4dc';
+            // Base de regolito lunar realista en tonos gris piedra/basalto (menos blanca)
+            cCtx.fillStyle = '#9aa1ad';
             cCtx.fillRect(0, 0, width, height);
 
             bCtx.fillStyle = '#808080';
@@ -1454,22 +1457,22 @@
 
             // Mares lunares basálticos (Mare Tranquillitatis, Serenitatis, Imbrium, Oceanus Procellarum)
             const mariaPatches = [
-                { x: 0.34, y: 0.36, rx: 220, ry: 145, a: 0.38 },
-                { x: 0.44, y: 0.42, rx: 185, ry: 130, a: 0.42 },
-                { x: 0.25, y: 0.48, rx: 170, ry: 185, a: 0.34 },
-                { x: 0.52, y: 0.33, rx: 150, ry: 110, a: 0.36 },
-                { x: 0.62, y: 0.44, rx: 175, ry: 120, a: 0.31 },
-                { x: 0.40, y: 0.56, rx: 130, ry: 95, a: 0.29 },
-                { x: 0.75, y: 0.38, rx: 160, ry: 130, a: 0.30 }
+                { x: 0.34, y: 0.36, rx: 225, ry: 150, a: 0.48 },
+                { x: 0.44, y: 0.42, rx: 190, ry: 135, a: 0.52 },
+                { x: 0.25, y: 0.48, rx: 175, ry: 190, a: 0.44 },
+                { x: 0.52, y: 0.33, rx: 155, ry: 115, a: 0.46 },
+                { x: 0.62, y: 0.44, rx: 180, ry: 125, a: 0.40 },
+                { x: 0.40, y: 0.56, rx: 135, ry: 100, a: 0.38 },
+                { x: 0.75, y: 0.38, rx: 165, ry: 135, a: 0.40 }
             ];
             mariaPatches.forEach(m => {
                 const cx = m.x * width;
                 const cy = m.y * height;
                 const grad = cCtx.createRadialGradient(cx, cy, m.rx * 0.08, cx, cy, m.rx);
-                grad.addColorStop(0, `rgba(74, 81, 94, ${m.a})`);
-                grad.addColorStop(0.55, `rgba(102, 110, 124, ${m.a * 0.78})`);
-                grad.addColorStop(0.85, `rgba(148, 155, 168, ${m.a * 0.35})`);
-                grad.addColorStop(1, 'rgba(207, 212, 220, 0)');
+                grad.addColorStop(0, `rgba(48, 54, 66, ${m.a})`);
+                grad.addColorStop(0.55, `rgba(74, 82, 96, ${m.a * 0.82})`);
+                grad.addColorStop(0.85, `rgba(116, 124, 138, ${m.a * 0.40})`);
+                grad.addColorStop(1, 'rgba(154, 161, 173, 0)');
                 cCtx.fillStyle = grad;
                 cCtx.beginPath();
                 cCtx.ellipse(cx, cy, m.rx, m.ry, 0.22, 0, Math.PI * 2);
@@ -1481,7 +1484,7 @@
                 const x = Math.random() * width;
                 const y = Math.random() * height;
                 const r = Math.random() * 2.6 + 0.5;
-                const shade = Math.random() > 0.5 ? 'rgba(255,255,255,0.09)' : 'rgba(52,58,70,0.10)';
+                const shade = Math.random() > 0.5 ? 'rgba(218,224,232,0.10)' : 'rgba(38,43,54,0.14)';
                 cCtx.fillStyle = shade;
                 cCtx.beginPath();
                 cCtx.arc(x, y, r, 0, Math.PI * 2);
@@ -1497,7 +1500,7 @@
             const drawCrater = (cx, cy, radius, intensity = 1) => {
                 if (radius > 26) {
                     cCtx.save();
-                    cCtx.strokeStyle = `rgba(248, 250, 252, ${0.18 * intensity})`;
+                    cCtx.strokeStyle = `rgba(214, 220, 230, ${0.20 * intensity})`;
                     cCtx.lineWidth = 1.6;
                     for (let k = 0; k < 18; k++) {
                         const ang = (Math.PI * 2 * k) / 18 + Math.random() * 0.22;
@@ -1511,10 +1514,10 @@
                 }
 
                 const cGrad = cCtx.createRadialGradient(cx, cy, radius * 0.08, cx, cy, radius * 1.18);
-                cGrad.addColorStop(0, `rgba(92, 98, 112, ${0.48 * intensity})`);
-                cGrad.addColorStop(0.7, `rgba(135, 142, 156, ${0.32 * intensity})`);
-                cGrad.addColorStop(0.9, `rgba(248, 250, 252, ${0.52 * intensity})`);
-                cGrad.addColorStop(1, 'rgba(207, 212, 220, 0)');
+                cGrad.addColorStop(0, `rgba(62, 68, 80, ${0.56 * intensity})`);
+                cGrad.addColorStop(0.7, `rgba(104, 112, 126, ${0.38 * intensity})`);
+                cGrad.addColorStop(0.9, `rgba(206, 213, 224, ${0.46 * intensity})`);
+                cGrad.addColorStop(1, 'rgba(154, 161, 173, 0)');
                 cCtx.fillStyle = cGrad;
                 cCtx.beginPath();
                 cCtx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
@@ -1582,62 +1585,62 @@
             const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-            // Iluminación lunar full-moon realista con sutil relieve en el borde
-            const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.72);
+            // Iluminación lunar full-moon realista en tono gris natural (sin quemar blancos)
+            const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.55);
             scene.add(ambientLight);
 
-            const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.45);
-            sunLight.position.set(3.2, 2.4, 14);
+            const sunLight = new THREE.DirectionalLight(0xe2e8f0, 1.12);
+            sunLight.position.set(4.5, 2.8, 12);
             scene.add(sunLight);
 
-            const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.42);
+            const rimLight = new THREE.DirectionalLight(0x64748b, 0.35);
             rimLight.position.set(-8, -3, 6);
             scene.add(rimLight);
 
-            // Luna Llena 3D completa posicionada a la izquierda del cuadro de inicio de sesión
+            // Luna Llena 3D más grande y en tono gris realista a la izquierda del cuadro de acceso
             const isDesktop = window.innerWidth >= 768;
-            const moonPosX = isDesktop ? -3.45 : 0;
-            const moonPosY = isDesktop ? 0.1 : 3.2;
-            const moonRadius = isDesktop ? 3.85 : 2.35;
+            const moonPosX = isDesktop ? -3.65 : 0;
+            const moonPosY = isDesktop ? 0.05 : 3.2;
+            const moonRadius = isDesktop ? 4.65 : 2.75;
 
             const { map, bumpMap } = createRealisticMoonTextures();
             const moonGeo = new THREE.SphereGeometry(moonRadius, 96, 96);
             const moonMat = new THREE.MeshStandardMaterial({
                 map,
                 bumpMap,
-                bumpScale: 0.22,
-                roughness: 0.92,
-                metalness: 0.02,
-                emissive: 0x1e293b,
-                emissiveIntensity: 0.18
+                bumpScale: 0.28,
+                roughness: 0.96,
+                metalness: 0.03,
+                color: 0xd8dee9,
+                emissive: 0x0f172a,
+                emissiveIntensity: 0.10
             });
             const moon = new THREE.Mesh(moonGeo, moonMat);
             moon.position.set(moonPosX, moonPosY, 0);
             moon.rotation.y = -0.48;
             scene.add(moon);
 
-            // Halo atmosférico luminoso alrededor de la Luna completa
+            // Halo atmosférico suave alrededor de la Luna
             const haloMat = new THREE.SpriteMaterial({
                 map: createMoonHaloTexture(),
-                color: 0xe0f2fe,
+                color: 0xcbd5e1,
                 transparent: true,
-                opacity: 0.92,
+                opacity: 0.65,
                 blending: THREE.AdditiveBlending,
                 depthWrite: false
             });
             const moonHalo = new THREE.Sprite(haloMat);
-            const haloScale = moonRadius * 3.35;
+            const haloScale = moonRadius * 3.15;
             moonHalo.scale.set(haloScale, haloScale, 1);
             moonHalo.position.set(moonPosX, moonPosY, -0.8);
             scene.add(moonHalo);
 
-            // Campo profundo de estrellas titilantes multicolor (blanco, azul hielo y dorado suave)
+            // Campo de estrellas de fondo más sutil y limpio
             const starsGeo = new THREE.BufferGeometry();
-            const starCount = 1800;
+            const starCount = 950;
             const positions = new Float32Array(starCount * 3);
             const starColors = new Float32Array(starCount * 3);
-            const palette = [new THREE.Color(0xffffff), new THREE.Color(0xbae6fd), new THREE.Color(0xfef08a), new THREE.Color(0xc7d2fe)];
+            const palette = [new THREE.Color(0xffffff), new THREE.Color(0xbae6fd), new THREE.Color(0xfef08a), new THREE.Color(0xcbd5e1)];
             for (let i = 0; i < starCount; i++) {
                 positions[i * 3] = (Math.random() - 0.5) * 84;
                 positions[i * 3 + 1] = (Math.random() - 0.5) * 56;
@@ -1649,7 +1652,7 @@
             }
             starsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
             starsGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
-            const starsMat = new THREE.PointsMaterial({ size: 0.14, vertexColors: true, transparent: true, opacity: 0.9 });
+            const starsMat = new THREE.PointsMaterial({ size: 0.13, vertexColors: true, transparent: true, opacity: 0.82 });
             const stars = new THREE.Points(starsGeo, starsMat);
             scene.add(stars);
 
@@ -1686,19 +1689,19 @@
             ];
 
             const resetShootingStar = (obj, randomInitial = false) => {
-                obj.x = (Math.random() - 0.5) * 22 + 3.5;
-                obj.y = randomInitial ? (Math.random() * 22 - 8) : (10 + Math.random() * 9);
+                obj.x = (Math.random() - 0.5) * 24 + 3.0;
+                obj.y = randomInitial ? (Math.random() * 24 - 9) : (11 + Math.random() * 10);
                 obj.z = (Math.random() - 0.5) * 6 + 2.5;
-                const speed = 0.065 + Math.random() * 0.085;
+                const speed = 0.028 + Math.random() * 0.036;
                 const angle = -Math.PI * (0.64 + Math.random() * 0.07);
                 obj.vx = Math.cos(angle) * speed;
                 obj.vy = Math.sin(angle) * speed;
-                obj.len = 3.8 + Math.random() * 3.8;
+                obj.len = 4.2 + Math.random() * 3.4;
                 obj.life = 0;
-                obj.maxLife = 150 + Math.random() * 100;
+                obj.maxLife = 260 + Math.random() * 160;
             };
 
-            for (let i = 0; i < 52; i++) {
+            for (let i = 0; i < 18; i++) {
                 const geo = new THREE.BufferGeometry();
                 const pts = new Float32Array(TRAIL_SEGMENTS * 3);
                 const colors = new Float32Array(TRAIL_SEGMENTS * 3);
@@ -1745,17 +1748,17 @@
                 camera.updateProjectionMatrix();
                 renderer.setSize(window.innerWidth, window.innerHeight);
                 const desktopNow = window.innerWidth >= 768;
-                moon.position.set(desktopNow ? -3.45 : 0, desktopNow ? 0.1 : 3.2, 0);
-                moonHalo.position.set(desktopNow ? -3.45 : 0, desktopNow ? 0.1 : 3.2, -0.8);
+                moon.position.set(desktopNow ? -3.65 : 0, desktopNow ? 0.05 : 3.2, 0);
+                moonHalo.position.set(desktopNow ? -3.65 : 0, desktopNow ? 0.05 : 3.2, -0.8);
             });
 
             let clockTick = 0;
             function animate() {
                 login3dAnimId = requestAnimationFrame(animate);
-                clockTick += 0.025;
-                moon.rotation.y += 0.0014;
-                stars.rotation.y -= 0.00025;
-                starsMat.opacity = 0.78 + Math.sin(clockTick) * 0.14;
+                clockTick += 0.018;
+                moon.rotation.y += 0.0009;
+                stars.rotation.y -= 0.00015;
+                starsMat.opacity = 0.72 + Math.sin(clockTick) * 0.12;
 
                 // Actualizar trayectoria, destello pulsante y estela luminosa de cada estrella fugaz
                 for (let i = 0; i < shootingStars.length; i++) {
@@ -3822,22 +3825,55 @@
         function savePermanentTokenOnly(silent = false) {
             const tokenVal = (document.getElementById('inpGhToken')?.value || '').trim();
             const remember = document.getElementById('chkGhRememberToken')?.checked !== false;
+            let existingPerm = {};
+            try { existingPerm = JSON.parse(localStorage.getItem(PERMANENT_GH_STORAGE_KEY) || '{}'); } catch (_) {}
+
+            const ownerVal = (document.getElementById('inpGhOwner')?.value || existingPerm.owner || appState.githubConfig?.owner || '').trim();
+            const repoVal = (document.getElementById('inpGhRepo')?.value || existingPerm.repo || appState.githubConfig?.repo || '').trim();
+            const branchVal = (document.getElementById('inpGhBranch')?.value || existingPerm.branch || appState.githubConfig?.branch || 'main').trim() || 'main';
+            const filePathVal = (document.getElementById('inpGhFilePath')?.value || existingPerm.filePath || appState.githubConfig?.filePath || 'index.html').trim() || 'index.html';
+
             appState.githubConfig = Object.assign({}, appState.githubConfig || {}, {
-                owner: (document.getElementById('inpGhOwner')?.value || '').trim(),
-                repo: (document.getElementById('inpGhRepo')?.value || '').trim(),
-                branch: (document.getElementById('inpGhBranch')?.value || '').trim() || 'main',
-                filePath: (document.getElementById('inpGhFilePath')?.value || '').trim() || 'index.html',
+                owner: ownerVal,
+                repo: repoVal,
+                branch: branchVal,
+                filePath: filePathVal,
                 token: tokenVal,
                 rememberToken: remember
             });
+
             if (remember) {
-                try { localStorage.setItem(PERMANENT_GH_STORAGE_KEY, JSON.stringify(appState.githubConfig)); } catch (_) {}
+                try {
+                    localStorage.setItem(PERMANENT_GH_STORAGE_KEY, JSON.stringify({
+                        owner: ownerVal,
+                        repo: repoVal,
+                        branch: branchVal,
+                        filePath: filePathVal,
+                        token: tokenVal,
+                        rememberToken: true,
+                        savedAt: Date.now()
+                    }));
+                } catch (_) {}
             } else {
                 try { localStorage.removeItem(PERMANENT_GH_STORAGE_KEY); } catch (_) {}
             }
+
+            const statusEl = document.getElementById('ghTokenSavedStatus');
+            if (statusEl) {
+                if (tokenVal && remember) {
+                    statusEl.textContent = `✓ PAT guardado permanentemente (${tokenVal.slice(0, 6)}••••)`;
+                    statusEl.className = 'text-[10px] font-extrabold text-emerald-700 mt-0.5';
+                } else if (tokenVal) {
+                    statusEl.textContent = 'PAT activo solo para esta sesión';
+                    statusEl.className = 'text-[10px] font-bold text-amber-700 mt-0.5';
+                } else {
+                    statusEl.textContent = 'Sin token guardado';
+                    statusEl.className = 'text-[10px] font-bold text-slate-500 mt-0.5';
+                }
+            }
+
             if (!silent) {
-                loadGithubConfigToInputs();
-                showToast(remember ? 'PAT guardado permanentemente en este navegador.' : 'PAT activo solo en sesión.');
+                showToast(remember && tokenVal ? 'Personal Access Token guardado permanentemente.' : 'Preferencia de token actualizada.');
             }
         }
 
@@ -4007,7 +4043,9 @@
                 }
                 const putData = await putRes.json();
                 appState.lastRemoteSha = putData.content?.sha || currentSha;
+                appState.githubConfig.token = cfg.token;
                 persistBaseState(false);
+                loadGithubConfigToInputs();
                 updateVersionBadgesUI();
 
                 if (badge) badge.textContent = `Publicado v${appState.version}.0 ✓`;
