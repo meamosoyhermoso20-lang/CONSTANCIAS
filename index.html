@@ -342,31 +342,25 @@
   "showBachilleratoTable": true,
   "formSnapshot": {}
 }</script>
-    <!-- PANTALLA 3D DE INICIO DE SESIÓN CON LUNA GIGANTE Y LLUVIA DE ESTRELLAS (OCULTA POR DEFECTO) -->
-    <div id="bubu3dLoginOverlay" style="display: none;" class="fixed inset-0 z-[9500] bg-slate-950 hidden items-center justify-center p-4 overflow-hidden">
+    <!-- PANTALLA 3D DE INICIO DE SESIÓN CON LUNA GIGANTE Y LLUVIA DE ESTRELLAS -->
+    <div id="bubu3dLoginOverlay" class="fixed inset-0 z-[9500] bg-slate-950 flex items-center justify-center p-4 overflow-hidden">
         <canvas id="bubu3dLoginCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
-        <div class="relative z-10 w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-blue-400/30 rounded-3xl p-7 shadow-2xl text-white space-y-5">
+        <div class="relative z-10 w-full max-w-md bg-slate-900/85 backdrop-blur-xl border border-blue-400/30 rounded-3xl p-7 shadow-2xl text-white space-y-5">
             <div class="text-center space-y-1.5">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono font-extrabold uppercase tracking-wider">
                     <span>Control Escolar UAMP</span>
                     <span id="overlayLoginVersionBadge" class="text-emerald-300">v94.0</span>
                 </div>
                 <h1 class="text-2xl font-black tracking-tight text-white">SISTEMA BUBU 1.1</h1>
-                <p id="overlayLoginSyncStatusText" class="text-[11px] text-blue-200/90 font-semibold">Selecciona un usuario rápido o ingresa tu código de acceso</p>
+                <p id="overlayLoginSyncStatusText" class="text-[11px] text-blue-200/90 font-semibold">Ingresa tu código de acceso para entrar con tus permisos</p>
             </div>
 
             <div id="bubuLoginFormBox" class="space-y-3.5">
-                <!-- ACCESO RÁPIDO CON UN CLIC POR USUARIO REGISTRADO -->
-                <div class="space-y-1.5">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-200">Acceso Rápido con un Clic:</div>
-                    <div id="bubuQuickLoginUsersGrid" class="grid grid-cols-1 gap-1.5 max-h-36 overflow-y-auto pr-0.5"></div>
-                </div>
-
-                <div class="border-t border-slate-700/80 pt-3">
-                    <label for="inpOverlayLoginCode" class="block text-[11px] font-bold text-blue-200 uppercase mb-1.5">O Ingresa tu Código Manual</label>
+                <div>
+                    <label for="inpOverlayLoginCode" class="block text-[11px] font-bold text-blue-200 uppercase mb-1.5">Código de Acceso</label>
                     <div class="flex gap-2">
-                        <input type="password" id="inpOverlayLoginCode" onkeydown="if(event.key==='Enter'){ event.preventDefault(); start3dLoginSequence(); }" placeholder="Código de acceso..." autocomplete="new-password" class="flex-1 px-4 py-2.5 rounded-2xl bg-slate-950/90 text-white placeholder-slate-400 border border-blue-500/50 text-sm font-mono font-extrabold text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                        <button type="button" onclick="start3dLoginSequence()" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase tracking-wide shadow-lg transition cursor-pointer">
+                        <input type="password" id="inpOverlayLoginCode" onkeydown="if(event.key==='Enter'){ event.preventDefault(); start3dLoginSequence(); }" placeholder="Ingresa tu código..." autocomplete="new-password" class="flex-1 px-4 py-2.5 rounded-2xl bg-slate-950/90 text-white placeholder-slate-400 border border-blue-500/50 text-sm font-mono font-extrabold text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        <button type="button" onclick="start3dLoginSequence()" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase tracking-wide shadow-lg transition cursor-pointer">
                             Entrar
                         </button>
                     </div>
@@ -374,11 +368,6 @@
                 <p id="overlayLoginErrorMsg" class="hidden text-center text-xs font-bold text-rose-300 bg-rose-500/20 border border-rose-400/40 rounded-xl py-1.5 px-3">
                     Código de acceso incorrecto. Verifica e intenta de nuevo.
                 </p>
-                <div class="pt-1 text-center">
-                    <button type="button" onclick="enterWorkspaceDirectlyAsDefault()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-blue-100 text-xs font-extrabold transition cursor-pointer">
-                        Entrar Directo al Espacio de Trabajo →
-                    </button>
-                </div>
             </div>
 
             <div id="bubuLoginLoadingBox" class="hidden space-y-3.5 pt-1">
@@ -1242,27 +1231,6 @@
             return map;
         }
 
-        function renderQuickLoginUserButtons() {
-            const grid = document.getElementById('bubuQuickLoginUsersGrid');
-            if (!grid) return;
-            const profiles = appState.profiles || [];
-            grid.innerHTML = profiles.map(p => `
-                <button type="button" onclick="quickLoginWithProfileCode('${escapeHtml(p.code)}')" class="w-full px-3 py-2 rounded-xl bg-slate-950/80 hover:bg-blue-900/80 border border-blue-500/40 flex items-center justify-between text-left transition cursor-pointer">
-                    <div>
-                        <div class="text-xs font-extrabold text-white">${escapeHtml(p.name)}</div>
-                        <div class="text-[10px] text-blue-200">${escapeHtml(p.roleLabel)}</div>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono font-extrabold">Entrar →</span>
-                </button>
-            `).join('');
-        }
-
-        function quickLoginWithProfileCode(code) {
-            const inp = document.getElementById('inpOverlayLoginCode');
-            if (inp) inp.value = code;
-            start3dLoginSequence();
-        }
-
         function hide3dLoginOverlayCompletely() {
             const overlay = document.getElementById('bubu3dLoginOverlay');
             if (overlay) {
@@ -1273,21 +1241,14 @@
             }
         }
 
-        function enterWorkspaceDirectlyAsDefault() {
-            const fallbackUser = (appState.profiles || [])[0] || { name: 'KIKE', roleLabel: 'Administrador', code: '12', isAdmin: true };
-            try { sessionStorage.setItem(ACTIVE_SESSION_KEY, String(fallbackUser.code)); } catch (_) {}
-            hide3dLoginOverlayCompletely();
-            applyProfileAndPermissions(fallbackUser);
-            showToast(`Sesión activa: ${fallbackUser.name} (${fallbackUser.roleLabel})`);
-        }
-
         function lockWorkspaceSession() {
             try { sessionStorage.removeItem(ACTIVE_SESSION_KEY); } catch (_) {}
-            renderQuickLoginUserButtons();
+            currentProfile = null;
             const overlay = document.getElementById('bubu3dLoginOverlay');
             document.getElementById('bubuLoginFormBox').classList.remove('hidden');
             document.getElementById('bubuLoginLoadingBox').classList.add('hidden');
-            document.getElementById('inpOverlayLoginCode').value = '';
+            const codeInp = document.getElementById('inpOverlayLoginCode');
+            if (codeInp) codeInp.value = '';
             document.getElementById('overlayLoginErrorMsg').classList.add('hidden');
             overlay.classList.remove('hidden');
             overlay.classList.add('flex');
@@ -1295,14 +1256,15 @@
             overlay.style.pointerEvents = 'auto';
             init3dBackgroundScene();
             setTimeout(() => {
-                const inp = document.getElementById('inpOverlayLoginCode');
-                if (inp) inp.focus();
+                if (codeInp) codeInp.focus();
             }, 80);
         }
 
         function start3dLoginSequence() {
-            const code = document.getElementById('inpOverlayLoginCode').value.trim();
-            const matched = (appState.profiles || []).find(p => String(p.code) === code);
+            const code = (document.getElementById('inpOverlayLoginCode')?.value || '').trim();
+            const profiles = appState.profiles || [];
+            const matched = code ? profiles.find(p => String(p.code) === code) : null;
+
             if (!matched) {
                 document.getElementById('overlayLoginErrorMsg').classList.remove('hidden');
                 return;
@@ -1312,7 +1274,7 @@
             document.getElementById('bubuLoginFormBox').classList.add('hidden');
             document.getElementById('bubuLoginLoadingBox').classList.remove('hidden');
             document.getElementById('bubuLoadingUserWelcome').textContent = `Bienvenido, ${matched.name}`;
-            document.getElementById('bubuLoadingRoleSummary').textContent = `Perfil: ${matched.roleLabel} · Preparando entorno institucional...`;
+            document.getElementById('bubuLoadingRoleSummary').textContent = `Perfil: ${matched.roleLabel} · Cargando tus permisos asignados...`;
 
             let pct = 0;
             const fill = document.getElementById('bubuLoadingBarFill');
@@ -1331,35 +1293,35 @@
             const activeStepClass = 'py-1 px-1 rounded-lg bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 transition';
 
             const interval = setInterval(() => {
-                pct += 5;
+                pct += 4;
                 if (pct > 100) pct = 100;
                 fill.style.width = pct + '%';
                 pctTxt.textContent = pct + '%';
 
-                if (pct >= 5 && pct < 30) {
-                    statusTxt.textContent = 'Autenticando código de acceso y sesión segura...';
+                if (pct >= 4 && pct < 28) {
+                    statusTxt.textContent = `Autenticando código de acceso...`;
                     if (s1) s1.className = activeStepClass;
-                } else if (pct >= 30 && pct < 55) {
-                    statusTxt.textContent = `Asignando permisos del rol ${matched.roleLabel}...`;
+                } else if (pct >= 28 && pct < 56) {
+                    statusTxt.textContent = `Aplicando permisos de ${matched.roleLabel} (${matched.name})...`;
                     if (s2) s2.className = activeStepClass;
-                } else if (pct >= 55 && pct < 80) {
-                    statusTxt.textContent = 'Sincronizando catálogos de licenciaturas, RVOE y periodos...';
+                } else if (pct >= 56 && pct < 84) {
+                    statusTxt.textContent = 'Sincronizando catálogos y constancias habilitadas...';
                     if (s3) s3.className = activeStepClass;
-                } else if (pct >= 80) {
-                    statusTxt.textContent = 'Inicializando hoja oficial tamaño carta y plantillas...';
+                } else if (pct >= 84) {
+                    statusTxt.textContent = 'Inicializando hoja oficial tamaño carta...';
                     if (s4) s4.className = activeStepClass;
                 }
 
                 if (pct >= 100) {
                     clearInterval(interval);
-                    statusTxt.textContent = '¡Entorno listo! Iniciando sesión...';
+                    statusTxt.textContent = '¡Entorno listo! Ingresando...';
                     setTimeout(() => {
-                        try { sessionStorage.setItem(ACTIVE_SESSION_KEY, String(matched.code)); } catch (_) {}
+                        try { sessionStorage.setItem(ACTIVE_SESSION_KEY, String(matched.id)); } catch (_) {}
                         hide3dLoginOverlayCompletely();
                         applyProfileAndPermissions(matched);
                         playSoftTone(580);
                         showToast(`Bienvenido ${matched.name} · Perfil: ${matched.roleLabel}`);
-                    }, 300);
+                    }, 320);
                 }
             }, 130);
         }
@@ -1540,12 +1502,16 @@
             const roleBadge = document.getElementById('headerActiveRoleBadge');
             if (roleBadge) {
                 roleBadge.textContent = `${profile.name} · ${profile.roleLabel}`;
-                roleBadge.className = hasAdminControl
-                    ? 'px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[11px] font-extrabold'
-                    : 'px-2.5 py-1 rounded-xl bg-blue-900/90 border border-blue-700 text-blue-100 text-[11px] font-extrabold';
+            }
+            // Pestaña Panel de Control (solo visible si el perfil tiene permiso de administrador)
+            const tabAdminBtn = document.getElementById('tabBtnAdminPanel');
+            if (tabAdminBtn) {
+                tabAdminBtn.style.display = hasAdminControl ? 'inline-flex' : 'none';
+            }
+            if (!hasAdminControl) {
+                switchMainWorkspaceTab('generador');
             }
 
-            // Pestaña Panel de Control (solo visible para Administrador)
             // Aplicar visibilidad/acceso por tipo de constancia en barra superior y desplegable
             let firstAllowedDoc = null;
             const docDropdown = document.getElementById('selDocTypeDropdown');
@@ -1634,7 +1600,7 @@
                 ...p,
                 permissions: getNormalizedPermissions(p)
             }));
-            currentProfile = appState.profiles[0] || { name: 'KIKE', roleLabel: 'Administrador', code: '12', isAdmin: true };
+            currentProfile = null;
         }
 
         function persistBaseState(showNotice = false) {
@@ -2239,18 +2205,85 @@
 
         function lockWorkspaceSession() {
             try { sessionStorage.removeItem(ACTIVE_SESSION_KEY); } catch (_) {}
+            currentProfile = null;
             const overlay = document.getElementById('bubu3dLoginOverlay');
             document.getElementById('bubuLoginFormBox').classList.remove('hidden');
             document.getElementById('bubuLoginLoadingBox').classList.add('hidden');
-            document.getElementById('inpOverlayLoginCode').value = '';
+            const codeInp = document.getElementById('inpOverlayLoginCode');
+            if (codeInp) codeInp.value = '';
             document.getElementById('overlayLoginErrorMsg').classList.add('hidden');
             overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
             overlay.style.display = 'flex';
+            overlay.style.pointerEvents = 'auto';
             init3dBackgroundScene();
             setTimeout(() => {
-                const inp = document.getElementById('inpOverlayLoginCode');
-                if (inp) inp.focus();
+                if (codeInp) codeInp.focus();
             }, 80);
+        }
+
+        function start3dLoginSequence() {
+            const code = (document.getElementById('inpOverlayLoginCode')?.value || '').trim();
+            const matched = code ? (appState.profiles || []).find(p => String(p.code) === code) : null;
+            if (!matched) {
+                document.getElementById('overlayLoginErrorMsg').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('overlayLoginErrorMsg').classList.add('hidden');
+            document.getElementById('bubuLoginFormBox').classList.add('hidden');
+            document.getElementById('bubuLoginLoadingBox').classList.remove('hidden');
+            document.getElementById('bubuLoadingUserWelcome').textContent = `Bienvenido, ${matched.name}`;
+            document.getElementById('bubuLoadingRoleSummary').textContent = `Perfil: ${matched.roleLabel} · Preparando entorno institucional...`;
+
+            let pct = 0;
+            const fill = document.getElementById('bubuLoadingBarFill');
+            const pctTxt = document.getElementById('bubuLoadingPercentText');
+            const statusTxt = document.getElementById('bubuLoadingStatusText');
+            const s1 = document.getElementById('loginStep1Badge');
+            const s2 = document.getElementById('loginStep2Badge');
+            const s3 = document.getElementById('loginStep3Badge');
+            const s4 = document.getElementById('loginStep4Badge');
+            [s1, s2, s3, s4].forEach(el => {
+                if (el) el.className = 'py-1 px-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-400 transition';
+            });
+            fill.style.width = '0%';
+            pctTxt.textContent = '0%';
+
+            const activeStepClass = 'py-1 px-1 rounded-lg bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 transition';
+
+            const interval = setInterval(() => {
+                pct += 4;
+                if (pct > 100) pct = 100;
+                fill.style.width = pct + '%';
+                pctTxt.textContent = pct + '%';
+
+                if (pct >= 4 && pct < 28) {
+                    statusTxt.textContent = 'Autenticando código de acceso y sesión segura...';
+                    if (s1) s1.className = activeStepClass;
+                } else if (pct >= 28 && pct < 56) {
+                    statusTxt.textContent = `Asignando permisos del rol ${matched.roleLabel}...`;
+                    if (s2) s2.className = activeStepClass;
+                } else if (pct >= 56 && pct < 84) {
+                    statusTxt.textContent = 'Sincronizando catálogos de licenciaturas, RVOE y periodos...';
+                    if (s3) s3.className = activeStepClass;
+                } else if (pct >= 84) {
+                    statusTxt.textContent = 'Inicializando hoja oficial tamaño carta y plantillas...';
+                    if (s4) s4.className = activeStepClass;
+                }
+
+                if (pct >= 100) {
+                    clearInterval(interval);
+                    statusTxt.textContent = '¡Entorno listo! Iniciando sesión...';
+                    setTimeout(() => {
+                        try { sessionStorage.setItem(ACTIVE_SESSION_KEY, String(matched.id)); } catch (_) {}
+                        hide3dLoginOverlayCompletely();
+                        applyProfileAndPermissions(matched);
+                        playSoftTone(580);
+                        showToast(`Bienvenido ${matched.name} · Perfil: ${matched.roleLabel}`);
+                    }, 320);
+                }
+            }, 130);
         }
 
         function start3dLoginSequence() {
@@ -4421,17 +4454,19 @@
             renderUserDocPermissionsMatrix(buildDefaultDocPermissions(false));
             setPreviewZoomMode('fullpage');
 
-            // Iniciar automáticamente desbloqueado con la sesión guardada o el perfil principal (KIKE · Administrador)
-            // para permitir trabajar de inmediato sin bloqueos; el overlay 3D se abre al pulsar "Cambiar Usuario / Cerrar Sesión"
-            let savedCode = null;
-            try { savedCode = sessionStorage.getItem(ACTIVE_SESSION_KEY); } catch (_) {}
-            const activeUser = (savedCode && (appState.profiles || []).find(p => String(p.code) === String(savedCode)))
-                || (appState.profiles || [])[0]
-                || { name: 'KIKE', roleLabel: 'Administrador', code: '12', isAdmin: true };
+            // Verificar si existe una sesión activa válida; de lo contrario, solicitar usuario y código antes de entrar
+            let savedUserId = null;
+            try { savedUserId = sessionStorage.getItem(ACTIVE_SESSION_KEY); } catch (_) {}
+            const activeUser = savedUserId
+                ? (appState.profiles || []).find(p => String(p.id) === String(savedUserId))
+                : null;
 
-            try { sessionStorage.setItem(ACTIVE_SESSION_KEY, String(activeUser.code)); } catch (_) {}
-            hide3dLoginOverlayCompletely();
-            applyProfileAndPermissions(activeUser);
+            if (activeUser) {
+                hide3dLoginOverlayCompletely();
+                applyProfileAndPermissions(activeUser);
+            } else {
+                lockWorkspaceSession();
+            }
 
             window.addEventListener('resize', () => {
                 if (currentZoomMode === 'fitwidth' || currentZoomMode === 'fullpage') {
