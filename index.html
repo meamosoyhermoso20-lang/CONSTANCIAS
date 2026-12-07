@@ -2820,7 +2820,13 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                 if (rawLocal) local = JSON.parse(rawLocal);
             } catch (_) {}
 
-            if (local && (local.version || 0) >= (embedded.version || 0)) {
+            const localVer = Number((local && local.version) || 0);
+            const embVer = Number((embedded && embedded.version) || 0);
+            const localTs = Number((local && local.savedTimestamp) || 0);
+            const embTs = Number((embedded && embedded.savedTimestamp) || 0);
+
+            // Priorizar siempre el estado que tenga versión mayor O marca de tiempo más reciente (esqueleto editado)
+            if (local && (localVer > embVer || (localVer === embVer && localTs >= embTs))) {
                 appState = Object.assign({}, embedded, local);
                 appState.templates = Object.assign({}, embedded.templates || {}, local.templates || {});
             } else {
@@ -3385,8 +3391,13 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                     const remoteState = JSON.parse(match[1]);
                     const remoteVer = Number(remoteState.version || 0);
                     const localVer = Number(appState.version || 0);
+                    const remoteTs = Number(remoteState.savedTimestamp || 0);
+                    const localTs = Number(appState.savedTimestamp || 0);
 
-                    if (remoteVer >= localVer || data.sha !== appState.lastRemoteSha) {
+                    // Solo sobrescribir desde remoto si la versión remota es estrictamente superior O si es la misma versión pero con timestamp más nuevo en remoto
+                    const shouldApplyRemote = (remoteVer > localVer) || (remoteVer === localVer && remoteTs > localTs && data.sha !== appState.lastRemoteSha);
+
+                    if (shouldApplyRemote) {
                         const preservedToken = cfg.token || '';
                         appState = Object.assign({}, appState, remoteState, {
                             lastRemoteSha: data.sha || remoteState.lastRemoteSha || appState.lastRemoteSha,
@@ -4348,6 +4359,7 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
             if (appState.templates && appState.templates[type] && bodyContainer) {
                 const exactHtml = extractSkeletonWithVariablesFromDom();
                 appState.templates[type].body = exactHtml;
+                appState.savedTimestamp = Date.now();
                 bodyContainer.dataset.renderedType = type;
                 persistBaseState(false);
                 syncEmbeddedSourceCodeState();
@@ -4355,148 +4367,27 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
             refreshExportAndPrintLockState();
         }
 
-        function saveDirectPreviewSkeletonChanges() {
+        async function saveDirectPreviewSkeletonChanges() {
             const type = appState.currentDocType || 'periodo_vacacional';
             const bodyContainer = document.getElementById('docDynamicBody');
             if (appState.templates && appState.templates[type] && bodyContainer) {
                 const exactHtml = extractSkeletonWithVariablesFromDom();
                 appState.templates[type].body = exactHtml;
+                appState.savedTimestamp = Date.now();
                 bodyContainer.dataset.renderedType = type;
             }
             persistBaseState(false);
             syncEmbeddedSourceCodeState();
             refreshExportAndPrintLockState();
-            showToast('Esqueleto guardado exactamente como quedó en el código fuente.');
-        }
 
-        function handlePreviewShortcutKeys(event) {
-            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'b') {
-                event.preventDefault();
-                applyBoldToPreviewSelection();
-                return;
-            }
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                const bodyContainer = document.getElementById('docDynamicBody');
-                const sel = window.getSelection();
-                if (!sel || !sel.rangeCount || !bodyContainer) return;
-                const range = sel.getRangeAt(0);
-                if (!bodyContainer.contains(range.startContainer) && bodyContainer !== range.startContainer) return;
-
-                range.deleteContents();
-
-                // Detectar si el cursor está en el renglón del Folio u otro bloque del encabezado ([data-hdr])
-                const startEl = range.startContainer.nodeType === Node.ELEMENT_NODE
-                    ? range.startContainer
-                    : range.startContainer.parentElement;
-                const hdrBlock = startEl ? startEl.closest('[data-hdr]') : null;
-                const varWrapper = startEl ? startEl.closest('[data-var]') : null;
-
-                // Si el cursor está al inicio o dentro del Folio (u otro bloque [data-hdr]) y se presiona Enter para bajarlo:
-                if (hdrBlock && bodyContainer.contains(hdrBlock)) {
-                    const preCheck = document.createRange();
-                    preCheck.selectNodeContents(hdrBlock);
-                    preCheck.setEnd(range.startContainer, range.startOffset);
-                    const textBeforeCursor = preCheck.toString().replace(/\u200B/g, '').trim();
-
-                    if (textBeforeCursor.length === 0) {
-                        const spacerLine = document.createElement('div');
-                        spacerLine.className = 'bubu-spacer-line';
-                        spacerLine.innerHTML = '<br>';
-                        hdrBlock.parentNode.insertBefore(spacerLine, hdrBlock);
-
-                        const keepAtStart = document.createRange();
-                        keepAtStart.setStart(hdrBlock, 0);
-                        keepAtStart.collapse(true);
-                        sel.removeAllRanges();
-                        sel.addRange(keepAtStart);
-                        savedSelectionRange = keepAtStart.cloneRange();
-
-                        syncLiveInlineEditsToTemplate();
-                        autoFitDocumentToLetterSheet();
-                        return;
-                    }
-                }
-
-                // Si el cursor está dentro de una variable [data-var], salir de ella para no romper el token
-                if (varWrapper && bodyContainer.contains(varWrapper)) {
-                    range.setStartAfter(varWrapper);
-                    range.collapse(true);
-                }
-
-                // Insertar salto de línea <br> y asegurar un segundo <br> si es el final del bloque para que baje de inmediato
-                const br = document.createElement('br');
-                range.insertNode(br);
-
-                const parentBlock = (br.parentElement && br.parentElement.closest('p, div, td, th')) || bodyContainer;
-                const testEndRange = document.createRange();
-                testEndRange.selectNodeContents(parentBlock);
-                testEndRange.setStartAfter(br);
-                const remainingText = testEndRange.toString().replace(/\u200B/g, '');
-                const hasTrailingBr = Boolean(br.nextSibling && br.nextSibling.nodeName === 'BR');
-
-                if (remainingText.length === 0 && !hasTrailingBr) {
-                    const trailingBr = document.createElement('br');
-                    parentBlock.appendChild(trailingBr);
-                }
-
-                const zeroWidthAnchor = document.createTextNode('\u200B');
-                br.parentNode.insertBefore(zeroWidthAnchor, br.nextSibling);
-
-                const finalCursor = document.createRange();
-                finalCursor.setStartAfter(zeroWidthAnchor);
-                finalCursor.collapse(true);
-
-                sel.removeAllRanges();
-                sel.addRange(finalCursor);
-                savedSelectionRange = finalCursor.cloneRange();
-
-                syncLiveInlineEditsToTemplate();
-                autoFitDocumentToLetterSheet();
-                return;
-            }
-            if (event.key === 'Backspace' || event.key === 'Delete') {
-                const bodyContainer = document.getElementById('docDynamicBody');
-                const sel = window.getSelection();
-                if (sel && sel.rangeCount && sel.isCollapsed && bodyContainer) {
-                    const range = sel.getRangeAt(0);
-                    const startEl = range.startContainer.nodeType === Node.ELEMENT_NODE
-                        ? range.startContainer
-                        : range.startContainer.parentElement;
-                    const hdrBlock = startEl ? startEl.closest('[data-hdr]') : null;
-
-                    // Si se presiona Backspace al inicio del Folio (o bloque de encabezado) y existe una línea vacía arriba, quitarla limpio
-                    if (event.key === 'Backspace' && hdrBlock && bodyContainer.contains(hdrBlock)) {
-                        const preCheck = document.createRange();
-                        preCheck.selectNodeContents(hdrBlock);
-                        preCheck.setEnd(range.startContainer, range.startOffset);
-                        const textBeforeCursor = preCheck.toString().replace(/\u200B/g, '').trim();
-                        const prevEl = hdrBlock.previousElementSibling;
-
-                        if (textBeforeCursor.length === 0 && prevEl && (prevEl.classList.contains('bubu-spacer-line') || prevEl.innerText.replace(/\u200B/g, '').trim() === '')) {
-                            event.preventDefault();
-                            prevEl.remove();
-
-                            const keepAtStart = document.createRange();
-                            keepAtStart.setStart(hdrBlock, 0);
-                            keepAtStart.collapse(true);
-                            sel.removeAllRanges();
-                            sel.addRange(keepAtStart);
-                            savedSelectionRange = keepAtStart.cloneRange();
-
-                            syncLiveInlineEditsToTemplate();
-                            autoFitDocumentToLetterSheet();
-                            return;
-                        }
-                    }
-                }
-
-                setTimeout(() => {
-                    normalizePreviewFormattingAfterEdit();
-                    capturePreviewCursorRange();
-                    syncLiveInlineEditsToTemplate();
-                    autoFitDocumentToLetterSheet();
-                }, 0);
+            // Si existe Token PAT configurado, guardar automáticamente también en el código fuente del repositorio GitHub
+            const cfg = appState.githubConfig || {};
+            const token = (cfg.token || readPermanentTokenBackup() || '').trim();
+            if (cfg.owner && cfg.repo && token) {
+                showToast('Guardando esqueleto en el código fuente...');
+                await deployGlobalVersionToGithub();
+            } else {
+                showToast('Esqueleto guardado en memoria y en el código fuente local (usa "Desplegar Versión" o "Descargar HTML" para fijarlo en el archivo).');
             }
         }
 
