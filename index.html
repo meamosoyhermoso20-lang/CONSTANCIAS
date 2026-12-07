@@ -2666,19 +2666,44 @@
             return clone.innerHTML.replace(/\u200B/g, '');
         }
 
+        function syncEmbeddedSourceCodeState() {
+            try {
+                const embeddedScript = document.getElementById('bubuEmbeddedSystemState');
+                if (embeddedScript) {
+                    const cleanSnapshot = JSON.parse(JSON.stringify(appState));
+                    if (cleanSnapshot.githubConfig) cleanSnapshot.githubConfig.token = '';
+                    embeddedScript.textContent = JSON.stringify(cleanSnapshot, null, 2);
+                }
+            } catch (e) {
+                console.warn('Error sincronizando código fuente embebido:', e);
+            }
+        }
+
         function syncLiveInlineEditsToTemplate() {
             const type = appState.currentDocType || 'periodo_vacacional';
-            if (appState.templates && appState.templates[type]) {
-                appState.templates[type].body = extractSkeletonWithVariablesFromDom();
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (appState.templates && appState.templates[type] && bodyContainer) {
+                const exactHtml = extractSkeletonWithVariablesFromDom();
+                appState.templates[type].body = exactHtml;
+                bodyContainer.dataset.renderedType = type;
+                persistBaseState(false);
+                syncEmbeddedSourceCodeState();
             }
             refreshExportAndPrintLockState();
         }
 
         function saveDirectPreviewSkeletonChanges() {
-            syncLiveInlineEditsToTemplate();
+            const type = appState.currentDocType || 'periodo_vacacional';
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (appState.templates && appState.templates[type] && bodyContainer) {
+                const exactHtml = extractSkeletonWithVariablesFromDom();
+                appState.templates[type].body = exactHtml;
+                bodyContainer.dataset.renderedType = type;
+            }
             persistBaseState(false);
+            syncEmbeddedSourceCodeState();
             refreshExportAndPrintLockState();
-            showToast('Esqueleto guardado exactamente tal cual está.');
+            showToast('Esqueleto guardado exactamente como quedó en el código fuente.');
         }
 
         function handlePreviewShortcutKeys(event) {
@@ -2710,6 +2735,13 @@
                 sel.removeAllRanges();
                 sel.addRange(range);
                 syncLiveInlineEditsToTemplate();
+                return;
+            }
+            // Si el usuario presiona Backspace o Delete sobre un contenedor [data-var], eliminarlo limpio para que no se regenere
+            if (event.key === 'Backspace' || event.key === 'Delete') {
+                setTimeout(() => {
+                    syncLiveInlineEditsToTemplate();
+                }, 0);
             }
         }
 
@@ -3326,7 +3358,10 @@
             const docType = document.getElementById('selAdminTemplateDocType').value;
             appState.templates[docType].asunto = document.getElementById('inpAdminTemplateAsunto').value;
             appState.templates[docType].body = document.getElementById('txtAdminTemplateBody').value;
+            const bodyContainer = document.getElementById('docDynamicBody');
+            if (bodyContainer) bodyContainer.dataset.renderedType = '';
             persistBaseState(false);
+            syncEmbeddedSourceCodeState();
             updateDocument();
             showToast(`Plantilla (${DOC_LABELS[docType]}) guardada.`);
         }
