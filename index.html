@@ -2656,23 +2656,14 @@
             const bodyContainer = document.getElementById('docDynamicBody');
             if (!bodyContainer) return '';
             const clone = bodyContainer.cloneNode(true);
-            // Evitar duplicidad cuando un nodo [data-var] se dividió por Enter en el editor
+            // Reemplazar cada nodo vinculado [data-var] exactamente por su token sin alterar la estructura ni agregar datos extra
             clone.querySelectorAll('[data-var]').forEach(el => {
                 const tok = el.getAttribute('data-var');
                 if (!tok) return;
-                const innerText = (el.textContent || '').replace(/\u00a0/g, ' ').trim();
-                const prev = el.previousSibling;
-                // Si el hermano inmediato anterior ya es el mismo token (producto de dividir un span con Enter), eliminar el duplicado
-                if (prev && prev.nodeType === Node.TEXT_NODE && prev.textContent.endsWith(tok) && !innerText) {
-                    el.remove();
-                    return;
-                }
                 el.replaceWith(document.createTextNode(tok));
             });
-            // Limpiar posibles tokens repetidos contiguos por división de nodos
-            let htmlOut = clone.innerHTML;
-            htmlOut = htmlOut.replace(/(\{[A-Z0-9_]+\})(?:\s*<br\s*\/?>\s*|\s*<\/p>\s*<p[^>]*>\s*)\1/g, '$1<br>');
-            return htmlOut;
+            // Limpiar únicamente caracteres de ancho cero auxiliares sin modificar el texto ni etiquetas
+            return clone.innerHTML.replace(/\u200B/g, '');
         }
 
         function syncLiveInlineEditsToTemplate() {
@@ -2685,11 +2676,9 @@
 
         function saveDirectPreviewSkeletonChanges() {
             syncLiveInlineEditsToTemplate();
-            const bodyContainer = document.getElementById('docDynamicBody');
-            if (bodyContainer) bodyContainer.dataset.renderedType = '';
             persistBaseState(false);
-            updateDocument();
-            showToast('Esqueleto y diseño de la constancia guardados sin duplicados.');
+            refreshExportAndPrintLockState();
+            showToast('Esqueleto guardado exactamente tal cual está.');
         }
 
         function handlePreviewShortcutKeys(event) {
@@ -2716,10 +2705,7 @@
 
                 const br = document.createElement('br');
                 range.insertNode(br);
-                // Asegurar salto visual inmediato si es el final del bloque
-                const zws = document.createTextNode('\u200B');
-                br.parentNode.insertBefore(zws, br.nextSibling);
-                range.setStartAfter(zws);
+                range.setStartAfter(br);
                 range.collapse(true);
                 sel.removeAllRanges();
                 sel.addRange(range);
