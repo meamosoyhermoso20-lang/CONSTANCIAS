@@ -226,10 +226,10 @@
         }
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">{
-  "version": 98,
-  "lastRemoteSha": "a3980b2d191089466bb21492a569a58f169eaa47",
+  "version": 99,
+  "lastRemoteSha": "8384c50e5e2001ed847dd70061c16d68f873e5ae",
   "lastManifestSha": "4e8efeb6a6f77bf701824f4a897426c75a151a41",
-  "savedTimestamp": 1796660778708,
+  "savedTimestamp": 1796660946290,
   "currentDocType": "estudios",
   "deletedIds": [],
   "githubConfig": {
@@ -1218,17 +1218,17 @@
               "field_lugar": "select_only",
               "field_fecha": "select_only",
               "field_saludo": "select_only",
-              "field_headerVis": "none",
+              "field_headerVis": "select_only",
               "field_nombre": "both",
               "field_genero": "both",
               "field_matricula": "both",
               "field_curp": "select_only",
-              "field_licenciatura": "select_only",
+              "field_licenciatura": "both",
               "field_rvoe": "select_only",
               "field_fechaRvoe": "select_only",
-              "field_grado": "select_only",
-              "field_plan": "select_only",
-              "field_periodo": "select_only",
+              "field_grado": "both",
+              "field_plan": "both",
+              "field_periodo": "both",
               "field_vacaciones": "select_only",
               "field_nota": "select_only",
               "field_resguardo": "select_only",
@@ -1533,14 +1533,14 @@
             <div class="text-center space-y-1.5">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono font-extrabold uppercase tracking-wider">
                     <span>Control Escolar UAMP</span>
-                    <span id="overlayLoginVersionBadge" class="text-emerald-300">v97.0</span>
+                    <span id="overlayLoginVersionBadge" class="text-emerald-300">v98.0</span>
                 </div>
                 <h1 class="text-2xl font-black tracking-tight text-white">SISTEMA BUBU 1.1</h1>
                 <p id="overlayLoginSyncStatusText" class="text-[11px] text-blue-200/90 font-semibold">Sincronizado con la versión global desplegada en vivo</p>
                 <div class="flex items-center justify-center gap-2 pt-0.5">
                     <span id="overlayLoginGlobalSyncPill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/75 border border-blue-400/30 text-[10px] font-mono text-cyan-200">
                         <span id="overlayLoginGlobalSyncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        <span id="overlayLoginGlobalSyncLabel">En vivo v97.0 · #a3980b2</span>
+                        <span id="overlayLoginGlobalSyncLabel">En vivo v98.0 · #8384c50</span>
                     </span>
                     <button type="button" onclick="syncGlobalStateForLoginScreen(false)" class="px-2 py-0.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 text-blue-100 text-[10px] font-bold transition cursor-pointer" title="Forzar sincronización con la versión desplegada en GitHub">
                         ↻ Sincronizar
@@ -1594,8 +1594,8 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 class="text-base font-black tracking-tight">SISTEMA BUBU 1.1</h1>
-                            <span id="loginVersionBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono font-extrabold">v97.0</span>
-                            <span id="loginVersionSyncTag" class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-blue-900/90 border border-blue-700 text-blue-200 text-[10px] font-mono">Global en vivo · #a3980b2</span>
+                            <span id="loginVersionBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono font-extrabold">v98.0</span>
+                            <span id="loginVersionSyncTag" class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-blue-900/90 border border-blue-700 text-blue-200 text-[10px] font-mono">Global en vivo · #8384c50</span>
                         </div>
                         <p class="text-[11px] text-blue-200">Control Escolar · Universidad Americana de Puebla</p>
                     </div>
@@ -1990,7 +1990,7 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Panel Administrativo</span>
-                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v97.0</span>
+                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v98.0</span>
                         </div>
                         <h2 class="text-lg font-extrabold mt-1">Control Maestro del Administrador por Pestañas</h2>
                         <p class="text-xs text-slate-300">Gestiona plantillas, licenciaturas, periodos escolares, usuarios y respaldos del sistema.</p>
@@ -2307,7 +2307,7 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                                 <option value="none">Todas: Bloqueadas</option>
                             </select>
                         </div>
-                        <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Constancia de Estudios (6/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Estudios y Periodo Vacacional (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Constancia con Calificaciones (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Constancia de Bachillerato (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Periodos Anteriores (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Conclusión de Estudios (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Kárdex / Historial Académico (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Pagos y Colegiaturas (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Resguardo de Documentos (21/22)</span></div>
+                        <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Constancia de Estudios (10/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Estudios y Periodo Vacacional (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Constancia con Calificaciones (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Constancia de Bachillerato (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Periodos Anteriores (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Conclusión de Estudios (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Kárdex / Historial Académico (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Pagos y Colegiaturas (21/22)</span><span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Resguardo de Documentos (21/22)</span></div>
                     </div>
                 </div>
                 </div>
@@ -7545,11 +7545,11 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
                         <div class="text-[10px] font-extrabold uppercase text-slate-400">Versión Global</div>
-                        <div id="ghInfoVersion" class="text-sm font-black text-blue-950 mt-0.5">v97.0</div>
+                        <div id="ghInfoVersion" class="text-sm font-black text-blue-950 mt-0.5">v98.0</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
                         <div class="text-[10px] font-extrabold uppercase text-slate-400">Commit SHA Activo</div>
-                        <div id="ghInfoSha" class="text-sm font-mono font-black text-slate-800 mt-0.5">a3980b2</div>
+                        <div id="ghInfoSha" class="text-sm font-mono font-black text-slate-800 mt-0.5">8384c50</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
                         <div class="text-[10px] font-extrabold uppercase text-slate-400">Última Publicación</div>
@@ -7559,7 +7559,7 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
 
                 <div id="ghSyncConsoleLog" class="bg-slate-950 text-emerald-300 font-mono text-[11px] p-3 rounded-2xl max-h-36 overflow-y-auto space-y-1">
                     <div>[Sistema] Listo para sincronización con GitHub.</div>
-                <div>[10:20:08] Configuración y Token PAT guardados permanentemente.</div><div>[10:20:12] Configuración y Token PAT guardados permanentemente.</div><div>[10:20:12] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[10:20:15] Configuración y Token PAT guardados permanentemente.</div><div>[10:23:53] Configuración y Token PAT guardados permanentemente.</div><div>[10:23:55] Configuración y Token PAT guardados permanentemente.</div><div>[10:23:59] Configuración y Token PAT guardados permanentemente.</div><div>[10:24:08] Configuración y Token PAT guardados permanentemente.</div><div>[10:24:16] Configuración y Token PAT guardados permanentemente.</div><div>[10:24:21] Configuración y Token PAT guardados permanentemente.</div><div>[10:24:22] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[10:24:25] Configuración y Token PAT guardados permanentemente.</div><div>[10:24:28] Publicado en vivo v97 (a3980b2).</div><div>[10:26:13] Configuración y Token PAT guardados permanentemente.</div><div>[10:26:15] Configuración y Token PAT guardados permanentemente.</div><div>[10:26:15] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[10:26:18] Configuración y Token PAT guardados permanentemente.</div></div>
+                <div>[10:20:08] Configuración y Token PAT guardados permanentemente.</div><div>[10:20:12] Configuración y Token PAT guardados permanentemente.</div><div>[10:20:12] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[10:20:15] Configuración y Token PAT guardados permanentemente.</div><div>[10:23:53] Configuración y Token PAT guardados permanentemente.</div><div>[10:23:55] Configuración y Token PAT guardados permanentemente.</div><div>[10:23:59] Configuración y Token PAT guardados permanentemente.</div><div>[10:24:08] Configuración y Token PAT guardados permanentemente.</div><div>[10:24:16] Configuración y Token PAT guardados permanentemente.</div><div>[10:24:21] Configuración y Token PAT guardados permanentemente.</div><div>[10:24:22] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[10:24:25] Configuración y Token PAT guardados permanentemente.</div><div>[10:24:28] Publicado en vivo v97 (a3980b2).</div><div>[10:26:13] Configuración y Token PAT guardados permanentemente.</div><div>[10:26:15] Configuración y Token PAT guardados permanentemente.</div><div>[10:26:15] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[10:26:18] Configuración y Token PAT guardados permanentemente.</div><div>[10:26:22] Publicado en vivo v98 (8384c50).</div><div>[10:29:03] Configuración y Token PAT guardados permanentemente.</div><div>[10:29:04] Configuración y Token PAT guardados permanentemente.</div><div>[10:29:05] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[10:29:06] Configuración y Token PAT guardados permanentemente.</div></div>
             </div>
         </main>
     </div>
