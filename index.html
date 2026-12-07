@@ -167,6 +167,25 @@
                 box-shadow: none !important;
                 transform: none !important;
             }
+            #constanciaPaper [data-var],
+            #constanciaPaper [data-var].bubu-var-active {
+                border: none !important;
+                border-bottom: none !important;
+                outline: none !important;
+                background-color: transparent !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+        }
+        /* Clase auxiliar para captura limpia en PDF sin líneas ni resaltados de variables */
+        .constancia-sheet.bubu-clean-export [data-var],
+        .constancia-sheet.bubu-clean-export [data-var].bubu-var-active {
+            border: none !important;
+            border-bottom: none !important;
+            outline: none !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+            padding: 0 !important;
         }
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">{
@@ -3280,13 +3299,17 @@
         async function saveAndDownloadConstanciaPDF() {
             const paper = document.getElementById('constanciaPaper');
             if (!paper) return;
+            // 1. Guardar primero la constancia en el historial antes de generar el archivo
             saveCurrentConstanciaToHistory();
+            highlightLinkedVariablesInPreview([]);
+
             const folioClean = (document.getElementById('inpFolio')?.value || 'CONSTANCIA').replace(/[^a-zA-Z0-9_-]/g, '_');
             const studentClean = (document.getElementById('inpNombre')?.value || 'ALUMNO').trim().replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_-]/g, '');
 
             if (window.html2canvas && window.jspdf && window.jspdf.jsPDF) {
+                paper.classList.add('bubu-clean-export');
                 try {
-                    showToast('Generando PDF oficial tamaño carta...');
+                    showToast('Guardado en historial. Generando PDF limpio tamaño carta...');
                     const canvas = await html2canvas(paper, {
                         scale: 2,
                         useCORS: true,
@@ -3302,18 +3325,27 @@
                     pdf.addImage(imgData, 'PNG', 0, 0, 215.9, 279.4);
                     pdf.save(`${folioClean}_${studentClean || 'CONSTANCIA'}.pdf`);
                     incrementFolioByOne();
-                    showToast('PDF descargado y folio incrementado.');
+                    showToast('Constancia guardada, PDF descargado y folio incrementado.');
                     return;
                 } catch (err) {
                     console.warn('Error generando PDF con jsPDF, abriendo vista de impresión:', err);
+                } finally {
+                    paper.classList.remove('bubu-clean-export');
                 }
             }
-            window.print();
+            printConstanciaDocument();
         }
 
         function printConstanciaDocument() {
+            const paper = document.getElementById('constanciaPaper');
+            // 1. Guardar primero la constancia en el historial antes de imprimir
             saveCurrentConstanciaToHistory();
-            window.print();
+            highlightLinkedVariablesInPreview([]);
+            if (paper) paper.classList.add('bubu-clean-export');
+            setTimeout(() => {
+                window.print();
+                if (paper) paper.classList.remove('bubu-clean-export');
+            }, 80);
         }
 
         function openDatabaseVaultModal() {
