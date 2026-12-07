@@ -226,10 +226,10 @@
         }
     </style>
     <script id="bubuEmbeddedSystemState" type="application/json">{
-  "version": 99,
-  "lastRemoteSha": "f4ef55b3cabb19bcbc876eb31ff1c2fa514ceded",
+  "version": 100,
+  "lastRemoteSha": "83a9287b62fab20384b5957c4633f79322402a63",
   "lastManifestSha": "4e8efeb6a6f77bf701824f4a897426c75a151a41",
-  "savedTimestamp": 1796667930774,
+  "savedTimestamp": 1796668116708,
   "currentDocType": "estudios",
   "deletedIds": [],
   "githubConfig": {
@@ -268,6 +268,13 @@
       "rvoe": "20180945",
       "rvoeDate": "24 de agosto de 2018",
       "plan": "Semestral"
+    },
+    {
+      "id": "maj_1796668103906",
+      "name": "LICENCIATURA EN ENFERMERÍA",
+      "rvoe": "20231085",
+      "rvoeDate": "12 de abril de 2023",
+      "plan": "SEMESTRAL"
     }
   ],
   "periods": [
@@ -1572,14 +1579,14 @@
             <div class="text-center space-y-1.5">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono font-extrabold uppercase tracking-wider">
                     <span>Control Escolar UAMP</span>
-                    <span id="overlayLoginVersionBadge" class="text-emerald-300">v98.0</span>
+                    <span id="overlayLoginVersionBadge" class="text-emerald-300">v99.0</span>
                 </div>
                 <h1 class="text-2xl font-black tracking-tight text-white">SISTEMA BUBU 1.1</h1>
                 <p id="overlayLoginSyncStatusText" class="text-[11px] text-blue-200/90 font-semibold">Sincronizado con la versión global desplegada en vivo</p>
                 <div class="flex items-center justify-center gap-2 pt-0.5">
                     <span id="overlayLoginGlobalSyncPill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/75 border border-blue-400/30 text-[10px] font-mono text-cyan-200">
                         <span id="overlayLoginGlobalSyncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        <span id="overlayLoginGlobalSyncLabel">En vivo v98.0 · #f4ef55b</span>
+                        <span id="overlayLoginGlobalSyncLabel">En vivo v99.0 · #83a9287</span>
                     </span>
                     <button type="button" onclick="syncGlobalStateForLoginScreen(false)" class="px-2 py-0.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 text-blue-100 text-[10px] font-bold transition cursor-pointer" title="Forzar sincronización con la versión desplegada en GitHub">
                         ↻ Sincronizar
@@ -1633,8 +1640,8 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 class="text-base font-black tracking-tight">SISTEMA BUBU 1.1</h1>
-                            <span id="loginVersionBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono font-extrabold">v98.0</span>
-                            <span id="loginVersionSyncTag" class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-blue-900/90 border border-blue-700 text-blue-200 text-[10px] font-mono">Global en vivo · #f4ef55b</span>
+                            <span id="loginVersionBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono font-extrabold">v99.0</span>
+                            <span id="loginVersionSyncTag" class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-blue-900/90 border border-blue-700 text-blue-200 text-[10px] font-mono">Global en vivo · #83a9287</span>
                         </div>
                         <p class="text-[11px] text-blue-200">Control Escolar · Universidad Americana de Puebla</p>
                     </div>
@@ -1819,7 +1826,7 @@
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Licenciatura</label>
-                            <select id="selLicenciaturaCatalogo" onchange="syncMajorFieldsFromSelect()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-blue-950"><option value="0">LICENCIATURA EN FISIOTERAPIA</option><option value="1">LICENCIATURA EN NEGOCIOS INTERNACIONALES</option><option value="2">LICENCIATURA EN INTELIGENCIA ARTIFICIAL Y CIENCIA DE DATOS</option><option value="3">LICENCIATURA EN DERECHO</option></select>
+                            <select id="selLicenciaturaCatalogo" onchange="syncMajorFieldsFromSelect()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-blue-950"><option value="0">LICENCIATURA EN FISIOTERAPIA</option><option value="1">LICENCIATURA EN NEGOCIOS INTERNACIONALES</option><option value="2">LICENCIATURA EN INTELIGENCIA ARTIFICIAL Y CIENCIA DE DATOS</option><option value="3">LICENCIATURA EN DERECHO</option><option value="4">LICENCIATURA EN ENFERMERÍA</option></select>
                         </div>
                         <div class="hidden sm:col-span-2" data-bubu-internal-hidden="true" style="display: none;">
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre de Licenciatura en Constancia</label>
@@ -2014,7 +2021,7 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                     <div id="constanciaPaperScaleWrapper" style="transform-origin: center center; transform: scale(0.492);">
                         <div id="constanciaPaper" class="constancia-sheet" contenteditable="true" oninput="syncLiveInlineEditsToTemplate(); capturePreviewCursorRange();" onkeydown="handlePreviewShortcutKeys(event)" onmouseup="capturePreviewCursorRange(); handlePreviewTextSelection();" onkeyup="capturePreviewCursorRange(); handlePreviewTextSelection();" onfocus="capturePreviewCursorRange()" onclick="capturePreviewCursorRange()" style="line-height: 1.5;">
                             <div id="constanciaPaperInner">
-                                <div id="docDynamicBody" data-rendered-type="estudios"><div style="text-align: right; margin-bottom: 18px; line-height: 1.35;"><div class="bubu-spacer-line"><br></div><div class="bubu-spacer-line"><br></div><div data-hdr="folio"><span data-var="{FOLIO}">DIR.C.E. 551/2026</span></div><div data-hdr="asunto"><b>Asunto:</b> <span data-var="{ASUNTO}">Constancia de Estudios</span></div><div data-hdr="fecha"><span data-var="{LUGAR}">Teziutlán, Puebla</span>, <span data-var="{FECHA}">07 de Diciembre de 2026</span><br><br><br></div></div><div style="margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div data-hdr="saludo1"><span data-var="{SALUDO_L1}">A QUIEN CORRESPONDA</span></div><div data-hdr="saludo2"><span data-var="{SALUDO_L2}">P R E S E N T E</span><br><br><br></div></div><p style="text-align: justify; text-justify: inter-word;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que <span data-var="{ARTICULO_ALUMNO}" class="">la alumna</span> <b><span data-var="{NOMBRE}" class="">&nbsp;</span></b>, con matrícula <b><span data-var="{MATRICULA}" class="">&nbsp;</span></b>, <span data-var="{INSCRITO_GENERO}" class="">inscrita</span> en esta Institución, en la <b><span data-var="{LICENCIATURA}">LICENCIATURA EN FISIOTERAPIA</span></b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios (RVOE) número: <b><span data-var="{RVOE}">SEP/SES/21/174/01/1272/2015/ACT.1/2017</span></b> de fecha <b><span data-var="{FECHA_RVOE_TEXTO}">01 de Junio de 2017</span></b>, cursa el <b><span data-var="{GRADO}">1° semestre</span></b> a partir <b><span data-var="{FECHAS_PERIODO}">del 10 de Agosto de 2026 al 20 de Enero de 2027</span></b>, correspondiente al ciclo escolar 2026/2027.</p><p style="text-align: justify; margin-top: 24px; text-justify: inter-word;">Sin más por el momento y <span data-var="{NOTA}">para los fines que a la interesada convengan</span>, se extiende la presente.<br><br></p><div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; margin-bottom: 70px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;"><div id="docPreviewFirmanteNombre"><b><span data-var="{FIRMANTE_NOMBRE}">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</span></b></div><div id="docPreviewFirmanteCargo"><b><span data-var="{FIRMANTE_CARGO}">CONTROL ESCOLAR</span></b></div></div></div></div>
+                                <div id="docDynamicBody" data-rendered-type="estudios"><div style="text-align: right; margin-bottom: 18px; line-height: 1.35;"><div class="bubu-spacer-line"><br></div><div class="bubu-spacer-line"><br></div><div data-hdr="folio"><span data-var="{FOLIO}">DIR.C.E. 539/2026</span></div><div data-hdr="asunto"><b>Asunto:</b> <span data-var="{ASUNTO}">Constancia de Estudios</span></div><div data-hdr="fecha"><span data-var="{LUGAR}">Teziutlán, Puebla</span>, <span data-var="{FECHA}">07 de Diciembre de 2026</span><br><br><br></div></div><div style="margin-bottom: 16px; letter-spacing: 0.3px; line-height: 1.35; text-align: left; font-weight: 700;"><div data-hdr="saludo1"><span data-var="{SALUDO_L1}">A QUIEN CORRESPONDA</span></div><div data-hdr="saludo2"><span data-var="{SALUDO_L2}">P R E S E N T E</span><br><br><br></div></div><p style="text-align: justify; text-justify: inter-word;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La dirección de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo: 21MSU1276W, hace constar que <span data-var="{ARTICULO_ALUMNO}">la alumna</span> <b><span data-var="{NOMBRE}">PEREZ JOCELYNE GUADALUPE</span></b>, con matrícula <b><span data-var="{MATRICULA}">26110567</span></b>, <span data-var="{INSCRITO_GENERO}">inscrita</span> en esta Institución, en la <b><span data-var="{LICENCIATURA}">LICENCIATURA EN FISIOTERAPIA</span></b>, con Acuerdo de Reconocimiento de Validez Oficial de Estudios (RVOE) número: <b><span data-var="{RVOE}">SEP/SES/21/174/01/1272/2015/ACT.1/2017</span></b> de fecha <b><span data-var="{FECHA_RVOE_TEXTO}">01 de Junio de 2017</span></b>, cursa el <b><span data-var="{GRADO}">1° semestre</span></b> a partir <b><span data-var="{FECHAS_PERIODO}">del 10 de Agosto de 2026 al 20 de Enero de 2027</span></b>, correspondiente al ciclo escolar 2026/2027.</p><p style="text-align: justify; margin-top: 24px; text-justify: inter-word;">Sin más por el momento y <span data-var="{NOTA}">para los fines que a la interesada convengan</span>, se extiende la presente.<br><br></p><div style="margin-top: 28px; text-align: center;"><div id="docPreviewAtentamente" style="text-align: center; margin-bottom: 70px;"><b>A T E N T A M E N T E</b></div><div id="docPreviewSignerLineBox" style="min-width: 340px; max-width: 92%; width: fit-content; margin: 0 auto; border-top: 1px solid #000000; padding: 6px 18px 0; text-align: center;"><div id="docPreviewFirmanteNombre"><b><span data-var="{FIRMANTE_NOMBRE}">LIC. GISELLE SELENE LÓPEZ SÁNCHEZ</span></b></div><div id="docPreviewFirmanteCargo"><b><span data-var="{FIRMANTE_CARGO}">CONTROL ESCOLAR</span></b></div></div></div></div>
                             </div>
                         </div>
                     </div>
@@ -2029,7 +2036,7 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Panel Administrativo</span>
-                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v98.0</span>
+                            <span id="adminCacheStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[10px] font-mono">Versión Publicada v99.0</span>
                         </div>
                         <h2 class="text-lg font-extrabold mt-1">Control Maestro del Administrador por Pestañas</h2>
                         <p class="text-xs text-slate-300">Gestiona plantillas, licenciaturas, periodos escolares, usuarios y respaldos del sistema.</p>
@@ -2174,6 +2181,17 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                     <div class="flex gap-1.5">
                         <button type="button" onclick="editMajorItemCrud(3)" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold">Editar</button>
                         <button type="button" onclick="appState.majors.splice(3,1); populateMajorsSelect(); renderAdminMajorsList(); persistBaseState(true);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>
+                    </div>
+                </div>
+            
+                <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-slate-50">
+                    <div>
+                        <div class="font-extrabold text-slate-900">LICENCIATURA EN ENFERMERÍA</div>
+                        <div class="text-slate-500">RVOE: <b>20231085</b> · Fecha: 12 de abril de 2023 · Plan: SEMESTRAL</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="editMajorItemCrud(4)" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold">Editar</button>
+                        <button type="button" onclick="appState.majors.splice(4,1); populateMajorsSelect(); renderAdminMajorsList(); persistBaseState(true);" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Eliminar</button>
                     </div>
                 </div>
             </div>
@@ -7584,11 +7602,11 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
                         <div class="text-[10px] font-extrabold uppercase text-slate-400">Versión Global</div>
-                        <div id="ghInfoVersion" class="text-sm font-black text-blue-950 mt-0.5">v98.0</div>
+                        <div id="ghInfoVersion" class="text-sm font-black text-blue-950 mt-0.5">v99.0</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
                         <div class="text-[10px] font-extrabold uppercase text-slate-400">Commit SHA Activo</div>
-                        <div id="ghInfoSha" class="text-sm font-mono font-black text-slate-800 mt-0.5">f4ef55b</div>
+                        <div id="ghInfoSha" class="text-sm font-mono font-black text-slate-800 mt-0.5">83a9287</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
                         <div class="text-[10px] font-extrabold uppercase text-slate-400">Última Publicación</div>
@@ -7598,7 +7616,7 @@ FIS102   Física General   8.8" class="w-full px-2.5 py-1.5 rounded-lg border bo
 
                 <div id="ghSyncConsoleLog" class="bg-slate-950 text-emerald-300 font-mono text-[11px] p-3 rounded-2xl max-h-36 overflow-y-auto space-y-1">
                     <div>[Sistema] Listo para sincronización con GitHub.</div>
-                <div>[12:23:52] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:53] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:54] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:23:55] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:58] Publicado en vivo v98 (f4ef55b).</div><div>[12:25:25] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:27] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:28] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:25:30] Configuración y Token PAT guardados permanentemente.</div></div>
+                <div>[12:23:52] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:53] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:54] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:23:55] Configuración y Token PAT guardados permanentemente.</div><div>[12:23:58] Publicado en vivo v98 (f4ef55b).</div><div>[12:25:25] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:27] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:28] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:25:30] Configuración y Token PAT guardados permanentemente.</div><div>[12:25:33] Publicado en vivo v99 (83a9287).</div><div>[12:28:31] Configuración y Token PAT guardados permanentemente.</div><div>[12:28:31] Configuración y Token PAT guardados permanentemente.</div><div>[12:28:32] Conexión exitosa con meamosoyhermoso20-lang/CONSTANCIAS.</div><div>[12:28:36] Configuración y Token PAT guardados permanentemente.</div></div>
             </div>
         </main>
     </div>
