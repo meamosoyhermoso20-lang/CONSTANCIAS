@@ -1719,6 +1719,21 @@
             appState.majors = Array.isArray(appState.majors) ? appState.majors : [];
             appState.periods = Array.isArray(appState.periods) ? appState.periods : [];
             appState.profiles = Array.isArray(appState.profiles) ? appState.profiles : [];
+            const adminIdx = appState.profiles.findIndex(p => p && (p.id === 'admin' || p.isAdmin));
+            if (adminIdx >= 0) {
+                appState.profiles[adminIdx].code = '12';
+                appState.profiles[adminIdx].isAdmin = true;
+                appState.profiles[adminIdx].roleLabel = 'Administrador';
+            } else {
+                appState.profiles.unshift({
+                    id: 'admin',
+                    name: 'KIKE',
+                    roleLabel: 'Administrador',
+                    code: '12',
+                    isAdmin: true,
+                    permissions: {}
+                });
+            }
             appState.grades = Array.isArray(appState.grades) ? appState.grades : [];
             appState.montos = Array.isArray(appState.montos) ? appState.montos : [];
             appState.studentsVault = Array.isArray(appState.studentsVault) ? appState.studentsVault : [];
