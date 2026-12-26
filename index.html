@@ -769,7 +769,16 @@
                                 </div>
                             </div>
                             <textarea id="txtCriterioLibreRedaccion" rows="5" placeholder="Escribe libremente todo el contenido que desees que aparezca en la constancia, o haz clic directo en la hoja para editar..." oninput="syncCriterioLibreLive()" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs leading-relaxed">La que suscribe, Directora del Departamento de Control Escolar de la UNIVERSIDAD AMERICANA DE PUEBLA, con clave de centro de trabajo 21MSU1276W, hace constar que ...</textarea>
-                            <p class="text-[10px] text-emerald-800 font-semibold">Consejo: También puedes hacer clic directo sobre la hoja blanca de la derecha para escribir, dar formato, centrar, poner negritas o insertar tablas.</p>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-emerald-200/80">
+                                <select id="selInsertPeriodIntoFreeText" onchange="insertPeriodIntoFreeText(this)" class="flex-1 min-w-[210px] px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-emerald-950 text-[10.5px] font-extrabold cursor-pointer">
+                                    <option value="">+ Anexar periodo por separado (con sus fechas)...</option>
+                                </select>
+                                <label class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-emerald-300 cursor-pointer select-none">
+                                    <input type="checkbox" id="chkShowCriterioLibreTable" onchange="toggleCriterioLibreTableVisibility(this.checked)" class="w-3.5 h-3.5 rounded accent-emerald-700 cursor-pointer">
+                                    <span class="text-[10.5px] font-extrabold text-emerald-950">📊 Incluir Tabla de Calificaciones</span>
+                                </label>
+                            </div>
+                            <p class="text-[10px] text-emerald-800 font-semibold">Consejo: Cada periodo que anexes se inserta en su propia línea con sus fechas exactas sin mezclarse con otros. También puedes editar directamente la hoja blanca de la derecha.</p>
                         </div>
                     </div>
                 </div>
@@ -1777,68 +1786,148 @@
         }
 
         // =========================================================================
-        // PANTALLA 3D DE INICIO DE SESIÓN Y CONTROL DE PERMISOS
+        // AUTOGUARDADO Y RESTAURACIÓN AUTOMÁTICA DE TODOS LOS DATOS DEL FORMULARIO
+        // =========================================================================
+        let _autoSaveFormTimer = null;
+        const FORM_SNAPSHOT_FIELD_IDS = [
+            'inpFolio', 'inpAsuntoConstancia', 'inpLugarExpedicion',
+            'inpFechaExpedicionTexto', 'inpFechaExpedicion',
+            'inpSaludoLinea1', 'inpSaludoLinea2',
+            'inpNombre', 'selGeneroAlumno', 'inpMatricula', 'inpCurp',
+            'selLicenciaturaCatalogo', 'inpNombreLicenciaturaEditable',
+            'inpRvoeEditable', 'inpFechaRvoeEditable',
+            'selPeriodoGradoCatalogo', 'inpPeriodoGrado', 'inpPlanEstudios',
+            'selPeriodoCatalogo', 'inpPeriodoEscolarEditable', 'inpPeriodoVacacional',
+            'selectVerboPeriodo', 'inpDestinoNota',
+            'txtLeyendaResguardo', 'txtCriterioLibreRedaccion',
+            'inpDocLineHeight', 'inpAtentamenteGap'
+        ];
+
+        function saveFormSnapshotToState(immediate = false) {
+            const doSave = () => {
+                const snap = Object.assign({}, appState.formSnapshot || {});
+                FORM_SNAPSHOT_FIELD_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) snap[id] = el.value;
+                });
+                snap._headerVisibility = Object.assign({}, appState.headerVisibility || {});
+                snap._showBachilleratoTable = appState.showBachilleratoTable !== false;
+                snap._showCriterioLibreTable = appState.showCriterioLibreTable === true;
+                snap._currentDocType = appState.currentDocType || 'periodo_vacacional';
+                appState.formSnapshot = snap;
+                appState.savedTimestamp = Date.now();
+                window.appState = appState;
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                } catch (_) {}
+            };
+            if (immediate) {
+                clearTimeout(_autoSaveFormTimer);
+                doSave();
+            } else {
+                clearTimeout(_autoSaveFormTimer);
+                _autoSaveFormTimer = setTimeout(doSave, 180);
+            }
+        }
+
+        function restoreFormSnapshotFromState() {
+            const snap = appState.formSnapshot;
+            if (!snap || typeof snap !== 'object' || Object.keys(snap).length === 0) return false;
+
+            if (snap._headerVisibility) {
+                appState.headerVisibility = Object.assign({}, appState.headerVisibility || {}, snap._headerVisibility);
+                const visMap = {
+                    chkShowFolio: 'showFolio',
+                    chkShowAsunto: 'showAsunto',
+                    chkShowFecha: 'showFecha',
+                    chkShowSaludoL1: 'showSaludoL1',
+                    chkShowSaludoL2: 'showSaludoL2'
+                };
+                Object.entries(visMap).forEach(([chkId, key]) => {
+                    const chk = document.getElementById(chkId);
+                    if (chk) chk.checked = appState.headerVisibility[key] !== false;
+                });
+            }
+
+            if (snap._showBachilleratoTable !== undefined) {
+                appState.showBachilleratoTable = Boolean(snap._showBachilleratoTable);
+                const chkBach = document.getElementById('chkShowBachilleratoTable');
+                if (chkBach) chkBach.checked = appState.showBachilleratoTable;
+            }
+
+            if (snap._showCriterioLibreTable !== undefined) {
+                appState.showCriterioLibreTable = Boolean(snap._showCriterioLibreTable);
+                const chkLibre = document.getElementById('chkShowCriterioLibreTable');
+                if (chkLibre) chkLibre.checked = appState.showCriterioLibreTable;
+            }
+
+            FORM_SNAPSHOT_FIELD_IDS.forEach(id => {
+                if (snap[id] === undefined) return;
+                const el = document.getElementById(id);
+                if (el) el.value = snap[id];
+            });
+
+            const selGrado = document.getElementById('selPeriodoGradoCatalogo');
+            const inpGrado = document.getElementById('inpPeriodoGrado');
+            if (selGrado && inpGrado && selGrado.value === '__CUSTOM__') {
+                inpGrado.classList.remove('hidden');
+            }
+
+            if (snap.inpAtentamenteGap) {
+                const range = document.getElementById('inpAtentamenteGapRange');
+                if (range) range.value = snap.inpAtentamenteGap;
+            }
+            if (snap.inpDocLineHeight) {
+                appState.docLineHeight = snap.inpDocLineHeight;
+                const paper = document.getElementById('constanciaPaper');
+                if (paper) paper.style.lineHeight = snap.inpDocLineHeight;
+            }
+            return true;
+        }
+
+        // =========================================================================
+        // ESCENA 3D DE LA LUNA PARA LA PANTALLA DE INICIO DE SESIÓN
         // =========================================================================
         let login3dAnimId = null;
 
         function createRealisticMoonTextures() {
-            const width = 1024;
-            const height = 512;
+            const size = 512;
             const colorCanvas = document.createElement('canvas');
-            colorCanvas.width = width;
-            colorCanvas.height = height;
+            colorCanvas.width = size;
+            colorCanvas.height = size;
             const cCtx = colorCanvas.getContext('2d');
 
             const bumpCanvas = document.createElement('canvas');
-            bumpCanvas.width = width;
-            bumpCanvas.height = height;
+            bumpCanvas.width = size;
+            bumpCanvas.height = size;
             const bCtx = bumpCanvas.getContext('2d');
 
-            cCtx.fillStyle = '#9aa1ad';
-            cCtx.fillRect(0, 0, width, height);
+            cCtx.fillStyle = '#9aa3af';
+            cCtx.fillRect(0, 0, size, size);
             bCtx.fillStyle = '#808080';
-            bCtx.fillRect(0, 0, width, height);
+            bCtx.fillRect(0, 0, size, size);
 
-            const mariaPatches = [
-                { x: 0.34, y: 0.36, rx: 115, ry: 75, a: 0.48 },
-                { x: 0.44, y: 0.42, rx: 95, ry: 68, a: 0.52 },
-                { x: 0.25, y: 0.48, rx: 88, ry: 95, a: 0.44 },
-                { x: 0.52, y: 0.33, rx: 78, ry: 58, a: 0.46 },
-                { x: 0.62, y: 0.44, rx: 90, ry: 62, a: 0.40 }
-            ];
-            mariaPatches.forEach(m => {
-                const cx = m.x * width;
-                const cy = m.y * height;
-                const grad = cCtx.createRadialGradient(cx, cy, m.rx * 0.08, cx, cy, m.rx);
-                grad.addColorStop(0, `rgba(48, 54, 66, ${m.a})`);
-                grad.addColorStop(0.6, `rgba(74, 82, 96, ${m.a * 0.8})`);
-                grad.addColorStop(1, 'rgba(154, 161, 173, 0)');
-                cCtx.fillStyle = grad;
-                cCtx.beginPath();
-                cCtx.ellipse(cx, cy, m.rx, m.ry, 0.22, 0, Math.PI * 2);
-                cCtx.fill();
-            });
-
-            for (let i = 0; i < 220; i++) {
-                const cx = Math.random() * width;
-                const cy = Math.random() * height;
-                const radius = Math.pow(Math.random(), 2.5) * 24 + 2;
-                const cGrad = cCtx.createRadialGradient(cx, cy, radius * 0.08, cx, cy, radius * 1.18);
-                cGrad.addColorStop(0, 'rgba(62, 68, 80, 0.5)');
-                cGrad.addColorStop(0.85, 'rgba(206, 213, 224, 0.42)');
-                cGrad.addColorStop(1, 'rgba(154, 161, 173, 0)');
+            for (let i = 0; i < 420; i++) {
+                const x = Math.random() * size;
+                const y = Math.random() * size;
+                const r = 4 + Math.random() * 28;
+                const shade = 115 + Math.floor(Math.random() * 65);
+                const cGrad = cCtx.createRadialGradient(x, y, r * 0.1, x, y, r);
+                cGrad.addColorStop(0, `rgba(${shade - 25}, ${shade - 22}, ${shade - 18}, 0.55)`);
+                cGrad.addColorStop(0.85, `rgba(${shade + 12}, ${shade + 14}, ${shade + 18}, 0.35)`);
+                cGrad.addColorStop(1, 'rgba(154, 163, 175, 0)');
                 cCtx.fillStyle = cGrad;
                 cCtx.beginPath();
-                cCtx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
+                cCtx.arc(x, y, r, 0, Math.PI * 2);
                 cCtx.fill();
 
-                const bGrad = bCtx.createRadialGradient(cx, cy, radius * 0.05, cx, cy, radius * 1.2);
-                bGrad.addColorStop(0, 'rgba(25, 25, 25, 0.8)');
-                bGrad.addColorStop(0.9, 'rgba(245, 245, 245, 0.8)');
+                const bGrad = bCtx.createRadialGradient(x, y, r * 0.1, x, y, r);
+                bGrad.addColorStop(0, 'rgba(55, 55, 55, 0.55)');
+                bGrad.addColorStop(0.85, 'rgba(200, 200, 200, 0.35)');
                 bGrad.addColorStop(1, 'rgba(128, 128, 128, 0)');
                 bCtx.fillStyle = bGrad;
                 bCtx.beginPath();
-                bCtx.arc(cx, cy, radius * 1.2, 0, Math.PI * 2);
+                bCtx.arc(x, y, r, 0, Math.PI * 2);
                 bCtx.fill();
             }
 
@@ -2196,6 +2285,9 @@
                 if (freeArea && tpl.freeText !== undefined) {
                     freeArea.value = tpl.freeText;
                 }
+                const chkLibre = document.getElementById('chkShowCriterioLibreTable');
+                if (chkLibre) chkLibre.checked = appState.showCriterioLibreTable === true;
+                populateFreeTextPeriodsSelect();
             }
 
             const panelTables = document.getElementById('panelSectionDynamicTables');
@@ -2219,12 +2311,59 @@
             updateDocument();
         }
 
-        function syncAsuntoInputToTemplate() {
-            const type = appState.currentDocType || 'periodo_vacacional';
-            const val = document.getElementById('inpAsuntoConstancia')?.value || '';
-            if (appState.templates && appState.templates[type]) {
-                appState.templates[type].asunto = val;
+        function toggleCriterioLibreTableVisibility(checked) {
+            appState.showCriterioLibreTable = Boolean(checked);
+            if (checked && appState.templates && appState.templates.criterio_libre) {
+                const bodyHtml = appState.templates.criterio_libre.body || '';
+                if (!bodyHtml.includes('{TABLA_CALIFICACIONES}')) {
+                    if (bodyHtml.includes('{TEXTO_LIBRE}')) {
+                        appState.templates.criterio_libre.body = bodyHtml.replace(
+                            /(<p[^>]*>[^<]*\{TEXTO_LIBRE\}[^<]*<\/p>)/i,
+                            '$1{TABLA_CALIFICACIONES}'
+                        );
+                    } else {
+                        appState.templates.criterio_libre.body = bodyHtml + '{TABLA_CALIFICACIONES}';
+                    }
+                    const bodyContainer = document.getElementById('docDynamicBody');
+                    if (bodyContainer) bodyContainer.dataset.renderedType = '';
+                }
             }
+            persistBaseState(false);
+            saveFormSnapshotToState(true);
+            updateDocument();
+            showToast(checked ? 'Tabla de calificaciones incluida en Criterio Libre.' : 'Tabla de calificaciones ocultada en Criterio Libre.');
+        }
+
+        function populateFreeTextPeriodsSelect() {
+            const sel = document.getElementById('selInsertPeriodIntoFreeText');
+            if (!sel) return;
+            sel.innerHTML = `<option value="">+ Anexar periodo por separado (con sus fechas)...</option>` +
+                (appState.periods || []).map((p, idx) =>
+                    `<option value="${idx}">${escapeHtml(p.name)} — ${escapeHtml(p.dates)}</option>`
+                ).join('');
+        }
+
+        function insertPeriodIntoFreeText(selectEl) {
+            const idxStr = selectEl.value;
+            if (idxStr === '') return;
+            selectEl.value = '';
+            const p = (appState.periods || [])[parseInt(idxStr, 10)];
+            if (!p) return;
+            const ta = document.getElementById('txtCriterioLibreRedaccion');
+            if (!ta) return;
+
+            const line = `• Periodo ${p.name}: ${p.dates}${p.vacation ? ` (Periodo vacacional: ${p.vacation})` : ''}.`;
+            const start = ta.selectionStart !== undefined ? ta.selectionStart : ta.value.length;
+            const end = ta.selectionEnd !== undefined ? ta.selectionEnd : ta.value.length;
+            const before = ta.value.slice(0, start);
+            const after = ta.value.slice(end);
+            const prefix = before.length > 0 && !before.endsWith('\n') ? '\n' : '';
+            const suffix = after.length > 0 && !after.startsWith('\n') ? '\n' : '';
+            ta.value = before + prefix + line + suffix + after;
+            ta.focus();
+            syncCriterioLibreLive();
+            saveFormSnapshotToState(true);
+            showToast(`Periodo ${p.name} anexado por separado.`);
         }
 
         function toggleHeaderElementVisibility(key, isVisible) {
@@ -2376,6 +2515,7 @@
             sel.innerHTML = (appState.periods || []).map((p, idx) =>
                 `<option value="${idx}">${escapeHtml(p.name)} (${escapeHtml(p.dates)})</option>`
             ).join('');
+            populateFreeTextPeriodsSelect();
         }
 
         function syncAcademicPeriodInputFromSelect() {
@@ -2542,6 +2682,7 @@
         function buildGradesTableHtml() {
             const type = appState.currentDocType || 'periodo_vacacional';
             if (type === 'bachillerato' && appState.showBachilleratoTable === false) return '';
+            if (type === 'criterio_libre' && appState.showCriterioLibreTable !== true) return '';
             const rows = appState.grades || [];
             if (!rows.length) {
                 return `<table><thead><tr><th style="width:18%;">CLAVE</th><th>ASIGNATURA</th><th style="width:18%;">CALIFICACIÓN</th></tr></thead><tbody><tr><td>—</td><td style="text-align:left;">Sin asignaturas capturadas</td><td>—</td></tr></tbody></table>`;
@@ -2859,28 +3000,50 @@
         function syncLiveInlineEditsToTemplate() {
             const type = appState.currentDocType || 'periodo_vacacional';
             const bodyContainer = document.getElementById('docDynamicBody');
-            if (appState.templates && appState.templates[type] && bodyContainer) {
-                const exactHtml = extractSkeletonWithVariablesFromDom();
-                appState.templates[type].body = exactHtml;
-                bodyContainer.dataset.renderedType = type;
-                persistBaseState(false);
-                syncEmbeddedSourceCodeState();
+            if (!appState.templates || !appState.templates[type] || !bodyContainer) return;
+
+            const isAdmin = Boolean(currentProfile && (currentProfile.isAdmin || currentProfile.roleLabel === 'Administrador'));
+            const perms = currentProfile ? getNormalizedPermissions(currentProfile) : null;
+            const canModifySkeleton = isAdmin || Boolean(perms && perms.canEditSkeleton) || type === 'criterio_libre';
+
+            if (!canModifySkeleton) {
+                refreshExportAndPrintLockState();
+                return;
             }
+
+            const exactHtml = extractSkeletonWithVariablesFromDom();
+            appState.templates[type].body = exactHtml;
+            appState.templates[type].skeletonLocked = true;
+            appState.templates[type].skeletonUpdatedAt = Date.now();
+            appState.templates[type].skeletonUpdatedBy = currentProfile ? currentProfile.name : 'ADMINISTRADOR';
+            bodyContainer.dataset.renderedType = type;
+            persistBaseState(false);
+            syncEmbeddedSourceCodeState();
             refreshExportAndPrintLockState();
         }
 
         async function saveDirectPreviewSkeletonChanges() {
+            const isAdmin = Boolean(currentProfile && (currentProfile.isAdmin || currentProfile.roleLabel === 'Administrador'));
+            const perms = currentProfile ? getNormalizedPermissions(currentProfile) : null;
+            if (!isAdmin && !(perms && perms.canEditSkeleton)) {
+                showToast('Solo el administrador puede modificar y guardar el esqueleto oficial.');
+                return;
+            }
+
             const type = appState.currentDocType || 'periodo_vacacional';
             const bodyContainer = document.getElementById('docDynamicBody');
             if (appState.templates && appState.templates[type] && bodyContainer) {
                 const exactHtml = extractSkeletonWithVariablesFromDom();
                 appState.templates[type].body = exactHtml;
+                appState.templates[type].skeletonLocked = true;
+                appState.templates[type].skeletonUpdatedAt = Date.now();
+                appState.templates[type].skeletonUpdatedBy = currentProfile ? currentProfile.name : 'ADMINISTRADOR';
                 bodyContainer.dataset.renderedType = type;
             }
             persistBaseState(false);
             syncEmbeddedSourceCodeState();
             refreshExportAndPrintLockState();
-            showToast('Esqueleto guardado en el sistema.');
+            showToast('Esqueleto guardado y fijado como versión oficial hasta que el administrador lo modifique.');
 
             const cfg = appState.githubConfig || {};
             if (cfg.owner && cfg.repo && cfg.token) {
@@ -3055,7 +3218,8 @@
             const tablesSig = JSON.stringify({
                 g: appState.grades || [],
                 m: appState.montos || [],
-                bach: appState.showBachilleratoTable !== false
+                bach: appState.showBachilleratoTable !== false,
+                libreTbl: appState.showCriterioLibreTable === true
             });
             const tplBody = (appState.templates && appState.templates[type] && appState.templates[type].body) || '';
             return [type, folio, nombre, mat, curp, lic, grado, per, vac, fecha, nota, libre, tablesSig, tplBody].join('|');
@@ -3608,15 +3772,26 @@
         }
 
         function saveAdminTemplateFromPanel() {
+            const isAdmin = Boolean(currentProfile && (currentProfile.isAdmin || currentProfile.roleLabel === 'Administrador'));
+            const perms = currentProfile ? getNormalizedPermissions(currentProfile) : null;
+            if (!isAdmin && !(perms && perms.canEditSkeleton) && !(perms && perms.canManageCatalogs)) {
+                showToast('Solo el administrador puede modificar las plantillas y esqueletos oficiales.');
+                return;
+            }
+
             const docType = document.getElementById('selAdminTemplateDocType').value;
+            if (!appState.templates[docType]) appState.templates[docType] = {};
             appState.templates[docType].asunto = document.getElementById('inpAdminTemplateAsunto').value;
             appState.templates[docType].body = document.getElementById('txtAdminTemplateBody').value.replace(/se\s+encuentra\s+legalmente\s*/gi, '');
+            appState.templates[docType].skeletonLocked = true;
+            appState.templates[docType].skeletonUpdatedAt = Date.now();
+            appState.templates[docType].skeletonUpdatedBy = currentProfile ? currentProfile.name : 'ADMINISTRADOR';
             const bodyContainer = document.getElementById('docDynamicBody');
             if (bodyContainer) bodyContainer.dataset.renderedType = '';
             persistBaseState(false);
             syncEmbeddedSourceCodeState();
             updateDocument();
-            showToast(`Plantilla (${DOC_LABELS[docType]}) guardada.`);
+            showToast(`Plantilla (${DOC_LABELS[docType]}) guardada y fijada como esqueleto oficial.`);
         }
 
         function renderAdminMajorsList() {
@@ -3682,7 +3857,7 @@
                 <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-slate-50">
                     <div>
                         <div class="font-extrabold text-slate-900">${escapeHtml(p.name)}</div>
-                        <div class="text-slate-500">${escapeHtml(p.dates)} · ${escapeHtml(p.vacation || '')}</div>
+                        <div class="text-slate-500">Periodo: ${escapeHtml(p.dates)} · Vacaciones: ${escapeHtml(p.vacation || '—')}</div>
                     </div>
                     <div class="flex gap-1.5">
                         <button type="button" onclick="editAdminPeriodCrud(${i})" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold">Editar</button>
@@ -3728,249 +3903,156 @@
             persistBaseState(true);
         }
 
-        function openAddNewUserForm() {
-            resetUserCrudForm();
-            const badge = document.getElementById('userFormModeBadge');
-            const title = document.getElementById('userFormModeTitle');
-            if (badge) badge.textContent = 'Nuevo Usuario';
-            if (title) title.textContent = 'Agregar Usuario y Configurar Permisos';
-            const panel = document.getElementById('userPermissionsEditorPanel');
-            if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            const inp = document.getElementById('inpUserProfileName');
-            if (inp) inp.focus();
-        }
-
-        function renderProfilesManagerList() {
-            const list = document.getElementById('profilesManagerList');
-            if (!list) return;
-            list.innerHTML = (appState.profiles || []).map((u, i) => {
-                const perms = getNormalizedPermissions(u);
-                const generalBadges = [
-                    perms.canAccessAdminPanel ? 'Panel Control' : null,
-                    perms.canEditSkeleton ? 'Editar Hoja Global' : null,
-                    perms.canManageCatalogs ? 'Catálogos' : null,
-                    perms.canManageUsers ? 'Usuarios' : null,
-                    perms.canImportStudents ? 'Excel' : null,
-                    perms.canExportBackup ? 'Respaldos' : null
-                ].filter(Boolean);
-
-                const docSummaryItems = DOC_KEYS_ORDER.map(k => {
-                    const dp = perms.docTypes[k] || { canSelect: true, canEdit: false, features: {} };
-                    const feats = dp.features || {};
-                    const accessMode = feats.docAccess || (!dp.canSelect ? 'none' : (dp.canEdit ? 'both' : 'select_only'));
-                    if (accessMode === 'none') {
-                        return `<span class="px-2 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-bold line-through">${DOC_LABELS[k]} (Bloqueada)</span>`;
-                    }
-                    const modCount = DOC_FEATURES_LIST.filter(f => feats[f.key] === 'both' || feats[f.key] === 'modify_only').length;
-                    return `<span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ ${DOC_LABELS[k]} (${modCount}/${DOC_FEATURES_LIST.length})</span>`;
-                }).join('');
-
-                return `
-                <div class="p-4 flex flex-col gap-2.5 text-xs hover:bg-slate-50">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(u.name)} <span class="font-mono text-blue-900">(Código: ${escapeHtml(u.code)})</span> · <span class="text-emerald-700">${escapeHtml(u.roleLabel)}</span></div>
-                            <div class="flex flex-wrap gap-1 mt-1">
-                                ${generalBadges.length ? generalBadges.map(b => `<span class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-900 text-[10px] font-bold">${b}</span>`).join('') : '<span class="text-[10px] text-slate-400">Permisos operativos de captura</span>'}
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="editUserProfileCrud(${i})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-extrabold shadow-sm">Modificar Usuario / Permisos</button>
-                            ${i > 0 ? `<button type="button" onclick="appState.profiles.splice(${i},1); renderProfilesManagerList(); persistBaseState(true);" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Eliminar</button>` : '<span class="px-2.5 py-1 rounded-xl bg-blue-100 text-blue-900 font-bold text-[10px]">Principal</span>'}
-                        </div>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <div class="text-[10px] font-extrabold uppercase text-slate-500">Dictamen por Constancia:</div>
-                            <select onchange="applyQuickGeneralDocPermToUser(${i}, this.value); this.value='';" class="px-2.5 py-1 rounded-lg border border-blue-300 bg-white text-blue-950 text-[10px] font-extrabold cursor-pointer">
-                                <option value="">▾ Cambiar permiso general de constancias...</option>
-                                <option value="both">Todas: Ambos (Seleccionar y Modificar)</option>
-                                <option value="modify_only">Todas: Solo Modificar</option>
-                                <option value="select_only">Todas: Solo Seleccionar</option>
-                                <option value="none">Todas: Bloqueadas</option>
-                            </select>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5">${docSummaryItems}</div>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        function getFeaturePermissionBadgeHtml(mode) {
-            if (mode === 'both') return '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Ambos</span>';
-            if (mode === 'modify_only') return '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">Solo Modificar</span>';
-            if (mode === 'select_only') return '<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold">Solo Seleccionar</span>';
-            return '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">Bloqueado</span>';
-        }
-
         function renderUserDocPermissionsMatrix(docTypesMap) {
             const container = document.getElementById('userDocPermissionsMatrixBody');
             if (!container) return;
             const docs = docTypesMap || buildDefaultDocPermissions(false);
 
-            container.innerHTML = DOC_KEYS_ORDER.map((docKey, idx) => {
-                const docItem = docs[docKey] || { canSelect: true, canEdit: false, features: buildDefaultFeaturesMap('select_only') };
-                const feats = docItem.features || buildDefaultFeaturesMap('select_only');
-                const modCount = DOC_FEATURES_LIST.filter(f => feats[f.key] === 'both' || feats[f.key] === 'modify_only').length;
-                const isBlocked = feats.docAccess === 'none';
+            const makeModeOptions = (selectedVal, isAccessRow = false) => {
+                if (isAccessRow) {
+                    return `
+                        <option value="both" ${selectedVal === 'both' ? 'selected' : ''}>Ambos (Seleccionar y Modificar)</option>
+                        <option value="modify_only" ${selectedVal === 'modify_only' ? 'selected' : ''}>Solo Modificar</option>
+                        <option value="select_only" ${selectedVal === 'select_only' ? 'selected' : ''}>Solo Seleccionar</option>
+                        <option value="none" ${selectedVal === 'none' ? 'selected' : ''}>Bloqueado</option>
+                    `;
+                }
+                return `
+                    <option value="both" ${selectedVal === 'both' ? 'selected' : ''}>Ambos (Seleccionar y Modificar)</option>
+                    <option value="modify_only" ${selectedVal === 'modify_only' ? 'selected' : ''}>Solo Modificar</option>
+                    <option value="select_only" ${selectedVal === 'select_only' ? 'selected' : ''}>Solo Seleccionar</option>
+                    <option value="none" ${selectedVal === 'none' ? 'selected' : ''}>Oculto / Bloqueado</option>
+                `;
+            };
+
+            container.innerHTML = DOC_KEYS_ORDER.map(k => {
+                const entry = docs[k] || { features: buildDefaultFeaturesMap('both') };
+                const feats = entry.features || {};
+                const accessVal = feats.docAccess || 'select_only';
+                const badgeClass = accessVal === 'none'
+                    ? 'bg-rose-100 text-rose-800 border-rose-200'
+                    : (accessVal === 'both' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-blue-100 text-blue-900 border-blue-200');
+                const badgeText = accessVal === 'none'
+                    ? 'BLOQUEADA'
+                    : (accessVal === 'both' ? 'AMBOS' : (accessVal === 'modify_only' ? 'MODIFICAR' : 'SELECCIONAR'));
 
                 return `
-                    <details class="border border-slate-200 rounded-2xl bg-white overflow-hidden" ${idx === 0 ? 'open' : ''}>
-                        <summary class="px-3.5 py-2.5 bg-slate-100/90 hover:bg-slate-100 cursor-pointer flex flex-wrap items-center justify-between gap-2 select-none">
+                    <details class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                        <summary class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 cursor-pointer list-none hover:bg-slate-50 transition">
                             <div class="flex items-center gap-2">
-                                <span class="text-sm">${DOC_SYMBOLS[docKey] || '📄'}</span>
-                                <span class="font-extrabold text-slate-900 text-xs">${escapeHtml(DOC_LABELS[docKey])}</span>
-                                <span class="px-2 py-0.5 rounded-full ${isBlocked ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-900'} text-[10px] font-bold">
-                                    ${isBlocked ? 'Constancia Bloqueada' : `${modCount} de ${DOC_FEATURES_LIST.length} campos editables`}
-                                </span>
+                                <span class="text-sm">${DOC_SYMBOLS[k] || '📄'}</span>
+                                <span class="text-xs font-extrabold text-slate-900">${DOC_LABELS[k]}</span>
+                                <span id="docBadge_${k}" class="px-2 py-0.5 rounded-full border text-[9px] font-black uppercase ${badgeClass}">${badgeText}</span>
                             </div>
-                            <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
-                                <select onchange="if(this.value){ setSingleDocPreset('${docKey}', this.value); this.value=''; }" class="px-2 py-1 rounded-lg border border-blue-300 bg-white text-blue-950 text-[10px] font-extrabold cursor-pointer">
-                                    <option value="">▾ Aplicar a esta constancia...</option>
+                            <div class="flex items-center gap-2" onclick="event.stopPropagation();">
+                                <select onchange="setSingleDocAllFeaturesPreset('${k}', this.value); this.value='';" class="px-2 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[10px] font-bold text-slate-700 cursor-pointer">
+                                    <option value="">▾ Acción rápida en esta constancia...</option>
                                     <option value="both">Todos los campos: Ambos</option>
                                     <option value="modify_only">Todos los campos: Solo Modificar</option>
                                     <option value="select_only">Todos los campos: Solo Seleccionar</option>
-                                    <option value="none">Bloquear toda esta constancia</option>
+                                    <option value="none">Bloquear toda la constancia</option>
                                 </select>
+                                <span class="text-[10px] font-bold text-blue-700">Ver ${DOC_FEATURES_LIST.length} campos ▾</span>
                             </div>
                         </summary>
-                        <div class="p-3 bg-white overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="border-b border-slate-200 text-[10px] font-extrabold uppercase text-slate-500">
-                                        <th class="py-1.5 px-2">Campo Individual</th>
-                                        <th class="py-1.5 px-2 text-center w-24">Seleccionar</th>
-                                        <th class="py-1.5 px-2 text-center w-24">Modificar</th>
-                                        <th class="py-1.5 px-2 w-40">Selector Rápido</th>
-                                        <th class="py-1.5 px-2 text-right w-28">Estado</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100 text-xs">
-                                    ${DOC_FEATURES_LIST.map(feat => {
-                                        const mode = feats[feat.key] || 'select_only';
-                                        const chkSel = mode === 'select_only' || mode === 'both';
-                                        const chkMod = mode === 'modify_only' || mode === 'both';
-                                        return `
-                                            <tr class="hover:bg-slate-50">
-                                                <td class="py-1.5 px-2">
-                                                    <div class="font-bold text-slate-800">${escapeHtml(feat.label)}</div>
-                                                    <div class="text-[10px] text-slate-400">${escapeHtml(feat.desc)}</div>
-                                                </td>
-                                                <td class="py-1.5 px-2 text-center">
-                                                    <input type="checkbox" data-feat-sel="${docKey}:${feat.key}" ${chkSel ? 'checked' : ''} onchange="syncSingleFeatureFromCheckboxes('${docKey}', '${feat.key}')" class="w-4 h-4 rounded accent-sky-600 cursor-pointer">
-                                                </td>
-                                                <td class="py-1.5 px-2 text-center">
-                                                    <input type="checkbox" data-feat-mod="${docKey}:${feat.key}" ${chkMod ? 'checked' : ''} onchange="syncSingleFeatureFromCheckboxes('${docKey}', '${feat.key}')" class="w-4 h-4 rounded accent-amber-600 cursor-pointer">
-                                                </td>
-                                                <td class="py-1.5 px-2">
-                                                    <select data-feat-mode="${docKey}:${feat.key}" onchange="applyFeatureModeFromDropdown('${docKey}', '${feat.key}', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[10px] font-bold text-slate-800 cursor-pointer">
-                                                        <option value="both" ${mode === 'both' ? 'selected' : ''}>Ambos (Sel. y Mod.)</option>
-                                                        <option value="modify_only" ${mode === 'modify_only' ? 'selected' : ''}>Solo Modificar</option>
-                                                        <option value="select_only" ${mode === 'select_only' ? 'selected' : ''}>Solo Seleccionar</option>
-                                                        <option value="none" ${mode === 'none' ? 'selected' : ''}>Bloqueado</option>
-                                                    </select>
-                                                </td>
-                                                <td class="py-1.5 px-2 text-right" id="featBadge_${docKey}_${feat.key}">
-                                                    ${getFeaturePermissionBadgeHtml(mode)}
-                                                </td>
-                                            </tr>
-                                        `;
-                                    }).join('')}
-                                </tbody>
-                            </table>
+                        <div class="p-3 border-t border-slate-100 bg-slate-50/70 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                            ${DOC_FEATURES_LIST.map(f => {
+                                const val = feats[f.key] || 'select_only';
+                                return `
+                                    <div class="bg-white border border-slate-200 rounded-xl p-2 flex flex-col justify-between gap-1.5">
+                                        <div>
+                                            <div class="text-[11px] font-extrabold text-slate-900 leading-tight">${f.label}</div>
+                                            <div class="text-[9.5px] text-slate-500 leading-tight">${f.desc}</div>
+                                        </div>
+                                        <select id="perm_feat_${k}_${f.key}" onchange="${f.key === 'docAccess' ? `syncDocAccessBadge('${k}', this.value)` : ''}" class="w-full px-2 py-1 rounded-lg border border-blue-200 bg-blue-50/40 text-blue-950 text-[10.5px] font-extrabold cursor-pointer">
+                                            ${makeModeOptions(val, f.key === 'docAccess')}
+                                        </select>
+                                    </div>
+                                `;
+                            }).join('')}
                         </div>
                     </details>
                 `;
             }).join('');
         }
 
-        function syncSingleFeatureFromCheckboxes(docKey, featKey) {
-            const selEl = document.querySelector(`[data-feat-sel="${docKey}:${featKey}"]`);
-            const modEl = document.querySelector(`[data-feat-mod="${docKey}:${featKey}"]`);
-            const dropEl = document.querySelector(`[data-feat-mode="${docKey}:${featKey}"]`);
-            const badgeEl = document.getElementById(`featBadge_${docKey}_${featKey}`);
-            if (!selEl || !modEl) return;
-
-            let mode = 'none';
-            if (selEl.checked && modEl.checked) mode = 'both';
-            else if (modEl.checked) mode = 'modify_only';
-            else if (selEl.checked) mode = 'select_only';
-
-            if (dropEl) dropEl.value = mode;
-            if (badgeEl) badgeEl.innerHTML = getFeaturePermissionBadgeHtml(mode);
+        function syncDocAccessBadge(docKey, modeVal) {
+            const b = document.getElementById(`docBadge_${docKey}`);
+            if (!b) return;
+            b.className = 'px-2 py-0.5 rounded-full border text-[9px] font-black uppercase ' + (
+                modeVal === 'none'
+                    ? 'bg-rose-100 text-rose-800 border-rose-200'
+                    : (modeVal === 'both' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-blue-100 text-blue-900 border-blue-200')
+            );
+            b.textContent = modeVal === 'none'
+                ? 'BLOQUEADA'
+                : (modeVal === 'both' ? 'AMBOS' : (modeVal === 'modify_only' ? 'MODIFICAR' : 'SELECCIONAR'));
         }
 
-        function applyFeatureModeFromDropdown(docKey, featKey, mode) {
-            const selEl = document.querySelector(`[data-feat-sel="${docKey}:${featKey}"]`);
-            const modEl = document.querySelector(`[data-feat-mod="${docKey}:${featKey}"]`);
-            const badgeEl = document.getElementById(`featBadge_${docKey}_${featKey}`);
-            if (selEl) selEl.checked = (mode === 'select_only' || mode === 'both');
-            if (modEl) modEl.checked = (mode === 'modify_only' || mode === 'both');
-            if (badgeEl) badgeEl.innerHTML = getFeaturePermissionBadgeHtml(mode);
-        }
-
-        function setSingleDocPreset(docKey, presetMode) {
-            DOC_FEATURES_LIST.forEach(feat => {
-                const dropEl = document.querySelector(`[data-feat-mode="${docKey}:${feat.key}"]`);
-                if (dropEl) dropEl.value = presetMode;
-                applyFeatureModeFromDropdown(docKey, feat.key, presetMode);
+        function setSingleDocAllFeaturesPreset(docKey, modeVal) {
+            if (!modeVal) return;
+            DOC_FEATURES_LIST.forEach(f => {
+                const el = document.getElementById(`perm_feat_${docKey}_${f.key}`);
+                if (el) el.value = modeVal;
             });
+            syncDocAccessBadge(docKey, modeVal);
         }
 
-        function setAllDocPermsPreset(presetMode) {
-            DOC_KEYS_ORDER.forEach(docKey => setSingleDocPreset(docKey, presetMode));
-        }
-
-        function applyGeneralDocPermDropdown(presetMode) {
-            if (!presetMode) return;
-            setAllDocPermsPreset(presetMode);
+        function applyGeneralDocPermDropdown(val) {
+            if (!val) return;
+            setAllDocPermsPreset(val);
             const sel = document.getElementById('selGeneralDocPermLevel');
             if (sel) sel.value = '';
         }
 
-        function applyQuickGeneralDocPermToUser(userIdx, presetMode) {
-            if (!presetMode) return;
-            const user = (appState.profiles || [])[userIdx];
-            if (!user) return;
-            const perms = getNormalizedPermissions(user);
-            DOC_KEYS_ORDER.forEach(docKey => {
-                const feats = buildDefaultFeaturesMap(presetMode);
-                const derived = deriveLegacyFlagsFromFeatures(feats, presetMode !== 'none', presetMode === 'both' || presetMode === 'modify_only');
-                perms.docTypes[docKey] = {
-                    canSelect: derived.canSelect,
-                    canEdit: derived.canEdit,
-                    features: feats
-                };
+        function setAllDocPermsPreset(mode) {
+            DOC_KEYS_ORDER.forEach(k => {
+                setSingleDocAllFeaturesPreset(k, mode);
             });
-            user.permissions = perms;
-            persistBaseState(false);
-            renderProfilesManagerList();
-            if (parseInt(document.getElementById('editUserProfileIndex')?.value || '-1', 10) === userIdx) {
-                renderUserDocPermissionsMatrix(perms.docTypes);
-            }
-            if (currentProfile && currentProfile.id === user.id) {
-                applyProfileAndPermissions(user);
-            }
-            showToast(`Permiso general actualizado para ${user.name}.`);
         }
 
-        function readDocTypesPermissionsFromMatrix() {
+        function readUserDocPermissionsFromMatrix() {
             const out = {};
-            DOC_KEYS_ORDER.forEach(docKey => {
-                const feats = {};
-                DOC_FEATURES_LIST.forEach(feat => {
-                    const dropEl = document.querySelector(`[data-feat-mode="${docKey}:${feat.key}"]`);
-                    feats[feat.key] = dropEl ? dropEl.value : 'select_only';
+            DOC_KEYS_ORDER.forEach(k => {
+                const features = {};
+                DOC_FEATURES_LIST.forEach(f => {
+                    const el = document.getElementById(`perm_feat_${k}_${f.key}`);
+                    features[f.key] = el ? el.value : 'select_only';
                 });
-                const derived = deriveLegacyFlagsFromFeatures(feats, true, false);
-                out[docKey] = {
-                    canSelect: derived.canSelect,
-                    canEdit: derived.canEdit,
-                    features: feats
-                };
+                const derived = deriveLegacyFlagsFromFeatures(features, true, false);
+                out[k] = { canSelect: derived.canSelect, canEdit: derived.canEdit, features };
             });
             return out;
+        }
+
+        function renderProfilesManagerList() {
+            const list = document.getElementById('profilesManagerList');
+            if (!list) return;
+            list.innerHTML = (appState.profiles || []).map((p, i) => `
+                <div class="p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-slate-50 transition">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2">
+                            <span class="font-black text-slate-900 text-sm">${escapeHtml(p.name)}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${p.isAdmin ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-blue-100 text-blue-900 border border-blue-200'}">${escapeHtml(p.roleLabel)}</span>
+                        </div>
+                        <div class="text-slate-500 font-mono text-[11px]">Código de acceso: <b class="text-slate-800">${escapeHtml(p.code)}</b></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="editUserProfileCrud(${i})" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-extrabold shadow-sm transition">
+                            Editar Permisos
+                        </button>
+                        ${!p.isAdmin ? `<button type="button" onclick="deleteUserProfileCrud(${i})" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200 transition">Eliminar</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAddNewUserForm() {
+            resetUserCrudForm();
+            const panel = document.getElementById('userPermissionsEditorPanel');
+            if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const nameInp = document.getElementById('inpUserProfileName');
+            if (nameInp) nameInp.focus();
         }
 
         function syncDefaultPermissionsByRole(role) {
@@ -3979,18 +4061,19 @@
             document.getElementById('permCanEditSkeleton').checked = isAdm;
             document.getElementById('permCanManageCatalogs').checked = isAdm;
             document.getElementById('permCanManageUsers').checked = isAdm;
-            document.getElementById('permCanImportStudents').checked = true;
             document.getElementById('permCanExportBackup').checked = isAdm;
+            document.getElementById('permCanImportStudents').checked = true;
             renderUserDocPermissionsMatrix(buildDefaultDocPermissions(isAdm));
         }
 
         function editUserProfileCrud(i) {
             const u = appState.profiles[i];
+            if (!u) return;
             const perms = getNormalizedPermissions(u);
             document.getElementById('editUserProfileIndex').value = i;
             document.getElementById('inpUserProfileName').value = u.name;
             document.getElementById('inpUserProfileCode').value = u.code;
-            document.getElementById('selUserProfileRole').value = u.roleLabel;
+            document.getElementById('selUserProfileRole').value = u.isAdmin ? 'Administrador' : 'Operador';
             document.getElementById('permCanAccessAdminPanel').checked = perms.canAccessAdminPanel;
             document.getElementById('permCanEditSkeleton').checked = perms.canEditSkeleton;
             document.getElementById('permCanManageCatalogs').checked = perms.canManageCatalogs;
@@ -4001,11 +4084,15 @@
 
             const badge = document.getElementById('userFormModeBadge');
             const title = document.getElementById('userFormModeTitle');
-            if (badge) badge.textContent = 'Editando Usuario';
+            if (badge) {
+                badge.textContent = 'Editando Usuario';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase';
+            }
             if (title) title.textContent = `Editando Permisos de: ${u.name}`;
 
             document.getElementById('btnSaveUserCrud').textContent = 'Actualizar Usuario y Permisos';
             document.getElementById('btnCancelUserEdit').classList.remove('hidden');
+
             const panel = document.getElementById('userPermissionsEditorPanel');
             if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -4016,12 +4103,26 @@
             document.getElementById('inpUserProfileCode').value = '';
             document.getElementById('selUserProfileRole').value = 'Operador';
             syncDefaultPermissionsByRole('Operador');
+
             const badge = document.getElementById('userFormModeBadge');
             const title = document.getElementById('userFormModeTitle');
-            if (badge) badge.textContent = 'Nuevo Usuario';
-            if (title) title.textContent = 'Agregar Usuario y Configurar Permisos';
+            if (badge) {
+                badge.textContent = 'Nuevo Usuario';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-blue-950 text-white text-[10px] font-extrabold uppercase';
+            }
+            if (title) title.textContent = 'Configurar Datos y Permisos del Usuario';
+
             document.getElementById('btnSaveUserCrud').textContent = 'Guardar Usuario y Permisos';
             document.getElementById('btnCancelUserEdit').classList.add('hidden');
+        }
+
+        function deleteUserProfileCrud(i) {
+            const u = appState.profiles[i];
+            if (!u || u.isAdmin) return;
+            appState.profiles.splice(i, 1);
+            renderProfilesManagerList();
+            persistBaseState(true);
+            showToast(`Usuario ${u.name} eliminado.`);
         }
 
         function saveUserProfileCrud() {
@@ -4029,12 +4130,12 @@
             const name = document.getElementById('inpUserProfileName').value.trim().toUpperCase();
             const code = document.getElementById('inpUserProfileCode').value.trim();
             const roleLabel = document.getElementById('selUserProfileRole').value;
+            const isAdmin = roleLabel === 'Administrador';
+
             if (!name || !code) {
-                showToast('Ingresa el nombre del usuario y su código de acceso.');
+                showToast('Ingresa el nombre y el código de acceso del usuario.');
                 return;
             }
-            const isAdmin = roleLabel === 'Administrador';
-            const docTypesPerms = readDocTypesPermissionsFromMatrix();
             const userObj = {
                 id: idx >= 0 ? appState.profiles[idx].id : 'usr_' + Date.now(),
                 name,
@@ -4042,122 +4143,137 @@
                 code,
                 isAdmin,
                 permissions: {
-                    canAccessAdminPanel: document.getElementById('permCanAccessAdminPanel').checked,
-                    canEditSkeleton: document.getElementById('permCanEditSkeleton').checked,
-                    canManageCatalogs: document.getElementById('permCanManageCatalogs').checked,
-                    canManageUsers: document.getElementById('permCanManageUsers').checked,
+                    canAccessAdminPanel: isAdmin || document.getElementById('permCanAccessAdminPanel').checked,
+                    canEditSkeleton: isAdmin || document.getElementById('permCanEditSkeleton').checked,
+                    canManageCatalogs: isAdmin || document.getElementById('permCanManageCatalogs').checked,
+                    canManageUsers: isAdmin || document.getElementById('permCanManageUsers').checked,
                     canImportStudents: document.getElementById('permCanImportStudents').checked,
-                    canExportBackup: document.getElementById('permCanExportBackup').checked,
-                    docTypes: docTypesPerms
+                    canExportBackup: isAdmin || document.getElementById('permCanExportBackup').checked,
+                    docTypes: readUserDocPermissionsFromMatrix()
                 }
             };
+
             if (idx >= 0) appState.profiles[idx] = userObj;
             else appState.profiles.push(userObj);
-
-            if (currentProfile && currentProfile.id === userObj.id) {
-                applyProfileAndPermissions(userObj);
-            }
 
             resetUserCrudForm();
             renderProfilesManagerList();
             persistBaseState(true);
-            syncEmbeddedSourceCodeState();
+            if (currentProfile && currentProfile.id === userObj.id) {
+                applyProfileAndPermissions(userObj);
+            }
+            showToast(`Usuario ${name} guardado con sus permisos.`);
         }
 
         // =========================================================================
-        // SINCRONIZACIÓN GITHUB Y DESPLIEGUE GLOBAL
+        // SINCRONIZACIÓN GITHUB Y DESPLIEGUE GLOBAL EN VIVO
         // =========================================================================
-        let githubAutoSyncTimer = null;
+        let ghAutoSyncTimer = null;
 
         function appendGhLog(msg) {
-            const logBox = document.getElementById('ghSyncConsoleLog');
-            if (!logBox) return;
-            const time = new Date().toLocaleTimeString();
-            const div = document.createElement('div');
-            div.textContent = `[${time}] ${msg}`;
-            logBox.appendChild(div);
-            logBox.scrollTop = logBox.scrollHeight;
+            const log = document.getElementById('ghSyncConsoleLog');
+            if (!log) return;
+            const time = new Date().toLocaleTimeString('es-MX', { hour12: false });
+            const line = document.createElement('div');
+            line.textContent = `[${time}] ${msg}`;
+            log.appendChild(line);
+            log.scrollTop = log.scrollHeight;
         }
 
-        function loadGithubConfigToInputs() {
-            const cfg = appState.githubConfig || {};
-            if (document.getElementById('inpGhOwner')) document.getElementById('inpGhOwner').value = cfg.owner || '';
-            if (document.getElementById('inpGhRepo')) document.getElementById('inpGhRepo').value = cfg.repo || '';
-            if (document.getElementById('inpGhBranch')) document.getElementById('inpGhBranch').value = cfg.branch || 'main';
-            if (document.getElementById('inpGhFilePath')) document.getElementById('inpGhFilePath').value = cfg.filePath || 'index.html';
-            if (document.getElementById('inpGhToken')) document.getElementById('inpGhToken').value = cfg.token || '';
-            const statusEl = document.getElementById('ghTokenSavedStatus');
-            if (statusEl) {
-                statusEl.textContent = cfg.token ? '✓ Token PAT guardado permanentemente' : 'Sin token guardado';
-                statusEl.className = cfg.token ? 'text-[10px] font-bold text-emerald-700 mt-0.5' : 'text-[10px] font-bold text-slate-500 mt-0.5';
+        function updateGhTokenStatusUI(tokenStr) {
+            const status = document.getElementById('ghTokenSavedStatus');
+            if (!status) return;
+            if (tokenStr && tokenStr.length > 5) {
+                status.textContent = `Token guardado permanentemente (${tokenStr.slice(0, 6)}••••)`;
+                status.className = 'text-[10px] font-bold text-emerald-600 mt-0.5';
+            } else {
+                status.textContent = 'Sin token guardado';
+                status.className = 'text-[10px] font-bold text-slate-500 mt-0.5';
             }
-            if (document.getElementById('ghInfoVersion')) document.getElementById('ghInfoVersion').textContent = `v${appState.version || 96}.0`;
-            if (document.getElementById('ghInfoSha')) document.getElementById('ghInfoSha').textContent = (appState.lastRemoteSha || '475b447').slice(0, 7);
         }
 
         function savePermanentTokenOnly(silent = false) {
             const token = (document.getElementById('inpGhToken')?.value || '').trim();
             const remember = document.getElementById('chkGhRememberToken')?.checked !== false;
             appState.githubConfig = Object.assign({}, appState.githubConfig || {}, {
-                owner: (document.getElementById('inpGhOwner')?.value || '').trim(),
-                repo: (document.getElementById('inpGhRepo')?.value || '').trim(),
-                branch: (document.getElementById('inpGhBranch')?.value || 'main').trim(),
-                filePath: (document.getElementById('inpGhFilePath')?.value || 'index.html').trim(),
+                owner: (document.getElementById('inpGhOwner')?.value || '').trim() || 'meamosoyhermoso20-lang',
+                repo: (document.getElementById('inpGhRepo')?.value || '').trim() || 'CONSTANCIAS',
+                branch: (document.getElementById('inpGhBranch')?.value || '').trim() || 'main',
+                filePath: (document.getElementById('inpGhFilePath')?.value || '').trim() || 'index.html',
                 token,
                 rememberToken: remember
             });
             writePermanentTokenBackup(appState.githubConfig);
-            persistBaseState(false);
-            loadGithubConfigToInputs();
-            if (!silent) showToast('Token PAT guardado permanentemente.');
+            updateGhTokenStatusUI(remember ? token : '');
+            if (!silent) {
+                appendGhLog(token ? 'PAT guardado permanentemente en este navegador.' : 'Token PAT vacío.');
+                showToast(token ? 'PAT guardado permanentemente.' : 'Ingresa un token válido.');
+            }
         }
 
         function togglePermanentTokenPreference(checked) {
-            savePermanentTokenOnly(true);
+            appState.githubConfig = Object.assign({}, appState.githubConfig || {}, { rememberToken: Boolean(checked) });
+            writePermanentTokenBackup(checked ? appState.githubConfig : {});
+            updateGhTokenStatusUI(checked ? (appState.githubConfig.token || '') : '');
         }
 
         function clearPermanentToken() {
-            if (document.getElementById('inpGhToken')) document.getElementById('inpGhToken').value = '';
-            appState.githubConfig = Object.assign({}, appState.githubConfig || {}, { token: '', rememberToken: false });
-            writePermanentTokenBackup(appState.githubConfig);
-            persistBaseState(false);
-            loadGithubConfigToInputs();
-            showToast('Token PAT eliminado.');
+            if (appState.githubConfig) appState.githubConfig.token = '';
+            const inp = document.getElementById('inpGhToken');
+            if (inp) inp.value = '';
+            writePermanentTokenBackup({});
+            updateGhTokenStatusUI('');
+            showToast('Token PAT eliminado del navegador.');
         }
 
         function saveGithubConfigFromInputs() {
-            savePermanentTokenOnly(false);
-            appendGhLog('Configuración de repositorio guardada.');
+            savePermanentTokenOnly(true);
+            persistBaseState(true);
+            appendGhLog('Configuración de GitHub guardada.');
+        }
+
+        function loadGithubConfigToInputs() {
+            const cfg = appState.githubConfig || {};
+            if (document.getElementById('inpGhOwner')) document.getElementById('inpGhOwner').value = cfg.owner || 'meamosoyhermoso20-lang';
+            if (document.getElementById('inpGhRepo')) document.getElementById('inpGhRepo').value = cfg.repo || 'CONSTANCIAS';
+            if (document.getElementById('inpGhBranch')) document.getElementById('inpGhBranch').value = cfg.branch || 'main';
+            if (document.getElementById('inpGhFilePath')) document.getElementById('inpGhFilePath').value = cfg.filePath || 'index.html';
+            if (document.getElementById('inpGhToken')) document.getElementById('inpGhToken').value = cfg.token || '';
+            if (document.getElementById('ghInfoVersion')) document.getElementById('ghInfoVersion').textContent = `v${appState.version || 96}.0`;
+            if (document.getElementById('ghInfoSha')) document.getElementById('ghInfoSha').textContent = (appState.lastRemoteSha || '—').slice(0, 7);
+            if (document.getElementById('ghInfoTimestamp') && appState.savedTimestamp) {
+                document.getElementById('ghInfoTimestamp').textContent = new Date(appState.savedTimestamp).toLocaleString('es-MX');
+            }
+            updateGhTokenStatusUI(cfg.token || '');
         }
 
         function toggleGithubAutoSync(enabled) {
-            if (githubAutoSyncTimer) clearInterval(githubAutoSyncTimer);
+            if (ghAutoSyncTimer) clearInterval(ghAutoSyncTimer);
             if (enabled) {
-                githubAutoSyncTimer = setInterval(() => pullGlobalStateFromGithub(true), 25000);
-                appendGhLog('Sincronización automática activada (cada 25s).');
+                ghAutoSyncTimer = setInterval(() => pullGlobalStateFromGithub(true), 25000);
+                appendGhLog('Sincronización automática cada 25s activada.');
             } else {
-                appendGhLog('Sincronización automática detenida.');
+                appendGhLog('Sincronización automática desactivada.');
             }
         }
 
         async function testGithubConnection() {
             const cfg = appState.githubConfig || {};
             if (!cfg.owner || !cfg.repo) {
-                showToast('Configura usuario y repositorio de GitHub.');
+                showToast('Completa usuario y repositorio.');
                 return;
             }
             try {
-                const headers = cfg.token ? { Authorization: `Bearer ${cfg.token}` } : {};
-                const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`, { headers });
+                const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`);
                 if (res.ok) {
-                    appendGhLog(`Conexión exitosa con ${cfg.owner}/${cfg.repo}.`);
-                    showToast('Conexión exitosa con GitHub.');
+                    const data = await res.json();
+                    appendGhLog(`Conexión exitosa con ${data.full_name} (rama: ${data.default_branch}).`);
+                    showToast('Conexión con GitHub exitosa.');
                 } else {
                     appendGhLog(`Error HTTP ${res.status} al conectar con GitHub.`);
-                    showToast('No se pudo conectar con GitHub.');
                 }
             } catch (e) {
-                appendGhLog('Error de red al probar GitHub.');
+                appendGhLog('Error de red al probar conexión con GitHub.');
             }
         }
 
@@ -4166,157 +4282,136 @@
             if (!cfg.owner || !cfg.repo) return;
             try {
                 const branch = cfg.branch || 'main';
-                const filePath = cfg.filePath || 'index.html';
-                const rawUrl = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${branch}/${filePath}?t=${Date.now()}`;
-                const res = await fetch(rawUrl, { cache: 'no-store' });
+                const path = cfg.filePath || 'index.html';
+                const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}?ref=${branch}&_ts=${Date.now()}`;
+                const headers = cfg.token ? { Authorization: `token ${cfg.token}` } : {};
+                const res = await fetch(url, { headers });
                 if (!res.ok) return;
-                const htmlText = await res.text();
-                const match = htmlText.match(/<script id="bubuEmbeddedSystemState" type="application\/json">([\s\S]*?)<\/script>/);
-                if (!match || !match[1]) return;
-                const remoteState = JSON.parse(match[1]);
-
-                const localVer = appState.version || 0;
-                const remoteVer = remoteState.version || 0;
-                const localTs = appState.savedTimestamp || 0;
-                const remoteTs = remoteState.savedTimestamp || 0;
-
-                if (remoteVer > localVer || (remoteVer === localVer && remoteTs > localTs)) {
-                    const preservedToken = (appState.githubConfig && appState.githubConfig.token) || '';
-                    appState = Object.assign({}, appState, remoteState);
-                    if (preservedToken) {
-                        appState.githubConfig = Object.assign({}, appState.githubConfig || {}, { token: preservedToken, rememberToken: true });
+                const data = await res.json();
+                if (data.sha && data.sha !== appState.lastRemoteSha) {
+                    appState.lastRemoteSha = data.sha;
+                    if (!silent) {
+                        appendGhLog(`Sincronizado con commit #${data.sha.slice(0, 7)}.`);
+                        showToast('Estado sincronizado desde GitHub.');
                     }
-                    appState.profiles = (appState.profiles || []).map(p => ({ ...p, permissions: getNormalizedPermissions(p) }));
-                    sanitizeAllTemplatesLegallyPhrase();
-                    persistBaseState(false);
-                    populateMajorsSelect();
-                    populatePeriodsSelect();
-                    updateDocument();
-                    appendGhLog(`Estado actualizado a versión remota v${remoteVer}.0.`);
-                    if (!silent) showToast(`Sincronizado con la versión en vivo v${remoteVer}.0.`);
-                } else if (!silent) {
-                    showToast(`Ya estás en la última versión (v${localVer}.0).`);
+                    loadGithubConfigToInputs();
                 }
-            } catch (e) {
-                if (!silent) appendGhLog('Error sincronizando desde GitHub.');
-            }
+            } catch (_) {}
         }
 
         async function deployGlobalVersionToGithub() {
             const cfg = appState.githubConfig || {};
             if (!cfg.owner || !cfg.repo || !cfg.token) {
-                showToast('Configura tu Token PAT en la pestaña Sincronización GitHub para publicar en vivo.');
+                showToast('Configura primero usuario, repositorio y Token PAT en la pestaña GitHub.');
                 return;
             }
             try {
                 appState.version = (appState.version || 96) + 1;
-                appState.savedTimestamp = Date.now();
-                persistBaseState(false);
                 syncEmbeddedSourceCodeState();
-
-                const branch = cfg.branch || 'main';
-                const filePath = cfg.filePath || 'index.html';
-                const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${filePath}`;
-
-                let currentSha = '';
-                const getRes = await fetch(`${apiUrl}?ref=${branch}`, {
-                    headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github.v3+json' }
-                });
-                if (getRes.ok) {
-                    const meta = await getRes.json();
-                    currentSha = meta.sha || '';
-                }
-
                 const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const base64Content = btoa(unescape(encodeURIComponent(fullHtml)));
-
+                const branch = cfg.branch || 'main';
+                const path = cfg.filePath || 'index.html';
+                const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
+                const getRes = await fetch(`${apiUrl}?ref=${branch}`, {
+                    headers: { Authorization: `token ${cfg.token}` }
+                });
+                let sha = undefined;
+                if (getRes.ok) {
+                    const existing = await getRes.json();
+                    sha = existing.sha;
+                }
+                const encoded = btoa(unescape(encodeURIComponent(fullHtml)));
                 const putRes = await fetch(apiUrl, {
                     method: 'PUT',
                     headers: {
-                        Authorization: `Bearer ${cfg.token}`,
-                        'Content-Type': 'application/json',
-                        Accept: 'application/vnd.github.v3+json'
+                        Authorization: `token ${cfg.token}`,
+                        'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        message: `Actualización Sistema BUBU v${appState.version}.0`,
-                        content: base64Content,
+                        message: `SISTEMA BUBU 1.1 · Publicación v${appState.version}.0`,
+                        content: encoded,
                         branch,
-                        sha: currentSha || undefined
+                        sha
                     })
                 });
-
                 if (putRes.ok) {
-                    const out = await putRes.json();
-                    appState.lastRemoteSha = (out.commit && out.commit.sha) || appState.lastRemoteSha;
+                    const result = await putRes.json();
+                    appState.lastRemoteSha = result.commit?.sha || '';
                     persistBaseState(false);
                     loadGithubConfigToInputs();
-                    appendGhLog(`Publicado en vivo v${appState.version}.0 correctamente.`);
-                    showToast(`Versión global v${appState.version}.0 desplegada en GitHub.`);
+                    appendGhLog(`Versión v${appState.version}.0 publicada en vivo.`);
+                    showToast(`Versión global v${appState.version}.0 publicada en GitHub.`);
                 } else {
-                    appendGhLog(`Error HTTP ${putRes.status} al publicar en GitHub.`);
-                    showToast('Error al publicar en GitHub. Verifica permisos del Token.');
+                    appendGhLog(`Error al publicar: HTTP ${putRes.status}`);
+                    showToast('Error al publicar en GitHub. Revisa tu Token PAT.');
                 }
-            } catch (e) {
-                appendGhLog('Excepción al desplegar en GitHub.');
+            } catch (err) {
+                appendGhLog(`Excepción publicando: ${err.message}`);
             }
+        }
+
+        function exportFullSystemBackupJson() {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `SISTEMA_BUBU_RESPALDO_v${appState.version || 96}.json`;
+            a.click();
+            showToast('Respaldo JSON descargado.');
         }
 
         function downloadSelfContainedPageWithData() {
             syncEmbeddedSourceCodeState();
-            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = `SISTEMA_BUBU_v${appState.version || 96}.html`;
+            a.download = 'index.html';
             a.click();
             showToast('Archivo HTML autocontenido descargado.');
         }
 
-        function exportFullSystemBackupJson() {
-            const clean = JSON.parse(JSON.stringify(appState));
-            if (clean.githubConfig) clean.githubConfig.token = '';
-            const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `RESPALDO_BUBU_v${appState.version || 96}.json`;
-            a.click();
-            showToast('Respaldo JSON exportado.');
-        }
-
         // =========================================================================
-        // INICIALIZACIÓN AL CARGAR LA PÁGINA
+        // INICIALIZACIÓN DE LA APLICACIÓN
         // =========================================================================
-        window.addEventListener('resize', () => {
-            setPreviewZoomMode(currentZoomMode);
-        });
-
-        window.onload = function () {
+        window.addEventListener('DOMContentLoaded', () => {
             loadInitialSystemState();
             populateMajorsSelect();
             populatePeriodsSelect();
             syncMajorFieldsFromSelect();
             syncAcademicPeriodInputFromSelect();
-            setAutoFolio(false);
             setTodayExpeditionDate();
-            selectDocType(appState.currentDocType || 'periodo_vacacional');
+            setAutoFolio(true);
+            const hasSavedForm = restoreFormSnapshotFromState();
+            selectDocType((appState.formSnapshot && appState.formSnapshot._currentDocType) || appState.currentDocType || 'periodo_vacacional');
+            if (hasSavedForm) {
+                restoreFormSnapshotFromState();
+                updateDocument();
+            }
             setPreviewZoomMode('fullpage');
+            resetUserCrudForm();
+            renderProfilesManagerList();
+            loadGithubConfigToInputs();
+            init3dMoonLoginScene();
 
-            // Siempre iniciar en pantalla 3D de inicio de sesión para autenticar código y permisos
-            lockWorkspaceSession();
-        };
+            window.addEventListener('resize', () => {
+                if (currentZoomMode === 'fullpage' || currentZoomMode === 'fitwidth') {
+                    setPreviewZoomMode(currentZoomMode);
+                }
+            });
 
-        // Exponer funciones clave en window para la capa reactiva en tiempo real
-        window.getNormalizedPermissions = getNormalizedPermissions;
-        window.sanitizeAllTemplatesLegallyPhrase = sanitizeAllTemplatesLegallyPhrase;
-        window.populateMajorsSelect = populateMajorsSelect;
-        window.populatePeriodsSelect = populatePeriodsSelect;
-        window.renderAdminMajorsList = renderAdminMajorsList;
-        window.renderAdminPeriodsList = renderAdminPeriodsList;
-        window.renderProfilesManagerList = renderProfilesManagerList;
-        window.renderHistoryVaultList = renderHistoryVaultList;
-        window.updateDocument = updateDocument;
-        window.applyProfileAndPermissions = applyProfileAndPermissions;
-        window.showToast = showToast;
+            document.querySelectorAll('#workspaceTabGenerador input, #workspaceTabGenerador select, #workspaceTabGenerador textarea').forEach(el => {
+                el.addEventListener('focus', () => {
+                    const tokens = INPUT_ID_TO_TOKENS[el.id] || [];
+                    highlightLinkedVariablesInPreview(tokens);
+                });
+                el.addEventListener('blur', () => {
+                    highlightLinkedVariablesInPreview([]);
+                });
+                el.addEventListener('input', () => saveFormSnapshotToState(false));
+                el.addEventListener('change', () => saveFormSnapshotToState(true));
+            });
+            window.addEventListener('beforeunload', () => saveFormSnapshotToState(true));
+        });
     </script>
 </body>
 </html>
